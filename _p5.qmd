@@ -1,0 +1,491 @@
+### Introdução {#sec-pc-intro}
+
+::: {.callout-note appearance="simple" icon=false}
+**A pergunta desta parte.** Como achar os estados estacionários de uma partícula num potencial $V(r)$ que só depende da distância à origem?
+
+**A ideia em uma frase.** Como $V(r)$ não muda sob rotações, $\hat H$ comuta com $\Lop$. Então podemos procurar autofunções de $\hat H$ que também sejam autofunções de $\Lop^2$ e $\Lop_z$. A parte angular já está pronta (são os $Y_l^m$ da @sec-orbital), e sobra uma equação diferencial **só em $r$**, parecida com um problema unidimensional.
+:::
+
+Um potencial central $V(r)$ só depende da distância $r$ à origem. Como ele é invariante sob qualquer rotação em torno da origem, o hamiltoniano comuta com as três componentes do momento angular orbital.
+
+Por que esse problema importa tanto:
+
+- **Duas partículas que interagem** por um potencial que só depende da posição relativa podem ser reduzidas a **uma** partícula fictícia (@sec-duas-particulas). Se a interação só depende da distância, essa partícula fictícia está num potencial central. Isso vale para qualquer sistema isolado de duas partículas.
+- O exemplo mais simples é o **átomo de hidrogênio** (um elétron e um próton que se atraem eletrostaticamente), seus isótopos (deutério: próton + nêutron no núcleo; trítio: próton + dois nêutrons) e os **íons hidrogenoides** (um núcleo e um único elétron, como He⁺ e Li⁺⁺).
+- Os resultados exatos do hidrogênio servem de ponto de partida para cálculos aproximados em átomos com muitos elétrons.
+
+### Estados estacionários {#sec-potencial-central}
+
+Considere uma partícula sem spin, de massa $\mu$, sujeita a uma força central derivada de $V(r)$, com o centro de força na origem.
+
+#### Primeiro o problema clássico
+
+Vale a pena olhar o problema clássico com cuidado, porque o hamiltoniano quântico vai ter **exatamente a mesma estrutura**.
+
+A força numa partícula no ponto $M$ ($\overrightarrow{OM} = \mathbf r$) é
+
+$$
+\mathbf F = -\nabla V(r) = -\frac{\dd V}{\dd r}\,\frac{\mathbf r}{r}
+$$ {#eq-5-209}
+
+[na versão explicada: (5.204)]{.aposref}
+
+Ela aponta sempre ao longo de $\mathbf r$, então o torque em relação a $O$ é zero. Com
+
+$$
+\mathbf L = \mathbf r\times\mathbf p
+$$ {#eq-5-210}
+
+[na versão explicada: (5.205)]{.aposref}
+
+temos
+
+$$
+\frac{\dd\mathbf L}{\dd t} = 0
+$$ {#eq-5-211}
+
+[na versão explicada: (5.206)]{.aposref}
+
+$\mathbf L$ é constante, e a trajetória fica no plano que passa por $O$ e é perpendicular a $\mathbf L$.
+
+**Separando a velocidade em duas partes.** No plano da trajetória, decomponha $\mathbf v$ numa componente radial $\mathbf v_r$ (ao longo de $\mathbf r$) e numa tangencial $\mathbf v_\perp$ (perpendicular a $\mathbf r$).
+
+```{=html}
+<figure class="figure" style="max-width:360px;margin:1.2em auto">
+<svg viewBox="0 0 340 220" role="img" aria-label="Velocidade decomposta em componente radial e tangencial" style="width:100%;height:auto">
+<defs><marker id="ah3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker></defs>
+<circle cx="40" cy="180" r="5" fill="#0b1f4b"/><text x="22" y="200" font-size="15" fill="#0b1f4b">O</text>
+<path d="M60,40 Q200,40 300,190" stroke="#d6dbe6" stroke-width="2" fill="none"/>
+<line x1="40" y1="180" x2="180" y2="70" stroke="#0b1f4b" stroke-width="2.5"/><text x="96" y="118" font-size="15" fill="#0b1f4b">r</text>
+<circle cx="180" cy="70" r="5" fill="#0b1f4b"/><text x="168" y="62" font-size="15" fill="#0b1f4b">M</text>
+<line x1="180" y1="70" x2="290" y2="105" stroke="#c2104f" stroke-width="3" marker-end="url(#ah3)" style="color:#c2104f"/><text x="294" y="112" font-size="15" fill="#c2104f">v</text>
+<line x1="180" y1="70" x2="232" y2="29" stroke="#1c8c8c" stroke-width="2.5" marker-end="url(#ah3)" style="color:#1c8c8c"/><text x="236" y="28" font-size="15" fill="#1c8c8c">v_r</text>
+<line x1="180" y1="70" x2="238" y2="144" stroke="#1c8c8c" stroke-width="2.5" marker-end="url(#ah3)" style="color:#1c8c8c"/><text x="242" y="158" font-size="15" fill="#1c8c8c">v_⊥</text>
+</svg>
+</figure>
+```
+
+A velocidade radial é a taxa de variação da distância a $O$:
+
+$$
+v_r = \frac{\dd r}{\dd t}
+$$ {#eq-5-212}
+
+[na versão explicada: (5.207)]{.aposref}
+
+Só a parte tangencial contribui para o produto vetorial com $\mathbf r$, porque $\mathbf r\times\mathbf v_r = 0$:
+
+$$
+|\mathbf r\times\mathbf v| = |\mathbf r\times(\mathbf v_r + \mathbf v_\perp)| = r|\mathbf v_\perp|
+$$ {#eq-5-213}
+
+[na versão explicada: (5.208)]{.aposref}
+
+Então
+
+$$
+|\mathbf L| = |\mathbf r\times\mu\mathbf v| = \mu r|\mathbf v_\perp|
+$$ {#eq-5-214}
+
+[na versão explicada: (5.209)]{.aposref}
+
+**A energia.** Como $\mathbf v_r\perp\mathbf v_\perp$, $v^2 = v_r^2 + v_\perp^2$ (Pitágoras):
+
+$$
+E = \frac12\mu v^2 + V(r) = \frac12\mu v_r^2 + \frac12\mu v_\perp^2 + V(r)
+$$ {#eq-5-215}
+
+[na versão explicada: (5.210)]{.aposref}
+
+Por (@eq-5-214), $v_\perp = |\mathbf L|/(\mu r)$, então $\frac12\mu v_\perp^2 = \frac{L^2}{2\mu r^2}$:
+
+$$
+E = \frac12\mu v_r^2 + \frac{L^2}{2\mu r^2} + V(r)
+$$ {#eq-5-216}
+
+[na versão explicada: (5.211)]{.aposref}
+
+Escrito com o momento radial, o hamiltoniano clássico é
+
+$$
+H = \frac{p_r^2}{2\mu} + \frac{L^2}{2\mu r^2} + V(r)
+$$ {#eq-5-217}
+
+[na versão explicada: (5.212)]{.aposref}
+
+com
+
+$$
+p_r = \mu\frac{\dd r}{\dd t}
+$$ {#eq-5-218}
+
+[na versão explicada: (5.213)]{.aposref}
+
+o momento conjugado de $r$. Falta escrever $L^2$ em termos de $r,\theta,\phi$ e seus momentos conjugados.
+
+**Em coordenadas esféricas.** As componentes da velocidade são
+
+$$
+v_r = \dot r, \qquad v_\theta = r\dot\theta, \qquad v_\phi = r\sin\theta\,\dot\phi
+$$ {#eq-5-219}
+
+[na versão explicada: (5.214)]{.aposref}
+
+A lagrangiana é
+
+$$
+\mathcal L(r,\theta,\phi,\dot r,\dot\theta,\dot\phi) = \frac12\mu\left[\dot r^2 + r^2\dot\theta^2 + r^2\sin^2\theta\,\dot\phi^2\right] - V(r)
+$$ {#eq-5-220}
+
+[na versão explicada: (5.215)]{.aposref}
+
+e os momentos conjugados são as derivadas em relação às velocidades:
+
+$$
+p_r = \frac{\partial\mathcal L}{\partial\dot r} = \mu\dot r
+$$ {#eq-5-221}
+
+[na versão explicada: (5.216)]{.aposref}
+
+$$
+p_\theta = \frac{\partial\mathcal L}{\partial\dot\theta} = \mu r^2\dot\theta
+$$ {#eq-5-222}
+
+[na versão explicada: (5.217)]{.aposref}
+
+$$
+p_\phi = \frac{\partial\mathcal L}{\partial\dot\phi} = \mu r^2\sin^2\theta\,\dot\phi
+$$ {#eq-5-223}
+
+[na versão explicada: (5.218)]{.aposref}
+
+Expressando a energia cinética com esses momentos ($\dot r = p_r/\mu$, $\dot\theta = p_\theta/\mu r^2$, $\dot\phi = p_\phi/\mu r^2\sin^2\theta$):
+
+$$
+H(r,\theta,\phi,p_r,p_\theta,p_\phi) = \frac{p_r^2}{2\mu} + \frac{1}{2\mu r^2}\left(p_\theta^2 + \frac{p_\phi^2}{\sin^2\theta}\right) + V(r)
+$$ {#eq-5-224}
+
+[na versão explicada: (5.219)]{.aposref}
+
+**E o momento angular.** Com
+
+$$
+\mathbf L = \mathbf r\times\mu\mathbf v
+$$ {#eq-5-225}
+
+[na versão explicada: (5.220)]{.aposref}
+
+::: {.passo}
+Passo a passo: componentes de $\mathbf L$ em coordenadas esféricas
+
+$\mathbf r = r\,\mathbf e_r$ e $\mathbf v = v_r\mathbf e_r + v_\theta\mathbf e_\theta + v_\phi\mathbf e_\phi$. Os versores formam um triedro direito: $\mathbf e_r\times\mathbf e_\theta = \mathbf e_\phi$ e $\mathbf e_r\times\mathbf e_\phi = -\mathbf e_\theta$. Então
+$$
+\mathbf L = \mu r\,\mathbf e_r\times(v_r\mathbf e_r + v_\theta\mathbf e_\theta + v_\phi\mathbf e_\phi) = \mu r\,(v_\theta\,\mathbf e_\phi - v_\phi\,\mathbf e_\theta)
+$$
+Use (@eq-5-219) e depois (@eq-5-222)–(@eq-5-223).
+:::
+
+$$
+L_r = 0, \qquad L_\theta = -\mu rv_\phi = -\mu r^2\sin\theta\,\dot\phi = -\frac{p_\phi}{\sin\theta}, \qquad L_\phi = \mu rv_\theta = \mu r^2\dot\theta = p_\theta
+$$ {#eq-5-226}
+
+[na versão explicada: (5.221)]{.aposref}
+
+Então
+
+$$
+L^2 = p_\theta^2 + \frac{p_\phi^2}{\sin^2\theta}
+$$ {#eq-5-227}
+
+[na versão explicada: (5.222)]{.aposref}
+
+e (@eq-5-224) é exatamente (@eq-5-217). A energia cinética se divide em duas partes: a **radial** e a de **rotação** em torno de $O$. Como $V$ não depende de $\theta$ e $\phi$, os ângulos e seus momentos só aparecem dentro de $L^2$.
+
+**O truque que vamos repetir no quântico.** Se só nos interessa $r(t)$, podemos trocar $L^2$ pela constante que ele é. Aí $H$ só depende de $r$ e $p_r$, e $L^2$ vira um parâmetro. É como um problema **unidimensional** ($r$ de $0$ a $\infty$) com uma partícula de massa $\mu$ num **potencial efetivo**
+
+$$
+V_{\text{ef}}(r) = V(r) + \frac{L^2}{2\mu r^2}
+$$ {#eq-5-228}
+
+[na versão explicada: (5.223)]{.aposref}
+
+O termo extra é a "barreira centrífuga": quanto mais momento angular, mais difícil chegar perto do centro.
+
+#### O operador hamiltoniano
+
+Na representação $\{\ket{\mathbf r}\}$, a equação de autovalores é
+
+$$
+\left[-\frac{\hbar^2}{2\mu}\nabla^2 + V(r)\right]\phi(\mathbf r) = E\,\phi(\mathbf r)
+$$ {#eq-5-229}
+
+[na versão explicada: (5.224)]{.aposref}
+
+O laplaciano em coordenadas esféricas é
+
+$$
+\nabla^2 = \frac1r\frac{\partial^2}{\partial r^2}r + \frac{1}{r^2}\left(\frac{\partial^2}{\partial\theta^2} + \frac{1}{\tan\theta}\frac{\partial}{\partial\theta} + \frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}\right) \qquad (r\neq0)
+$$ {#eq-5-230}
+
+[na versão explicada: (5.225)]{.aposref}
+
+O primeiro termo deve ser lido como "multiplique por $r$, derive duas vezes, divida por $r$". Expandindo: $\frac1r\frac{\partial^2}{\partial r^2}(rf) = \frac1r(2f' + rf'') = f'' + \frac2rf'$, a forma radial do laplaciano que talvez você conheça.
+
+Agora compare o parêntese com (@eq-5-100): **é $-\Lop^2/\hbar^2$**. Então
+
+$$
+\hat H = -\frac{\hbar^2}{2\mu}\frac1r\frac{\partial^2}{\partial r^2}r + \frac{\Lop^2}{2\mu r^2} + V(r)
+$$ {#eq-5-231}
+
+[na versão explicada: (5.226)]{.aposref}
+
+que é a cópia quântica de (@eq-5-217). Toda a dependência angular está em $\Lop^2$. Definindo
+
+$$
+\hat P_r^2 = -\hbar^2\frac1r\frac{\partial^2}{\partial r^2}r
+$$ {#eq-5-232}
+
+[na versão explicada: (5.227)]{.aposref}
+
+o primeiro termo fica $\hat P_r^2/2\mu$, como em (@eq-5-217). A equação a resolver é
+
+$$
+\left[-\frac{\hbar^2}{2\mu}\frac1r\frac{\partial^2}{\partial r^2}r + \frac{\Lop^2}{2\mu r^2} + V(r)\right]\phi(r,\theta,\phi) = E\,\phi(r,\theta,\phi)
+$$ {#eq-5-233}
+
+[na versão explicada: (5.228)]{.aposref}
+
+#### Separação de variáveis
+
+##### (i) A dependência angular
+
+As componentes de $\Lop$ só atuam em $\theta$ e $\phi$, então comutam com tudo o que só atua em $r$. Também comutam com $\Lop^2$. Olhando (@eq-5-231), comutam com cada termo de $\hat H$:
+
+$$
+[\hat H,\Lop] = 0
+$$ {#eq-5-234}
+
+[na versão explicada: (5.229)]{.aposref}
+
+:::: {.exercicio}
+[Lista 8 · Exercício 8]{.lista} Seja $\Lop = \hat{\mathbf R}\times\hat{\mathbf P}$ o momento angular de um sistema no espaço de estados $\mathcal E_{\mathbf r}$. Prove as relações de comutação
+$$
+[\Lop_i,\hat R_j] = i\hbar\,\epsilon_{ijk}\hat R_k, \qquad [\Lop_i,\hat P_j] = i\hbar\,\epsilon_{ijk}\hat P_k, \qquad [\Lop_i,\hat{\mathbf R}^2] = [\Lop_i,\hat{\mathbf P}^2] = [\Lop_i,\hat{\mathbf R}\cdot\hat{\mathbf P}] = 0
+$$
+onde $\epsilon_{ijk}$ vale $0$ se dois índices são iguais, $+1$ para permutação par de $(x,y,z)$ e $-1$ para permutação ímpar (soma implícita em $k$).
+
+Este exercício justifica, em linguagem de operadores, a frase acima: $\Lop$ comuta com $\hat{\mathbf P}^2$ (a energia cinética) e com qualquer função de $\hat{\mathbf R}^2 = r^2$ (como $V(r)$), então comuta com $\hat H$.
+
+**Confira.** $[\Lop_z,\hat X] =$ {{< qselect "i\hbar\hat Y;; -i\hbar\hat Y;; i\hbar\hat Z;; 0" latex=true >}} e $[\Lop_z,\hat P_z] =$ {{< qselect "0;; i\hbar\hat P_z;; i\hbar\hat P_x;; -i\hbar\hat P_y" latex=true >}}
+
+::: {.qsolution}
+1. **Um caso concreto primeiro.** $[\Lop_z,\hat X] = [\hat X\hat P_y - \hat Y\hat P_x,\; \hat X] = -\hat Y[\hat P_x,\hat X] = -\hat Y(-i\hbar) = i\hbar\hat Y$. Como $\epsilon_{zxy} = +1$ (permutação cíclica), isso é $i\hbar\,\epsilon_{zxk}\hat R_k$.
+2. **O caso geral com $\hat R_j$.** Escreva $\Lop_i = \epsilon_{ilm}\hat R_l\hat P_m$. Então $[\Lop_i,\hat R_j] = \epsilon_{ilm}\hat R_l[\hat P_m,\hat R_j] = \epsilon_{ilm}\hat R_l(-i\hbar\,\delta_{mj}) = -i\hbar\,\epsilon_{ilj}\hat R_l$. Troque os dois últimos índices ($\epsilon_{ilj} = -\epsilon_{ijl}$) e renomeie $l\to k$.
+3. **Com $\hat P_j$.** Do mesmo jeito: $[\Lop_i,\hat P_j] = \epsilon_{ilm}[\hat R_l,\hat P_j]\hat P_m = \epsilon_{ilm}(i\hbar\,\delta_{lj})\hat P_m = i\hbar\,\epsilon_{ijm}\hat P_m$.
+4. **Os escalares.** Para $\hat{\mathbf R}^2 = \sum_j\hat R_j\hat R_j$: $[\Lop_i,\hat R_j\hat R_j] = [\Lop_i,\hat R_j]\hat R_j + \hat R_j[\Lop_i,\hat R_j] = i\hbar\,\epsilon_{ijk}(\hat R_k\hat R_j + \hat R_j\hat R_k)$. O parêntese é simétrico em $j\leftrightarrow k$ e $\epsilon_{ijk}$ é antissimétrico: a soma em $j,k$ dá zero.
+5. **O mesmo argumento** serve para $\hat{\mathbf P}^2$ e para $\hat{\mathbf R}\cdot\hat{\mathbf P} = \sum_j\hat R_j\hat P_j$: aparece $\epsilon_{ijk}(\hat R_k\hat P_j + \hat R_j\hat P_k)$, de novo simétrico em $j\leftrightarrow k$. Leitura física: um escalar não muda sob rotações, então comuta com o gerador das rotações. $\blacksquare$
+:::
+::::
+
+E $\hat H$ também comuta com $\Lop^2$. São quatro constantes de movimento ($\Lop_x,\Lop_y,\Lop_z,\Lop^2$), mas elas não comutam todas entre si. Como antes, escolhemos $\Lop^2$ e $\Lop_z$. Como $\hat H$, $\Lop^2$ e $\Lop_z$ comutam dois a dois, existe uma base de autofunções comuns aos três, e podemos procurar as soluções de (@eq-5-233) entre elas sem perder nada:
+
+$$
+\hat H\,\phi(\mathbf r) = E\,\phi(\mathbf r)
+$$ {#eq-5-235}
+
+[na versão explicada: (5.230)]{.aposref}
+
+$$
+\Lop^2\,\phi(\mathbf r) = l(l+1)\hbar^2\,\phi(\mathbf r)
+$$ {#eq-5-236}
+
+[na versão explicada: (5.231)]{.aposref}
+
+$$
+\Lop_z\,\phi(\mathbf r) = m\hbar\,\phi(\mathbf r)
+$$ {#eq-5-237}
+
+[na versão explicada: (5.232)]{.aposref}
+
+Já sabemos resolver as duas últimas (@sec-orbital): a solução é uma função de $r$ vezes o harmônico esférico,
+
+$$
+\phi(\mathbf r) = R(r)\,Y_l^m(\theta,\phi)
+$$ {#eq-5-238}
+
+[na versão explicada: (5.233)]{.aposref}
+
+Qualquer $R(r)$ satisfaz (@eq-5-236) e (@eq-5-237). Só falta escolher $R$ para que (@eq-5-235) também valha.
+
+##### (ii) A equação radial
+
+::: {.passo}
+Passo a passo: de (@eq-5-233) para uma equação em $r$
+
+1. Substitua $\phi = R(r)Y_l^m$ em (@eq-5-233).
+2. O termo com $\Lop^2$: $\Lop^2(RY_l^m) = R\,\Lop^2Y_l^m = l(l+1)\hbar^2\,RY_l^m$, porque $\Lop^2$ não mexe em $r$.
+3. Os outros termos não mexem nos ângulos, então $Y_l^m$ passa para fora deles.
+4. Todos os termos, dos dois lados, ficam multiplicados por $Y_l^m(\theta,\phi)$. Divida por ele.
+:::
+
+$$
+\left[-\frac{\hbar^2}{2\mu}\frac1r\frac{\dd^2}{\dd r^2}r + \frac{l(l+1)\hbar^2}{2\mu r^2} + V(r)\right]R(r) = E\,R(r)
+$$ {#eq-5-239}
+
+[na versão explicada: (5.234)]{.aposref}
+
+Em vez de uma equação em três variáveis, temos uma em $r$, que depende do **parâmetro** $l$. (Cuidado: o laplaciano (@eq-5-230) não vale em $r = 0$, então precisaremos checar que as soluções são regulares na origem. É o item (iii).)
+
+Na prática, para cada $l$ temos um operador $\hat H_l$ diferente, que atua nos subespaços $\mathcal E(l,m)$ de $l$ e $m$ fixos. A equação depende de $l$ mas **não de $m$**: é a mesma para os $2l+1$ subespaços de um mesmo $l$.
+
+Chamamos de $E_{k,l}$ os autovalores de $\hat H_l$. O índice $k$ (discreto ou contínuo) numera os vários autovalores com o mesmo $l$. As autofunções levam os mesmos índices, $R_{k,l}(r)$. (Poderia haver várias funções radiais com o mesmo $E_{k,l}$; veremos que não há.)
+
+$$
+\left[-\frac{\hbar^2}{2\mu}\frac1r\frac{\dd^2}{\dd r^2}r + \frac{l(l+1)\hbar^2}{2\mu r^2} + V(r)\right]R_{k,l}(r) = E_{k,l}\,R_{k,l}(r)
+$$ {#eq-5-240}
+
+[na versão explicada: (5.235)]{.aposref}
+
+**Uma troca que simplifica tudo.** Defina $u$ por
+
+$$
+R_{k,l}(r) = \frac1r\,u_{k,l}(r)
+$$ {#eq-5-241}
+
+[na versão explicada: (5.236)]{.aposref}
+
+Então $\frac1r\frac{\dd^2}{\dd r^2}(rR) = \frac1r\frac{\dd^2u}{\dd r^2}$: o "multiplicar por $r$ e dividir por $r$" do laplaciano some. Multiplicando (@eq-5-240) por $r$:
+
+$$
+\left[-\frac{\hbar^2}{2\mu}\frac{\dd^2}{\dd r^2} + \frac{l(l+1)\hbar^2}{2\mu r^2} + V(r)\right]u_{k,l}(r) = E_{k,l}\,u_{k,l}(r)
+$$ {#eq-5-242}
+
+[na versão explicada: (5.237)]{.aposref}
+
+**Isto é uma equação de Schrödinger unidimensional**, com uma partícula de massa $\mu$ no potencial efetivo
+
+$$
+V_{\text{ef}}(r) = \frac{l(l+1)\hbar^2}{2\mu r^2} + V(r) \qquad (r\geq0)
+$$ {#eq-5-243}
+
+[na versão explicada: (5.238)]{.aposref}
+
+Compare com (@eq-5-228): $L^2$ virou $l(l+1)\hbar^2$. O termo acrescentado é sempre $\geq 0$ e a força correspondente (menos a derivada) aponta para fora: ele **empurra a partícula para longe do centro**. É o **potencial (ou barreira) centrífugo**. Para $l\geq1$, ele domina para $r$ pequeno e torna $V_{\text{ef}}$ repulsivo perto da origem.
+
+Veja com o potencial de Coulomb (em unidades do átomo de hidrogênio, que aparecem na @sec-hidrogenio):
+
+::: {.widget data-w="veff"}
+:::
+
+##### (iii) Comportamento das soluções na origem
+
+Vamos supor que, quando $r\to0$, $V(r)$ fica finito ou pelo menos não diverge mais rápido que $1/r$ (vale para o Coulomb). Tente uma solução de (@eq-5-240) que perto da origem se comporta como uma potência:
+
+$$
+R_{k,l}(r)\underset{r\to0}{\sim}C\,r^s
+$$ {#eq-5-244}
+
+[na versão explicada: (5.239)]{.aposref}
+
+::: {.passo}
+Passo a passo: qual potência?
+
+1. Termo cinético: $\frac1r\frac{\dd^2}{\dd r^2}(r\cdot r^s) = \frac1r(s+1)s\,r^{s-1} = s(s+1)\,r^{s-2}$.
+2. Termo centrífugo: $l(l+1)\,r^{s-2}$.
+3. Os termos $V(r)\,r^s$ e $E\,r^s$ crescem mais devagar que $r^{s-2}$ quando $r\to0$ (porque $V$ não diverge mais rápido que $1/r$). Perto da origem eles são desprezíveis.
+4. Sobra, multiplicando por $-2\mu/\hbar^2$ e dividindo por $Cr^{s-2}$:
+:::
+
+$$
+-s(s+1) + l(l+1) = 0
+$$ {#eq-5-245}
+
+[na versão explicada: (5.240)]{.aposref}
+
+As raízes são $s = l$ e $s = -(l+1)$. (Confira a segunda: $(-l-1)(-l) = l(l+1)$.)
+
+Então, para cada $E_{k,l}$, a equação radial tem duas soluções independentes: uma que vai como $r^l$ e outra como $1/r^{l+1}$. A segunda tem que ser rejeitada: $\frac{1}{r^{l+1}}Y_l^m$ não satisfaz (@eq-5-229) em $r = 0$. (O laplaciano dela produz derivadas da delta de Dirac $\delta(\mathbf r)$; o caso $l = 0$ é o conhecido $\nabla^2\frac1r = -4\pi\delta(\mathbf r)$.)
+
+As soluções aceitáveis de (@eq-5-242) vão a zero na origem, para qualquer $l$:
+
+$$
+u_{k,l}(r)\underset{r\to0}{\sim}C\,r^{l+1}
+$$ {#eq-5-246}
+
+[na versão explicada: (5.241)]{.aposref}
+
+e incorporamos à equação radial a condição
+
+$$
+u_{k,l}(0) = 0
+$$ {#eq-5-247}
+
+[na versão explicada: (5.242)]{.aposref}
+
+Uma imagem para (@eq-5-247): pense num problema unidimensional no eixo inteiro, mas com potencial **infinito** para $r < 0$. A função de onda é zero no semieixo negativo, e a continuidade em $r = 0$ exige $u(0) = 0$. É como uma parede em $r = 0$.
+
+#### Estados estacionários da partícula num potencial central
+
+##### (i) Números quânticos
+
+Juntando tudo: as autofunções de $\hat H$ podem ser escolhidas autofunções de $\Lop^2$ e $\Lop_z$, que fixam a parte angular:
+
+$$
+\phi_{k,l,m}(\mathbf r) = R_{k,l}(r)\,Y_l^m(\theta,\phi) = \frac1r\,u_{k,l}(r)\,Y_l^m(\theta,\phi)
+$$ {#eq-5-248}
+
+[na versão explicada: (5.243)]{.aposref}
+
+Para estados ligados, a função tem que ser normalizável:
+
+$$
+\int\dd r\,\dd\Omega\;r^2\,|\phi_{k,l,m}(r,\theta,\phi)|^2 = 1
+$$ {#eq-5-249}
+
+[na versão explicada: (5.244)]{.aposref}
+
+O produto (@eq-5-248) separa a integral:
+
+$$
+\int\dd r\,\dd\Omega\;r^2|\phi_{k,l,m}|^2 = \int_0^\infty\dd r\,r^2|R_{k,l}(r)|^2\int\dd\Omega\,|Y_l^m(\theta,\phi)|^2
+$$ {#eq-5-250}
+
+[na versão explicada: (5.245)]{.aposref}
+
+Os $Y_l^m$ já são normalizados (@eq-5-108). Sobra (e com $R = u/r$, o $r^2$ some):
+
+$$
+\int_0^\infty\dd r\,r^2|R_{k,l}(r)|^2 = \int_0^\infty\dd r\,|u_{k,l}(r)|^2 = 1
+$$ {#eq-5-251}
+
+[na versão explicada: (5.246)]{.aposref}
+
+Às vezes é conveniente aceitar autofunções que não são de quadrado integrável. Se o espectro tem parte contínua, pedimos só ortonormalização no sentido estendido:
+
+$$
+\int_0^\infty\dd r\,r^2R_{k',l}^*(r)\,R_{k,l}(r) = \int_0^\infty\dd r\,u_{k',l}^*(r)\,u_{k,l}(r) = \delta(k' - k)
+$$ {#eq-5-252}
+
+[na versão explicada: (5.247)]{.aposref}
+
+com $k$ contínuo. Nas duas, a integral converge em $r = 0$ graças a (@eq-5-247): a probabilidade de achar a partícula num volume finito é sempre finita. No espectro contínuo, a divergência em $k = k'$ vem só do comportamento em $r\to\infty$.
+
+As autofunções de $\hat H$ levam (pelo menos) três índices, os **números quânticos**:
+
+| índice | nome | fixa o autovalor de |
+|:--:|:--|:--|
+| $k$ | número quântico **radial** | $\hat H$ (junto com $l$): $E_{k,l}$ |
+| $l$ | número quântico **azimutal** | $\Lop^2$: $l(l+1)\hbar^2$ |
+| $m$ | número quântico **magnético** | $\Lop_z$: $m\hbar$ |
+
+##### (ii) Degenerescência dos níveis
+
+**Degenerescência essencial.** As $2l+1$ funções $\phi_{k,l,m}$ com $k$ e $l$ fixos e $m = -l, \dots, l$ têm todas a mesma energia $E_{k,l}$, porque **$m$ não aparece na equação radial**. Elas são ortogonais (autovalores diferentes de $\Lop_z$). Então todo nível $E_{k,l}$ é pelo menos $(2l+1)$ vezes degenerado. Isso vale para **qualquer** $V(r)$: é consequência de $\hat H$ conter $\Lop^2$ mas não $\Lop_z$, isto é, de $\hat H$ ser invariante por rotação. Fisicamente: girar o sistema não muda a energia, e $m$ só diz como o estado está orientado.
+
+**Confira.** Num potencial central qualquer, um nível com $l = 3$ é pelo menos {{< qinput 7 hints="2l + 1" >}} vezes degenerado.
+
+**Degenerescência acidental.** Pode acontecer de um autovalor $E_{k,l}$ coincidir com um $E_{k',l'}$ de outra equação radial ($l'\neq l$). Isso depende do potencial. O hidrogênio é o exemplo famoso (@sec-hidrogenio).
+
+**Para $l$ fixo, cada energia tem uma única função radial.** A equação radial é de segunda ordem, então para cada $E_{k,l}$ tem a priori duas soluções independentes. A condição (@eq-5-247) elimina uma delas. Sobra no máximo uma.
+
+**Consequência:** $\hat H$, $\Lop^2$ e $\Lop_z$ formam um C.C.O.C. Fixados $E_{k,l}$, $l(l+1)\hbar^2$ e $m\hbar$, existe uma única $\phi_{k,l,m}$: o autovalor de $\Lop^2$ diz qual equação radial resolver, o de $\hat H$ fixa a função radial, e há um único $Y_l^m$ para cada $(l,m)$. (A rigor, falta provar que essas funções formam uma base, isto é, que os operadores são observáveis.)

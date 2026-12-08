@@ -1,0 +1,430 @@
+### Movimento do centro de massa e movimento relativo para um sistema de duas partículas {#sec-duas-particulas}
+
+::: {.callout-note appearance="simple" icon=false}
+**A pergunta desta seção.** O átomo de hidrogênio tem duas partículas, não uma. Por que podemos tratá-lo como uma partícula num potencial central?
+
+**A ideia em uma frase.** Trocando as posições $\mathbf r_1, \mathbf r_2$ pelo centro de massa $\mathbf r_G$ e pela posição relativa $\mathbf r = \mathbf r_1 - \mathbf r_2$, o problema se separa em duas partículas fictícias independentes: uma livre, de massa $M = m_1 + m_2$, e outra de massa reduzida $\mu$ sujeita ao potencial $V(\mathbf r)$.
+:::
+
+Duas partículas sem spin, de massas $m_1, m_2$ e posições $\mathbf r_1, \mathbf r_2$. As forças vêm de uma energia potencial $V(\mathbf r_1 - \mathbf r_2)$, que só depende da posição relativa.
+
+**Um caso concreto para ter em mente.** Duas bolas de massas $m_1 = 1$ kg e $m_2 = 3$ kg presas por uma mola. O centro de massa fica a $1/4$ do caminho de $m_2$ até $m_1$ (mais perto da bola pesada). A massa reduzida é $\mu = \frac{1\cdot3}{1+3} = 0{,}75$ kg: menor que as duas massas, e mais perto da menor. Quando uma massa é muito maior que a outra, como próton e elétron, $\mu$ é quase igual à menor.
+
+#### Na mecânica clássica
+
+A lagrangiana do sistema é
+
+$$
+\mathcal L(\mathbf r_1,\dot{\mathbf r}_1,\mathbf r_2,\dot{\mathbf r}_2) = T - V = \frac12m_1\dot{\mathbf r}_1^2 + \frac12m_2\dot{\mathbf r}_2^2 - V(\mathbf r_1 - \mathbf r_2)
+$$ {#eq-5-253}
+
+[na versão explicada: (5.248)]{.aposref}
+
+e os momentos conjugados são os momentos mecânicos:
+
+$$
+\mathbf p_1 = m_1\dot{\mathbf r}_1, \qquad \mathbf p_2 = m_2\dot{\mathbf r}_2
+$$ {#eq-5-254}
+
+[na versão explicada: (5.249)]{.aposref}
+
+Troque as posições pelo **centro de massa**
+
+$$
+\mathbf r_G = \frac{m_1\mathbf r_1 + m_2\mathbf r_2}{m_1 + m_2}
+$$ {#eq-5-255}
+
+[na versão explicada: (5.250)]{.aposref}
+
+e pela **posição relativa**
+
+$$
+\mathbf r = \mathbf r_1 - \mathbf r_2
+$$ {#eq-5-256}
+
+[na versão explicada: (5.251)]{.aposref}
+
+Invertendo (resolva o sistema: de (@eq-5-256), $\mathbf r_2 = \mathbf r_1 - \mathbf r$; substitua em (@eq-5-255) e isole $\mathbf r_1$):
+
+$$
+\mathbf r_1 = \mathbf r_G + \frac{m_2}{m_1 + m_2}\,\mathbf r, \qquad \mathbf r_2 = \mathbf r_G - \frac{m_1}{m_1 + m_2}\,\mathbf r
+$$ {#eq-5-257}
+
+[na versão explicada: (5.252)]{.aposref}
+
+**A lagrangiana nas novas variáveis.** Substitua (@eq-5-257), derivada no tempo, em (@eq-5-253):
+
+$$
+\mathcal L(\mathbf r_G,\dot{\mathbf r}_G;\mathbf r,\dot{\mathbf r}) = \frac12m_1\left(\dot{\mathbf r}_G + \frac{m_2}{m_1+m_2}\dot{\mathbf r}\right)^2 + \frac12m_2\left(\dot{\mathbf r}_G - \frac{m_1}{m_1+m_2}\dot{\mathbf r}\right)^2 - V(\mathbf r) = \frac12M\dot{\mathbf r}_G^2 + \frac12\mu\dot{\mathbf r}^2 - V(\mathbf r)
+$$ {#eq-5-258}
+
+[na versão explicada: (5.253)]{.aposref}
+
+::: {.passo}
+Passo a passo: por que os termos cruzados somem
+
+Abra os quadrados. Chame $M = m_1 + m_2$.
+
+- Termos em $\dot{\mathbf r}_G^2$: $\frac12m_1 + \frac12m_2 = \frac12M$.
+- Termos cruzados $\dot{\mathbf r}_G\cdot\dot{\mathbf r}$: $m_1\frac{m_2}{M} - m_2\frac{m_1}{M} = 0$. **Somem.**
+- Termos em $\dot{\mathbf r}^2$: $\frac12\left(m_1\frac{m_2^2}{M^2} + m_2\frac{m_1^2}{M^2}\right) = \frac12\frac{m_1m_2(m_2 + m_1)}{M^2} = \frac12\frac{m_1m_2}{M}$.
+
+O centro de massa e o movimento relativo ficam **desacoplados** na energia cinética.
+:::
+
+onde
+
+$$
+M = m_1 + m_2
+$$ {#eq-5-259}
+
+[na versão explicada: (5.254)]{.aposref}
+
+é a massa total e
+
+$$
+\mu = \frac{m_1m_2}{m_1 + m_2}
+$$ {#eq-5-260}
+
+[na versão explicada: (5.255)]{.aposref}
+
+é a **massa reduzida**, que também se escreve
+
+$$
+\frac1\mu = \frac{1}{m_1} + \frac{1}{m_2}
+$$ {#eq-5-261}
+
+[na versão explicada: (5.256)]{.aposref}
+
+**Confira.** No hidrogênio, $m_p\approx1836\,m_e$. Então $\mu/m_e\approx$ {{< qinput 0.99946 tol=0.0003 size=7 hints="1836/1837" >}} (4 casas decimais), e a massa reduzida é {{< qselect "um pouco menor que a do elétron|um pouco maior que a do elétron|a média das duas massas|a do próton" >}}.
+
+**Os momentos conjugados** são as derivadas de (@eq-5-258) em relação a $\dot{\mathbf r}_G$ e $\dot{\mathbf r}$:
+
+$$
+\mathbf p_G = M\dot{\mathbf r}_G = m_1\dot{\mathbf r}_1 + m_2\dot{\mathbf r}_2 = \mathbf p_1 + \mathbf p_2
+$$ {#eq-5-262}
+
+[na versão explicada: (5.257)]{.aposref}
+
+$$
+\mathbf p = \mu\dot{\mathbf r} = \frac{m_2\mathbf p_1 - m_1\mathbf p_2}{m_1 + m_2}
+$$ {#eq-5-263}
+
+[na versão explicada: (5.258)]{.aposref}
+
+(Para a segunda: $\mu\dot{\mathbf r} = \mu(\dot{\mathbf r}_1 - \dot{\mathbf r}_2) = \mu\left(\frac{\mathbf p_1}{m_1} - \frac{\mathbf p_2}{m_2}\right)$, e $\frac{\mu}{m_1} = \frac{m_2}{M}$, $\frac{\mu}{m_2} = \frac{m_1}{M}$.) Ou seja,
+
+$$
+\frac{\mathbf p}{\mu} = \frac{\mathbf p_1}{m_1} - \frac{\mathbf p_2}{m_2}
+$$ {#eq-5-264}
+
+[na versão explicada: (5.259)]{.aposref}
+
+$\mathbf p_G$ é o momento total; $\mathbf p$ é o **momento relativo**. Por (@eq-5-264), $\mathbf p/\mu$ é a diferença das velocidades: a velocidade relativa.
+
+**O hamiltoniano** nas novas variáveis:
+
+$$
+H(\mathbf r_G,\mathbf p_G;\mathbf r,\mathbf p) = \frac{\mathbf p_G^2}{2M} + \frac{\mathbf p^2}{2\mu} + V(\mathbf r)
+$$ {#eq-5-265}
+
+[na versão explicada: (5.260)]{.aposref}
+
+As equações de Hamilton
+
+$$
+\dot p_i = -\frac{\partial H}{\partial q_i}
+$$ {#eq-5-266}
+
+[na versão explicada: (5.261)]{.aposref}
+
+dão
+
+$$
+\dot{\mathbf p}_G = 0
+$$ {#eq-5-267}
+
+[na versão explicada: (5.262)]{.aposref}
+
+$$
+\dot{\mathbf p} = -\nabla V(\mathbf r)
+$$ {#eq-5-268}
+
+[na versão explicada: (5.263)]{.aposref}
+
+**Leitura.** O primeiro termo de (@eq-5-265) é a energia cinética de uma partícula fictícia de massa $M$, na posição do centro de massa, com momento igual ao momento total. Por (@eq-5-267), ela se move em linha reta com velocidade constante: é livre. Isso é o resultado clássico de sempre (o centro de massa se move como se toda a massa estivesse nele, sujeito à resultante das forças externas, que aqui é zero, porque só há forças internas de ação e reação).
+
+Como o centro de massa se move uniformemente, o referencial em que ele está parado ($\mathbf p_G = 0$) é inercial. Nele, o primeiro termo some e a energia é
+
+$$
+H_r = \frac{\mathbf p^2}{2\mu} + V(\mathbf r)
+$$ {#eq-5-269}
+
+[na versão explicada: (5.264)]{.aposref}
+
+a energia do **movimento relativo**, que é o que interessa. Ele é descrito por uma partícula fictícia, a **partícula relativa**: massa $\mu$, posição $\mathbf r$, momento $\mathbf p$, e, por (@eq-5-268), sujeita ao potencial $V(\mathbf r)$, que é a energia de interação das duas partículas reais.
+
+#### Observáveis do centro de massa e da partícula relativa
+
+Os operadores $\hat{\mathbf R}_1,\hat{\mathbf P}_1$ e $\hat{\mathbf R}_2,\hat{\mathbf P}_2$ obedecem às relações canônicas:
+
+$$
+[\hat X_1,\hat P_{1x}] = i\hbar, \qquad [\hat X_2,\hat P_{2x}] = i\hbar
+$$ {#eq-5-270}
+
+[na versão explicada: (5.265)]{.aposref}
+
+e análogas em $y$ e $z$. Operadores da partícula 1 comutam com os da partícula 2, e operadores de eixos diferentes comutam entre si.
+
+Defina os observáveis por analogia com (@eq-5-255), (@eq-5-256), (@eq-5-262) e (@eq-5-263):
+
+$$
+\hat{\mathbf R}_G = \frac{m_1\hat{\mathbf R}_1 + m_2\hat{\mathbf R}_2}{m_1 + m_2}
+$$ {#eq-5-271}
+
+[na versão explicada: (5.266)]{.aposref}
+
+$$
+\hat{\mathbf R} = \hat{\mathbf R}_1 - \hat{\mathbf R}_2
+$$ {#eq-5-272}
+
+[na versão explicada: (5.267)]{.aposref}
+
+$$
+\hat{\mathbf P}_G = \hat{\mathbf P}_1 + \hat{\mathbf P}_2
+$$ {#eq-5-273}
+
+[na versão explicada: (5.268)]{.aposref}
+
+$$
+\hat{\mathbf P} = \frac{m_2\hat{\mathbf P}_1 - m_1\hat{\mathbf P}_2}{m_1 + m_2}
+$$ {#eq-5-274}
+
+[na versão explicada: (5.269)]{.aposref}
+
+As duas últimas se invertem como as posições (confira somando: $\frac{m_1}{M}(\hat{\mathbf P}_1 + \hat{\mathbf P}_2) + \frac{m_2\hat{\mathbf P}_1 - m_1\hat{\mathbf P}_2}{M} = \hat{\mathbf P}_1$):
+
+$$
+\hat{\mathbf P}_1 = \frac{m_1}{M}\hat{\mathbf P}_G + \hat{\mathbf P}, \qquad \hat{\mathbf P}_2 = \frac{m_2}{M}\hat{\mathbf P}_G - \hat{\mathbf P}
+$$ {#eq-5-275}
+
+[na versão explicada: (5.270)]{.aposref}
+
+(Na apostila o número (5.275) aparece sem equação; aqui ele foi usado para estas relações, que serão necessárias logo abaixo.)
+
+Os comutadores são
+
+$$
+[\hat X_G,\hat P_{Gx}] = i\hbar
+$$ {#eq-5-276}
+
+[na versão explicada: (5.271)]{.aposref}
+
+$$
+[\hat X,\hat P_x] = i\hbar
+$$ {#eq-5-277}
+
+[na versão explicada: (5.272)]{.aposref}
+
+com análogos em $y$ e $z$, e **todos os outros comutadores são zero**.
+
+::: {.passo}
+Passo a passo: os quatro comutadores em $x$
+
+Só sobrevivem os pares $(\hat X_1,\hat P_{1x})$ e $(\hat X_2,\hat P_{2x})$, cada um dando $i\hbar$.
+
+- $[\hat X_G,\hat P_{Gx}] = \frac{1}{M}\big(m_1[\hat X_1,\hat P_{1x}] + m_2[\hat X_2,\hat P_{2x}]\big) = \frac{(m_1 + m_2)\,i\hbar}{M} = i\hbar$.
+- $[\hat X,\hat P_x] = \frac{1}{M}\big(m_2[\hat X_1,\hat P_{1x}] + m_1[\hat X_2,\hat P_{2x}]\big) = \frac{(m_2 + m_1)\,i\hbar}{M} = i\hbar$. (O sinal do segundo: $(-\hat X_2)$ com $(-m_1\hat P_{2x})$ dá $+m_1$.)
+- $[\hat X_G,\hat P_x] = \frac{1}{M^2}\big(m_1m_2[\hat X_1,\hat P_{1x}] - m_2m_1[\hat X_2,\hat P_{2x}]\big) = 0$.
+- $[\hat X,\hat P_{Gx}] = [\hat X_1,\hat P_{1x}] - [\hat X_2,\hat P_{2x}] = i\hbar - i\hbar = 0$.
+:::
+
+Então $\{\hat{\mathbf R},\hat{\mathbf P}\}$ e $\{\hat{\mathbf R}_G,\hat{\mathbf P}_G\}$ obedecem, cada um, às relações canônicas, e cada observável de um conjunto comuta com cada um do outro. Podemos pensar neles como posição e momento de **duas partículas fictícias independentes**.
+
+#### Autovalores e autofunções do hamiltoniano
+
+Pelas regras de quantização, a partir de (@eq-5-253) e (@eq-5-254):
+
+$$
+\hat H = \frac{\hat{\mathbf P}_1^2}{2m_1} + \frac{\hat{\mathbf P}_2^2}{2m_2} + V(\hat{\mathbf R}_1 - \hat{\mathbf R}_2)
+$$ {#eq-5-278}
+
+[na versão explicada: (5.273)]{.aposref}
+
+Como as definições (@eq-5-271)–(@eq-5-274) têm a mesma forma das clássicas e todos os momentos comutam entre si, a mesma álgebra da versão clássica dá
+
+$$
+\hat H = \frac{\hat{\mathbf P}_G^2}{2M} + \frac{\hat{\mathbf P}^2}{2\mu} + V(\hat{\mathbf R})
+$$ {#eq-5-279}
+
+[na versão explicada: (5.274)]{.aposref}
+
+::: {.passo}
+Passo a passo: a energia cinética nas novas variáveis
+
+Use (@eq-5-275):
+$$
+\frac{\hat{\mathbf P}_1^2}{2m_1} = \frac{m_1}{2M^2}\hat{\mathbf P}_G^2 + \frac{\hat{\mathbf P}_G\cdot\hat{\mathbf P}}{M} + \frac{\hat{\mathbf P}^2}{2m_1}, \qquad
+\frac{\hat{\mathbf P}_2^2}{2m_2} = \frac{m_2}{2M^2}\hat{\mathbf P}_G^2 - \frac{\hat{\mathbf P}_G\cdot\hat{\mathbf P}}{M} + \frac{\hat{\mathbf P}^2}{2m_2}
+$$
+(como $\hat{\mathbf P}_G$ e $\hat{\mathbf P}$ comutam, $(\hat{\mathbf P}_G\cdot\hat{\mathbf P})$ e $(\hat{\mathbf P}\cdot\hat{\mathbf P}_G)$ são iguais e o termo cruzado aparece com fator 2). Somando: os termos cruzados se cancelam, $\frac{m_1 + m_2}{2M^2}\hat{\mathbf P}_G^2 = \frac{\hat{\mathbf P}_G^2}{2M}$, e $\frac{\hat{\mathbf P}^2}{2}\left(\frac{1}{m_1} + \frac{1}{m_2}\right) = \frac{\hat{\mathbf P}^2}{2\mu}$ por (@eq-5-261).
+:::
+
+O hamiltoniano é uma soma de dois termos
+
+$$
+\hat H = \hat H_G + \hat H_r
+$$ {#eq-5-280}
+
+[na versão explicada: (5.275)]{.aposref}
+
+com
+
+$$
+\hat H_G = \frac{\hat{\mathbf P}_G^2}{2M}
+$$ {#eq-5-281}
+
+[na versão explicada: (5.276)]{.aposref}
+
+$$
+\hat H_r = \frac{\hat{\mathbf P}^2}{2\mu} + V(\hat{\mathbf R})
+$$ {#eq-5-282}
+
+[na versão explicada: (5.277)]{.aposref}
+
+que comutam, porque um só envolve $\hat{\mathbf P}_G$ e o outro só $\hat{\mathbf R}, \hat{\mathbf P}$:
+
+$$
+[\hat H_G,\hat H_r] = 0
+$$ {#eq-5-283}
+
+[na versão explicada: (5.278)]{.aposref}
+
+Então ambos comutam com $\hat H$, e existe uma base de autovetores comuns:
+
+$$
+\hat H_G\ket\phi = E_G\ket\phi, \qquad \hat H_r\ket\phi = E_r\ket\phi
+$$ {#eq-5-284}
+
+[na versão explicada: (5.279)]{.aposref}
+
+o que, por (@eq-5-280), implica
+
+$$
+\hat H\ket\phi = E\ket\phi
+$$ {#eq-5-285}
+
+[na versão explicada: (5.280)]{.aposref}
+
+com
+
+$$
+E = E_G + E_r
+$$ {#eq-5-286}
+
+[na versão explicada: (5.281)]{.aposref}
+
+Na representação $\{\ket{\mathbf r_G,\mathbf r}\}$ (autovetores comuns de $\hat{\mathbf R}_G$ e $\hat{\mathbf R}$), um estado é uma função de seis variáveis $\phi(\mathbf r_G,\mathbf r)$. $\hat{\mathbf R}_G$ e $\hat{\mathbf R}$ multiplicam por $\mathbf r_G$ e $\mathbf r$; $\hat{\mathbf P}_G$ e $\hat{\mathbf P}$ são $\frac\hbar i\nabla_G$ e $\frac\hbar i\nabla$, onde $\nabla_G$ tem componentes $\partial/\partial x_G$, $\partial/\partial y_G$, $\partial/\partial z_G$.
+
+O espaço de estados é um produto tensorial $\mathcal E = \mathcal E_{\mathbf r_G}\otimes\mathcal E_{\mathbf r}$, e $\hat H_G$, $\hat H_r$ atuam cada um num fator. Então podemos procurar autovetores na forma de produto:
+
+$$
+\ket\phi = \ket{\chi_G}\otimes\ket{\omega_r}
+$$ {#eq-5-287}
+
+[na versão explicada: (5.282)]{.aposref}
+
+com
+
+$$
+\hat H_G\ket{\chi_G} = E_G\ket{\chi_G}, \qquad \ket{\chi_G}\in\mathcal E_{\mathbf r_G}
+$$ {#eq-5-288}
+
+[na versão explicada: (5.283)]{.aposref}
+
+$$
+\hat H_r\ket{\omega_r} = E_r\ket{\omega_r}, \qquad \ket{\omega_r}\in\mathcal E_{\mathbf r}
+$$ {#eq-5-289}
+
+[na versão explicada: (5.284)]{.aposref}
+
+Nas representações $\{\ket{\mathbf r_G}\}$ e $\{\ket{\mathbf r}\}$:
+
+$$
+-\frac{\hbar^2}{2M}\nabla_G^2\,\chi_G(\mathbf r_G) = E_G\,\chi_G(\mathbf r_G)
+$$ {#eq-5-290}
+
+[na versão explicada: (5.285)]{.aposref}
+
+$$
+\left[-\frac{\hbar^2}{2\mu}\nabla^2 + V(\mathbf r)\right]\omega_r(\mathbf r) = E_r\,\omega_r(\mathbf r)
+$$ {#eq-5-291}
+
+[na versão explicada: (5.286)]{.aposref}
+
+**O centro de massa é livre**, como na mecânica clássica. As soluções de (@eq-5-290) são ondas planas
+
+$$
+\chi_G(\mathbf r_G) = \frac{1}{(2\pi\hbar)^{3/2}}\,e^{\frac i\hbar\mathbf p_G\cdot\mathbf r_G}
+$$ {#eq-5-292}
+
+[na versão explicada: (5.287)]{.aposref}
+
+com energia
+
+$$
+E_G = \frac{\mathbf p_G^2}{2M}
+$$ {#eq-5-293}
+
+[na versão explicada: (5.288)]{.aposref}
+
+que pode ser qualquer valor $\geq 0$: é a energia cinética de translação do sistema como um todo.
+
+**A equação interessante é (@eq-5-291).** Ela descreve as duas partículas interagindo, vistas do referencial do centro de massa. Se o potencial só depende da **distância** $|\mathbf r_1 - \mathbf r_2|$, e não da direção, a partícula relativa está num **potencial central** $V(r)$, e tudo da @sec-potencial-central se aplica.
+
+**Momento angular.** O momento angular total das duas partículas é
+
+$$
+\J = \Lop_1 + \Lop_2
+$$ {#eq-5-294}
+
+[na versão explicada: (5.289)]{.aposref}
+
+com
+
+$$
+\Lop_1 = \hat{\mathbf R}_1\times\hat{\mathbf P}_1, \qquad \Lop_2 = \hat{\mathbf R}_2\times\hat{\mathbf P}_2
+$$ {#eq-5-295}
+
+[na versão explicada: (5.290)]{.aposref}
+
+e ele também se separa:
+
+$$
+\J = \Lop_G + \Lop
+$$ {#eq-5-296}
+
+[na versão explicada: (5.291)]{.aposref}
+
+com
+
+$$
+\Lop_G = \hat{\mathbf R}_G\times\hat{\mathbf P}_G, \qquad \Lop = \hat{\mathbf R}\times\hat{\mathbf P}
+$$ {#eq-5-297}
+
+[na versão explicada: (5.292)]{.aposref}
+
+os momentos angulares das duas partículas fictícias. ($\Lop_G$ e $\Lop$ são momentos angulares no sentido de (@eq-5-9), e as componentes de um comutam com as do outro.)
+
+::: {.passo}
+Passo a passo: (@eq-5-296)
+
+Substitua (@eq-5-257) (versão operador) e (@eq-5-275):
+$$
+\begin{aligned}
+\hat{\mathbf R}_1\times\hat{\mathbf P}_1 &= \tfrac{m_1}{M}\hat{\mathbf R}_G\times\hat{\mathbf P}_G + \hat{\mathbf R}_G\times\hat{\mathbf P} + \tfrac{m_1m_2}{M^2}\hat{\mathbf R}\times\hat{\mathbf P}_G + \tfrac{m_2}{M}\hat{\mathbf R}\times\hat{\mathbf P}\\
+\hat{\mathbf R}_2\times\hat{\mathbf P}_2 &= \tfrac{m_2}{M}\hat{\mathbf R}_G\times\hat{\mathbf P}_G - \hat{\mathbf R}_G\times\hat{\mathbf P} - \tfrac{m_1m_2}{M^2}\hat{\mathbf R}\times\hat{\mathbf P}_G + \tfrac{m_1}{M}\hat{\mathbf R}\times\hat{\mathbf P}
+\end{aligned}
+$$
+Somando, os termos mistos se cancelam e sobra $\hat{\mathbf R}_G\times\hat{\mathbf P}_G + \hat{\mathbf R}\times\hat{\mathbf P}$.
+:::

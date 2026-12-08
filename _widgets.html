@@ -1,0 +1,216 @@
+<script>
+{
+const NS = "http://www.w3.org/2000/svg";
+const C = { ink:"#1b2233", navy:"#0b1f4b", mag:"#c2104f", teal:"#1c8c8c", grey:"#9aa3b5", light:"#e3e7ef" };
+function el(tag, attrs, parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; }
+function txt(parent,x,y,s,o){ const t=el("text",Object.assign({x,y,"font-size":15,fill:C.ink,"font-family":"Red Hat Text, sans-serif"},o||{}),parent); t.textContent=s; return t; }
+function fact(n){ let r=1; for(let i=2;i<=n;i++) r*=i; return r; }
+function slider(box, label, min, max, step, val, fmt){
+  const lab=document.createElement("label"); const s=document.createElement("input");
+  s.type="range"; s.min=min; s.max=max; s.step=step; s.value=val;
+  const v=document.createElement("span"); v.className="val";
+  const name=document.createElement("span"); name.innerHTML=label;
+  lab.append(name,s,v); box.appendChild(lab);
+  const upd=()=>{ v.textContent = fmt? fmt(+s.value) : s.value; };
+  s.addEventListener("input",upd); upd(); return s;
+}
+function button(box,label){ const b=document.createElement("button"); b.type="button"; b.textContent=label; box.appendChild(b); return b; }
+function frac(x){ const t=Math.round(x*2); if(t%2===0) return String(t/2); return (t<0?"−":"")+Math.abs(t)+"/2"; }
+function setup(w){ w.innerHTML=""; const ctl=document.createElement("div"); ctl.className="ctl"; w.appendChild(ctl);
+  const svg=el("svg",{viewBox:"0 0 640 300",role:"img"}); w.appendChild(svg);
+  const out=document.createElement("div"); out.className="out"; w.appendChild(out); return {ctl,svg,out}; }
+function typeset(node){ if(window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([node]).catch(()=>{}); }
+
+/* ---------- 1. Escada de m ---------- */
+function escada(w){
+  const {ctl,svg,out}=setup(w); svg.setAttribute("viewBox","0 0 640 330");
+  const sj=slider(ctl,"j =",0,3,0.5,1.5,frac);
+  const bu=button(ctl,"aplicar J₊ (sobe)"), bd=button(ctl,"aplicar J₋ (desce)"), br=button(ctl,"recomeçar");
+  let m=1.5, zero=false, msg="";
+  function draw(){
+    const j=+sj.value; svg.innerHTML="";
+    const n=Math.round(2*j)+1, top=30, bot=300, step=n>1?(bot-top)/(n-1):0;
+    
+    for(let i=0;i<n;i++){
+      const mm=j-i, y=n>1? top+i*step : (top+bot)/2, cur=(!zero && Math.abs(mm-m)<1e-9);
+      el("line",{x1:110,x2:270,y1:y,y2:y,stroke:cur?C.mag:C.navy,"stroke-width":cur?4:2},svg);
+      txt(svg,14,y+5,"m = "+frac(mm),{"font-weight":cur?700:400,fill:cur?C.mag:C.ink});
+      txt(svg,282,y+5,frac(mm)+" ħ",{fill:C.grey});
+      if(cur) el("circle",{cx:190,cy:y,r:9,fill:C.mag},svg);
+    }
+    const yTop=top-14, yBot=(n>1?bot:(top+bot)/2)+20;
+    txt(svg,110,yTop,"J₊ aqui dá zero ↑",{fill:C.grey,"font-size":15});
+    txt(svg,110,yBot,"J₋ aqui dá zero ↓",{fill:C.grey,"font-size":15});
+    // painel de normas
+    const g=el("g",{},svg); txt(g,370,40,"‖J₊|j,m⟩‖² = ħ²(j−m)(j+m+1)",{"font-size":14});
+    txt(g,370,64,"‖J₋|j,m⟩‖² = ħ²(j+m)(j−m+1)",{"font-size":14});
+    if(!zero){ const up=(j-m)*(j+m+1), dn=(j+m)*(j-m+1);
+      txt(g,370,110,"no estado atual:",{fill:C.grey,"font-size":14});
+      txt(g,370,134,"‖J₊|·⟩‖² = "+up.toFixed(2)+" ħ²",{fill:up>1e-9?C.ink:C.mag});
+      txt(g,370,158,"‖J₋|·⟩‖² = "+dn.toFixed(2)+" ħ²",{fill:dn>1e-9?C.ink:C.mag}); }
+    out.textContent = msg || ("São "+n+" degraus = 2j + 1. Clique nos botões para andar na escada.");
+  }
+  function act(d){
+    const j=+sj.value; if(zero){ msg="O vetor já é zero: aplicar mais operadores continua dando zero. Clique em recomeçar."; draw(); return; }
+    const c = d>0 ? Math.sqrt((j-m)*(j+m+1)) : Math.sqrt((j+m)*(j-m+1));
+    if(c<1e-9){ zero=true; msg=(d>0?"J₊":"J₋")+"|j, "+frac(m)+"⟩ = 0. A norma ao quadrado é zero, então o vetor é nulo: a escada acaba aqui."; }
+    else { msg=(d>0?"J₊":"J₋")+"|j, "+frac(m)+"⟩ = "+c.toFixed(3)+" ħ |j, "+frac(m+d)+"⟩"; m+=d; }
+    draw();
+  }
+  bu.onclick=()=>act(1); bd.onclick=()=>act(-1);
+  br.onclick=()=>{ m=+sj.value; zero=false; msg=""; draw(); };
+  sj.addEventListener("input",()=>{ m=+sj.value; zero=false; msg=""; draw(); });
+  draw();
+}
+
+/* ---------- harmônicos esféricos ---------- */
+function Plm(l,m,x){ // m>=0, com fase de Condon–Shortley
+  let pmm=1; const s=Math.sqrt(Math.max(0,1-x*x));
+  for(let i=1;i<=m;i++) pmm*=-(2*i-1)*s;
+  if(l===m) return pmm;
+  let pm1=x*(2*m+1)*pmm; if(l===m+1) return pm1;
+  let pll=0; for(let ll=m+2;ll<=l;ll++){ pll=(x*(2*ll-1)*pm1-(ll+m-1)*pmm)/(ll-m); pmm=pm1; pm1=pll; }
+  return pll;
+}
+function Ylm(l,m,th,ph){ const am=Math.abs(m);
+  const N=Math.sqrt((2*l+1)/(4*Math.PI)*fact(l-am)/fact(l+am));
+  let v=N*Plm(l,am,Math.cos(th)); if(m<0) v*= (am%2? -1:1);
+  return [v*Math.cos(m*ph), v*Math.sin(m*ph)]; }
+function ylm(w){
+  const {ctl,svg,out}=setup(w); svg.setAttribute("viewBox","0 0 640 300");
+  const sl=slider(ctl,"l =",0,5,1,1), sm=slider(ctl,"m =",-1,1,1,0);
+  const fo=document.createElementNS("http://www.w3.org/1999/xhtml","canvas");
+  function draw(){
+    const l=+sl.value; sm.min=-l; sm.max=l; if(+sm.value>l) sm.value=l; if(+sm.value<-l) sm.value=-l;
+    sm.dispatchEvent(new Event("input-silent")); sm.nextSibling.textContent=sm.value;
+    const m=+sm.value; svg.innerHTML="";
+    // polar: |Y|^2 no plano xz
+    const cx=150, cy=150, R=120; let mx=0; const pts=[];
+    for(let i=0;i<=360;i++){ const th=Math.PI*i/360; const y=Ylm(l,m,th,0); const v=y[0]*y[0]+y[1]*y[1]; pts.push([th,v]); mx=Math.max(mx,v); }
+    el("line",{x1:cx,x2:cx,y1:20,y2:285,stroke:C.light},svg); el("line",{x1:20,x2:280,y1:cy,y2:cy,stroke:C.light},svg);
+    txt(svg,cx+5,28,"z",{fill:C.grey}); txt(svg,268,cy-6,"x",{fill:C.grey});
+    let d=""; pts.forEach(([th,v],i)=>{ const r=R*v/mx; d+=(i?"L":"M")+(cx+r*Math.sin(th)).toFixed(1)+","+(cy-r*Math.cos(th)).toFixed(1); });
+    pts.slice().reverse().forEach(([th,v])=>{ const r=R*v/mx; d+="L"+(cx-r*Math.sin(th)).toFixed(1)+","+(cy-r*Math.cos(th)).toFixed(1); });
+    el("path",{d:d+"Z",fill:"rgba(194,16,79,0.18)",stroke:C.mag,"stroke-width":2},svg);
+    txt(svg,20,295,"|Y|² em função de θ (corte por um plano que contém z)",{"font-size":15,fill:C.grey});
+    // mapa Re Y(θ,φ)
+    const W=300,H=150,x0=320,y0=40; fo.width=W; fo.height=H; const ctx=fo.getContext("2d"); const img=ctx.createImageData(W,H);
+    let mr=1e-12; const vals=new Float32Array(W*H);
+    for(let r=0;r<H;r++){ const th=Math.PI*(r+0.5)/H; for(let c=0;c<W;c++){ const ph=2*Math.PI*(c+0.5)/W; const v=Ylm(l,m,th,ph)[0]; vals[r*W+c]=v; mr=Math.max(mr,Math.abs(v)); } }
+    for(let k=0;k<W*H;k++){ const t=vals[k]/mr; const a=Math.abs(t);
+      const col = t>=0 ? [255-(255-194)*a, 255-(255-16)*a, 255-(255-79)*a] : [255-(255-11)*a, 255-(255-31)*a, 255-(255-75)*a];
+      img.data[4*k]=col[0]; img.data[4*k+1]=col[1]; img.data[4*k+2]=col[2]; img.data[4*k+3]=255; }
+    ctx.putImageData(img,0,0);
+    el("image",{href:fo.toDataURL(),x:x0,y:y0,width:W,height:H},svg);
+    el("rect",{x:x0,y:y0,width:W,height:H,fill:"none",stroke:C.grey},svg);
+    txt(svg,x0,y0-10,"Re Y(θ, φ): magenta > 0, azul < 0",{"font-size":14});
+    txt(svg,x0-14,y0+10,"0",{"font-size":15,fill:C.grey}); txt(svg,x0-16,y0+H,"π",{"font-size":15,fill:C.grey});
+    txt(svg,x0-34,y0+H/2+4,"θ",{fill:C.grey}); txt(svg,x0,y0+H+16,"φ = 0",{"font-size":15,fill:C.grey}); txt(svg,x0+W-30,y0+H+16,"2π",{"font-size":15,fill:C.grey});
+    txt(svg,x0,y0+H+44,"linhas nodais em θ: "+(l-Math.abs(m))+"   ·   em φ: "+(2*Math.abs(m))+" meridianos",{"font-size":14});
+    txt(svg,x0,y0+H+64,"total de linhas nodais = l = "+l,{"font-size":14,fill:C.mag});
+    out.innerHTML = "|Y|² não depende de φ (o fator e<sup>imφ</sup> tem módulo 1): por isso o desenho da esquerda é uma superfície de revolução em torno de z.";
+  }
+  sl.addEventListener("input",draw); sm.addEventListener("input",draw); draw();
+}
+
+/* ---------- precessão de Larmor ---------- */
+function larmor(w){
+  const {ctl,svg,out}=setup(w); svg.setAttribute("viewBox","0 0 640 300");
+  const st=slider(ctl,"θ =",0,180,1,60,v=>v+"°"), sp=slider(ctl,"φ inicial =",0,360,5,0,v=>v+"°");
+  const bp=button(ctl,"▶ ligar o campo"); let t=0, run=false, last=null;
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function proj(x,y,z){ // projeção oblíqua simples
+    const a=0.42; return [170+110*(y - a*x*0.7), 150-110*(z - a*x*0.5)]; }
+  function draw(){
+    svg.innerHTML=""; const th=+st.value*Math.PI/180, ph=+sp.value*Math.PI/180 + t;
+    el("circle",{cx:170,cy:150,r:110,fill:"rgba(11,31,75,0.04)",stroke:C.grey},svg);
+    let d=""; for(let i=0;i<=72;i++){ const a=2*Math.PI*i/72; const p=proj(Math.cos(a),Math.sin(a),0); d+=(i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1);} el("path",{d,fill:"none",stroke:C.light},svg);
+    let d2=""; for(let i=0;i<=72;i++){ const a=2*Math.PI*i/72; const p=proj(Math.sin(th)*Math.cos(a),Math.sin(th)*Math.sin(a),Math.cos(th)); d2+=(i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1);} el("path",{d:d2,fill:"none",stroke:C.mag,"stroke-dasharray":"4 4","stroke-width":1.2},svg);
+    const o=proj(0,0,0), zt=proj(0,0,1.25); el("line",{x1:o[0],y1:o[1],x2:zt[0],y2:zt[1],stroke:C.navy,"stroke-width":1.5},svg); txt(svg,zt[0]+6,zt[1]+4,"z ∥ B₀",{fill:C.navy});
+    const v=proj(Math.sin(th)*Math.cos(ph),Math.sin(th)*Math.sin(ph),Math.cos(th));
+    el("line",{x1:o[0],y1:o[1],x2:v[0],y2:v[1],stroke:C.mag,"stroke-width":3.5},svg); el("circle",{cx:v[0],cy:v[1],r:6,fill:C.mag},svg);
+    const Sx=0.5*Math.sin(th)*Math.cos(ph), Sy=0.5*Math.sin(th)*Math.sin(ph), Sz=0.5*Math.cos(th);
+    const rows=[["⟨Ŝx⟩",Sx],["⟨Ŝy⟩",Sy],["⟨Ŝz⟩",Sz]]; txt(svg,350,40,"valores médios (em unidades de ħ)",{"font-size":14,fill:C.grey});
+    rows.forEach(([n,val],i)=>{ const y=70+i*34; txt(svg,350,y+5,n); el("line",{x1:470,x2:470,y1:y-12,y2:y+12,stroke:C.grey},svg);
+      el("rect",{x:Math.min(470,470+200*val),y:y-8,width:Math.abs(200*val),height:16,fill:i===2?C.navy:C.mag},svg); txt(svg,580,y+5,(val>=0?"+":"−")+Math.abs(val).toFixed(2)); });
+    const pp=Math.cos(th/2)**2; txt(svg,350,190,"P(Sz = +ħ/2) = cos²(θ/2) = "+pp.toFixed(2),{"font-size":15});
+    txt(svg,350,212,"P(Sz = −ħ/2) = sin²(θ/2) = "+(1-pp).toFixed(2),{"font-size":15});
+    txt(svg,350,250,"ω₀t = "+((t*180/Math.PI)%360).toFixed(0)+"°",{"font-size":15,fill:C.mag});
+    out.textContent = run? "Repare: θ não muda e ⟨Ŝz⟩ fica parado; só φ gira, com velocidade angular ω₀." : "Escolha a direção inicial do spin e ligue o campo.";
+  }
+  function loop(ts){ if(!run) return; if(last!==null) t+= (ts-last)/1000*1.2; last=ts; draw(); requestAnimationFrame(loop); }
+  bp.onclick=()=>{ run=!run; bp.textContent= run? "⏸ pausar" : "▶ ligar o campo"; last=null; if(run){ if(reduce){ t+=Math.PI/4; run=false; bp.textContent="▶ avançar 45°"; draw(); } else requestAnimationFrame(loop);} else draw(); };
+  st.addEventListener("input",draw); sp.addEventListener("input",draw); draw();
+}
+
+/* ---------- utilidades de gráfico ---------- */
+function axes(svg,box,xr,yr,xl,yl){ const [X0,Y0,W,H]=box;
+  const sx=x=>X0+(x-xr[0])/(xr[1]-xr[0])*W, sy=y=>Y0+H-(y-yr[0])/(yr[1]-yr[0])*H;
+  el("line",{x1:X0,x2:X0+W,y1:sy(Math.max(yr[0],Math.min(0,yr[1]))),y2:sy(Math.max(yr[0],Math.min(0,yr[1]))),stroke:C.grey},svg);
+  el("line",{x1:X0,x2:X0,y1:Y0,y2:Y0+H,stroke:C.grey},svg);
+  if(xl) txt(svg,X0+W-40,Y0+H+18,xl,{fill:C.grey,"font-size":14}); if(yl) txt(svg,X0+4,Y0-6,yl,{fill:C.grey,"font-size":14});
+  return {sx,sy}; }
+function curve(svg,f,xr,s,yr,attrs,N){ N=N||400; let d="",pen=false;
+  for(let i=0;i<=N;i++){ const x=xr[0]+(xr[1]-xr[0])*i/N; const y=f(x); if(!isFinite(y)||y<yr[0]-1e3||y>yr[1]+1e3){pen=false;continue;}
+    const yy=Math.max(yr[0],Math.min(yr[1],y)); d+=(pen?"L":"M")+s.sx(x).toFixed(1)+","+s.sy(yy).toFixed(1); pen=(y>=yr[0]&&y<=yr[1]); }
+  return el("path",Object.assign({d,fill:"none"},attrs),svg); }
+
+/* ---------- potencial efetivo ---------- */
+function veff(w){
+  const {ctl,svg,out}=setup(w);
+  const sl=slider(ctl,"l =",0,4,1,1);
+  function draw(){ const l=+sl.value; svg.innerHTML=""; const xr=[0,25], yr=[-1.1,0.5];
+    const s=axes(svg,[50,20,420,250],xr,yr,"ρ = r/a₀","energia / E_I");
+    curve(svg,r=>-2/r,xr,s,yr,{stroke:C.grey,"stroke-dasharray":"5 4","stroke-width":1.5});
+    if(l>0) curve(svg,r=>l*(l+1)/(r*r),xr,s,yr,{stroke:C.teal,"stroke-dasharray":"2 3","stroke-width":1.5});
+    curve(svg,r=>-2/r+l*(l+1)/(r*r),xr,s,yr,{stroke:C.mag,"stroke-width":3});
+    for(let n=l+1;n<=l+4;n++){ const E=-1/(n*n); const y=s.sy(E); el("line",{x1:50,x2:470,y1:y,y2:y,stroke:C.navy,"stroke-width":1,opacity:0.6},svg); if(n<=l+2) txt(svg,476,y+5,"n = "+n+"  (E = −E_I/"+n*n+")",{"font-size":13,fill:C.navy}); }
+    [["Coulomb −2/ρ",C.grey],["centrífugo l(l+1)/ρ²",C.teal],["V_ef (soma)",C.mag]].forEach(([t,c],i)=>{ el("line",{x1:300,x2:322,y1:205+i*22,y2:205+i*22,stroke:c,"stroke-width":3},svg); txt(svg,328,209+i*22,t,{"font-size":13}); });
+    out.textContent = l===0 ? "Com l = 0 não há barreira: o potencial efetivo é o próprio Coulomb, e o elétron pode chegar a r = 0." : "A barreira (verde) domina perto de r = 0 e empurra o elétron para fora. As linhas horizontais são as energias permitidas para este l: começam em n = l + 1 (as de cima continuam, acumulando-se perto de E = 0).";
+  }
+  sl.addEventListener("input",draw); draw();
+}
+
+/* ---------- série da equação radial e quantização ---------- */
+function serie(w){
+  const {ctl,svg,out}=setup(w);
+  const sl=slider(ctl,"l =",0,2,1,0), sL=slider(ctl,"λ =",0.15,1.05,0.0025,0.6,v=>v.toFixed(3));
+  const bs=document.createElement("span"); ctl.appendChild(bs);
+  function snaps(){ bs.innerHTML=""; const l=+sl.value; for(let k=1;k<=4;k++){ const b=button(bs,"λ = 1/"+(k+l)); b.style.marginRight="6px"; b.onclick=()=>{ sL.value=1/(k+l); sL.dispatchEvent(new Event("input")); }; } }
+  function u(l,lam,rho){ let c=1, s=0, p=Math.pow(rho,l+1); for(let q=0;q<=400;q++){ if(q>0){ c*= 2*((q+l)*lam-1)/(q*(q+2*l+1)); p*=rho; } s+=c*p; if(c===0) break; } return Math.exp(-lam*rho)*s; }
+  function draw(){ const l=+sl.value, lam=+sL.value; svg.innerHTML=""; const xr=[0,30]; const yr=[-1.3,1.3];
+    let mx=1e-300; const rv=Math.min(25,(2*l+3)/lam); for(let i=1;i<=200;i++){ const r=rv*i/200; mx=Math.max(mx,Math.abs(u(l,lam,r))); }
+    const s=axes(svg,[50,20,520,250],xr,yr,"ρ","u(ρ) (escala arbitrária)");
+    curve(svg,r=>u(l,lam,r)/mx,xr,s,yr,{stroke:C.mag,"stroke-width":2.5},600);
+    let k=null; for(let kk=1;kk<=40;kk++) if(Math.abs(lam*(kk+l)-1)<1e-6) k=kk;
+    const big=Math.abs(u(l,lam,30))/mx;
+    out.innerHTML = k ? "λ(k + l) = 1 com k = "+k+": a série <b>termina</b> (vira polinômio) e u(ρ) vai a zero no infinito. Energia E = −λ²E_I = −E_I/"+((k+l)*(k+l))+"."
+      : "λ(k + l) ≠ 1 para todo inteiro k: a série nunca termina, cresce como e<sup>2λρ</sup> e u(ρ) explode ("+(big>1e3? "|u(30)| ≈ "+(big<1e6? Math.round(big).toLocaleString("pt-BR") : big.toExponential(1).replace("e+"," × 10^"))+" vezes o tamanho inicial" : "repare no fim do gráfico")+"). Esse λ não é uma energia permitida.";
+  }
+  sl.addEventListener("input",()=>{ snaps(); draw(); }); sL.addEventListener("input",draw); snaps(); draw();
+}
+
+/* ---------- funções radiais do hidrogênio ---------- */
+function radial(w){
+  const {ctl,svg,out}=setup(w);
+  const sn=slider(ctl,"n =",1,5,1,2), sl=slider(ctl,"l =",0,1,1,0);
+  function R(n,l,rho){ const k=n-l, lam=1/n; let c=1,s=0,p=Math.pow(rho,l+1); for(let q=0;q<k;q++){ if(q>0){ c*=-2*(k-q)/(q*(q+2*l+1)*(k+l)); p*=rho; } s+=c*p; } return Math.exp(-lam*rho)*s/rho; }
+  function draw(){ const n=+sn.value; sl.max=n-1; if(+sl.value>n-1) sl.value=n-1; sl.nextSibling.textContent=sl.value; const l=+sl.value; svg.innerHTML="";
+    const xmax=Math.max(10,2.6*n*n+8); const N=800; let norm=0; const dx=xmax/N; for(let i=1;i<=N;i++){ const r=i*dx; norm+=r*r*R(n,l,r)**2*dx; }
+    const f=r=>R(n,l,r)/Math.sqrt(norm), P=r=>r*r*f(r)**2; let pm=0,rm=0,fm=0; for(let i=1;i<=N;i++){ const r=i*dx; if(P(r)>pm){pm=P(r);rm=r;} fm=Math.max(fm,Math.abs(f(r))); }
+    const yr=[-1.05,1.1]; const s=axes(svg,[50,20,560,250],[0,xmax],yr,"ρ = r/a₀","");
+    curve(svg,r=>f(r)/fm,[0.001,xmax],s,yr,{stroke:C.navy,"stroke-width":2,"stroke-dasharray":"6 4"},700);
+    curve(svg,r=>P(r)/pm,[0,xmax],s,yr,{stroke:C.mag,"stroke-width":3},700);
+    el("line",{x1:s.sx(rm),x2:s.sx(rm),y1:s.sy(0),y2:s.sy(1),stroke:C.mag,"stroke-dasharray":"2 3"},svg); txt(svg,s.sx(rm)+5,s.sy(1)+14,"máx. em ρ ≈ "+rm.toFixed(1),{"font-size":14,fill:C.mag});
+    el("line",{x1:440,x2:460,y1:40,y2:40,stroke:C.navy,"stroke-width":2,"stroke-dasharray":"6 4"},svg); txt(svg,466,44,"R(r) (escala livre)",{"font-size":14});
+    el("line",{x1:440,x2:460,y1:62,y2:62,stroke:C.mag,"stroke-width":3},svg); txt(svg,466,66,"r²|R|²: prob. radial",{"font-size":14});
+    const L="spdfg"[l]; out.textContent = "Estado "+n+L+": "+(n-l-1)+" nó(s) radial(is) (= n − l − 1). Energia −E_I/"+n*n+"."+(l===n-1? " Como l = n − 1, o máximo fica em ρ = n² = "+n*n+": o raio de Bohr da órbita n." : "");
+  }
+  sn.addEventListener("input",draw); sl.addEventListener("input",draw); draw();
+}
+
+const W={escada,ylm,larmor,veff,serie,radial};
+function init(){ document.querySelectorAll(".widget[data-w]").forEach(w=>{ try{ W[w.dataset.w](w); }catch(e){ w.textContent="(não foi possível desenhar este gráfico: "+e.message+")"; } }); }
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
+}
+</script>

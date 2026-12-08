@@ -1,0 +1,934 @@
+### Teoria geral do momento angular {#sec-teoria-geral}
+
+::: {.callout-note appearance="simple" icon=false}
+**A pergunta desta seção.** Usando *só* as relações de comutação (@eq-5-9), quais autovalores $\J^2$ e $\J_z$ podem ter?
+
+**A ideia em uma frase.** Existem operadores $\J_\pm$ que sobem e descem $m$ de um em um, como degraus de uma escada. A escada tem que ter um último degrau em cima e um embaixo, e isso obriga $j$ a ser inteiro ou semi-inteiro e $m$ a ir de $-j$ até $j$.
+:::
+
+#### Primeiro, o resultado num caso concreto
+
+Antes da teoria, veja onde vamos chegar. Para $j = 1$:
+
+- $\J^2$ tem autovalor $j(j+1)\hbar^2 = 2\hbar^2$;
+- $\J_z$ pode valer $+\hbar$, $0$ ou $-\hbar$, isto é, $m = 1, 0, -1$. São $2j + 1 = 3$ valores.
+
+Para $j = 3/2$: $\J^2 = \tfrac{15}{4}\hbar^2$ e $m = \tfrac32, \tfrac12, -\tfrac12, -\tfrac32$ (quatro valores).
+
+O gráfico abaixo é essa escada. Escolha $j$, depois use $\J_+$ e $\J_-$ para andar. Repare no que acontece no topo e na base, e nos números que aparecem: eles são as normas que vamos calcular nesta seção.
+
+::: {.widget data-w="escada"}
+:::
+
+O resto da seção explica **por que** a escada é assim.
+
+#### Os operadores de subir e descer
+
+A estratégia é a mesma do oscilador harmônico: em vez de $\J_x$ e $\J_y$, usamos combinações que "sobem" e "descem".
+
+$$
+\J_+ = \J_x + i\J_y, \qquad \J_- = \J_x - i\J_y
+$$ {#eq-5-15}
+
+[na versão explicada: (5.15)]{.aposref}
+
+Eles não são hermitianos: são **adjuntos um do outro**, $(\J_+)^\dagger = \J_-$, como $\hat a$ e $\hat a^\dagger$.
+
+**Confira.** Invertendo (@eq-5-15): $\J_x =$ {{< qselect "\frac{\J_++\J_-}{2};; \frac{\J_+-\J_-}{2};; \frac{\J_++\J_-}{2i};; \J_++\J_-" latex=true >}} e $\J_y =$ {{< qselect "\frac{\J_+-\J_-}{2i};; \frac{\J_+-\J_-}{2};; \frac{\J_++\J_-}{2i};; \frac{i}{2}(\J_+-\J_-)" latex=true >}}.
+
+##### As quatro relações de comutação
+
+$$
+[\J_z,\J_+] = \hbar\J_+
+$$ {#eq-5-16}
+
+[na versão explicada: (5.16)]{.aposref}
+
+$$
+[\J_z,\J_-] = -\hbar\J_-
+$$ {#eq-5-17}
+
+[na versão explicada: (5.17)]{.aposref}
+
+$$
+[\J_+,\J_-] = 2\hbar\J_z
+$$ {#eq-5-18}
+
+[na versão explicada: (5.18)]{.aposref}
+
+$$
+[\J^2,\J_+] = [\J^2,\J_-] = [\J^2,\J_z] = 0
+$$ {#eq-5-19}
+
+[na versão explicada: (5.19)]{.aposref}
+
+:::: {.exercicio}
+[Lista 8 · Exercício 4, 2ª parte]{.lista} Mostre as relações (@eq-5-16) a (@eq-5-19): $[\J_z,\J_\pm] = \pm\hbar\J_\pm$, $[\J_+,\J_-] = 2\hbar\J_z$ e $[\J^2,\J_\pm] = [\J^2,\J_z] = 0$.
+
+A dedução logo abaixo resolve o exercício, por isso está trancada. Para abrir: ao calcular $[\J_z,\J_+] = [\J_z,\J_x] + i[\J_z,\J_y]$, você precisa de $[\J_z,\J_y] =$ {{< qselect "-i\hbar\J_x;; i\hbar\J_x;; i\hbar\J_z;; -i\hbar\J_z" latex=true gate=g-l8q4b >}}
+
+::: {.qsolution}
+1. **Estratégia.** Escreva $\J_\pm = \J_x \pm i\J_y$, abra os comutadores por linearidade e use só (@eq-5-9). Guarde os dois que aparecem sempre: $[\J_z,\J_x] = i\hbar\J_y$ (ordem cíclica) e $[\J_z,\J_y] = -i\hbar\J_x$ (ordem anticíclica).
+2. **$[\J_z,\J_\pm]$.** $[\J_z,\J_x] \pm i[\J_z,\J_y] = i\hbar\J_y \pm i(-i\hbar\J_x) = \pm\hbar\J_x + i\hbar\J_y = \pm\hbar(\J_x \pm i\J_y) = \pm\hbar\J_\pm$.
+3. **$[\J_+,\J_-]$.** Os termos $[\J_x,\J_x]$ e $[\J_y,\J_y]$ somem: $[\J_x + i\J_y, \J_x - i\J_y] = -i[\J_x,\J_y] + i[\J_y,\J_x] = -i(i\hbar\J_z) + i(-i\hbar\J_z) = 2\hbar\J_z$.
+4. **$[\J^2,\cdot\,]$.** $\J_\pm$ e $\J_z$ são combinações lineares de $\J_x$, $\J_y$, $\J_z$, e $\J^2$ comuta com cada um deles pela 1ª parte do exercício. $\blacksquare$
+:::
+::::
+
+:::: {.qgate name=g-l8q4b}
+::: {.passo}
+Passo a passo: de onde vêm (@eq-5-16) a (@eq-5-19)
+
+Todas saem de (@eq-5-9), usando que o comutador é linear.
+
+**(@eq-5-16)**: $[\J_z,\J_+] = [\J_z,\J_x] + i[\J_z,\J_y] = i\hbar\J_y + i(-i\hbar\J_x) = \hbar\J_x + i\hbar\J_y = \hbar\J_+$.
+
+Aqui usamos $[\J_z,\J_x] = i\hbar\J_y$ (ordem cíclica) e $[\J_z,\J_y] = -i\hbar\J_x$ (ordem anti-cíclica).
+
+**(@eq-5-17)**: $[\J_z,\J_-] = [\J_z,\J_x] - i[\J_z,\J_y] = i\hbar\J_y - i(-i\hbar\J_x) = i\hbar\J_y - \hbar\J_x = -\hbar(\J_x - i\J_y) = -\hbar\J_-$.
+
+**(@eq-5-18)**: abrindo, os termos $[\J_x,\J_x]$ e $[\J_y,\J_y]$ são zero:
+$$[\J_x + i\J_y,\; \J_x - i\J_y] = -i[\J_x,\J_y] + i[\J_y,\J_x] = -i(i\hbar\J_z) + i(-i\hbar\J_z) = 2\hbar\J_z.$$
+
+**(@eq-5-19)**: $\J_\pm$ são combinações de $\J_x$ e $\J_y$, e $\J^2$ comuta com cada uma delas por (@eq-5-11).
+:::
+::::
+
+::: {.callout-tip}
+#### O que (@eq-5-16) quer dizer em palavras
+"Medir $\J_z$ depois de aplicar $\J_+$" dá o mesmo que "medir $\J_z$ antes" **mais um $\hbar$**. Daqui a pouco isso vai significar exatamente que $\J_+$ aumenta $m$ em 1.
+:::
+
+##### Os produtos $\J_+\J_-$ e $\J_-\J_+$
+
+Estes dois produtos aparecem em quase toda conta desta seção, porque calculam **normas**.
+
+::: {.passo}
+Passo a passo
+
+Distribua o produto, sem trocar a ordem dos operadores:
+$$\J_+\J_- = (\J_x + i\J_y)(\J_x - i\J_y) = \J_x^2 - i\J_x\J_y + i\J_y\J_x + \J_y^2 = \J_x^2 + \J_y^2 - i[\J_x,\J_y]$$
+
+Use $[\J_x,\J_y] = i\hbar\J_z$: $-i \cdot i\hbar\J_z = +\hbar\J_z$.
+$$
+\J_+\J_- = \J_x^2 + \J_y^2 + \hbar\J_z
+$$ {#eq-5-20}
+
+[na versão explicada: (5.20)]{.aposref}
+
+Do mesmo jeito, com os sinais trocados:
+$$
+\J_-\J_+ = \J_x^2 + \J_y^2 + i[\J_x,\J_y] = \J_x^2 + \J_y^2 - \hbar\J_z
+$$ {#eq-5-21}
+
+[na versão explicada: (5.21)]{.aposref}
+
+:::
+
+Como $\J_x^2 + \J_y^2 = \J^2 - \J_z^2$ por (@eq-5-10):
+
+$$
+\J_+\J_- = \J^2 - \J_z^2 + \hbar\J_z
+$$ {#eq-5-22}
+
+[na versão explicada: (5.22)]{.aposref}
+
+$$
+\J_-\J_+ = \J^2 - \J_z^2 - \hbar\J_z
+$$ {#eq-5-23}
+
+[na versão explicada: (5.23)]{.aposref}
+
+Somando as duas, os termos $\pm\hbar\J_z$ se cancelam e sobra $2\J^2 - 2\J_z^2$:
+
+$$
+\J^2 = \tfrac12\left(\J_+\J_- + \J_-\J_+\right) + \J_z^2
+$$ {#eq-5-24}
+
+[na versão explicada: (5.24)]{.aposref}
+
+A vantagem de (@eq-5-22) e (@eq-5-23): **o lado direito só tem $\J^2$ e $\J_z$**, que são justamente os operadores cujos autovalores queremos. Num autoestado de ambos, o lado direito vira um número.
+
+#### Como escrever os autovalores
+
+##### Os autovalores de $\J^2$ não são negativos
+
+Para qualquer estado $\ket\psi$:
+
+$$
+\begin{aligned}\mel{\psi}{\J^2}{\psi} &= \mel{\psi}{\J_x^2}{\psi} + \mel{\psi}{\J_y^2}{\psi} + \mel{\psi}{\J_z^2}{\psi}\\ &= \|\J_x\ket\psi\|^2 + \|\J_y\ket\psi\|^2 + \|\J_z\ket\psi\|^2 \geq 0\end{aligned}
+$$ {#eq-5-25}
+
+[na versão explicada: (5.25)]{.aposref}
+
+A segunda igualdade usa que $\J_x$ é hermitiano: $\mel{\psi}{\J_x\J_x}{\psi} = (\J_x\ket\psi)^\dagger(\J_x\ket\psi)$. Se $\ket\psi$ for autoestado de $\J^2$ com autovalor $a$ e norma 1, o lado esquerdo vale $a$. Então **todo autovalor de $\J^2$ é $\geq 0$**, como se espera do quadrado de um "tamanho".
+
+##### A convenção $j(j+1)\hbar^2$
+
+$\J$ tem dimensão de $\hbar$ (olhe (@eq-5-9)), então um autovalor de $\J^2$ é $\lambda\hbar^2$ com $\lambda\geq 0$ adimensional. Em vez de $\lambda$, a convenção é escrevê-lo como $j(j+1)$, com
+
+$$
+j \geq 0
+$$ {#eq-5-26}
+
+[na versão explicada: (5.26)]{.aposref}
+
+Isso não restringe nada: para cada $\lambda \geq 0$ existe exatamente um $j \geq 0$ com
+
+$$
+j(j+1) = \lambda
+$$ {#eq-5-27}
+
+[na versão explicada: (5.27)]{.aposref}
+
+::: {.passo}
+Passo a passo: por que existe exatamente um $j\ge 0$
+
+Reescreva como equação do segundo grau:
+$$
+j^2 + j - \lambda = 0
+$$ {#eq-5-28}
+
+[na versão explicada: sem número (incorporada ao texto)]{.aposref}
+
+Pela fórmula de Bhaskara:
+$$
+j = \frac{-1 \pm \sqrt{1 + 4\lambda}}{2}
+$$ {#eq-5-29}
+
+[na versão explicada: sem número (incorporada ao texto)]{.aposref}
+
+O discriminante é sempre positivo, então há duas raízes reais:
+$$
+\Delta = 1 + 4\lambda \geq 1 > 0
+$$ {#eq-5-30}
+
+[na versão explicada: sem número (incorporada ao texto)]{.aposref}
+
+$$
+j_+ = \frac{-1 + \sqrt{1+4\lambda}}{2}, \qquad j_- = \frac{-1 - \sqrt{1+4\lambda}}{2}
+$$ {#eq-5-31}
+
+[na versão explicada: sem número (incorporada ao texto)]{.aposref}
+
+- $j_-$: o numerador é $-1$ menos algo $\geq 1$, então $j_- < 0$ sempre. Descartada.
+- $j_+$: se $\lambda = 0$, $j_+ = 0$; se $\lambda > 0$, $\sqrt{1+4\lambda} > 1$ e $j_+ > 0$.
+
+Sobra uma única raiz:
+$$
+j = \frac{-1 + \sqrt{1+4\lambda}}{2} \geq 0
+$$ {#eq-5-32}
+
+[na versão explicada: sem número (incorporada ao texto)]{.aposref}
+
+:::
+
+Os autovalores de $\J_z$ também têm dimensão de $\hbar$, e são escritos como $m\hbar$ com $m$ adimensional.
+
+##### A equação que vamos resolver
+
+$\J^2$ e $\J_z$ em geral **não** formam um conjunto completo (C.C.O.C.): pode haver vários estados com o mesmo par $(j, m)$. Por isso usamos um terceiro índice $k$ para distingui-los:
+
+$$
+\J^2\ket{k,j,m} = j(j+1)\hbar^2\ket{k,j,m}, \qquad \J_z\ket{k,j,m} = m\hbar\ket{k,j,m}
+$$ {#eq-5-33}
+
+[na versão explicada: (5.28)]{.aposref}
+
+Para um elétron num átomo, por exemplo, $k$ guarda a informação "radial" (o quão longe do núcleo), que $\J^2$ e $\J_z$ não enxergam.
+
+#### Três lemas
+
+A prova é construída com três lemas. Cada um responde uma pergunta simples.
+
+##### Lema I: até onde $m$ pode ir?
+
+::: {.callout-important}
+#### Lema I
+Se $\ket{k,j,m}$ é autoestado comum de $\J^2$ e $\J_z$, então
+$$
+-j \leq m \leq j
+$$ {#eq-5-34}
+
+[na versão explicada: (5.29)]{.aposref}
+
+:::
+
+**Ideia.** $\J_z^2$ não pode ser maior que $\J^2$: a projeção de uma seta não passa do comprimento dela. A prova formaliza isso usando o fato de que **normas ao quadrado nunca são negativas**:
+
+$$
+\|\J_+\ket{k,j,m}\|^2 = \mel{k,j,m}{\J_-\J_+}{k,j,m} \geq 0
+$$ {#eq-5-35}
+
+[na versão explicada: (5.30)]{.aposref}
+
+$$
+\|\J_-\ket{k,j,m}\|^2 = \mel{k,j,m}{\J_+\J_-}{k,j,m} \geq 0
+$$ {#eq-5-36}
+
+[na versão explicada: (5.31)]{.aposref}
+
+(Usamos $(\J_+)^\dagger = \J_-$: o bra de $\J_+\ket{\cdot}$ é $\bra{\cdot}\J_-$.)
+
+::: {.passo}
+Passo a passo: calculando as duas normas
+
+Use (@eq-5-23), lembrando que $\ket{k,j,m}$ é autoestado de $\J^2$ e de $\J_z$, com norma 1:
+$$
+\begin{aligned}
+\mel{k,j,m}{\J_-\J_+}{k,j,m} &= \mel{k,j,m}{\J^2 - \J_z^2 - \hbar\J_z}{k,j,m}\\
+&= j(j+1)\hbar^2 - m^2\hbar^2 - m\hbar^2\\
+&= [\,j(j+1) - m(m+1)\,]\hbar^2\\
+&= (j-m)(j+m+1)\hbar^2
+\end{aligned}
+$$ {#eq-5-37}
+
+[na versão explicada: (5.32)]{.aposref}
+
+A última linha é só fatoração. Para conferir, expanda: $(j-m)(j+m+1) = j^2 + jm + j - mj - m^2 - m = j^2 + j - m^2 - m$.
+
+Com (@eq-5-22), do mesmo jeito:
+$$
+\mel{k,j,m}{\J_+\J_-}{k,j,m} = [\,j(j+1) - m(m-1)\,]\hbar^2 = (j-m+1)(j+m)\hbar^2
+$$ {#eq-5-38}
+
+[na versão explicada: (5.33)]{.aposref}
+
+:::
+
+Juntando com (@eq-5-35) e (@eq-5-36):
+
+$$
+(j-m)(j+m+1) \geq 0
+$$ {#eq-5-39}
+
+[na versão explicada: (5.34)]{.aposref}
+
+$$
+(j-m+1)(j+m) \geq 0
+$$ {#eq-5-40}
+
+[na versão explicada: (5.35)]{.aposref}
+
+Um produto de dois números é $\ge 0$ quando os dois têm o mesmo sinal. Em (@eq-5-39):
+
+- os dois $\geq 0$: $m \leq j$ e $m \geq -(j+1)$;
+- os dois $\leq 0$: $m \geq j$ e $m \leq -(j+1)$, impossível, porque $j \geq 0$ faz $j > -(j+1)$.
+
+Então (@eq-5-39) dá
+
+$$
+-(j+1) \leq m \leq j
+$$ {#eq-5-41}
+
+[na versão explicada: (5.36)]{.aposref}
+
+O mesmo raciocínio em (@eq-5-40) dá
+
+$$
+-j \leq m \leq j+1
+$$ {#eq-5-42}
+
+[na versão explicada: (5.37)]{.aposref}
+
+A interseção dos dois intervalos é $-j \leq m \leq j$, que é (@eq-5-34). $\blacksquare$
+
+**Teste rápido.** Com $j = 1$: (@eq-5-41) diz $-2 \le m \le 1$, (@eq-5-42) diz $-1 \le m \le 2$. Os dois juntos: $-1 \le m \le 1$.
+
+**Sua vez.** Com $j = 2$ e $m = 1$, use (@eq-5-37) e (@eq-5-38): $\|\J_+\ket{k,j,m}\|^2 =$ {{< qinput 4 hints="(j − m)(j + m + 1)" >}} $\hbar^2$ e $\|\J_-\ket{k,j,m}\|^2 =$ {{< qinput 6 hints="(j − m + 1)(j + m)" >}} $\hbar^2$. E com $m = 2$, $\|\J_+\ket{k,2,2}\|^2 =$ {{< qinput 0 >}} $\hbar^2$: é o topo da escada.
+
+##### Lema II: o que $\J_-$ faz?
+
+::: {.callout-important}
+#### Lema II
+Seja $\ket{k,j,m}$ autoestado de $\J^2$ e $\J_z$.
+
+(i) Se $m = -j$, então $\J_-\ket{k,j,-j} = 0$. E vice-versa: se $\J_-\ket{k,j,m} = 0$, então $m = -j$.
+
+(ii) Se $m > -j$, então $\J_-\ket{k,j,m}$ é **não nulo** e é autoestado de $\J^2$ e $\J_z$ com autovalores $j(j+1)\hbar^2$ e $(m-1)\hbar$.
+:::
+
+**(i), ida.** Por (@eq-5-38), $\|\J_-\ket{k,j,m}\|^2 = (j-m+1)(j+m)\hbar^2$. Com $m = -j$ o fator $(j+m)$ zera. Norma zero significa vetor zero:
+
+$$
+m = -j \;\Rightarrow\; \J_-\ket{k,j,-j} = 0
+$$ {#eq-5-43}
+
+[na versão explicada: (5.38)]{.aposref}
+
+**(i), volta.**
+
+$$
+\J_-\ket{k,j,m} = 0 \;\Rightarrow\; m = -j
+$$ {#eq-5-44}
+
+[na versão explicada: (5.39)]{.aposref}
+
+Aplique $\J_+$ dos dois lados e use (@eq-5-22):
+
+$$
+\begin{aligned}\J_+\J_-\ket{k,j,m} &= [\,j(j+1) - m^2 + m\,]\hbar^2\ket{k,j,m}\\ &= (j+m)(j-m+1)\hbar^2\ket{k,j,m} = 0\end{aligned}
+$$ {#eq-5-45}
+
+[na versão explicada: (5.40)]{.aposref}
+
+Como $\ket{k,j,m}\neq 0$, o número na frente tem que ser zero: $m = -j$ ou $m = j+1$. O Lema I proíbe $m = j+1$. Sobra $m = -j$. $\blacksquare$
+
+**(ii).** Se $m > -j$, a norma $(j-m+1)(j+m)\hbar^2$ é positiva, então $\J_-\ket{k,j,m} \neq 0$. Falta ver de quem ele é autoestado.
+
+::: {.passo}
+Passo a passo: $\J_-\ket{k,j,m}$ é autoestado
+
+**De $\J^2$.** Como $\J^2$ e $\J_-$ comutam,
+$$
+[\J^2,\J_-]\ket{k,j,m} = 0
+$$ {#eq-5-46}
+
+[na versão explicada: (5.41)]{.aposref}
+
+o que significa que dá para trocar a ordem:
+$$
+\J^2\,\J_-\ket{k,j,m} = \J_-\,\J^2\ket{k,j,m} = j(j+1)\hbar^2\,\J_-\ket{k,j,m}
+$$ {#eq-5-47}
+
+[na versão explicada: (5.42)]{.aposref}
+
+Mesmo autovalor de $\J^2$: **$\J_-$ não muda $j$.**
+
+**De $\J_z$.** Aplique (@eq-5-17) ao estado:
+$$
+[\J_z,\J_-]\ket{k,j,m} = -\hbar\J_-\ket{k,j,m}
+$$ {#eq-5-48}
+
+[na versão explicada: (5.43)]{.aposref}
+
+Abra o comutador ($\J_z\J_- - \J_-\J_z$) e passe o segundo termo para o outro lado:
+$$
+\begin{aligned}\J_z\J_-\ket{k,j,m} &= \J_-\J_z\ket{k,j,m} - \hbar\J_-\ket{k,j,m}\\ &= m\hbar\J_-\ket{k,j,m} - \hbar\J_-\ket{k,j,m} = (m-1)\hbar\,\J_-\ket{k,j,m}\end{aligned}
+$$ {#eq-5-49}
+
+[na versão explicada: (5.44)]{.aposref}
+
+**$\J_-$ abaixa $m$ em uma unidade.**
+:::
+
+##### Lema III: o que $\J_+$ faz?
+
+É o espelho do Lema II.
+
+::: {.callout-important}
+#### Lema III
+(i) Se $m = j$, então $\J_+\ket{k,j,j} = 0$, e vice-versa.
+
+(ii) Se $m < j$, então $\J_+\ket{k,j,m}$ é não nulo e é autoestado com autovalores $j(j+1)\hbar^2$ e $(m+1)\hbar$.
+:::
+
+Por (@eq-5-37), $\|\J_+\ket{k,j,m}\|^2 = (j-m)(j+m+1)\hbar^2$, que zera para $m = j$:
+
+$$
+m = j \;\Rightarrow\; \J_+\ket{k,j,j} = 0
+$$ {#eq-5-50}
+
+[na versão explicada: (5.45)]{.aposref}
+
+$$
+\J_+\ket{k,j,m} = 0 \;\Rightarrow\; m = j
+$$ {#eq-5-51}
+
+[na versão explicada: (5.46)]{.aposref}
+
+Para a volta, aplique $\J_-$ e use (@eq-5-23):
+
+$$
+\begin{aligned}\J_-\J_+\ket{k,j,m} &= [\,j(j+1) - m^2 - m\,]\hbar^2\ket{k,j,m}\\ &= (j-m)(j+m+1)\hbar^2\ket{k,j,m} = 0\end{aligned}
+$$ {#eq-5-52}
+
+[na versão explicada: (5.47)]{.aposref}
+
+Então $m = j$ ou $m = -(j+1)$, e o Lema I elimina a segunda opção.
+
+Para (ii), as mesmas contas do Lema II, com (@eq-5-16) no lugar de (@eq-5-17):
+
+$$
+[\J^2,\J_+]\ket{k,j,m} = 0
+$$ {#eq-5-53}
+
+[na versão explicada: (5.48)]{.aposref}
+
+$$
+\J^2\J_+\ket{k,j,m} = \J_+\J^2\ket{k,j,m} = j(j+1)\hbar^2\,\J_+\ket{k,j,m}
+$$ {#eq-5-54}
+
+[na versão explicada: (5.49)]{.aposref}
+
+$$
+[\J_z,\J_+]\ket{k,j,m} = \hbar\J_+\ket{k,j,m}
+$$ {#eq-5-55}
+
+[na versão explicada: (5.50)]{.aposref}
+
+$$
+\J_z\J_+\ket{k,j,m} = \J_+\J_z\ket{k,j,m} + \hbar\J_+\ket{k,j,m} = (m+1)\hbar\,\J_+\ket{k,j,m}
+$$ {#eq-5-56}
+
+[na versão explicada: (5.51)]{.aposref}
+
+#### Juntando tudo: o espectro
+
+Agora o argumento central. Volte ao gráfico do começo da seção e pense nele enquanto lê.
+
+**A ideia.** Comece num degrau $m$ e desça com $\J_-$. Cada aplicação baixa $m$ em 1 (Lema II). O Lema I diz que não dá para passar de $-j$. Se a escada descesse para sempre, em algum momento passaria de $-j$, contradição. **A única forma de a descida parar é cair exatamente em $m = -j$**, onde $\J_-$ dá zero e acabou. Então a distância de $m$ até $-j$ tem que ser um número inteiro de degraus.
+
+Agora, com cuidado. Como $-j \le m \le j$, existe um inteiro $p \geq 0$ tal que
+
+$$
+-j \leq m - p < -j + 1
+$$ {#eq-5-57}
+
+[na versão explicada: (5.52)]{.aposref}
+
+($p$ é o número de degraus inteiros que cabem entre $m$ e $-j$.) Considere a sequência
+
+$$
+\ket{k,j,m},\; \J_-\ket{k,j,m},\; \dots,\; (\J_-)^p\ket{k,j,m}
+$$ {#eq-5-58}
+
+[na versão explicada: (5.53)]{.aposref}
+
+Cada vetor $(\J_-)^n\ket{k,j,m}$ ($n = 0, \dots, p$) é não nulo, com autovalores $j(j+1)\hbar^2$ e $(m-n)\hbar$. Ele foi obtido aplicando $\J_-$ ao anterior, cujo $m$ era $m - n + 1$, e esse valor é maior que $-j$:
+
+$$
+m - n + 1 \geq m - p + 1 \geq -j + 1
+$$ {#eq-5-59}
+
+[na versão explicada: (5.54)]{.aposref}
+
+então o Lema II (ii) garante que o passo funciona.
+
+Agora aplique $\J_-$ mais uma vez, ao último vetor. Duas possibilidades:
+
+- **Se $m - p > -j$:**
+
+$$
+m - p > -j
+$$ {#eq-5-60}
+
+[na versão explicada: (5.55)]{.aposref}
+
+então pelo Lema II (ii) o resultado é não nulo, com $m$ igual a $m - p - 1$. Mas por (@eq-5-57),
+
+$$
+m - p - 1 < -j
+$$ {#eq-5-61}
+
+[na versão explicada: (5.56)]{.aposref}
+
+o que viola o Lema I. Contradição.
+
+- **Logo, $m - p = -j$.** Aí o Lema II (i) diz que o próximo $\J_-$ dá zero, e a sequência para sem contradição:
+
+$$
+m - p = -j
+$$ {#eq-5-62}
+
+[na versão explicada: (5.57)]{.aposref}
+
+Subindo com $\J_+$ e usando o Lema III, o mesmo argumento dá um inteiro $q \ge 0$ com
+
+$$
+m + q = j
+$$ {#eq-5-63}
+
+[na versão explicada: (5.58)]{.aposref}
+
+porque a sequência
+
+$$
+\ket{k,j,m},\; \J_+\ket{k,j,m},\; \dots,\; (\J_+)^q\ket{k,j,m}
+$$ {#eq-5-64}
+
+[na versão explicada: (5.59)]{.aposref}
+
+também tem que parar.
+
+Subtraia (@eq-5-62) de (@eq-5-63):
+
+$$
+p + q = 2j
+$$ {#eq-5-65}
+
+[na versão explicada: (5.60)]{.aposref}
+
+$p + q$ é um inteiro $\geq 0$. Então **$2j$ é inteiro**: $j$ é inteiro ou semi-inteiro. E, a partir de um estado qualquer, subindo e descendo, encontramos autoestados com todos os valores
+
+$$
+-j\hbar,\; (-j+1)\hbar,\; (-j+2)\hbar,\; \dots,\; (j-1)\hbar,\; j\hbar
+$$ {#eq-5-66}
+
+[na versão explicada: (5.61)]{.aposref}
+
+::: {.callout-important}
+#### Resultado
+Para qualquer momento angular (qualquer trio que obedeça (@eq-5-9)):
+
+- os únicos valores possíveis de $j$ são
+$$
+j = 0,\; \tfrac12,\; 1,\; \tfrac32,\; 2,\; \dots
+$$ {#eq-5-67}
+
+[na versão explicada: (5.62)]{.aposref}
+
+- para cada $j$, $m$ assume os $2j+1$ valores
+$$
+m = -j,\; -j+1,\; \dots,\; j-1,\; j
+$$ {#eq-5-68}
+
+[na versão explicada: (5.63)]{.aposref}
+
+Então $m$ é inteiro quando $j$ é inteiro e semi-inteiro quando $j$ é semi-inteiro.
+:::
+
+::: {.qmulti}
+Qual destes pares $(j, m)$ **não** pode ocorrer para nenhum momento angular?
+
+> $m$ vai de $-j$ a $j$ de um em um. O que isso diz sobre $j - m$?
+
+- $j = 1$, $m = \tfrac12$
+
+  > Certo: $j - m$ tem que ser inteiro (é o número de degraus até o topo), e aqui vale $\tfrac12$.
+
+- $j = \tfrac32$, $m = -\tfrac32$
+
+  > Esse existe: é o degrau de baixo da escada com quatro degraus.
+
+- $j = 0$, $m = 0$
+
+  > Esse existe: é o caso trivial, com um único estado.
+
+- $j = \tfrac52$, $m = \tfrac12$
+
+  > Esse existe: $j - m = 2$ é inteiro e $|m| \le j$.
+
+:::
+
+**De volta ao concreto.** Com $j = 3/2$: $p + q = 3$. Partindo de $m = 1/2$: $p = 2$ degraus até $-3/2$, $q = 1$ degrau até $3/2$. Confira no gráfico.
+
+Note uma coisa: a teoria **permite** $j$ semi-inteiro, mas não diz que ele aparece. Na próxima seção veremos que, para o momento angular orbital, só os inteiros sobrevivem. O spin é o caso em que os semi-inteiros aparecem.
+
+#### Construindo uma base: a base padrão
+
+$\J^2$ e $\J_z$ são observáveis, então seus autoestados formam uma base. Vamos organizar essa base de um jeito útil.
+
+Chame de $\mathcal E(j,m)$ o subespaço dos autoestados com o par $(j,m)$. A dimensão dele, $g(j,m)$, pode ser maior que 1 (é o papel do índice $k$). Escolha nele uma base ortonormal $\{\ket{k,j,m};\; k = 1, \dots, g(j,m)\}$.
+
+**Pergunta:** se eu aplicar $\J_+$ a cada vetor dessa base, ganho uma base de $\mathcal E(j, m+1)$?
+
+::: {.passo}
+Passo a passo: $\J_\pm$ preserva a ortogonalidade
+
+Calcule o produto escalar entre $\J_\pm\ket{k_1,j,m}$ e $\J_\pm\ket{k_2,j,m}$, usando (@eq-5-22) e (@eq-5-23):
+$$
+\begin{aligned}\mel{k_2,j,m}{\J_\mp\J_\pm}{k_1,j,m} &= \mel{k_2,j,m}{\J^2 - \J_z^2 \mp\hbar\J_z}{k_1,j,m}\\ &= [\,j(j+1) - m(m\pm1)\,]\hbar^2\,\braket{k_2,j,m}{k_1,j,m}\end{aligned}
+$$ {#eq-5-69}
+
+[na versão explicada: (5.64)]{.aposref}
+
+- Se $k_1\neq k_2$: o produto escalar original é zero, então os novos vetores também são ortogonais.
+- Se $k_1 = k_2$: a norma ao quadrado de $\J_\pm\ket{k_1,j,m}$ é
+$$
+[\,j(j+1) - m(m\pm1)\,]\hbar^2
+$$ {#eq-5-70}
+
+[na versão explicada: (5.65)]{.aposref}
+
+:::
+
+Então, dividindo pela norma, os vetores
+
+$$
+\ket{k,j,m+1} = \frac{1}{\hbar\sqrt{j(j+1) - m(m+1)}}\;\J_+\ket{k,j,m}
+$$ {#eq-5-71}
+
+[na versão explicada: (5.66)]{.aposref}
+
+são ortonormais. Eles também **geram** todo $\mathcal E(j,m+1)$. Suponha que exista um $\ket{\alpha, j, m+1}$ ortogonal a todos eles. Aplicando $\J_-$, obtemos um vetor de $\mathcal E(j,m)$ não nulo (porque $m+1\neq -j$) e ortogonal a todos os $\J_-\ket{k,j,m+1}$. Mas $\J_-\ket{k,j,m+1} \propto \J_-\J_+\ket{k,j,m} \propto \ket{k,j,m}$ por (@eq-5-23). Teríamos um vetor não nulo de $\mathcal E(j,m)$ ortogonal a toda a base de $\mathcal E(j,m)$, o que é impossível.
+
+Do mesmo jeito, descendo:
+
+$$
+\ket{k,j,m-1} = \frac{1}{\hbar\sqrt{j(j+1) - m(m-1)}}\;\J_-\ket{k,j,m}
+$$ {#eq-5-72}
+
+[na versão explicada: (5.67)]{.aposref}
+
+é base ortonormal de $\mathcal E(j,m-1)$. Consequência: todos os subespaços de um mesmo $j$ têm a mesma dimensão, que não depende de $m$:
+
+$$
+g(j,m+1) = g(j,m-1) = g(j,m) = g(j)
+$$ {#eq-5-73}
+
+[na versão explicada: (5.68)]{.aposref}
+
+##### A receita da base padrão
+
+1. Para cada $j$ do problema, escolha uma base ortonormal qualquer do subespaço do topo, $\mathcal E(j,j)$: $\{\ket{k,j,j}\}$, $k = 1,\dots,g(j)$.
+2. Desça com (@eq-5-72): cada $\ket{k,j,j}$ gera uma coluna $\ket{k,j,j-1}, \dots, \ket{k,j,-j}$.
+
+O resultado é uma tabela (a Fig. 5.3 da apostila):
+
+::: {.tabela-rolavel}
+| | $k = 1$ | $k = 2$ | $\cdots$ | $k = g(j)$ |
+|:--:|:--:|:--:|:--:|:--:|
+| $\mathcal E(j, j)$ | $\ket{1,j,j}$ | $\ket{2,j,j}$ | $\cdots$ | $\ket{g(j),j,j}$ |
+| $\mathcal E(j, j-1)$ | $\ket{1,j,j-1}$ | $\ket{2,j,j-1}$ | $\cdots$ | $\ket{g(j),j,j-1}$ |
+| $\vdots$ | $\vdots$ | $\vdots$ | | $\vdots$ |
+| $\mathcal E(j, -j)$ | $\ket{1,j,-j}$ | $\ket{2,j,-j}$ | $\cdots$ | $\ket{g(j),j,-j}$ |
+| | $\uparrow\;\mathcal E(1,j)$ | $\uparrow\;\mathcal E(2,j)$ | | $\uparrow\;\mathcal E(g(j),j)$ |
+:::
+
+Cada **linha** é um $\mathcal E(j,m)$ ($g(j)$ vetores). Cada **coluna** é um $\mathcal E(k,j)$ ($2j+1$ vetores). São $2j+1$ linhas porque é o número de termos de $-j$ a $+j$ de um em um.
+
+**Confira.** Num sistema com $j = \tfrac32$ e $g(j) = 2$, a tabela tem {{< qinput 4 >}} linhas e {{< qinput 2 >}} colunas, e o subespaço desse $j$ tem dimensão {{< qinput 8 hints="linhas vezes colunas" >}}.
+
+Ortonormalidade e completeza:
+
+$$
+\braket{k,j,m}{k',j',m'} = \delta_{kk'}\delta_{jj'}\delta_{mm'}
+$$ {#eq-5-74}
+
+[na versão explicada: (5.69)]{.aposref}
+
+$$
+\sum_{j}\sum_{m=-j}^{+j}\sum_{k=1}^{g(j)}\ket{k,j,m}\bra{k,j,m} = \hat 1
+$$ {#eq-5-75}
+
+[na versão explicada: (5.70)]{.aposref}
+
+##### Por que agrupar por colunas
+
+As linhas $\mathcal E(j,m)$ têm dois defeitos: a dimensão $g(j)$ depende do sistema, e $\J_\pm$ leva um vetor de uma linha para outra.
+
+As colunas $\mathcal E(k,j)$ são muito mais simpáticas:
+
+- têm sempre dimensão $2j+1$, qualquer que seja o sistema;
+- são **invariantes** sob $\J$: aplicar $\J_z$, $\J_+$ ou $\J_-$ (e portanto qualquer componente ou função de $\J$) a um vetor da coluna dá um vetor da mesma coluna. $\J_z$ não sai do lugar, $\J_+$ sobe um, $\J_-$ desce um, mas todos ficam com o mesmo $k$ e o mesmo $j$.
+
+#### Matrizes do momento angular
+
+Como $\J$ não mistura colunas diferentes, a matriz de qualquer componente $\J_u$ (ou de qualquer função $F(\J)$) na base padrão é **diagonal por blocos**: um bloco $(2j+1)\times(2j+1)$ para cada coluna $\mathcal E(k,j)$, e zeros fora dos blocos (Fig. 5.4 da apostila):
+
+$$
+\begin{pmatrix}
+\boxed{\;(\J_u)^{(j)}\;} & 0 & 0 & \cdots\\
+0 & \boxed{\;(\J_u)^{(j)}\;} & 0 & \cdots\\
+0 & 0 & \boxed{\;(\J_u)^{(j')}\;} & \cdots\\
+\vdots & \vdots & \vdots & \ddots
+\end{pmatrix}
+$$
+
+E melhor: o bloco **não depende de $k$ nem do sistema físico**, só de $j$. Isso porque, pela construção (@eq-5-33), (@eq-5-71), (@eq-5-72):
+
+$$
+\begin{aligned}
+\J_z\ket{k,j,m} &= m\hbar\ket{k,j,m}\\
+\J_+\ket{k,j,m} &= \hbar\sqrt{j(j+1) - m(m+1)}\;\ket{k,j,m+1}\\
+\J_-\ket{k,j,m} &= \hbar\sqrt{j(j+1) - m(m-1)}\;\ket{k,j,m-1}
+\end{aligned}
+$$ {#eq-5-76}
+
+[na versão explicada: (5.71)]{.aposref}
+
+ou, em elementos de matriz,
+
+$$
+\begin{aligned}
+\mel{k,j,m}{\J_z}{k',j',m'} &= m\hbar\,\delta_{kk'}\delta_{jj'}\delta_{mm'}\\
+\mel{k,j,m}{\J_\pm}{k',j',m'} &= \hbar\sqrt{j(j+1) - m'(m'\pm1)}\;\delta_{kk'}\delta_{jj'}\delta_{m,m'\pm1}
+\end{aligned}
+$$ {#eq-5-77}
+
+[na versão explicada: (5.72)]{.aposref}
+
+Então basta calcular, uma vez, as matrizes "universais" $(\J_u)^{(j)}$ para $j = 0, \tfrac12, 1, \dots$ Vamos às três primeiras.
+
+##### $j = 0$
+
+Só existe $m = 0$. Os blocos são $1\times1$ e, por (@eq-5-77), valem zero ($m = 0$ e o fator da raiz é $\sqrt{0} = 0$).
+
+##### $j = 1/2$, conta por conta
+
+Base na ordem $(m = +\tfrac12,\; m = -\tfrac12)$. Diagonal de $\J_z$: $\pm\tfrac12\hbar$.
+
+$$
+(\J_z)^{(1/2)} = \frac{\hbar}{2}\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+$$ {#eq-5-78}
+
+[na versão explicada: (5.73)]{.aposref}
+
+$\J_+$ só leva $m = -\tfrac12$ em $m = +\tfrac12$, com coeficiente $\hbar\sqrt{\tfrac34 - (-\tfrac12)(\tfrac12)} = \hbar\sqrt{\tfrac34 + \tfrac14} = \hbar$. Esse número fica na linha de $m = +\tfrac12$, coluna de $m = -\tfrac12$:
+
+$$
+(\J_+)^{(1/2)} = \hbar\begin{pmatrix}0&1\\0&0\end{pmatrix}, \qquad (\J_-)^{(1/2)} = \hbar\begin{pmatrix}0&0\\1&0\end{pmatrix}
+$$ {#eq-5-79}
+
+[na versão explicada: (5.74)]{.aposref}
+
+Invertendo (@eq-5-15): $\J_x = \tfrac12(\J_+ + \J_-)$ e $\J_y = \tfrac{1}{2i}(\J_+ - \J_-)$:
+
+$$
+(\J_x)^{(1/2)} = \frac{\hbar}{2}\begin{pmatrix}0&1\\1&0\end{pmatrix}, \qquad (\J_y)^{(1/2)} = \frac{\hbar}{2}\begin{pmatrix}0&-i\\i&0\end{pmatrix}
+$$ {#eq-5-80}
+
+[na versão explicada: (5.75)]{.aposref}
+
+Cada uma dessas três matrizes, ao quadrado, dá $\tfrac{\hbar^2}{4}\hat 1$ (confira: $\begin{pmatrix}0&1\\1&0\end{pmatrix}^2 = \hat 1$). Somando as três:
+
+$$
+(\J^2)^{(1/2)} = \frac34\hbar^2\begin{pmatrix}1&0\\0&1\end{pmatrix}
+$$ {#eq-5-81}
+
+[na versão explicada: (5.76)]{.aposref}
+
+e $\tfrac34 = \tfrac12\cdot\tfrac32 = j(j+1)$, como devia.
+
+##### $j = 1$
+
+Base na ordem $(m = 1, 0, -1)$.
+
+$$
+(\J_z)^{(1)} = \hbar\begin{pmatrix}1&0&0\\0&0&0\\0&0&-1\end{pmatrix}
+$$ {#eq-5-82}
+
+[na versão explicada: (5.77)]{.aposref}
+
+Coeficientes de $\J_+$: de $m = 0$ para $1$, $\hbar\sqrt{2 - 0} = \sqrt2\hbar$; de $m = -1$ para $0$, $\hbar\sqrt{2 - (-1)(0)} = \sqrt2\hbar$.
+
+$$
+(\J_+)^{(1)} = \hbar\begin{pmatrix}0&\sqrt2&0\\0&0&\sqrt2\\0&0&0\end{pmatrix}, \qquad (\J_-)^{(1)} = \hbar\begin{pmatrix}0&0&0\\\sqrt2&0&0\\0&\sqrt2&0\end{pmatrix}
+$$ {#eq-5-83}
+
+[na versão explicada: (5.78)]{.aposref}
+
+$$
+(\J_x)^{(1)} = \frac{\hbar}{\sqrt2}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}, \qquad (\J_y)^{(1)} = \frac{\hbar}{\sqrt2}\begin{pmatrix}0&-i&0\\i&0&-i\\0&i&0\end{pmatrix}
+$$ {#eq-5-84}
+
+[na versão explicada: (5.79)]{.aposref}
+
+$$
+(\J^2)^{(1)} = 2\hbar^2\begin{pmatrix}1&0&0\\0&1&0\\0&0&1\end{pmatrix}
+$$ {#eq-5-85}
+
+[na versão explicada: (5.80)]{.aposref}
+
+**Confira.** Pela matriz (@eq-5-84), $\J_x\ket{1,0} =$ {{< qselect "\frac{\hbar}{\sqrt2}\left(\ket{1,1}+\ket{1,-1}\right);; \hbar\left(\ket{1,1}+\ket{1,-1}\right);; \frac{\hbar}{\sqrt2}\left(\ket{1,1}-\ket{1,-1}\right);; 0" latex=true >}}. (A coluna de $m = 0$ é a do meio.)
+
+:::: {.exercicio}
+[Lista 8 · Exercício 6]{.lista} Um sistema de momento angular $j = 1$, na base $\{\ket{+1},\ket{0},\ket{-1}\}$ de autovetores comuns de $\J^2$ (autovalor $2\hbar^2$) e $\J_z$ (autovalores $+\hbar$, $0$, $-\hbar$), está no estado
+$$
+\ket\psi = \frac{i}{\sqrt6}\ket{+1} + \frac{1}{\sqrt3}\ket{0} - \frac{i}{\sqrt2}\ket{-1}
+$$
+
+a. Calcule o valor esperado $\langle\J\rangle$ do momento angular.
+
+b. Calcule $\langle\J_x^2\rangle$, $\langle\J_y^2\rangle$ e $\langle\J_z^2\rangle$.
+
+**Confira seus resultados** (em unidades de $\hbar$ ou $\hbar^2$; decimais com 2 casas bastam):
+
+- $\langle\J_x\rangle/\hbar =$ {{< qinput 0 tol=0.01 >}}, $\;\langle\J_y\rangle/\hbar =$ {{< qinput "-\frac{1+\sqrt3}{3}" latex=true tol=0.01 hints="Escreva em LaTeX (\frac, \sqrt) ou como decimal." >}}, $\;\langle\J_z\rangle/\hbar =$ {{< qinput -0.3333 tol=0.01 >}}
+- $\langle\J_x^2\rangle/\hbar^2 =$ {{< qinput "\frac{4-\sqrt3}{6}" latex=true tol=0.01 hints="Escreva em LaTeX (\frac, \sqrt) ou como decimal." >}}, $\;\langle\J_y^2\rangle/\hbar^2 =$ {{< qinput 0.9553 tol=0.01 >}}, $\;\langle\J_z^2\rangle/\hbar^2 =$ {{< qinput 0.6667 tol=0.01 >}}
+
+::: {.qsolution}
+1. **Organize o estado como vetor coluna.** $\ket\psi \to (a, b, c) = \left(\tfrac{i}{\sqrt6}, \tfrac{1}{\sqrt3}, -\tfrac{i}{\sqrt2}\right)$. Confira a normalização: $\tfrac16 + \tfrac13 + \tfrac12 = 1$.
+2. **$\langle\J_z\rangle$ e $\langle\J_z^2\rangle$** saem direto das probabilidades: $\langle\J_z\rangle = \hbar(|a|^2 - |c|^2)$ e $\langle\J_z^2\rangle = \hbar^2(|a|^2 + |c|^2)$.
+3. **$\langle\J_x\rangle$ e $\langle\J_y\rangle$.** Use as matrizes (@eq-5-84): $\J_x\ket\psi = \tfrac{\hbar}{\sqrt2}(b,\; a + c,\; b)$ e $\J_y\ket\psi = \tfrac{\hbar}{\sqrt2}(-ib,\; ia - ic,\; ib)$. Faça o produto escalar com $(a^*, b^*, c^*)$. Em $\langle\J_x\rangle$, como $a$ e $c$ são imaginários puros e $b$ é real, tudo se cancela.
+4. **Os quadrados.** Eleve as matrizes ao quadrado: $(\J_x^2) = \tfrac{\hbar^2}{2}\begin{pmatrix}1&0&1\\0&2&0\\1&0&1\end{pmatrix}$ e $(\J_y^2) = \tfrac{\hbar^2}{2}\begin{pmatrix}1&0&-1\\0&2&0\\-1&0&1\end{pmatrix}$. Só os elementos dos cantos misturam $a$ e $c$, e o produto $a^*c = -\tfrac{1}{\sqrt{12}}$ é o que gera o $\sqrt3$.
+5. **Teste de consistência.** Some os três: $\langle\J_x^2\rangle + \langle\J_y^2\rangle + \langle\J_z^2\rangle$ tem que dar $\langle\J^2\rangle = 2\hbar^2$.
+:::
+::::
+
+##### $j$ qualquer
+
+$$
+\mel{k,j,m}{\J_z}{k',j',m'} = m\hbar\,\delta_{kk'}\delta_{jj'}\delta_{mm'}
+$$ {#eq-5-86}
+
+[na versão explicada: (5.81)]{.aposref}
+
+$(\J_z)^{(j)}$ é diagonal, com os $2j+1$ valores de $m\hbar$. Com $\J_x = \tfrac12(\J_++\J_-)$ e (@eq-5-77):
+
+$$
+\begin{aligned}\mel{k,j,m}{\J_x}{k',j',m'} = \frac{\hbar}{2}\,\delta_{kk'}\delta_{jj'}\Big[&\sqrt{j(j+1) - m'(m'+1)}\;\delta_{m,m'+1}\\ &+ \sqrt{j(j+1) - m'(m'-1)}\;\delta_{m,m'-1}\Big]\end{aligned}
+$$ {#eq-5-87}
+
+[na versão explicada: (5.82)]{.aposref}
+
+$$
+\begin{aligned}\mel{k,j,m}{\J_y}{k',j',m'} = \frac{\hbar}{2i}\,\delta_{kk'}\delta_{jj'}\Big[&\sqrt{j(j+1) - m'(m'+1)}\;\delta_{m,m'+1}\\ &- \sqrt{j(j+1) - m'(m'-1)}\;\delta_{m,m'-1}\Big]\end{aligned}
+$$ {#eq-5-88}
+
+[na versão explicada: (5.83)]{.aposref}
+
+Só há elementos logo acima e logo abaixo da diagonal. $(\J_x)^{(j)}$ é real e simétrica; $(\J_y)^{(j)}$ é imaginária pura e antissimétrica. E $\J^2$ é a identidade vezes $j(j+1)\hbar^2$:
+
+$$
+\mel{k,j,m}{\J^2}{k',j',m'} = j(j+1)\hbar^2\,\delta_{kk'}\delta_{jj'}\delta_{mm'}
+$$ {#eq-5-89}
+
+[na versão explicada: (5.84)]{.aposref}
+
+##### O eixo $z$ não é especial
+
+Escolhemos $z$ como eixo de quantização por conveniência. Fisicamente todas as direções são equivalentes, então $\J_x$ e $\J_y$ devem ter **os mesmos autovalores** que $\J_z$ (com autovetores diferentes, porque não comutam com $\J_z$).
+
+::: {.passo}
+Passo a passo: autovalores de $(\J_x)^{(1)}$
+
+Seja $M = \begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}$, de modo que $(\J_x)^{(1)} = \tfrac{\hbar}{\sqrt2}M$. Pela primeira linha:
+$$
+\det(M - \mu\hat 1) = -\mu(\mu^2 - 1) - 1\cdot(-\mu - 0) = -\mu^3 + 2\mu = -\mu(\mu^2 - 2)
+$$
+Raízes: $\mu = 0, \pm\sqrt2$. Multiplicando por $\hbar/\sqrt2$: autovalores $\hbar,\; 0,\; -\hbar$. Os mesmos de $\J_z$.
+:::
+
+Em geral, num subespaço $\mathcal E(k,j)$, os autovalores de $\J_x$, $\J_y$ ou de qualquer componente $\J_u = \J\cdot\mathbf u$ ao longo de um vetor unitário $\mathbf u$ são
+
+$$
+j\hbar,\; (j-1)\hbar,\; \dots,\; (-j+1)\hbar,\; -j\hbar
+$$ {#eq-5-90}
+
+[na versão explicada: (5.85)]{.aposref}
+
+e os autovetores comuns de $\J^2$ e $\J_u$ são combinações dos $\ket{k,j,m}$ com $k$ e $j$ fixos.
+
+:::: {.exercicio}
+[Lista 8 · Exercício 7]{.lista} Um sistema físico tem espaço de estados de dimensão 4, gerado pelos autovetores $\ket{j,m}_z$ comuns a $\J^2$ e $\J_z$, com $j = 0$ ou $1$ e $-j\le m\le j$ (autovalores $j(j+1)\hbar^2$ e $m\hbar$), e
+$$
+\J_\pm\ket{j,m}_z = \hbar\sqrt{j(j+1) - m(m\pm1)}\;\ket{j,m\pm1}_z, \qquad \J_+\ket{j,j}_z = \J_-\ket{j,-j}_z = 0
+$$
+
+a. Escreva, em termos dos $\ket{j,m}_z$, os autoestados comuns a $\J^2$ e $\J_x$, denotados $\ket{j,m}_x$.
+
+b. O sistema está no estado
+$$
+\ket\psi = \frac{1}{2\sqrt2}\ket{1,1}_z + \frac{i}{2}\ket{1,0}_z - \frac{i}{2}\ket{1,-1}_z + \frac{\sqrt6}{4}\ket{0,0}_z
+$$
+
+(i) Qual a probabilidade de encontrar $2\hbar^2$ e $\hbar$ se $\J^2$ e $\J_z$ forem medidos simultaneamente? (ii) E de encontrar $2\hbar^2$ se só $\J^2$ for medido? (iii) Quais as probabilidades dos valores de $\J_z$, e qual é $\langle\J_z\rangle$? (iv) O mesmo para $\J_x$. (v) Qual é $\langle\J_z^2\rangle$?
+
+**Confira seus resultados** (frações como `1/8` ou decimais):
+
+- (a) O autovetor de $\J_x$ com autovalor $+\hbar$ (e $j = 1$) é {{< qselect "\tfrac12\left(\ket{1,1}+\sqrt2\ket{1,0}+\ket{1,-1}\right);; \tfrac{1}{\sqrt2}\left(\ket{1,1}+\ket{1,-1}\right);; \tfrac{1}{\sqrt3}\left(\ket{1,1}+\ket{1,0}+\ket{1,-1}\right);; \tfrac12\left(\ket{1,1}-\sqrt2\ket{1,0}+\ket{1,-1}\right)" latex=true >}} e $\ket{0,0}_x =$ {{< qselect "\ket{0,0}_z;; \tfrac{1}{\sqrt2}\left(\ket{0,0}_z+\ket{1,0}_z\right);; \text{zero: não existe}" latex=true >}}
+- (i) {{< qinput 1/8|0.125|0,125 size=5 >}} $\quad$ (ii) {{< qinput 5/8|0.625|0,625 size=5 hints="Some as probabilidades dos três estados com j = 1." >}}
+- (iii) $\mathcal P(+\hbar) =$ {{< qinput 1/8|0.125|0,125 size=5 >}}, $\;\mathcal P(0) =$ {{< qinput 5/8|0.625|0,625 size=5 hints="m = 0 aparece em |1,0⟩ e em |0,0⟩." >}}, $\;\mathcal P(-\hbar) =$ {{< qinput 1/4|2/8|0.25|0,25 size=5 >}}, $\;\langle\J_z\rangle/\hbar =$ {{< qinput -0.125 tol=0.002 size=6 >}}
+- (iv) $\mathcal P_{\J_x}(0) =$ {{< qinput 9/16|0.5625|0,5625 size=6 >}}, $\;\langle\J_x\rangle/\hbar =$ {{< qinput "-\frac{\sqrt2}{4}" latex=true tol=0.005 size=10 >}}
+- (v) $\langle\J_z^2\rangle/\hbar^2 =$ {{< qinput 3/8|0.375|0,375 size=5 >}}
+
+::: {.qsolution}
+1. **Separe os blocos.** $\J$ não mistura $j = 0$ com $j = 1$. Então $\ket{0,0}$ é sozinho um autovetor de $\J_x$ (autovalor 0), e o problema de autovetores de $\J_x$ fica no bloco $3\times3$ de $j = 1$, cuja matriz é (@eq-5-84).
+2. **Autovetores do bloco $j = 1$.** Os autovalores você já tem (passo a passo acima): $\hbar$, $0$, $-\hbar$. Para cada um, resolva $M\,(a,b,c)^T = \mu\,(a,b,c)^T$ com $M = \begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}$ e $\mu = \sqrt2, 0, -\sqrt2$. A primeira linha dá $b = \mu a$; a terceira, $b = \mu c$.
+3. **Medidas de $\J^2$ e $\J_z$.** A base $\ket{j,m}_z$ já é a base de autovetores. As probabilidades são os módulos ao quadrado dos coeficientes: $\tfrac18$, $\tfrac14$, $\tfrac14$, $\tfrac38$. Para (ii) e (iii), some as que correspondem ao mesmo resultado.
+4. **Medida de $\J_x$.** Agora é preciso projetar: $\mathcal P_{\J_x}(m\hbar) = \sum_j |{}_x\braket{j,m}{\psi}|^2$. Para $m = 0$ entram dois vetores, $\ket{1,0}_x$ e $\ket{0,0}_x$.
+5. **Os valores médios** saem de $\sum m\hbar\,\mathcal P(m\hbar)$, e $\langle\J_z^2\rangle = \sum m^2\hbar^2\,\mathcal P(m\hbar)$.
+:::
+::::

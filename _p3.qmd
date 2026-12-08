@@ -1,0 +1,966 @@
+### Aplicação ao momento angular orbital {#sec-orbital}
+
+::: {.callout-note appearance="simple" icon=false}
+**A pergunta desta seção.** Para o momento angular orbital $\Lop = \hat{\mathbf R}\times\hat{\mathbf P}$ de uma partícula sem spin, quais dos valores permitidos pela teoria geral aparecem de fato? E como são as funções de onda?
+
+**A ideia em uma frase.** Escrito em coordenadas esféricas, $\Lop$ só mexe nos ângulos. As autofunções são os **harmônicos esféricos** $Y_l^m(\theta,\phi)$, a "série de Fourier da esfera". Como a função de onda precisa voltar a si mesma depois de uma volta completa em $\phi$, só sobram valores **inteiros** de $l$.
+:::
+
+#### Uma analogia para guiar a seção
+
+Pense primeiro num **círculo**. Funções no círculo podem ser escritas como série de Fourier, em termos de $e^{im\phi}$ com $m$ inteiro. Essas funções são autofunções de $-i\,\dd/\dd\phi$, e $m$ precisa ser inteiro para a função voltar ao mesmo valor depois de uma volta.
+
+Na **esfera** há dois ângulos, $\theta$ e $\phi$. O papel de $e^{im\phi}$ passa a ser feito por $Y_l^m(\theta,\phi)$:
+
+- a parte em $\phi$ continua sendo $e^{im\phi}$ (é o que $\Lop_z$ enxerga);
+- a parte em $\theta$ é nova e é fixada por $\Lop^2$.
+
+Quanto maior $l$, mais "ondulada" é a função na esfera, assim como um $|m|$ grande dá uma função mais ondulada no círculo. Experimente:
+
+::: {.widget data-w="ylm"}
+:::
+
+Repare em duas coisas: o número total de linhas nodais é sempre $l$, e $|Y|^2$ nunca depende de $\phi$. As duas vão ficar claras nesta seção.
+
+#### Autovalores e autofunções de $\Lop^2$ e $\Lop_z$
+
+Vamos mostrar que, das possibilidades em (@eq-5-67), **só os inteiros** aparecem para $\Lop^2$, e todos eles aparecem.
+
+##### Em coordenadas cartesianas
+
+Na representação $\{\ket{\mathbf r}\}$, $\hat{\mathbf R}$ é multiplicar por $\mathbf r$ e $\hat{\mathbf P}$ é $\tfrac{\hbar}{i}\nabla$. Substituindo em (@eq-5-3):
+
+$$
+\Lop_x = \frac{\hbar}{i}\left(y\frac{\partial}{\partial z} - z\frac{\partial}{\partial y}\right)
+$$ {#eq-5-91}
+
+[na versão explicada: (5.86)]{.aposref}
+
+$$
+\Lop_y = \frac{\hbar}{i}\left(z\frac{\partial}{\partial x} - x\frac{\partial}{\partial z}\right)
+$$ {#eq-5-92}
+
+[na versão explicada: (5.87)]{.aposref}
+
+$$
+\Lop_z = \frac{\hbar}{i}\left(x\frac{\partial}{\partial y} - y\frac{\partial}{\partial x}\right)
+$$ {#eq-5-93}
+
+[na versão explicada: (5.88)]{.aposref}
+
+##### Por que mudar para coordenadas esféricas
+
+Uma rotação muda a direção de um ponto, mas não a distância dele à origem. Como o momento angular é o gerador das rotações, esperamos que ele **só atue nos ângulos**. Em coordenadas esféricas isso fica visível.
+
+```{=html}
+<figure class="figure" style="max-width:360px;margin:1.2em auto">
+<svg viewBox="0 0 320 280" role="img" aria-label="Coordenadas esféricas: r, theta medido a partir de z, phi no plano xy" style="width:100%;height:auto">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0b1f4b"/></marker></defs>
+<g stroke="#0b1f4b" stroke-width="1.6" fill="none">
+<line x1="140" y1="170" x2="140" y2="20" marker-end="url(#ah)"/>
+<line x1="140" y1="170" x2="290" y2="170" marker-end="url(#ah)"/>
+<line x1="140" y1="170" x2="60" y2="250" marker-end="url(#ah)"/>
+</g>
+<text x="146" y="28" font-size="15" fill="#0b1f4b">z</text><text x="292" y="186" font-size="15" fill="#0b1f4b">y</text><text x="50" y="250" font-size="15" fill="#0b1f4b">x</text>
+<line x1="140" y1="170" x2="225" y2="70" stroke="#c2104f" stroke-width="3"/>
+<circle cx="225" cy="70" r="5" fill="#c2104f"/><text x="232" y="66" font-size="15" fill="#c2104f">M</text>
+<text x="188" y="112" font-size="15" fill="#c2104f">r</text>
+<line x1="225" y1="70" x2="225" y2="205" stroke="#9aa3b5" stroke-dasharray="4 4"/>
+<line x1="140" y1="170" x2="225" y2="205" stroke="#9aa3b5" stroke-dasharray="4 4"/>
+<path d="M140,120 A50,50 0 0,1 172,132" stroke="#1c8c8c" stroke-width="2" fill="none"/>
+<text x="150" y="112" font-size="15" fill="#1c8c8c">θ</text>
+<path d="M112,198 A40,40 0 0,0 176,187" stroke="#1c8c8c" stroke-width="2" fill="none"/>
+<text x="134" y="222" font-size="15" fill="#1c8c8c">φ</text>
+</svg>
+<figcaption style="font-size:0.85rem;color:#5a6378;text-align:center">θ é medido a partir do eixo z; φ é o ângulo da projeção no plano xy, medido a partir de x.</figcaption>
+</figure>
+```
+
+$$
+\begin{cases}x = r\sin\theta\cos\phi\\ y = r\sin\theta\sin\phi\\ z = r\cos\theta\end{cases}
+\qquad\text{com}\qquad
+\begin{cases}r \geq 0\\ 0\leq\theta\leq\pi\\ 0\leq\phi<2\pi\end{cases}
+$$ {#eq-5-94}
+
+[na versão explicada: (5.89)]{.aposref}
+
+O elemento de volume vira
+
+$$
+\dd^3r = r^2\sin\theta\,\dd r\,\dd\theta\,\dd\phi = r^2\,\dd r\,\dd\Omega
+$$ {#eq-5-95}
+
+[na versão explicada: (5.90)]{.aposref}
+
+onde
+
+$$
+\dd\Omega = \sin\theta\,\dd\theta\,\dd\phi
+$$ {#eq-5-96}
+
+[na versão explicada: (5.91)]{.aposref}
+
+é o elemento de **ângulo sólido** em torno da direção $(\theta,\phi)$. O fator $\sin\theta$ diz que perto dos polos ($\theta\approx 0$ ou $\pi$) um mesmo $\dd\theta\,\dd\phi$ cobre uma área menor da esfera.
+
+##### Os operadores em coordenadas esféricas
+
+:::: {.exercicio}
+[Lista 8 · Exercício 5]{.lista} A partir das expressões cartesianas (@eq-5-91)–(@eq-5-93), encontre as expressões em coordenadas esféricas de $\Lop_x$, $\Lop_y$, $\Lop_z$, $\Lop^2$, $\Lop_+$ e $\Lop_-$.
+
+O resto desta subseção resolve o exercício, por isso está trancado. A chave: pela regra da cadeia e por (@eq-5-94), $\dfrac{\partial}{\partial\phi} =$ {{< qselect "x\frac{\partial}{\partial y}-y\frac{\partial}{\partial x};; y\frac{\partial}{\partial x}-x\frac{\partial}{\partial y};; x\frac{\partial}{\partial x}+y\frac{\partial}{\partial y};; r\sin\theta\frac{\partial}{\partial x}" latex=true gate=g-l8q5 >}}
+
+::: {.qsolution}
+1. **Regra da cadeia.** Para qualquer das variáveis esféricas $q\in\{r,\theta,\phi\}$: $\dfrac{\partial}{\partial q} = \dfrac{\partial x}{\partial q}\partial_x + \dfrac{\partial y}{\partial q}\partial_y + \dfrac{\partial z}{\partial q}\partial_z$. Derive (@eq-5-94) em relação a $\theta$ e a $\phi$.
+2. **$\Lop_z$.** Com $\partial x/\partial\phi = -y$, $\partial y/\partial\phi = x$ e $\partial z/\partial\phi = 0$, você obtém $\partial_\phi = x\partial_y - y\partial_x$, que é o parêntese de (@eq-5-93). Logo $\Lop_z = \frac{\hbar}{i}\partial_\phi$.
+3. **$\Lop_x$ e $\Lop_y$.** Em vez de inverter a transformação, verifique: escreva $\partial_\theta = r\cos\theta\cos\phi\,\partial_x + r\cos\theta\sin\phi\,\partial_y - r\sin\theta\,\partial_z$, monte $\sin\phi\,\partial_\theta + \cot\theta\cos\phi\,\partial_\phi$ e simplifique até chegar a $z\partial_y - y\partial_z$.
+4. **$\Lop_\pm$.** Some $\Lop_x \pm i\Lop_y$ e reconheça $\cos\phi \pm i\sin\phi = e^{\pm i\phi}$ nos coeficientes de $\partial_\theta$ e de $\partial_\phi$.
+5. **$\Lop^2$.** Use $\Lop^2 = \Lop_-\Lop_+ + \Lop_z^2 + \hbar\Lop_z$ e aplique a uma função teste $f(\theta,\phi)$. Cuidado: em $\Lop_-(\Lop_+ f)$, a derivada em $\phi$ também age no fator $e^{i\phi}$ de $\Lop_+$, e $\frac{\dd}{\dd\theta}\cot\theta = -\frac{1}{\sin^2\theta}$. $\blacksquare$
+:::
+::::
+
+:::: {.qgate name=g-l8q5}
+$$
+\Lop_x = i\hbar\left(\sin\phi\frac{\partial}{\partial\theta} + \frac{\cos\phi}{\tan\theta}\frac{\partial}{\partial\phi}\right)
+$$ {#eq-5-97}
+
+[na versão explicada: (5.92)]{.aposref}
+
+$$
+\Lop_y = i\hbar\left(-\cos\phi\frac{\partial}{\partial\theta} + \frac{\sin\phi}{\tan\theta}\frac{\partial}{\partial\phi}\right)
+$$ {#eq-5-98}
+
+[na versão explicada: (5.93)]{.aposref}
+
+$$
+\Lop_z = \frac{\hbar}{i}\frac{\partial}{\partial\phi}
+$$ {#eq-5-99}
+
+[na versão explicada: (5.94)]{.aposref}
+
+Não aparece nenhum $\partial/\partial r$: **$\Lop$ só atua nos ângulos**, como esperado.
+
+::: {.passo}
+Passo a passo: de onde vem $\Lop_z = \frac{\hbar}{i}\frac{\partial}{\partial\phi}$
+
+A regra da cadeia diz como $\partial/\partial\phi$ se escreve em termos das derivadas cartesianas:
+$$
+\frac{\partial}{\partial\phi} = \frac{\partial x}{\partial\phi}\frac{\partial}{\partial x} + \frac{\partial y}{\partial\phi}\frac{\partial}{\partial y} + \frac{\partial z}{\partial\phi}\frac{\partial}{\partial z}
+$$
+
+Derive (@eq-5-94) em relação a $\phi$: $\dfrac{\partial x}{\partial\phi} = -r\sin\theta\sin\phi = -y$, $\dfrac{\partial y}{\partial\phi} = r\sin\theta\cos\phi = x$, $\dfrac{\partial z}{\partial\phi} = 0$. Então
+$$
+\frac{\partial}{\partial\phi} = x\frac{\partial}{\partial y} - y\frac{\partial}{\partial x}
+$$
+que é exatamente o parêntese de (@eq-5-93). Logo $\Lop_z = \frac{\hbar}{i}\frac{\partial}{\partial\phi}$.
+
+Geometricamente: girar em torno de $z$ é andar em $\phi$, e $\Lop_z$ é o gerador dessa rotação.
+:::
+
+::: {.passo}
+Passo a passo: conferindo $\Lop_x$ e $\Lop_y$
+
+Aqui é mais fácil partir do resultado (@eq-5-97) e verificar que ele coincide com (@eq-5-91). Precisamos também de $\partial/\partial\theta$:
+$$
+\frac{\partial}{\partial\theta} = r\cos\theta\cos\phi\,\frac{\partial}{\partial x} + r\cos\theta\sin\phi\,\frac{\partial}{\partial y} - r\sin\theta\,\frac{\partial}{\partial z}
+$$
+
+Agora monte o parêntese de (@eq-5-97), usando a expressão de $\partial/\partial\phi$ do passo anterior:
+$$
+\begin{aligned}
+\sin\phi\frac{\partial}{\partial\theta} + \frac{\cos\phi\cos\theta}{\sin\theta}\frac{\partial}{\partial\phi}
+&= r\cos\theta\sin\phi\cos\phi\,\partial_x + r\cos\theta\sin^2\phi\,\partial_y - r\sin\theta\sin\phi\,\partial_z\\
+&\quad + \frac{\cos\phi\cos\theta}{\sin\theta}\left(-r\sin\theta\sin\phi\,\partial_x + r\sin\theta\cos\phi\,\partial_y\right)\\
+&= \underbrace{(r\cos\theta\sin\phi\cos\phi - r\cos\theta\sin\phi\cos\phi)}_{0}\,\partial_x + r\cos\theta\underbrace{(\sin^2\phi + \cos^2\phi)}_{1}\,\partial_y - r\sin\theta\sin\phi\,\partial_z\\
+&= z\,\partial_y - y\,\partial_z
+\end{aligned}
+$$
+
+Multiplicando por $i\hbar$: $i\hbar(z\partial_y - y\partial_z) = \frac{\hbar}{i}(y\partial_z - z\partial_y)$, que é (@eq-5-91). A conta de $\Lop_y$ é idêntica, com $\sin\phi\to-\cos\phi$ e $\cos\phi\to\sin\phi$, e dá $x\partial_z - z\partial_x$.
+:::
+
+Com esses três, obtemos $\Lop^2$ e $\Lop_\pm$:
+
+$$
+\Lop^2 = -\hbar^2\left(\frac{\partial^2}{\partial\theta^2} + \frac{1}{\tan\theta}\frac{\partial}{\partial\theta} + \frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}\right)
+$$ {#eq-5-100}
+
+[na versão explicada: (5.95)]{.aposref}
+
+$$
+\Lop_+ = \hbar\,e^{i\phi}\left(\frac{\partial}{\partial\theta} + i\cot\theta\frac{\partial}{\partial\phi}\right)
+$$ {#eq-5-101}
+
+[na versão explicada: (5.96)]{.aposref}
+
+$$
+\Lop_- = \hbar\,e^{-i\phi}\left(-\frac{\partial}{\partial\theta} + i\cot\theta\frac{\partial}{\partial\phi}\right)
+$$ {#eq-5-102}
+
+[na versão explicada: (5.97)]{.aposref}
+
+::: {.passo}
+Passo a passo: $\Lop_\pm$ a partir de $\Lop_x$ e $\Lop_y$
+
+$\Lop_+ = \Lop_x + i\Lop_y$. Some (@eq-5-97) com $i$ vezes (@eq-5-98) e agrupe os coeficientes de cada derivada:
+$$
+\Lop_+ = \hbar\Big[(i\sin\phi + \cos\phi)\,\partial_\theta + (i\cos\phi - \sin\phi)\cot\theta\,\partial_\phi\Big]
+$$
+Agora reconheça as exponenciais: $\cos\phi + i\sin\phi = e^{i\phi}$ e $i\cos\phi - \sin\phi = i(\cos\phi + i\sin\phi) = ie^{i\phi}$. Isso dá (@eq-5-101).
+
+Para $\Lop_- = \Lop_x - i\Lop_y$: os coeficientes são $i\sin\phi - \cos\phi = -e^{-i\phi}$ e $i\cos\phi + \sin\phi = ie^{-i\phi}$, que dá (@eq-5-102).
+:::
+
+::: {.passo}
+Passo a passo: $\Lop^2$ usando $\Lop^2 = \Lop_-\Lop_+ + \Lop_z^2 + \hbar\Lop_z$
+
+Essa forma vem de (@eq-5-23). Aplique a uma função $f(\theta,\phi)$; índices denotam derivadas parciais ($f_\theta = \partial f/\partial\theta$).
+
+1. Primeiro $\Lop_+$: $\Lop_+ f = \hbar e^{i\phi}g$, com $g = f_\theta + i\cot\theta\,f_\phi$.
+
+2. Agora $\Lop_-$ sobre $\hbar e^{i\phi}g$. A derivada em $\phi$ também atua no $e^{i\phi}$:
+$$
+\Lop_-(\hbar e^{i\phi}g) = \hbar^2 e^{-i\phi}\Big[-e^{i\phi}g_\theta + i\cot\theta\,(ie^{i\phi}g + e^{i\phi}g_\phi)\Big] = \hbar^2\Big[-g_\theta - \cot\theta\,g + i\cot\theta\,g_\phi\Big]
+$$
+
+3. Calcule cada pedaço, lembrando que $\dfrac{\dd}{\dd\theta}\cot\theta = -\dfrac{1}{\sin^2\theta}$:
+$$
+\begin{aligned}
+-g_\theta &= -f_{\theta\theta} + \frac{i}{\sin^2\theta}f_\phi - i\cot\theta\,f_{\theta\phi}\\
+-\cot\theta\,g &= -\cot\theta\,f_\theta - i\cot^2\theta\,f_\phi\\
+i\cot\theta\,g_\phi &= i\cot\theta\,f_{\theta\phi} - \cot^2\theta\,f_{\phi\phi}
+\end{aligned}
+$$
+
+4. Some. Os termos em $f_{\theta\phi}$ se cancelam, e $\frac{1}{\sin^2\theta} - \cot^2\theta = 1$:
+$$
+\Lop_-\Lop_+ f = \hbar^2\Big[-f_{\theta\theta} - \cot\theta\,f_\theta - \cot^2\theta\,f_{\phi\phi} + i f_\phi\Big]
+$$
+
+5. Some $\Lop_z^2 f = -\hbar^2 f_{\phi\phi}$ e $\hbar\Lop_z f = -i\hbar^2 f_\phi$. O $if_\phi$ cancela, e $\cot^2\theta + 1 = \frac{1}{\sin^2\theta}$:
+$$
+\Lop^2 f = -\hbar^2\Big[f_{\theta\theta} + \cot\theta\,f_\theta + \frac{1}{\sin^2\theta}f_{\phi\phi}\Big]
+$$
+que é (@eq-5-100), já que $\frac{1}{\tan\theta} = \cot\theta$.
+:::
+::::
+
+##### As equações a resolver
+
+As autofunções com autovalores $l(l+1)\hbar^2$ de $\Lop^2$ e $m\hbar$ de $\Lop_z$ satisfazem (dividindo por $\hbar^2$ e por $\hbar$):
+
+$$
+-\left(\frac{\partial^2}{\partial\theta^2} + \frac{1}{\tan\theta}\frac{\partial}{\partial\theta} + \frac{1}{\sin^2\theta}\frac{\partial^2}{\partial\phi^2}\right)\psi(r,\theta,\phi) = l(l+1)\,\psi(r,\theta,\phi)
+$$ {#eq-5-103}
+
+[na versão explicada: (5.98)]{.aposref}
+
+$$
+-i\frac{\partial}{\partial\phi}\psi(r,\theta,\phi) = m\,\psi(r,\theta,\phi)
+$$ {#eq-5-104}
+
+[na versão explicada: (5.99)]{.aposref}
+
+Pela teoria geral, $l$ é inteiro ou semi-inteiro e $m$ vai de $-l$ a $l$. Como $r$ não aparece em nenhuma derivada, ele é só um **parâmetro**: podemos esquecê-lo e olhar a dependência em $\theta$ e $\phi$.
+
+Chamamos de $Y_l^m(\theta,\phi)$ a autofunção comum:
+
+$$
+\Lop^2\,Y_l^m(\theta,\phi) = l(l+1)\hbar^2\,Y_l^m(\theta,\phi)
+$$ {#eq-5-105}
+
+[na versão explicada: (5.100)]{.aposref}
+
+$$
+\Lop_z\,Y_l^m(\theta,\phi) = m\hbar\,Y_l^m(\theta,\phi)
+$$ {#eq-5-106}
+
+[na versão explicada: (5.101)]{.aposref}
+
+Em princípio seria preciso um índice extra, caso houvesse várias soluções com o mesmo $(l,m)$. Vamos ver que não há: a solução é **única a menos de um fator constante**, e os índices $l$ e $m$ bastam.
+
+**Observações.**
+
+(i) Uma vez achado $Y_l^m$, as autofunções completas têm a forma
+
+$$
+\psi_{l,m}(r,\theta,\phi) = f(r)\,Y_l^m(\theta,\phi)
+$$ {#eq-5-107}
+
+[na versão explicada: (5.102)]{.aposref}
+
+com $f(r)$ arbitrária. Ela faz o papel de "constante de integração" de (@eq-5-103) e (@eq-5-104), já que nenhuma das duas mexe em $r$. Essa liberdade mostra que $\Lop^2$ e $\Lop_z$ sozinhos **não** formam um C.C.O.C. no espaço das funções de $r,\theta,\phi$. ($f$ precisa ser tal que $\psi$ seja de quadrado integrável.)
+
+(ii) É conveniente normalizar as duas partes separadamente. Com (@eq-5-95) e (@eq-5-96), $\int|\psi|^2\dd^3r = \int r^2|f|^2\dd r\int|Y|^2\dd\Omega$, e pedimos que cada fator seja 1:
+
+$$
+\int_0^{2\pi}\dd\phi\int_0^{\pi}\dd\theta\,\sin\theta\,|Y_l^m(\theta,\phi)|^2 = 1
+$$ {#eq-5-108}
+
+[na versão explicada: (5.103)]{.aposref}
+
+$$
+\int_0^\infty \dd r\,r^2|f(r)|^2 = 1
+$$ {#eq-5-109}
+
+[na versão explicada: (5.104)]{.aposref}
+
+#### Valores de $l$ e $m$
+
+##### $l$ e $m$ são inteiros
+
+Com (@eq-5-99), a equação (@eq-5-106) fica
+
+$$
+\frac{\hbar}{i}\frac{\partial}{\partial\phi}Y_l^m(\theta,\phi) = m\hbar\,Y_l^m(\theta,\phi)
+$$ {#eq-5-110}
+
+[na versão explicada: (5.105)]{.aposref}
+
+É do tipo "derivada = constante × função", cuja solução é uma exponencial vezes uma "constante" que pode depender da outra variável, $\theta$:
+
+$$
+Y_l^m(\theta,\phi) = F_l^m(\theta)\,e^{im\phi}
+$$ {#eq-5-111}
+
+[na versão explicada: (5.106)]{.aposref}
+
+Agora o ponto físico. $\phi = 0$ e $\phi = 2\pi$ são **o mesmo ponto do espaço**. A função de onda tem que ser contínua (de um só valor), então
+
+$$
+Y_l^m(\theta,\phi = 0) = Y_l^m(\theta,\phi = 2\pi)
+$$ {#eq-5-112}
+
+[na versão explicada: (5.107)]{.aposref}
+
+Com (@eq-5-111), os dois lados diferem pelo fator $e^{2\pi im}$, que tem que valer 1:
+
+$$
+e^{2im\pi} = 1
+$$ {#eq-5-113}
+
+[na versão explicada: (5.108)]{.aposref}
+
+Isso só acontece com **$m$ inteiro**. E como $m$ e $l$ diferem por um inteiro (@eq-5-68), **$l$ também é inteiro**. Os semi-inteiros saíram da jogada.
+
+**No concreto:** com $m = \tfrac12$, $e^{i\phi/2}$ vale $1$ em $\phi = 0$ e $e^{i\pi} = -1$ em $\phi = 2\pi$. Dar uma volta completa mudaria o sinal da função de onda, o que não é aceitável para uma função de posição.
+
+**Confira.** Com $m = \tfrac32$, uma volta completa multiplica $e^{im\phi}$ por {{< qinput -1 >}}. E com $m = 2$, por {{< qinput 1 >}}.
+
+##### Todo $l$ inteiro $\geq 0$ aparece, e cada $Y_l^m$ é único
+
+Esta é a parte que responde por que as equações (@eq-5-103) e (@eq-5-104) determinam os harmônicos esféricos **a menos de uma constante**. A estratégia é a da escada: resolver primeiro o degrau do topo, $m = l$, e descer.
+
+**O topo, $m = l$.** Pela teoria geral (Lema III), o degrau de cima é aniquilado por $\Lop_+$:
+
+$$
+\Lop_+\,Y_l^l(\theta,\phi) = 0
+$$ {#eq-5-114}
+
+[na versão explicada: (5.109)]{.aposref}
+
+Use (@eq-5-101) e (@eq-5-111) com $m = l$. A derivada $\partial_\phi$ de $e^{il\phi}$ dá $il$, e $i\cot\theta\cdot il = -l\cot\theta$:
+
+$$
+\Lop_+ Y_l^l = \hbar\,e^{i(l+1)\phi}\left(\frac{\dd F_l^l}{\dd\theta} - l\cot\theta\,F_l^l\right) = 0
+$$
+
+Como a exponencial nunca é zero:
+
+$$
+\left(\frac{\dd}{\dd\theta} - l\cot\theta\right)F_l^l(\theta) = 0
+$$ {#eq-5-115}
+
+[na versão explicada: (5.110)]{.aposref}
+
+Esta é uma equação diferencial de **primeira ordem**. Ela se integra diretamente, notando que
+
+$$
+\cot\theta\,\dd\theta = \frac{\dd(\sin\theta)}{\sin\theta}
+$$ {#eq-5-116}
+
+[na versão explicada: (5.111)]{.aposref}
+
+::: {.passo}
+Passo a passo: resolvendo (@eq-5-115)
+
+Separe as variáveis e use (@eq-5-116):
+$$
+\frac{\dd F}{F} = l\cot\theta\,\dd\theta = l\,\frac{\dd(\sin\theta)}{\sin\theta}
+\;\Rightarrow\; \ln F = l\ln\sin\theta + \text{const.}
+\;\Rightarrow\; F = c_l\,(\sin\theta)^l
+$$
+:::
+
+$$
+F_l^l(\theta) = c_l\,(\sin\theta)^l
+$$ {#eq-5-117}
+
+[na versão explicada: (5.112)]{.aposref}
+
+Uma equação de primeira ordem tem **uma única solução a menos da constante** $c_l$. Então, para cada $l$ inteiro $\geq 0$, existe uma e só uma função (a menos de um fator constante):
+
+$$
+Y_l^l(\theta,\phi) = c_l\,(\sin\theta)^l\,e^{il\phi}
+$$ {#eq-5-118}
+
+[na versão explicada: (5.113)]{.aposref}
+
+::: {.callout-tip}
+## Por que não usar diretamente a equação de $\Lop^2$?
+Se você substituir $F(\theta)e^{im\phi}$ em (@eq-5-103), obtém uma equação de **segunda ordem** em $\theta$, com duas soluções independentes. Uma delas é singular nos polos ($\theta = 0$ ou $\pi$) e não é aceitável. A condição $\Lop_+Y_l^l = 0$ faz essa seleção automaticamente, porque é de primeira ordem.
+:::
+
+**Descendo a escada.** Aplicando $\Lop_-$ repetidamente obtemos $Y_l^{l-1}, \dots, Y_l^m, \dots, Y_l^{-l}$. Cada um herda de $Y_l^l$ a mesma liberdade: só a constante $c_l$.
+
+Falta ver que não existe *outra* solução independente com algum $m < l$. Suponha uma solução $Y$ com $(l,m)$. Aplique $\Lop_+$ a ela $l - m$ vezes: o resultado tem $m = l$, então é proporcional a $Y_l^l$. Nenhum passo destrói a função, porque para $m' < l$
+$$
+\Lop_-\Lop_+\,Y = \hbar^2[\,l(l+1) - m'(m'+1)\,]\,Y \neq 0
+$$
+por (@eq-5-23). Então dá para voltar com $\Lop_-$ e recuperar $Y$ inteira, o que mostra que $Y \propto (\Lop_-)^{l-m}Y_l^l$.
+
+**Conclusão:** a cada par $(l(l+1)\hbar^2,\; m\hbar)$, com $l$ inteiro $\geq 0$ e $m$ inteiro entre $-l$ e $l$, corresponde uma e só uma função $Y_l^m(\theta,\phi)$, determinada a partir de (@eq-5-118). Essas funções são os **harmônicos esféricos**.
+
+##### Um exemplo inteiro: $l = 1$
+
+Vale a pena fazer um caso até o fim, com números. O exemplo está dividido em páginas; use os botões embaixo ou os números à direita. Quando uma página tem pergunta, a seguinte só abre depois da resposta.
+
+::::: {.pagebypage}
+###### O plano
+
+Queremos os três harmônicos esféricos com $l = 1$: $Y_1^1$, $Y_1^0$ e $Y_1^{-1}$. A receita é a da escada:
+
+1. achar o topo, $Y_1^1$, por (@eq-5-118);
+2. normalizar com (@eq-5-108);
+3. descer com $\Lop_-$ (@eq-5-102), dividindo pelo coeficiente de (@eq-5-119).
+
+Antes de começar: quantos harmônicos esféricos existem com $l = 1$? {{< qinput 3 hints="m vai de −l a l." >}}
+
+###### 1. O topo
+
+Por (@eq-5-118), com $l = 1$:
+$$
+Y_1^1 = c_1\sin\theta\,e^{i\phi}
+$$
+Só falta a constante $c_1$. Note que $|Y_1^1|^2 = |c_1|^2\sin^2\theta$ não depende de $\phi$: é por isso que, no gráfico do começo da seção, a figura é simétrica em torno de $z$.
+
+O expoente de $\sin\theta$ em $Y_l^l$ é sempre igual a {{< qselect "l|m|l + 1|2l" >}}.
+
+###### 2. Normalização
+
+Por (@eq-5-108), com $|e^{i\phi}| = 1$:
+$$
+|c_1|^2\int_0^{2\pi}\dd\phi\int_0^\pi\sin^2\theta\,\sin\theta\,\dd\theta = |c_1|^2\cdot 2\pi\cdot\frac43 = 1
+\;\Rightarrow\; |c_1| = \sqrt{\frac{3}{8\pi}}
+$$
+A integral em $\theta$ sai com $u = \cos\theta$, $\dd u = -\sin\theta\,\dd\theta$: $\int_0^\pi\sin^3\theta\,\dd\theta = \int_{-1}^{1}(1 - u^2)\,\dd u$.
+
+Confira essa integral (decimal com 2 casas): {{< qinput 1.3333 tol=0.01 hints="2 − 2/3" >}}
+
+A convenção de fase usual escolhe o sinal negativo: $Y_1^1 = -\sqrt{\tfrac{3}{8\pi}}\,\sin\theta\,e^{i\phi}$.
+
+###### 3. Descer um degrau
+
+Aplique (@eq-5-102) a $\sin\theta\,e^{i\phi}$. A derivada em $\phi$ dá $i$, e $i\cot\theta\cdot i\sin\theta = -\cos\theta$:
+$$
+\Lop_-(\sin\theta\,e^{i\phi}) = \hbar e^{-i\phi}\left(-\cos\theta\,e^{i\phi} + i\cot\theta\cdot i\sin\theta\,e^{i\phi}\right) = \hbar(-\cos\theta - \cos\theta) = -2\hbar\cos\theta
+$$
+Pela teoria geral (@eq-5-119), $\Lop_-Y_1^1 = \hbar\sqrt{l(l+1) - m(m-1)}\,Y_1^0$ com $l = m = 1$. O número dentro da raiz é {{< qinput 2 >}}. Então
+$$
+Y_1^0 = \frac{1}{\sqrt2\hbar}\left(-\sqrt{\tfrac{3}{8\pi}}\right)(-2\hbar\cos\theta) = \sqrt{\frac{3}{4\pi}}\cos\theta
+$$
+
+###### 4. Mais um degrau
+
+A mesma conta, agora com $\Lop_-$ aplicado a $\cos\theta$ (não há $\phi$, então só sobra o termo em $\partial_\theta$):
+$$
+\Lop_-\cos\theta = \hbar e^{-i\phi}\left(-\frac{\dd}{\dd\theta}\cos\theta\right) = \hbar\sin\theta\,e^{-i\phi}
+$$
+O coeficiente de (@eq-5-119) com $l = 1$, $m = 0$ é de novo $\sqrt2\hbar$, e
+$$
+Y_1^{-1} = \frac{1}{\sqrt2\hbar}\sqrt{\frac{3}{4\pi}}\;\hbar\sin\theta\,e^{-i\phi} = \sqrt{\frac{3}{8\pi}}\,\sin\theta\,e^{-i\phi}
+$$
+
+###### 5. Conferindo
+
+Três testes rápidos com os resultados:
+
+- **Conjugação** (@eq-5-128): $Y_1^{1*} = -\sqrt{3/8\pi}\,\sin\theta\,e^{-i\phi} = (-1)^1\,Y_1^{-1}$. ✓
+- **Paridade** (@eq-5-127): $\cos(\pi - \theta) = -\cos\theta$, então $Y_1^0$ é ímpar, como $(-1)^1$. ✓
+- **Fim da escada:** aplicar $\Lop_-$ a $Y_1^{-1}$ tem que dar zero. O coeficiente $\sqrt{l(l+1) - m(m-1)}$ com $l = 1$, $m = -1$ vale {{< qinput 0 >}}. ✓
+:::::
+
+Volte ao gráfico interativo com $l = 1$, $m = 0$: o "8" deitado em torno de $z$ é $|Y_1^0|^2\propto\cos^2\theta$.
+
+:::: {.exercicio}
+[Lista 9 · Exercício 2]{.lista} Obtenha $Y_2^2(\theta,\phi)$ normalizado. A partir dele, aplicando $\Lop_-$, obtenha $Y_2^1(\theta,\phi)$.
+
+É o exemplo acima com $l = 2$. **Confira** (decimais com 3 casas):
+
+- A integral $\int_0^\pi\sin^5\theta\,\dd\theta$ vale {{< qinput "\frac{16}{15}" latex=true tol=0.005 hints="Com u = cos θ: integre (1 − u²)² de −1 a 1." >}}
+- $Y_2^2 = C\,\sin^2\theta\,e^{2i\phi}$ com $C =$ {{< qinput "\sqrt{\frac{15}{32\pi}}" latex=true tol=0.003 hints="C² vezes 2π vezes a integral acima tem que dar 1." >}} (positivo, pela convenção $(-1)^l$)
+- O coeficiente em $\Lop_-Y_2^2 = \hbar\,\kappa\,Y_2^1$ é $\kappa =$ {{< qinput 2 >}}
+- $Y_2^1 = D\,\sin\theta\cos\theta\,e^{i\phi}$ com $D =$ {{< qinput "-\sqrt{\frac{15}{8\pi}}" latex=true tol=0.003 hints="Aplique L₋ a Y₂² e compare." >}}
+
+::: {.qsolution}
+1. **O topo.** Por (@eq-5-118), $Y_2^2 = c_2\sin^2\theta\,e^{2i\phi}$.
+2. **Normalize.** $|c_2|^2\cdot2\pi\int_0^\pi\sin^5\theta\,\dd\theta = 1$. Com $u = \cos\theta$, $\int_{-1}^1(1-u^2)^2\dd u = 2 - \tfrac43 + \tfrac25 = \tfrac{16}{15}$. Então $|c_2|^2 = \tfrac{15}{32\pi}$, e $c_2 = +\sqrt{15/32\pi}$ (fase $(-1)^2 = +1$).
+3. **Aplique $\Lop_-$** (@eq-5-102) a $\sin^2\theta\,e^{2i\phi}$. O termo em $\partial_\theta$ dá $-2\sin\theta\cos\theta$ e o termo em $\partial_\phi$ dá $i\cot\theta\cdot2i\sin^2\theta = -2\sin\theta\cos\theta$: $\;\Lop_-(\sin^2\theta\,e^{2i\phi}) = -4\hbar\sin\theta\cos\theta\,e^{i\phi}$.
+4. **Divida pelo coeficiente** $\hbar\sqrt{l(l+1) - m(m-1)} = \hbar\sqrt{6-2} = 2\hbar$: $\;Y_2^1 = \sqrt{\tfrac{15}{32\pi}}\cdot\tfrac{-4}{2}\sin\theta\cos\theta\,e^{i\phi} = -\sqrt{\tfrac{15}{8\pi}}\sin\theta\cos\theta\,e^{i\phi}$.
+:::
+::::
+
+**Subindo um degrau de abstração: a constante para $l$ qualquer.** A mesma normalização, com $\int_0^\pi\sin^{2l+1}\theta\,\dd\theta = \dfrac{2\,(2^l\,l!)^2}{(2l+1)!}$ (que sai da recorrência $I_n = \tfrac{n-1}{n}I_{n-2}$, com $I_1 = 2$), dá
+$$
+c_l = \frac{(-1)^l}{2^l\,l!}\sqrt{\frac{(2l+1)!}{4\pi}}
+$$
+com o sinal $(-1)^l$ escolhido por convenção. Para $l = 1$, isso reproduz $-\sqrt{3/8\pi}$.
+
+#### Propriedades fundamentais dos harmônicos esféricos
+
+##### (i) Relação de recorrência
+
+Pela teoria geral (@eq-5-76),
+
+$$
+\Lop_\pm Y_l^m(\theta,\phi) = \hbar\sqrt{l(l+1) - m(m\pm1)}\;Y_l^{m\pm1}(\theta,\phi)
+$$ {#eq-5-119}
+
+[na versão explicada: (5.114)]{.aposref}
+
+Use (@eq-5-101) e (@eq-5-102) sabendo que $Y_l^m = F(\theta)e^{im\phi}$: a derivada $\partial_\phi$ vira multiplicação por $im$, e $i\cot\theta\cdot im = -m\cot\theta$. Dividindo por $\hbar$:
+
+$$
+e^{i\phi}\left(\frac{\partial}{\partial\theta} - m\cot\theta\right)Y_l^m(\theta,\phi) = \sqrt{l(l+1) - m(m+1)}\;Y_l^{m+1}(\theta,\phi)
+$$ {#eq-5-120}
+
+[na versão explicada: (5.115)]{.aposref}
+
+$$
+e^{-i\phi}\left(-\frac{\partial}{\partial\theta} - m\cot\theta\right)Y_l^m(\theta,\phi) = \sqrt{l(l+1) - m(m-1)}\;Y_l^{m-1}(\theta,\phi)
+$$ {#eq-5-121}
+
+[na versão explicada: (5.116)]{.aposref}
+
+##### (ii) Ortonormalidade e completeza
+
+As equações (@eq-5-103) e (@eq-5-104) fixam os harmônicos esféricos a menos de um fator constante, e escolhemos esse fator para que eles fiquem ortonormais:
+
+$$
+\int_0^{2\pi}\dd\phi\int_0^\pi\dd\theta\,\sin\theta\;Y_{l'}^{m'}{}^*(\theta,\phi)\,Y_l^m(\theta,\phi) = \delta_{l'l}\,\delta_{m'm}
+$$ {#eq-5-122}
+
+[na versão explicada: (5.117)]{.aposref}
+
+A ortogonalidade para $(l,m)\neq(l',m')$ não é uma escolha: autofunções de um operador hermitiano com autovalores diferentes são automaticamente ortogonais. A escolha é só a normalização.
+
+Além disso, **qualquer** função de $\theta$ e $\phi$ pode ser expandida neles, como uma série de Fourier na esfera:
+
+$$
+f(\theta,\phi) = \sum_{l=0}^{\infty}\sum_{m=-l}^{l}c_{l,m}\,Y_l^m(\theta,\phi)
+$$ {#eq-5-123}
+
+[na versão explicada: (5.118)]{.aposref}
+
+com coeficientes obtidos projetando (multiplique por $Y_l^{m*}$, integre e use (@eq-5-122)):
+
+$$
+c_{l,m} = \int_0^{2\pi}\dd\phi\int_0^\pi\dd\theta\,\sin\theta\;Y_l^{m*}(\theta,\phi)\,f(\theta,\phi)
+$$ {#eq-5-124}
+
+[na versão explicada: (5.119)]{.aposref}
+
+Ou seja, os $Y_l^m$ formam uma base ortonormal do espaço $\mathcal E_\Omega$ das funções de $\theta$ e $\phi$. A relação de completeza é
+
+$$
+\sum_{l=0}^{\infty}\sum_{m=-l}^{l}Y_l^m(\theta,\phi)\,Y_l^{m*}(\theta',\phi') = \delta(\cos\theta - \cos\theta')\,\delta(\phi - \phi') = \frac{1}{\sin\theta}\,\delta(\theta - \theta')\,\delta(\phi - \phi')
+$$ {#eq-5-125}
+
+[na versão explicada: (5.120)]{.aposref}
+
+Aparece $\delta(\cos\theta - \cos\theta')$, e não $\delta(\theta - \theta')$, porque a integração em $\theta$ usa a medida $\sin\theta\,\dd\theta = -\dd(\cos\theta)$. A delta precisa "cancelar" essa medida.
+
+##### (iii) Paridade e conjugação complexa
+
+A reflexão pela origem, $\mathbf r\to-\mathbf r$, em coordenadas esféricas é
+
+$$
+r\to r, \qquad \theta\to\pi - \theta, \qquad \phi\to\pi + \phi
+$$ {#eq-5-126}
+
+[na versão explicada: (5.121)]{.aposref}
+
+(O ponto oposto tem a mesma distância, está "do outro lado" do equador e do lado oposto em $\phi$.) Sob essa troca,
+
+$$
+Y_l^m(\pi - \theta,\pi + \phi) = (-1)^l\,Y_l^m(\theta,\phi)
+$$ {#eq-5-127}
+
+[na versão explicada: (5.122)]{.aposref}
+
+Os harmônicos esféricos têm **paridade bem definida, que não depende de $m$**: pares se $l$ é par, ímpares se $l$ é ímpar.
+
+:::: {.exercicio}
+[Lista 9 · Exercício 1]{.lista} Mostre que
+
+a. $Y_l^m(\pi - \theta, \pi + \phi) = (-1)^l\,Y_l^m(\theta,\phi)$;
+
+b. $[Y_l^m(\theta,\phi)]^* = (-1)^m\,Y_l^{-m}(\theta,\phi)$.
+
+(Sugestão da lista: Complemento A do Capítulo 6 do Cohen.) O resto desta subseção resolve o exercício, por isso está trancado. A chave: sob a troca (@eq-5-126), o fator $e^{i\phi}$ vira {{< qselect "-e^{i\phi};; e^{i\phi};; e^{-i\phi};; ie^{i\phi}" latex=true gate=g-l9q1 >}} e $\cot\theta$ vira {{< qselect "-\cot\theta;; \cot\theta;; \tan\theta;; -\tan\theta" latex=true gate=g-l9q1 >}}
+
+::: {.qsolution}
+1. **Estratégia para (a).** Prove para o topo $Y_l^l$ e mostre que $\Lop_-$ não muda a paridade. Todos os $Y_l^m$ vêm de $Y_l^l$ por aplicações de $\Lop_-$.
+2. **O topo.** Em $Y_l^l = c_l\sin^l\theta\,e^{il\phi}$: $\sin(\pi-\theta) = \sin\theta$ e $e^{il(\pi+\phi)} = (-1)^l e^{il\phi}$.
+3. **$\Lop_-$ é invariante.** Sob a troca: $\partial_\theta\to-\partial_\theta$, $\partial_\phi\to\partial_\phi$, $\cot\theta\to-\cot\theta$, $e^{-i\phi}\to-e^{-i\phi}$. Os dois sinais de menos se compensam em (@eq-5-102). Então $\Lop_-$ leva uma função de paridade $(-1)^l$ em outra de mesma paridade. Isso prova (a).
+4. **Estratégia para (b).** Conjugue (@eq-5-101): $(\Lop_+f)^* = \hbar e^{-i\phi}(\partial_\theta - i\cot\theta\,\partial_\phi)f^* = -\Lop_-(f^*)$. Ou seja, conjugar troca $\Lop_+$ por $-\Lop_-$.
+5. **Indução em $m$.** Suponha $Y_l^{m*} = (-1)^mY_l^{-m}$. Conjugue a recorrência $\Lop_+Y_l^m = \hbar\sqrt{l(l+1) - m(m+1)}\,Y_l^{m+1}$ e use o passo anterior: $\;-\Lop_-\big[(-1)^mY_l^{-m}\big] = \hbar\sqrt{l(l+1) - m(m+1)}\,Y_l^{m+1*}$. Como $\Lop_-Y_l^{-m} = \hbar\sqrt{l(l+1) - m(m+1)}\,Y_l^{-m-1}$ (o mesmo coeficiente), sai $Y_l^{m+1*} = (-1)^{m+1}Y_l^{-(m+1)}$.
+6. **A base da indução** ($m = -l$, ou a relação entre $Y_l^{l}$ e $Y_l^{-l}$) é a convenção de fase dos harmônicos esféricos, fixada no Complemento A$_{\text{VI}}$ do Cohen. Confira o caso $l = 1$ com o exemplo em páginas acima. $\blacksquare$
+:::
+::::
+
+:::: {.qgate name=g-l9q1}
+::: {.passo}
+Passo a passo: por que a paridade é $(-1)^l$
+
+1. **No topo.** Em $Y_l^l = c_l\sin^l\theta\,e^{il\phi}$: $\sin(\pi - \theta) = \sin\theta$, e $e^{il(\pi+\phi)} = (e^{i\pi})^l e^{il\phi} = (-1)^l e^{il\phi}$. Então $Y_l^l\to(-1)^lY_l^l$.
+
+2. **$\Lop_-$ não muda a paridade.** Sob a troca, $\partial_\theta\to-\partial_\theta$, $\cot\theta\to-\cot\theta$, $\partial_\phi\to\partial_\phi$ e $e^{-i\phi}\to-e^{-i\phi}$. Em (@eq-5-102):
+$$
+\hbar e^{-i\phi}(-\partial_\theta + i\cot\theta\,\partial_\phi)\;\to\;\hbar(-e^{-i\phi})(+\partial_\theta - i\cot\theta\,\partial_\phi) = \hbar e^{-i\phi}(-\partial_\theta + i\cot\theta\,\partial_\phi)
+$$
+É o mesmo operador. Então todos os degraus obtidos de $Y_l^l$ têm a mesma paridade $(-1)^l$.
+
+**Teste:** $Y_1^0\propto\cos\theta\to\cos(\pi - \theta) = -\cos\theta$. Ímpar, como $(-1)^1$.
+:::
+
+E também:
+
+$$
+[Y_l^m(\theta,\phi)]^* = (-1)^m\,Y_l^{-m}(\theta,\phi)
+$$ {#eq-5-128}
+
+[na versão explicada: (5.123)]{.aposref}
+
+A conjugação troca $e^{im\phi}$ por $e^{-im\phi}$, então $Y_l^{m*}$ tem que ser proporcional a $Y_l^{-m}$. O fator $(-1)^m$ vem da convenção de fase. Confira com $l = 1$: $Y_1^{1*} = -\sqrt{3/8\pi}\,\sin\theta\,e^{-i\phi} = -Y_1^{-1}$, que é $(-1)^1Y_1^{-1}$.
+::::
+
+**Confira.** $Y_2^1$ é uma função {{< qselect "par|ímpar|sem paridade definida" >}} e $Y_3^{-2}$ é {{< qselect "ímpar|par|sem paridade definida" >}}.
+
+#### Função de onda de uma partícula sem spin
+
+$\Lop^2$ e $\Lop_z$ não formam um C.C.O.C. no espaço das funções de onda de uma partícula sem spin (falta a parte radial). Vamos construir uma base "padrão" nesse espaço, seguindo a receita da @sec-teoria-geral.
+
+Seja $\mathcal E(l, m = l)$ o subespaço das autofunções com autovalores $l(l+1)\hbar^2$ e $l\hbar$. Escolha nele uma base ortonormal $\psi_{k,l,l}(\mathbf r)$, onde $k$ distingue os vetores. Aplicando $\Lop_-$, construímos os $\psi_{k,l,m}$ para $m\neq l$. Eles satisfazem (@eq-5-33) e (@eq-5-76), que aqui ficam
+
+$$
+\Lop^2\,\psi_{k,l,m}(\mathbf r) = l(l+1)\hbar^2\,\psi_{k,l,m}(\mathbf r), \qquad \Lop_z\,\psi_{k,l,m}(\mathbf r) = m\hbar\,\psi_{k,l,m}(\mathbf r)
+$$ {#eq-5-129}
+
+[na versão explicada: (5.124)]{.aposref}
+
+$$
+\Lop_\pm\,\psi_{k,l,m}(\mathbf r) = \hbar\sqrt{l(l+1) - m(m\pm1)}\;\psi_{k,l,m\pm1}(\mathbf r)
+$$ {#eq-5-130}
+
+[na versão explicada: (5.125)]{.aposref}
+
+Já sabemos que toda autofunção comum de $\Lop^2$ e $\Lop_z$ com $(l,m)$ tem a dependência angular $Y_l^m$; só a parte radial varia. Então, por (@eq-5-129),
+
+$$
+\psi_{k,l,m}(\mathbf r) = R_{k,l,m}(r)\,Y_l^m(\theta,\phi)
+$$ {#eq-5-131}
+
+[na versão explicada: (5.126)]{.aposref}
+
+**A parte radial não depende de $m$.** Como $\Lop_\pm$ não mexe em $r$, por (@eq-5-119):
+
+$$
+\Lop_\pm\,\psi_{k,l,m}(\mathbf r) = R_{k,l,m}(r)\,\Lop_\pm Y_l^m(\theta,\phi) = \hbar\sqrt{l(l+1) - m(m\pm1)}\;R_{k,l,m}(r)\,Y_l^{m\pm1}(\theta,\phi)
+$$ {#eq-5-132}
+
+[na versão explicada: (5.127)]{.aposref}
+
+Comparando com (@eq-5-130), que diz que o resultado é $\hbar\sqrt{\cdots}\,\psi_{k,l,m\pm1}$:
+
+$$
+\psi_{k,l,m\pm1}(\mathbf r) = R_{k,l,m\pm1}(r)\,Y_l^{m\pm1}(\theta,\phi) = R_{k,l,m}(r)\,Y_l^{m\pm1}(\theta,\phi)
+$$ {#eq-5-133}
+
+[na versão explicada: (5.128)]{.aposref}
+
+Logo, para todo $r$,
+
+$$
+R_{k,l,m\pm1}(r) = R_{k,l,m}(r)
+$$ {#eq-5-134}
+
+[na versão explicada: (5.129)]{.aposref}
+
+e a função radial não depende de $m$. As funções de uma base padrão são, necessariamente,
+
+$$
+\psi_{k,l,m}(\mathbf r) = R_{k,l}(r)\,Y_l^m(\theta,\phi)
+$$ {#eq-5-135}
+
+[na versão explicada: (5.130)]{.aposref}
+
+A ortonormalidade separa em parte radial vezes parte angular:
+
+$$
+\int\dd^3r\;\psi_{k,l,m}^*(\mathbf r)\,\psi_{k',l',m'}(\mathbf r) = \int_0^\infty\dd r\,r^2R_{k,l}^*(r)R_{k',l'}(r)\times\int_0^{2\pi}\dd\phi\int_0^\pi\dd\theta\,\sin\theta\;Y_l^{m*}Y_{l'}^{m'} = \delta_{kk'}\delta_{ll'}\delta_{mm'}
+$$ {#eq-5-136}
+
+[na versão explicada: (5.131)]{.aposref}
+
+A integral angular já dá $\delta_{ll'}\delta_{mm'}$ por (@eq-5-122). Sobra, para o mesmo $l$:
+
+$$
+\int_0^\infty\dd r\,r^2R_{k,l}^*(r)\,R_{k',l}(r) = \delta_{kk'}
+$$ {#eq-5-137}
+
+[na versão explicada: (5.132)]{.aposref}
+
+As funções radiais são normalizadas em $r$, e duas funções radiais com o mesmo $l$ e $k$ diferentes são ortogonais.
+
+#### Predições físicas para medidas de $\Lop^2$ e $\Lop_z$
+
+Seja uma partícula com função de onda normalizada
+
+$$
+\braket{\mathbf r}{\psi} = \psi(\mathbf r) = \psi(r,\theta,\phi)
+$$ {#eq-5-138}
+
+[na versão explicada: (5.133)]{.aposref}
+
+Uma medida de $\Lop^2$ só pode dar $0, 2\hbar^2, 6\hbar^2, \dots, l(l+1)\hbar^2, \dots$; uma de $\Lop_z$, só $0, \pm\hbar, \pm2\hbar, \dots$ (O valor seguinte a $6\hbar^2$ na lista de $\Lop^2$ é {{< qinput 12 hints="l(l+1) com l = 3" >}} $\hbar^2$.) Como calcular as probabilidades?
+
+##### (i) Fórmulas gerais
+
+Seja $\mathcal P_{\Lop^2,\Lop_z}(l,m)$ a probabilidade de obter $l(l+1)\hbar^2$ e $m\hbar$ numa medida simultânea. O postulado diz: expanda $\psi$ numa base de autofunções dos dois operadores. Use a base padrão:
+
+$$
+\psi_{k,l,m}(\mathbf r) = R_{k,l}(r)\,Y_l^m(\theta,\phi)
+$$ {#eq-5-139}
+
+[na versão explicada: (5.134)]{.aposref}
+
+$$
+\psi(\mathbf r) = \sum_k\sum_l\sum_m c_{k,l,m}\,R_{k,l}(r)\,Y_l^m(\theta,\phi)
+$$ {#eq-5-140}
+
+[na versão explicada: (5.135)]{.aposref}
+
+com coeficientes dados pelo produto escalar usual:
+
+$$
+c_{k,l,m} = \int\dd^3r\;\psi_{k,l,m}^*(\mathbf r)\,\psi(\mathbf r) = \int_0^\infty\dd r\,r^2R_{k,l}^*(r)\int_0^{2\pi}\dd\phi\int_0^\pi\dd\theta\,\sin\theta\;Y_l^{m*}(\theta,\phi)\,\psi(r,\theta,\phi)
+$$ {#eq-5-141}
+
+[na versão explicada: (5.136)]{.aposref}
+
+A probabilidade soma sobre o índice que a medida não enxerga ($k$):
+
+$$
+\mathcal P_{\Lop^2,\Lop_z}(l,m) = \sum_k|c_{k,l,m}|^2
+$$ {#eq-5-142}
+
+[na versão explicada: (5.137)]{.aposref}
+
+Medindo só $\Lop^2$, somamos também sobre $m$:
+
+$$
+\mathcal P_{\Lop^2}(l) = \sum_{m=-l}^{l}\mathcal P_{\Lop^2,\Lop_z}(l,m) = \sum_k\sum_{m=-l}^{l}|c_{k,l,m}|^2
+$$ {#eq-5-143}
+
+[na versão explicada: (5.138)]{.aposref}
+
+Medindo só $\Lop_z$, somamos sobre $l$ (só os $l\geq|m|$ existem):
+
+$$
+\mathcal P_{\Lop_z}(m) = \sum_{l\geq|m|}\mathcal P_{\Lop^2,\Lop_z}(l,m) = \sum_k\sum_{l\geq|m|}|c_{k,l,m}|^2
+$$ {#eq-5-144}
+
+[na versão explicada: (5.139)]{.aposref}
+
+##### (ii) Atalho: só os ângulos importam
+
+Como $\Lop^2$ e $\Lop_z$ só atuam em $\theta$ e $\phi$, a parte radial não deveria importar. De fato: trate $r$ como parâmetro e expanda $\psi$ em harmônicos esféricos, como qualquer função dos ângulos:
+
+$$
+\psi(r,\theta,\phi) = \sum_l\sum_m a_{l,m}(r)\,Y_l^m(\theta,\phi)
+$$ {#eq-5-145}
+
+[na versão explicada: (5.140)]{.aposref}
+
+$$
+a_{l,m}(r) = \int_0^{2\pi}\dd\phi\int_0^\pi\dd\theta\,\sin\theta\;Y_l^{m*}(\theta,\phi)\,\psi(r,\theta,\phi)
+$$ {#eq-5-146}
+
+[na versão explicada: (5.141)]{.aposref}
+
+Comparando (@eq-5-145) com (@eq-5-140), os $c_{k,l,m}$ são os coeficientes de $a_{l,m}(r)$ na base radial:
+
+$$
+a_{l,m}(r) = \sum_k c_{k,l,m}\,R_{k,l}(r)
+$$ {#eq-5-147}
+
+[na versão explicada: (5.142)]{.aposref}
+
+$$
+c_{k,l,m} = \int_0^\infty\dd r\,r^2R_{k,l}^*(r)\,a_{l,m}(r)
+$$ {#eq-5-148}
+
+[na versão explicada: (5.143)]{.aposref}
+
+Como os $R_{k,l}$ são ortonormais (@eq-5-137), vale o "Pitágoras" da expansão (@eq-5-147):
+
+$$
+\int_0^\infty\dd r\,r^2|a_{l,m}(r)|^2 = \sum_k|c_{k,l,m}|^2
+$$ {#eq-5-149}
+
+[na versão explicada: (5.144)]{.aposref}
+
+:::: {.exercicio}
+[Lista 9 · Exercício 3]{.lista} Considerando $\int_0^\infty\dd r\,r^2R_{k,l}^*(r)\,R_{k',l}(r) = \delta_{kk'}$ e $a_{l,m}(r) = \sum_k c_{k,l,m}R_{k,l}(r)$, mostre a relação (@eq-5-149): $\int_0^\infty\dd r\,r^2|a_{l,m}(r)|^2 = \sum_k|c_{k,l,m}|^2$.
+
+::: {.qsolution}
+1. **Escreva o módulo ao quadrado como produto.** $|a_{l,m}|^2 = a_{l,m}^*\,a_{l,m}$, e use **índices diferentes** nas duas somas: $\;|a_{l,m}(r)|^2 = \sum_k\sum_{k'}c_{k,l,m}^*\,c_{k',l,m}\,R_{k,l}^*(r)\,R_{k',l}(r)$.
+2. **Integre termo a termo.** Os coeficientes não dependem de $r$ e saem da integral: $\;\int_0^\infty\dd r\,r^2|a_{l,m}|^2 = \sum_k\sum_{k'}c_{k,l,m}^*\,c_{k',l,m}\int_0^\infty\dd r\,r^2R_{k,l}^*R_{k',l}$.
+3. **Use a ortonormalidade.** A integral vale $\delta_{kk'}$, que mata a soma em $k'$: sobra $\sum_k c_{k,l,m}^*\,c_{k,l,m} = \sum_k|c_{k,l,m}|^2$. $\blacksquare$
+4. **Leitura física.** É o teorema de Pitágoras numa base ortonormal: a norma ao quadrado de um vetor é a soma dos quadrados das componentes. Por isso a probabilidade (@eq-5-150) não precisa das funções radiais.
+:::
+::::
+
+e então (@eq-5-142) fica
+
+$$
+\mathcal P_{\Lop^2,\Lop_z}(l,m) = \int_0^\infty\dd r\,r^2|a_{l,m}(r)|^2
+$$ {#eq-5-150}
+
+[na versão explicada: (5.145)]{.aposref}
+
+e, como em (@eq-5-143) e (@eq-5-144),
+
+$$
+\mathcal P_{\Lop^2}(l) = \sum_{m=-l}^{l}\int_0^\infty\dd r\,r^2|a_{l,m}(r)|^2
+$$ {#eq-5-151}
+
+[na versão explicada: (5.146)]{.aposref}
+
+$$
+\mathcal P_{\Lop_z}(m) = \sum_{l\geq|m|}\int_0^\infty\dd r\,r^2|a_{l,m}(r)|^2
+$$ {#eq-5-152}
+
+[na versão explicada: (5.147)]{.aposref}
+
+**Receita:** expanda a função de onda em harmônicos esféricos, como em (@eq-5-145), e use (@eq-5-150)–(@eq-5-152). Não é preciso conhecer as funções radiais.
+
+##### (iii) Atalho ainda maior para $\Lop_z$: Fourier em $\phi$
+
+$\Lop_z$ só atua em $\phi$. Separe os harmônicos esféricos num fator em $\theta$ e outro em $\phi$, cada um normalizado:
+
+$$
+Y_l^m(\theta,\phi) = Z_l^m(\theta)\,\frac{e^{im\phi}}{\sqrt{2\pi}}
+$$ {#eq-5-153}
+
+[na versão explicada: (5.148)]{.aposref}
+
+$$
+\int_0^{2\pi}\dd\phi\;\frac{e^{-im\phi}}{\sqrt{2\pi}}\,\frac{e^{im'\phi}}{\sqrt{2\pi}} = \delta_{mm'}
+$$ {#eq-5-154}
+
+[na versão explicada: (5.149)]{.aposref}
+
+Substituindo em (@eq-5-122) com $m = m'$, a integral em $\phi$ dá 1 e sobra
+
+$$
+\int_0^\pi\dd\theta\,\sin\theta\;Z_l^{m*}(\theta)\,Z_{l'}^{m}(\theta) = \delta_{ll'}
+$$ {#eq-5-155}
+
+[na versão explicada: (5.150)]{.aposref}
+
+Agora pense em $\psi$ como função só de $\phi$, com $r$ e $\theta$ como parâmetros, e expanda em série de Fourier:
+
+$$
+\psi(r,\theta,\phi) = \sum_m b_m(r,\theta)\,\frac{e^{im\phi}}{\sqrt{2\pi}}
+$$ {#eq-5-156}
+
+[na versão explicada: (5.151)]{.aposref}
+
+$$
+b_m(r,\theta) = \frac{1}{\sqrt{2\pi}}\int_0^{2\pi}\dd\phi\;e^{-im\phi}\,\psi(r,\theta,\phi)
+$$ {#eq-5-157}
+
+[na versão explicada: (5.152)]{.aposref}
+
+Comparando com (@eq-5-145)–(@eq-5-146), para $m$ fixo os $a_{l,m}(r)$ são os coeficientes de $b_m$ na base $Z_l^m$:
+
+$$
+b_m(r,\theta) = \sum_l a_{l,m}(r)\,Z_l^m(\theta)
+$$ {#eq-5-158}
+
+[na versão explicada: (5.153)]{.aposref}
+
+$$
+a_{l,m}(r) = \int_0^\pi\dd\theta\,\sin\theta\;Z_l^{m*}(\theta)\,b_m(r,\theta)
+$$ {#eq-5-159}
+
+[na versão explicada: (5.154)]{.aposref}
+
+Pela ortonormalidade (@eq-5-155), de novo o "Pitágoras":
+
+$$
+\int_0^\pi\dd\theta\,\sin\theta\,|b_m(r,\theta)|^2 = \sum_l|a_{l,m}(r)|^2
+$$ {#eq-5-160}
+
+[na versão explicada: (5.155)]{.aposref}
+
+Substituindo em (@eq-5-152):
+
+$$
+\mathcal P_{\Lop_z}(m) = \int_0^\infty\dd r\,r^2\int_0^\pi\dd\theta\,\sin\theta\,|b_m(r,\theta)|^2
+$$ {#eq-5-161}
+
+[na versão explicada: (5.156)]{.aposref}
+
+**Receita:** para medidas só de $\Lop_z$, basta a série de Fourier em $\phi$ (@eq-5-156). Para medidas só de $\Lop^2$ não há atalho desse tipo, porque $\Lop^2$ atua em $\theta$ e $\phi$: é preciso usar (@eq-5-151).
+
+**Exemplo rápido.** Se $\psi\propto f(r)\sin\theta\cos\phi$, então $\cos\phi = \tfrac12(e^{i\phi} + e^{-i\phi})$: só aparecem $m = \pm1$, com pesos iguais. Uma medida de $\Lop_z$ dá $+\hbar$ ou $-\hbar$, cada um com probabilidade $\tfrac12$.
+
+**Confira.** Se $\psi\propto f(r)\cos\theta$, uma medida de $\Lop_z$ dá $0$ com probabilidade {{< qinput 1 >}}, e uma de $\Lop^2$ dá {{< qinput 2 hints="cos θ é proporcional a qual harmônico esférico?" >}} $\hbar^2$ com certeza.
+
+:::: {.exercicio}
+[Lista 9 · Exercício 4]{.lista} Considere a função, em coordenadas esféricas,
+$$
+\psi(r,\theta,\phi) = \frac{i}{4a^{5/2}\sqrt{2b}}\;r\,e^{-r/2a}\sin\theta\sin\phi
+$$
+
+a. Para quais valores das constantes reais $a$ e $b$ a função fica normalizada?
+
+b. Determine os coeficientes $b_m(r,\theta)$ da expansão $\psi = \sum_m b_m(r,\theta)\,\dfrac{e^{im\phi}}{\sqrt{2\pi}}$ nas autofunções de $\Lop_z$.
+
+c. Com base em (b), determine $\mathcal P_{\Lop_z}(m)$ para todos os $m$ possíveis.
+
+d. Determine os coeficientes $a_{l,m}(r)$ da expansão $\psi = \sum_l\sum_m a_{l,m}(r)\,Y_l^m(\theta,\phi)$.
+
+e. Com base em (d), determine $\mathcal P_{\Lop^2,\Lop_z}(l,m)$ para todos os $(l,m)$ possíveis.
+
+f. Qual o valor médio de $\Lop_z$? g. E de $\Lop^2$?
+
+**Confira seus resultados:**
+
+- (a) A condição sobre $a$ é {{< qselect "a > 0|a < 0|a = 1|qualquer a real" >}} e $b =$ {{< qinput "\pi" latex=true tol=0.002 size=8 hints="A integral de ψ ao quadrado sai π/b." >}}
+- (b) Só aparecem $m =$ {{< qselect "+1 e −1|0|+1|0, +1 e −1" >}}, com $b_{-1} =$ {{< qselect "−b₁|b₁|i b₁|0" >}}
+- (c) $\mathcal P_{\Lop_z}(+1) =$ {{< qinput 1/2|0.5|0,5 size=4 >}}
+- (d) Só aparece $l =$ {{< qinput 1 >}}, e $a_{1,1} = a_{1,-1} =$ {{< qselect "-\frac{r\,e^{-r/2a}}{4a^{5/2}\sqrt3};; \frac{r\,e^{-r/2a}}{4a^{5/2}\sqrt3};; -\frac{r\,e^{-r/2a}}{8a^{5/2}};; \frac{i\,r\,e^{-r/2a}}{4a^{5/2}\sqrt3}" latex=true >}}
+- (e) $\mathcal P_{\Lop^2,\Lop_z}(1,-1) =$ {{< qinput 1/2|0.5|0,5 size=4 >}}
+- (f) $\langle\Lop_z\rangle/\hbar =$ {{< qinput 0 >}} $\quad$ (g) $\langle\Lop^2\rangle/\hbar^2 =$ {{< qinput 2 >}}
+
+::: {.qsolution}
+1. **(a) Separe a integral.** $\int|\psi|^2\dd^3r = \dfrac{1}{32a^5b}\int_0^\infty r^4e^{-r/a}\dd r\int_0^\pi\sin^3\theta\,\dd\theta\int_0^{2\pi}\sin^2\phi\,\dd\phi$. As três integrais valem $24a^5$ (precisa de $a > 0$ para convergir), $\tfrac43$ e $\pi$.
+2. **(b) Fourier em $\phi$.** Escreva $\sin\phi = \dfrac{e^{i\phi} - e^{-i\phi}}{2i}$. O $i$ da frente cancela o $2i$, e $\psi = \dfrac{r\,e^{-r/2a}\sin\theta}{8a^{5/2}\sqrt{2\pi}}\,(e^{i\phi} - e^{-i\phi})$. Compare com (@eq-5-156) e leia $b_{\pm1}$.
+3. **(c) Use (@eq-5-161).** Como $|b_{1}| = |b_{-1}|$ e a soma das probabilidades é 1, cada uma vale $\tfrac12$.
+4. **(d) Reconheça os harmônicos.** Pelo exemplo $l = 1$: $\sin\theta\,e^{\pm i\phi} = \mp\sqrt{8\pi/3}\;Y_1^{\pm1}$. Então $\sin\theta(e^{i\phi} - e^{-i\phi}) = -\sqrt{8\pi/3}\,(Y_1^1 + Y_1^{-1})$, e só aparece $l = 1$.
+5. **(e)–(g).** Use (@eq-5-150). $\langle\Lop_z\rangle = \hbar(+1)\tfrac12 + \hbar(-1)\tfrac12$, e como todo o estado tem $l = 1$, $\langle\Lop^2\rangle = 1\cdot2\cdot\hbar^2$.
+:::
+::::

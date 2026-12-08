@@ -1,0 +1,55 @@
+---
+title: "Mecânica Quântica I · Módulo 5"
+subtitle: "Sistemas quânticos em três dimensões, reescrito passo a passo"
+number-sections: true
+number-offset: [4]
+number-depth: 3
+crossref:
+  chapters: true
+  eq-prefix: "Eq."
+format:
+  html:
+    output-file: index.html
+    theme: [cosmo, theme.scss]
+    html-math-method: mathjax
+    toc: true
+    toc-location: left
+    toc-depth: 3
+    toc-expand: 2
+    toc-title: "Neste módulo"
+    crossrefs-hover: true
+    smooth-scroll: true
+    include-in-header: _header.html
+    include-after-body: _widgets.html
+filters:
+  - shortiquiz
+  - stepbystep
+stepbystep:
+  headers-level: 6
+---
+
+{{< include _macros.qmd >}}
+
+{{< include _p0.qmd >}}
+
+# Sistemas Quânticos em Três Dimensões
+
+## Momento Angular {#sec-momento-angular}
+
+{{< include _p1.qmd >}}
+
+{{< include _p2.qmd >}}
+
+{{< include _p3.qmd >}}
+
+{{< include _p4.qmd >}}
+
+## Partícula em um potencial central {#sec-potencial-central-parte}
+
+{{< include _p5.qmd >}}
+
+{{< include _p6.qmd >}}
+
+{{< include _p7.qmd >}}
+
+{{< include _p8.qmd >}}

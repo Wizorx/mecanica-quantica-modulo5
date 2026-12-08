@@ -1,0 +1,272 @@
+::: {.callout-note appearance="simple" icon=false}
+**A pergunta desta seção.** O que define um momento angular na mecânica quântica?
+
+**A ideia em uma frase.** Um momento angular é qualquer trio de operadores $(\J_x, \J_y, \J_z)$ que obedece a uma regra de comutação cíclica, e quase tudo o que vem depois no módulo sai dessa regra.
+:::
+
+### Introdução {#sec-introducao}
+
+#### Um exemplo clássico para começar
+
+Imagine um planeta girando em torno do Sol. A força gravitacional aponta sempre para o Sol: é uma **força central**. Uma força que aponta para um ponto fixo $O$ não produz torque em relação a $O$, porque $\boldsymbol\tau = \mathbf r\times\mathbf F$ e $\mathbf F$ é paralela a $\mathbf r$. Sem torque, o momento angular não muda:
+
+$$
+\frac{\dd}{\dd t}\mathbf L = 0
+$$ {#eq-5-1}
+
+[na versão explicada: (5.1)]{.aposref}
+
+Duas consequências que você já conhece da mecânica clássica:
+
+1. Como $\mathbf L = \mathbf r\times\mathbf p$ é perpendicular a $\mathbf r$ e a $\mathbf p$, e $\mathbf L$ não muda de direção, o movimento fica preso **num plano fixo** perpendicular a $\mathbf L$.
+2. Como $|\mathbf L|$ não muda, a área varrida por unidade de tempo é constante (segunda lei de Kepler).
+
+Na mecânica quântica a mesma ideia vai valer na forma de operadores: num potencial central, as três componentes $\Lop_x, \Lop_y, \Lop_z$ **comutam com o hamiltoniano**. Elas são "constantes de movimento" no sentido quântico, e isso simplifica muito a busca pelos estados estacionários (@sec-potencial-central).
+
+#### O que é diferente no mundo quântico
+
+O experimento de Stern-Gerlach (que veremos em detalhe na @sec-spin) mostra que **a componente do momento angular ao longo de um eixo só assume valores discretos**. Classicamente, um ímã minúsculo com orientação aleatória deveria produzir uma mancha contínua na tela. O que se vê são duas manchas separadas.
+
+A apostila usa três letras, e vale fixar já:
+
+| Símbolo | Nome | Tem análogo clássico? |
+|:--:|:--|:--|
+| $\Lop$ | momento angular **orbital** | sim: $\mathbf r\times\mathbf p$ |
+| $\Sop$ | momento angular de **spin** | não: é intrínseco à partícula |
+| $\J$ | momento angular **qualquer** (orbital, spin ou soma de vários) | depende |
+
+Quando um resultado vale para qualquer momento angular, ele é escrito com $\J$.
+
+### Propriedades gerais {#sec-propriedades}
+
+#### Do vetor clássico ao operador
+
+##### O caso concreto: uma partícula sem spin
+
+Classicamente,
+
+$$
+\mathbf L = \mathbf r\times\mathbf p = (y p_z - z p_y)\,\mathbf e_x + (z p_x - x p_z)\,\mathbf e_y + (x p_y - y p_x)\,\mathbf e_z
+$$ {#eq-5-2}
+
+[na versão explicada: (5.2)]{.aposref}
+
+Para quantizar, trocamos cada variável pelo observável correspondente: $x\to\hat X$, $p_x\to\hat P_x$, e assim por diante.
+
+Normalmente, ao quantizar um produto de duas variáveis, é preciso simetrizar, porque $\hat X\hat P_x \neq \hat P_x\hat X$. Aqui não há esse problema: olhe cada produto em (@eq-5-2), como $y p_z$. Ele sempre mistura **eixos diferentes**, e posição e momento de eixos diferentes comutam ($[\hat Y, \hat P_z] = 0$). Então a ordem não importa e podemos escrever direto:
+
+$$
+\Lop = \hat{\mathbf R}\times\hat{\mathbf P} = (\hat Y\hat P_z - \hat Z\hat P_y)\,\mathbf e_x + (\hat Z\hat P_x - \hat X\hat P_z)\,\mathbf e_y + (\hat X\hat P_y - \hat Y\hat P_x)\,\mathbf e_z
+$$ {#eq-5-3}
+
+[na versão explicada: (5.3)]{.aposref}
+
+##### A conta-chave: $[\Lop_x, \Lop_y]$
+
+Tudo de que precisamos são as relações canônicas de comutação:
+
+$$
+[\hat X, \hat P_x] = [\hat Y, \hat P_y] = [\hat Z, \hat P_z] = i\hbar, \qquad \text{todos os outros pares comutam.}
+$$
+
+E uma regra prática para comutadores de produtos, $[AB, CD]$: **se, dos quatro fatores, só um par (um de cada lado) não comuta, o comutador é o comutador desse par vezes os outros dois fatores.** Como aqui o comutador do par é um número ($\pm i\hbar$), a ordem dos fatores restantes não importa. Na prática, basta achar o único par posição–momento do mesmo eixo.
+
+::: {.passo}
+Passo a passo: $[\Lop_x,\Lop_y] = i\hbar\Lop_z$
+
+1. Substitua as definições de (@eq-5-3):
+$$[\Lop_x,\Lop_y] = [\hat Y\hat P_z - \hat Z\hat P_y,\; \hat Z\hat P_x - \hat X\hat P_z]$$
+
+2. O comutador é linear em cada entrada, então abra em quatro termos:
+$$= [\hat Y\hat P_z, \hat Z\hat P_x] - [\hat Y\hat P_z, \hat X\hat P_z] - [\hat Z\hat P_y, \hat Z\hat P_x] + [\hat Z\hat P_y, \hat X\hat P_z]$$
+
+3. Procure, em cada termo, um par posição–momento **do mesmo eixo**:
+   - $[\hat Y\hat P_z, \hat X\hat P_z]$: os operadores são $\hat Y, \hat P_z, \hat X, \hat P_z$. Nenhum par $(\hat X,\hat P_x)$, $(\hat Y,\hat P_y)$ ou $(\hat Z,\hat P_z)$. Vale zero.
+   - $[\hat Z\hat P_y, \hat Z\hat P_x]$: operadores $\hat Z, \hat P_y, \hat Z, \hat P_x$. Também não há par conjugado. Vale zero.
+
+   Sobram dois termos:
+$$[\Lop_x,\Lop_y] = [\hat Y\hat P_z,\hat Z\hat P_x] + [\hat Z\hat P_y,\hat X\hat P_z]$$ {#eq-5-4}
+
+[na versão explicada: (5.4)]{.aposref}
+
+4. No primeiro, o único par que não comuta é $(\hat P_z, \hat Z)$. Os fatores $\hat Y$ e $\hat P_x$ saem:
+$$[\hat Y\hat P_z,\hat Z\hat P_x] = \hat Y\,[\hat P_z,\hat Z]\,\hat P_x = \hat Y(-i\hbar)\hat P_x$$
+
+5. No segundo, o único par que não comuta é $(\hat Z,\hat P_z)$. Os fatores $\hat X$ e $\hat P_y$ saem:
+$$[\hat Z\hat P_y,\hat X\hat P_z] = \hat X\,[\hat Z,\hat P_z]\,\hat P_y = \hat X(i\hbar)\hat P_y$$
+
+6. Some e reconheça $\Lop_z$ de (@eq-5-3):
+$$[\Lop_x,\Lop_y] = i\hbar(\hat X\hat P_y - \hat Y\hat P_x) = i\hbar\Lop_z$$ {#eq-5-5}
+
+[na versão explicada: (5.5)]{.aposref}
+
+:::
+
+##### As outras duas, sem fazer conta
+
+Repare na simetria de (@eq-5-3): se você trocar $x\to y$, $y\to z$, $z\to x$ (uma **permutação cíclica**), $\Lop_x$ vira $\Lop_y$, $\Lop_y$ vira $\Lop_z$ e $\Lop_z$ vira $\Lop_x$. As relações canônicas acima não mudam com essa troca. Então a conta acima, permutada, dá as outras duas:
+
+$$
+[\Lop_x,\Lop_y] = i\hbar\Lop_z, \qquad [\Lop_y,\Lop_z] = i\hbar\Lop_x, \qquad [\Lop_z,\Lop_x] = i\hbar\Lop_y
+$$ {#eq-5-6}
+
+[na versão explicada: (5.6)]{.aposref}
+
+::: {.callout-tip}
+### Como lembrar
+Leia $x\,y\,z\,x\,y\,z\dots$ em círculo. Se os dois primeiros índices estão na ordem do círculo, o resultado é $+i\hbar$ vezes a componente que falta. Na ordem contrária, troca o sinal: $[\Lop_y,\Lop_x] = -i\hbar\Lop_z$.
+:::
+
+**Confira.** Pela regra do círculo, $[\Lop_z,\Lop_y] =$ {{< qselect "-i\hbar\Lop_x;; i\hbar\Lop_x;; i\hbar\Lop_z;; 0" latex=true >}} e $[\Lop_x,\Lop_x] =$ {{< qselect "0;; i\hbar\Lop_x;; i\hbar;; -i\hbar\Lop_x" latex=true >}}.
+
+##### Subindo um degrau: $N$ partículas
+
+:::: {.exercicio}
+[Lista 8 · Exercício 3]{.lista} Mostre que as relações de comutação do momento angular de uma partícula também valem para o momento angular **total** de um sistema de $N$ partículas.
+
+O parágrafo abaixo resolve este exercício, por isso está trancado. Antes de abrir, responda: em $[\J_x,\J_y] = \sum_{i}\sum_{j}[\J_{ix},\J_{jy}]$, cada termo com $i\neq j$ vale {{< qselect "0;; $i\hbar$ vezes o $\J_z$ da partícula $i$;; $i\hbar$ vezes o $\J_z$ total;; $-i\hbar$ vezes o $\J_z$ da partícula $j$" latex=true gate=g-l8q3 >}}.
+
+::: {.qsolution}
+1. **Comece pela definição.** O momento angular total é $\J = \sum_{i=1}^N \J_i$. Abra o comutador usando que ele é linear em cada entrada:
+   $$[\J_x,\J_y] = \Big[\sum_i \J_{ix},\, \sum_j \J_{jy}\Big] = \sum_{i}\sum_{j}[\J_{ix},\J_{jy}]$$
+2. **Partículas diferentes.** Se $i\neq j$, $\J_{ix}$ só envolve operadores da partícula $i$ e $\J_{jy}$ só da partícula $j$. Operadores que agem em partículas diferentes comutam, então $[\J_{ix},\J_{jy}] = 0$ para $i\neq j$.
+3. **Mesma partícula.** Sobram os termos com $i = j$, e cada um obedece às relações de uma partícula:
+   $$[\J_x,\J_y] = \sum_i[\J_{ix},\J_{iy}] = \sum_i i\hbar\,\J_{iz} = i\hbar\,\J_z$$
+4. **As outras duas.** A mesma conta, com a permutação cíclica $x\to y\to z\to x$, dá $[\J_y,\J_z] = i\hbar\J_x$ e $[\J_z,\J_x] = i\hbar\J_y$. $\blacksquare$
+:::
+::::
+
+:::: {.qgate name=g-l8q3}
+Para um sistema de $N$ partículas sem spin, o momento angular total é a soma
+
+$$
+\Lop = \sum_{i=1}^{N}\Lop_i
+$$ {#eq-5-7}
+
+[na versão explicada: (5.7)]{.aposref}
+
+com
+
+$$
+\Lop_i = \hat{\mathbf R}_i\times\hat{\mathbf P}_i
+$$ {#eq-5-8}
+
+[na versão explicada: (5.8)]{.aposref}
+
+Cada $\Lop_i$ satisfaz (@eq-5-6). Operadores de partículas diferentes comutam, porque envolvem posições e momentos diferentes. Então, em $[\Lop_x, \Lop_y] = \sum_{i,j}[\Lop_{ix},\Lop_{jy}]$, só sobram os termos com $i = j$, e cada um dá $i\hbar\Lop_{iz}$. Somando, $[\Lop_x,\Lop_y] = i\hbar\Lop_z$: **as mesmas relações valem para o total.**
+::::
+
+#### A definição geral
+
+As relações (@eq-5-6) têm uma origem geométrica: elas codificam o fato de que **rotações em torno de eixos diferentes não comutam** (gire um livro 90° em torno de $x$ e depois de $y$; agora faça na ordem inversa e compare). Por isso a mecânica quântica toma a regra como **definição**:
+
+::: {.callout-important}
+### Definição
+Um momento angular $\J$ é um conjunto de três observáveis $\J_x,\J_y,\J_z$ tais que
+$$
+[\J_x,\J_y] = i\hbar\J_z, \qquad [\J_y,\J_z] = i\hbar\J_x, \qquad [\J_z,\J_x] = i\hbar\J_y
+$$ {#eq-5-9}
+
+[na versão explicada: (5.9)]{.aposref}
+
+:::
+
+Para o spin, que não tem análogo clássico, essa é literalmente a única coisa que sabemos no começo. O resto do módulo mostra o quanto ela determina.
+
+#### O quadrado do momento angular
+
+Defina
+
+$$
+\J^2 = \J_x^2 + \J_y^2 + \J_z^2
+$$ {#eq-5-10}
+
+[na versão explicada: (5.10)]{.aposref}
+
+Ele é hermitiano (soma de quadrados de hermitianos). Vamos supor que é um observável. O fato mais importante sobre ele:
+
+$$
+[\J^2, \J] = 0 \qquad\text{isto é,}\qquad [\J^2,\J_x] = [\J^2,\J_y] = [\J^2,\J_z] = 0
+$$ {#eq-5-11}
+
+[na versão explicada: (5.11)]{.aposref}
+
+Antes da conta, precisamos de uma identidade que vamos usar o tempo todo.
+
+::: {.passo}
+Passo a passo: a identidade $[A^2,B] = A[A,B] + [A,B]A$
+
+Escreva a definição e some e subtraia $ABA$ no meio:
+$$[A^2,B] = AAB - BAA = AAB - ABA + ABA - BAA = A(AB - BA) + (AB - BA)A$$
+ou seja, $[A^2, B] = A[A,B] + [A,B]A$.
+:::
+
+:::: {.exercicio}
+[Lista 8 · Exercício 4, 1ª parte]{.lista} Mostre que $[\J^2,\J] = 0$, isto é, que $\J^2$ comuta com $\J_x$, $\J_y$ e $\J_z$.
+
+A conta logo abaixo resolve esta parte, por isso está trancada. Use a identidade do passo anterior com $A = \J_y$, $B = \J_x$ e responda: $[\J_y^2,\J_x] =$ {{< qselect "-i\hbar(\J_y\J_z+\J_z\J_y);; i\hbar(\J_y\J_z+\J_z\J_y);; -2i\hbar\J_y\J_z;; 0" latex=true gate=g-l8q4a >}}
+
+::: {.qsolution}
+1. **Por onde começar.** Escreva $[\J^2,\J_x] = [\J_x^2,\J_x] + [\J_y^2,\J_x] + [\J_z^2,\J_x]$. O primeiro termo é zero (um operador comuta com o próprio quadrado).
+2. **Termo em $\J_y$.** Com a identidade e $[\J_y,\J_x] = -i\hbar\J_z$: $\;[\J_y^2,\J_x] = \J_y(-i\hbar\J_z) + (-i\hbar\J_z)\J_y$.
+3. **Termo em $\J_z$.** Com $[\J_z,\J_x] = +i\hbar\J_y$: $\;[\J_z^2,\J_x] = \J_z(i\hbar\J_y) + (i\hbar\J_y)\J_z$.
+4. **Some.** Os quatro termos se cancelam aos pares, então $[\J^2,\J_x] = 0$. Para $\J_y$ e $\J_z$, faça a permutação cíclica. $\blacksquare$
+:::
+::::
+
+:::: {.qgate name=g-l8q4a}
+::: {.passo}
+Passo a passo: $[\J^2,\J_x] = 0$
+
+1. Abra $\J^2$ por (@eq-5-10). O termo $[\J_x^2,\J_x]$ é zero, porque todo operador comuta com suas potências:
+$$[\J^2,\J_x] = [\J_x^2,\J_x] + [\J_y^2,\J_x] + [\J_z^2,\J_x] = [\J_y^2,\J_x] + [\J_z^2,\J_x]$$ {#eq-5-12}
+
+[na versão explicada: (5.12)]{.aposref}
+
+2. Use a identidade acima com $A = \J_y$, $B = \J_x$, e $[\J_y,\J_x] = -i\hbar\J_z$ (ordem anti-cíclica em (@eq-5-9)):
+$$[\J_y^2,\J_x] = \J_y[\J_y,\J_x] + [\J_y,\J_x]\J_y = -i\hbar\J_y\J_z - i\hbar\J_z\J_y$$ {#eq-5-13}
+
+[na versão explicada: (5.13)]{.aposref}
+
+3. Agora $A = \J_z$, $B = \J_x$, e $[\J_z,\J_x] = +i\hbar\J_y$ (ordem cíclica):
+$$[\J_z^2,\J_x] = \J_z[\J_z,\J_x] + [\J_z,\J_x]\J_z = i\hbar\J_z\J_y + i\hbar\J_y\J_z$$ {#eq-5-14}
+
+[na versão explicada: (5.14)]{.aposref}
+
+4. Some (@eq-5-13) e (@eq-5-14): os quatro termos se cancelam aos pares. Logo $[\J^2,\J_x] = 0$. Pela permutação cíclica, o mesmo vale para $\J_y$ e $\J_z$.
+:::
+::::
+
+#### O que podemos medir ao mesmo tempo
+
+Junte (@eq-5-9) e (@eq-5-11):
+
+- As componentes **não comutam entre si**. Então não existe estado com valores bem definidos de $\J_x$, $\J_y$ e $\J_z$ ao mesmo tempo.
+- $\J^2$ **comuta com cada componente**. Então é possível conhecer ao mesmo tempo o "tamanho" ao quadrado do momento angular e **uma** de suas componentes.
+
+Uma imagem útil: você pode saber o comprimento de uma seta e sua projeção no eixo $z$, mas, sabendo isso, as projeções em $x$ e $y$ ficam "borradas".
+
+A convenção é escolher $\J^2$ e $\J_z$. Não há nada de especial em $z$: é só o eixo que escolhemos chamar de **eixo de quantização**.
+
+::: {.qmulti}
+Um estado $\ket\psi$ é autoestado comum de $\J^2$ e $\J_z$, com $\J_z\ket\psi = \hbar\ket\psi$. Uma medida de $\J_x$ nesse estado:
+
+> Se $\ket\psi$ também fosse autoestado de $\J_x$, o que a relação $[\J_z,\J_x] = i\hbar\J_y$ diria sobre $\J_y\ket\psi$?
+
+- não tem resultado certo: mais de um valor é possível.
+
+  > Isso. Se $\ket\psi$ fosse autoestado de $\J_z$ e de $\J_x$, o comutador daria $\J_y\ket\psi = 0$. Repetindo o argumento com as outras relações, sairia também $\J_z\ket\psi = 0$, o que contradiz $\J_z\ket\psi = \hbar\ket\psi$.
+
+- dá zero com certeza, porque o momento angular "aponta" ao longo de $z$.
+
+  > O valor **médio** de $\J_x$ é zero nesse estado, mas cada medida individual dá um autovalor de $\J_x$, e nenhum resultado é certo.
+
+- dá $\hbar$ com certeza, porque $\J^2$ tem valor bem definido.
+
+  > $\J^2$ comutar com $\J_x$ não faz de $\ket\psi$ um autoestado de $\J_x$. O que impede isso é $\J_x$ não comutar com $\J_z$.
+
+:::
+
+Para uma partícula sem spin num potencial central, isso tem uma consequência prática: as quatro grandezas $\Lop^2$, $\Lop_x$, $\Lop_y$, $\Lop_z$ comutam com $\hat H$, mas não todas entre si. Para formar um conjunto de observáveis que comutam com $\hat H$, escolhemos $\Lop^2$ e $\Lop_z$. Vamos procurar estados que sejam ao mesmo tempo autoestados de $\hat H$, $\Lop^2$ e $\Lop_z$, e isso não custa generalidade.
+
+A próxima seção descobre quais valores $\J^2$ e $\J_z$ podem ter, usando só (@eq-5-9).

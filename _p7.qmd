@@ -1,0 +1,733 @@
+### O átomo de hidrogênio {#sec-hidrogenio}
+
+::: {.callout-note appearance="simple" icon=false}
+**A pergunta desta seção.** Quais são os níveis de energia e as funções de onda do elétron no átomo de hidrogênio?
+
+**A ideia em uma frase.** A equação radial tem solução em série de potências para qualquer energia, mas a série só vira algo fisicamente aceitável (que vai a zero no infinito) quando **termina**. Isso só acontece para energias $E_n = -E_I/n^2$: a quantização da energia sai de exigir que o elétron fique preso.
+:::
+
+O átomo de hidrogênio é um próton, com massa e carga
+
+$$
+m_p = 1{,}7\times10^{-27}\ \text{kg}
+$$ {#eq-5-298}
+
+[na versão explicada: (5.293)]{.aposref}
+
+$$
+q = 1{,}6\times10^{-19}\ \text{C}
+$$ {#eq-5-299}
+
+[na versão explicada: (5.294)]{.aposref}
+
+e um elétron, com massa
+
+$$
+m_e = 0{,}91\times10^{-30}\ \text{kg}
+$$ {#eq-5-300}
+
+[na versão explicada: (5.295)]{.aposref}
+
+e carga $-q$. A interação é essencialmente eletrostática:
+
+$$
+V(r) = -\frac{q^2}{4\pi\epsilon_0}\frac1r = -\frac{e^2}{r}
+$$ {#eq-5-301}
+
+[na versão explicada: (5.296)]{.aposref}
+
+onde $r$ é a distância entre eles e, para aliviar a notação,
+
+$$
+\frac{q^2}{4\pi\epsilon_0}\equiv e^2
+$$ {#eq-5-302}
+
+[na versão explicada: (5.297)]{.aposref}
+
+No referencial do centro de massa (@sec-duas-particulas), o hamiltoniano clássico do movimento relativo é
+
+$$
+H(\mathbf r,\mathbf p) = \frac{\mathbf p^2}{2\mu} - \frac{e^2}{r}
+$$ {#eq-5-303}
+
+[na versão explicada: (5.298)]{.aposref}
+
+Como $m_p\gg m_e$, a massa reduzida é quase a do elétron:
+
+$$
+\mu = \frac{m_em_p}{m_e + m_p}\simeq m_e\left(1 - \frac{m_e}{m_p}\right)
+$$ {#eq-5-304}
+
+[na versão explicada: (5.299)]{.aposref}
+
+(Divida em cima e embaixo por $m_p$: $\mu = m_e/(1 + m_e/m_p)\approx m_e(1 - m_e/m_p)$ para $m_e/m_p\approx1/1800$ pequeno.) Então o centro de massa praticamente coincide com o próton, e a partícula relativa praticamente é o elétron. Por isso é costume, com um pouco de abuso, chamar a partícula relativa de "elétron" e o centro de massa de "próton".
+
+#### O modelo de Bohr
+
+O modelo de Bohr usa trajetórias, o que é incompatível com a mecânica quântica. Mas ele vale a revisão por três motivos: introduz de forma muito simples as duas escalas do átomo (a energia de ionização $E_I$ e o raio de Bohr $a_0$), dá as energias corretas, e algumas imagens dele sobrevivem na teoria quântica.
+
+O elétron descreveria uma órbita circular de raio $r$ obedecendo a
+
+$$
+E = \frac12\mu v^2 - \frac{e^2}{r}
+$$ {#eq-5-305}
+
+[na versão explicada: (5.300)]{.aposref}
+
+$$
+\frac{\mu v^2}{r} = \frac{e^2}{r^2}
+$$ {#eq-5-306}
+
+[na versão explicada: (5.301)]{.aposref}
+
+$$
+|\mathbf L| = \mu vr = n\hbar, \qquad n \text{ inteiro positivo}
+$$ {#eq-5-307}
+
+[na versão explicada: (5.302)]{.aposref}
+
+As duas primeiras são clássicas: energia total (cinética + potencial) e segunda lei de Newton (força de Coulomb = massa × aceleração centrípeta). A terceira é a regra empírica de Bohr: só órbitas com momento angular múltiplo de $\hbar$ são permitidas.
+
+$$
+E_n = -\frac{1}{n^2}E_I
+$$ {#eq-5-308}
+
+[na versão explicada: (5.303)]{.aposref}
+
+$$
+r_n = n^2a_0
+$$ {#eq-5-309}
+
+[na versão explicada: (5.304)]{.aposref}
+
+$$
+v_n = \frac1nv_0
+$$ {#eq-5-310}
+
+[na versão explicada: (5.305)]{.aposref}
+
+com
+
+$$
+E_I = \frac{\mu e^4}{2\hbar^2}
+$$ {#eq-5-311}
+
+[na versão explicada: (5.306)]{.aposref}
+
+$$
+a_0 = \frac{\hbar^2}{\mu e^2}
+$$ {#eq-5-312}
+
+[na versão explicada: (5.307)]{.aposref}
+
+$$
+v_0 = \frac{e^2}{\hbar}
+$$ {#eq-5-313}
+
+[na versão explicada: (5.308)]{.aposref}
+
+::: {.passo}
+Passo a passo: os "cálculos bastante simples" de Bohr
+
+1. De (@eq-5-307), $v = \dfrac{n\hbar}{\mu r}$. Substitua em (@eq-5-306), multiplicada por $r$ ($\mu v^2 = e^2/r$):
+$$\mu\frac{n^2\hbar^2}{\mu^2r^2} = \frac{e^2}{r}\;\Rightarrow\; r = \frac{n^2\hbar^2}{\mu e^2} = n^2a_0$$
+2. Volte em $v$: $v = \dfrac{n\hbar}{\mu n^2a_0} = \dfrac{n\hbar\,\mu e^2}{\mu n^2\hbar^2} = \dfrac{e^2}{n\hbar} = \dfrac{v_0}{n}$.
+3. Energia: por (@eq-5-306), $\frac12\mu v^2 = \frac{e^2}{2r}$, então (@eq-5-305) fica
+$$E = \frac{e^2}{2r} - \frac{e^2}{r} = -\frac{e^2}{2r} = -\frac{e^2}{2n^2a_0} = -\frac{1}{n^2}\frac{\mu e^4}{2\hbar^2}$$
+:::
+
+Essas energias seguem a lei $1/n^2$ (fórmula de Balmer) observada nas linhas espectrais do hidrogênio. A energia de ionização medida (energia para arrancar o elétron do estado fundamental) coincide com $E_I$:
+
+$$
+E_I\simeq13{,}6\ \text{eV}
+$$ {#eq-5-314}
+
+[na versão explicada: (5.309)]{.aposref}
+
+e o raio de Bohr dá mesmo a escala de tamanho dos átomos:
+
+$$
+a_0\simeq0{,}53\ \text{Å}
+$$ {#eq-5-315}
+
+[na versão explicada: (5.310)]{.aposref}
+
+#### Teoria quântica do átomo de hidrogênio
+
+Na representação $\{\ket{\mathbf r}\}$:
+
+$$
+\left[-\frac{\hbar^2}{2\mu}\nabla^2 - \frac{e^2}{r}\right]\phi(\mathbf r) = E\,\phi(\mathbf r)
+$$ {#eq-5-316}
+
+[na versão explicada: (5.311)]{.aposref}
+
+O potencial é central, então (@eq-5-248):
+
+$$
+\phi_{k,l,m}(\mathbf r) = \frac1r\,u_{k,l}(r)\,Y_l^m(\theta,\phi)
+$$ {#eq-5-317}
+
+[na versão explicada: (5.312)]{.aposref}
+
+e $u_{k,l}$ obedece à equação radial (@eq-5-242) com $V = -e^2/r$:
+
+$$
+\left[-\frac{\hbar^2}{2\mu}\frac{\dd^2}{\dd r^2} + \frac{l(l+1)\hbar^2}{2\mu r^2} - \frac{e^2}{r}\right]u_{k,l}(r) = E_{k,l}\,u_{k,l}(r)
+$$ {#eq-5-318}
+
+[na versão explicada: (5.313)]{.aposref}
+
+com a condição (@eq-5-247):
+
+$$
+u_{k,l}(0) = 0
+$$ {#eq-5-319}
+
+[na versão explicada: (5.314)]{.aposref}
+
+**Que tipo de espectro esperar.** Olhe o potencial efetivo de novo (o gráfico interativo na @sec-potencial-central, com qualquer $l$). Para $E > 0$, o movimento clássico não é limitado: o espectro é **contínuo** e as autofunções não são normalizáveis. Para $E < 0$, o movimento clássico fica preso entre dois pontos de retorno: o espectro é **discreto** e as autofunções são normalizáveis. Daqui em diante, estados ligados ($E < 0$).
+
+##### Adimensionalizando
+
+Usamos $a_0$ e $E_I$ como unidades de comprimento e energia:
+
+$$
+\rho\equiv\frac{r}{a_0}
+$$ {#eq-5-320}
+
+[na versão explicada: (5.315)]{.aposref}
+
+$$
+\lambda_{k,l}\equiv\sqrt{\frac{-E_{k,l}}{E_I}}
+$$ {#eq-5-321}
+
+[na versão explicada: (5.316)]{.aposref}
+
+(O radicando é positivo porque $E < 0$.) Com isso, (@eq-5-318) fica
+
+$$
+\left[\frac{\dd^2}{\dd\rho^2} - \frac{l(l+1)}{\rho^2} + \frac2\rho - \lambda_{k,l}^2\right]u_{k,l}(\rho) = 0
+$$ {#eq-5-322}
+
+[na versão explicada: (5.317)]{.aposref}
+
+::: {.passo}
+Passo a passo: de (@eq-5-318) para (@eq-5-322)
+
+1. Com $r = a_0\rho$: $\dfrac{\dd^2}{\dd r^2} = \dfrac{1}{a_0^2}\dfrac{\dd^2}{\dd\rho^2}$ e $\dfrac{1}{r^2} = \dfrac{1}{a_0^2\rho^2}$.
+2. O coeficiente comum dos dois primeiros termos é $\dfrac{\hbar^2}{2\mu a_0^2}$. Com (@eq-5-312), $\dfrac{\hbar^2}{\mu a_0^2} = \dfrac{\hbar^2\mu^2e^4}{\mu\hbar^4} = \dfrac{\mu e^4}{\hbar^2} = 2E_I$. Então $\dfrac{\hbar^2}{2\mu a_0^2} = E_I$.
+3. O termo de Coulomb: $\dfrac{e^2}{r} = \dfrac{e^2}{a_0\rho} = \dfrac{e^2\mu e^2}{\hbar^2\rho} = \dfrac{2E_I}{\rho}$.
+4. A equação fica $E_I\left[-\dfrac{\dd^2}{\dd\rho^2} + \dfrac{l(l+1)}{\rho^2} - \dfrac{2}{\rho}\right]u = E\,u$. Divida por $-E_I$ e use $E/E_I = -\lambda^2$.
+:::
+
+Vamos resolver por série de potências.
+
+##### O comportamento no infinito
+
+Para $\rho\to\infty$, os termos $1/\rho$ e $1/\rho^2$ ficam desprezíveis perto de $\lambda^2$, e (@eq-5-322) vira praticamente
+
+$$
+\left[\frac{\dd^2}{\dd\rho^2} - \lambda_{k,l}^2\right]u_{k,l}(\rho) = 0
+$$ {#eq-5-323}
+
+[na versão explicada: (5.318)]{.aposref}
+
+com soluções $e^{\pm\rho\lambda}$. (Não é rigoroso: na verdade $u$ é $e^{\pm\rho\lambda}$ vezes uma potência de $\rho$.)
+
+A física vai exigir que $u$ seja limitada no infinito, o que exclui o comportamento $e^{+\rho\lambda}$. Isso sugere pôr em evidência o decaimento:
+
+$$
+u_{k,l}(\rho) = e^{-\rho\lambda_{k,l}}\,y_{k,l}(\rho)
+$$ {#eq-5-324}
+
+[na versão explicada: (5.319)]{.aposref}
+
+(Atenção: isso não elimina as soluções que crescem como $e^{+\rho\lambda}$; elas continuam escondidas em $y$, e vamos ter que identificá-las e rejeitá-las no fim.)
+
+A equação para $y$:
+
+$$
+\left\{\frac{\dd^2}{\dd\rho^2} - 2\lambda_{k,l}\frac{\dd}{\dd\rho} + \left[\frac2\rho - \frac{l(l+1)}{\rho^2}\right]\right\}y_{k,l}(\rho) = 0
+$$ {#eq-5-325}
+
+[na versão explicada: (5.320)]{.aposref}
+
+::: {.passo}
+Passo a passo: de (@eq-5-322) para (@eq-5-325)
+
+Derive $u = e^{-\lambda\rho}y$ duas vezes:
+$$
+u' = e^{-\lambda\rho}(y' - \lambda y), \qquad u'' = e^{-\lambda\rho}(y'' - 2\lambda y' + \lambda^2y)
+$$
+Substitua em (@eq-5-322) e divida por $e^{-\lambda\rho}$:
+$$
+y'' - 2\lambda y' + \lambda^2y - \frac{l(l+1)}{\rho^2}y + \frac2\rho y - \lambda^2y = 0
+$$
+Os $\lambda^2y$ se cancelam, e sobra (@eq-5-325).
+:::
+
+A condição (@eq-5-319) passa para $y$:
+
+$$
+y_{k,l}(0) = 0
+$$ {#eq-5-326}
+
+[na versão explicada: (5.321)]{.aposref}
+
+##### A série
+
+Tente
+
+$$
+y_{k,l}(\rho) = \rho^s\sum_{q=0}^\infty c_q\,\rho^q
+$$ {#eq-5-327}
+
+[na versão explicada: (5.322)]{.aposref}
+
+onde, por definição, $c_0$ é o primeiro coeficiente não nulo:
+
+$$
+c_0\neq0
+$$ {#eq-5-328}
+
+[na versão explicada: (5.323)]{.aposref}
+
+A condição (@eq-5-326) obriga $s > 0$. As derivadas:
+
+$$
+\frac{\dd}{\dd\rho}y_{k,l}(\rho) = \sum_{q=0}^\infty(q+s)\,c_q\,\rho^{q+s-1}
+$$ {#eq-5-329}
+
+[na versão explicada: (5.324)]{.aposref}
+
+$$
+\frac{\dd^2}{\dd\rho^2}y_{k,l}(\rho) = \sum_{q=0}^\infty(q+s)(q+s-1)\,c_q\,\rho^{q+s-2}
+$$ {#eq-5-330}
+
+[na versão explicada: (5.325)]{.aposref}
+
+Agora monte o lado esquerdo de (@eq-5-325): (@eq-5-330) vezes 1, mais (@eq-5-329) vezes $-2\lambda$, mais (@eq-5-327) vezes $\left[\frac2\rho - \frac{l(l+1)}{\rho^2}\right]$. A série resultante tem que ser identicamente zero, **coeficiente por coeficiente**.
+
+A potência mais baixa é $\rho^{s-2}$, que só aparece em $y''$ e no termo $-l(l+1)y/\rho^2$:
+
+$$
+[-l(l+1) + s(s-1)]\,c_0 = 0
+$$ {#eq-5-331}
+
+[na versão explicada: (5.326)]{.aposref}
+
+Como $c_0\neq0$, $s(s-1) = l(l+1)$, ou seja,
+
+$$
+\begin{cases}s = l + 1\\ s = -l\end{cases}
+$$ {#eq-5-332}
+
+[na versão explicada: (5.327)]{.aposref}
+
+Só $s = l + 1$ é compatível com (@eq-5-326) (e com o comportamento $r^{l+1}$ de (@eq-5-246)).
+
+**O termo geral.** Igualando a zero o coeficiente de $\rho^{q+s-2}$, com $s = l + 1$:
+
+$$
+q(q + 2l + 1)\,c_q = 2\,[(q + l)\lambda_{k,l} - 1]\,c_{q-1}
+$$ {#eq-5-333}
+
+[na versão explicada: (5.328)]{.aposref}
+
+::: {.passo}
+Passo a passo: coletando a potência $\rho^{q+s-2}$
+
+Cada termo contribui com:
+
+- de $y''$: $(q+s)(q+s-1)\,c_q$;
+- de $-\frac{l(l+1)}{\rho^2}y$: $-l(l+1)\,c_q$;
+- de $-2\lambda y'$: o termo de (@eq-5-329) com potência $\rho^{q+s-2}$ é o de índice $q-1$, então $-2\lambda(q-1+s)\,c_{q-1}$;
+- de $\frac2\rho y$: idem, índice $q-1$, então $2c_{q-1}$.
+
+Somando e igualando a zero:
+$$
+[(q+s)(q+s-1) - l(l+1)]\,c_q = [2\lambda(q+s-1) - 2]\,c_{q-1}
+$$
+Com $s = l+1$: $(q+l+1)(q+l) - l(l+1) = q^2 + 2lq + q = q(q + 2l + 1)$, e $q + s - 1 = q + l$. Isso é (@eq-5-333).
+:::
+
+Fixado $c_0$, a recorrência dá $c_1$, depois $c_2$, e todos os outros. Como $c_q/c_{q-1}\to0$ para $q\to\infty$, a série converge para todo $\rho$. Então, **para qualquer $\lambda$**, temos uma solução de (@eq-5-325) que satisfaz (@eq-5-326). Falta a condição no infinito.
+
+#### Quantização da energia e as funções radiais
+
+Agora exigimos que a solução tenha um comportamento fisicamente aceitável no infinito. Antes de ler o argumento, experimente: o gráfico abaixo soma a série de (@eq-5-327) com a recorrência (@eq-5-333) e desenha $u(\rho)$. Mexa em $\lambda$ devagar e depois use os botões.
+
+::: {.widget data-w="serie"}
+:::
+
+**O que acontece quando a série não termina.** Se o colchete do lado direito de (@eq-5-333) nunca zera, a série é infinita e, para $q$ grande,
+
+$$
+\frac{c_q}{c_{q-1}}\underset{q\to\infty}{\sim}\frac{2\lambda_{k,l}}{q}
+$$ {#eq-5-334}
+
+[na versão explicada: (5.329)]{.aposref}
+
+(Divida (@eq-5-333): o lado direito vai como $2q\lambda$ e o esquerdo como $q^2$.) Compare com a série da exponencial $e^{2\rho\lambda}$:
+
+$$
+e^{2\rho\lambda_{k,l}} = \sum_{q=0}^\infty d_q\,\rho^q, \qquad d_q = \frac{(2\lambda_{k,l})^q}{q!}
+$$ {#eq-5-335}
+
+[na versão explicada: (5.330)]{.aposref}
+
+que tem
+
+$$
+\frac{d_q}{d_{q-1}} = \frac{2\lambda_{k,l}}{q}
+$$ {#eq-5-336}
+
+[na versão explicada: (5.331)]{.aposref}
+
+A mesma razão para $q$ grande: para $\rho$ grande, a série se comporta como $e^{2\rho\lambda}$. Então $u = e^{-\rho\lambda}y$ se comporta como $e^{-\rho\lambda}e^{2\rho\lambda} = e^{+\rho\lambda}$, que explode. **Não é aceitável.** É a solução ruim que estava escondida em $y$, como avisamos.
+
+**A saída: a série tem que terminar.** Os únicos $\lambda$ possíveis são aqueles em que $y$ é um **polinômio**. Aí $u$ é polinômio vezes $e^{-\rho\lambda}$, e a exponencial ganha. Basta que o colchete de (@eq-5-333) zere para algum inteiro $q = k$: então $c_k = 0$, e por (@eq-5-333) todos os seguintes também ($c_{k+1}\propto c_k = 0$, etc.).
+
+Para $l$ fixo, numeramos os $\lambda$ permitidos por esse inteiro $k$. Note que $k\geq1$, porque $c_0$ nunca é zero. O colchete zera quando $(k + l)\lambda - 1 = 0$:
+
+$$
+\lambda_{k,l} = \frac{1}{k + l}
+$$ {#eq-5-337}
+
+[na versão explicada: (5.332)]{.aposref}
+
+e, por (@eq-5-321), as energias permitidas são
+
+$$
+E_{k,l} = -\frac{E_I}{(k + l)^2}, \qquad k = 1, 2, 3, \dots
+$$ {#eq-5-338}
+
+[na versão explicada: (5.333)]{.aposref}
+
+Então $y_{k,l}$ é um polinômio cujo termo de menor grau é $\rho^{l+1}$ e o de maior grau é $\rho^{l+k}$. Os coeficientes saem da recorrência (@eq-5-333) com (@eq-5-337):
+
+$$
+c_q = -\frac{2(k - q)}{q(q + 2l + 1)(k + l)}\,c_{q-1}
+$$ {#eq-5-339}
+
+[na versão explicada: (5.334)]{.aposref}
+
+(Substitua $\lambda = 1/(k+l)$: $(q + l)\lambda - 1 = \frac{q + l - k - l}{k + l} = -\frac{k - q}{k + l}$.) Aplicando a recorrência $q$ vezes:
+
+$$
+c_q = (-1)^q\left(\frac{2}{k + l}\right)^q\frac{(k-1)!}{(k-q-1)!}\,\frac{(2l+1)!}{q!\,(q+2l+1)!}\,c_0
+$$ {#eq-5-340}
+
+[na versão explicada: (5.335)]{.aposref}
+
+::: {.passo}
+Passo a passo: de (@eq-5-339) para (@eq-5-340)
+
+Multiplique as $q$ razões, de $p = 1$ até $p = q$:
+$$
+\frac{c_q}{c_0} = \prod_{p=1}^{q}\left[-\frac{2}{k+l}\cdot\frac{k - p}{p\,(p + 2l + 1)}\right]
+$$
+Separe os produtos:
+
+- $\prod(-\tfrac{2}{k+l}) = (-1)^q\left(\tfrac{2}{k+l}\right)^q$;
+- $\prod_{p=1}^q(k - p) = (k-1)(k-2)\cdots(k-q) = \dfrac{(k-1)!}{(k-q-1)!}$;
+- $\prod_{p=1}^q p = q!$;
+- $\prod_{p=1}^q(p + 2l + 1) = (2l+2)(2l+3)\cdots(2l+1+q) = \dfrac{(q+2l+1)!}{(2l+1)!}$.
+:::
+
+$u_{k,l}(\rho)$ é dada por (@eq-5-324), e $c_0$ é fixado (a menos de uma fase) pela normalização (@eq-5-251), depois de voltar para $r$ com (@eq-5-320). Dividindo $u$ por $r$, obtém-se $R_{k,l}(r)$. Três exemplos:
+
+$$
+R_{1,0}(r) = 2\,a_0^{-3/2}\,e^{-r/a_0}
+$$ {#eq-5-341}
+
+[na versão explicada: (5.336)]{.aposref}
+
+$$
+R_{2,0}(r) = 2\,(2a_0)^{-3/2}\left(1 - \frac{r}{2a_0}\right)e^{-r/2a_0}
+$$ {#eq-5-342}
+
+[na versão explicada: (5.337)]{.aposref}
+
+$$
+R_{1,1}(r) = (2a_0)^{-3/2}\,\frac{1}{\sqrt3}\,\frac{r}{a_0}\,e^{-r/2a_0}
+$$ {#eq-5-343}
+
+[na versão explicada: (5.338)]{.aposref}
+
+(Os índices aqui são $(k, l)$. Na notação $(n, l)$ que vem a seguir, com $n = k + l$, estes são os estados $1s$, $2s$ e $2p$.)
+
+::: {.passo}
+Passo a passo: construindo $R_{1,0}$ e $R_{2,0}$ do zero
+
+**$k = 1$, $l = 0$.** $\lambda = 1$. A série para logo: $c_1\propto(k - 1) = 0$. Então $y = c_0\rho$ e $u = c_0\,\rho\,e^{-\rho}$. Voltando para $r$: $R = u/r\propto e^{-r/a_0}$. Normalize com (@eq-5-251), usando $\int_0^\infty r^ne^{-\alpha r}\dd r = n!/\alpha^{n+1}$:
+$$
+N^2\int_0^\infty r^2e^{-2r/a_0}\dd r = N^2\frac{2!}{(2/a_0)^3} = N^2\frac{a_0^3}{4} = 1\;\Rightarrow\; N = 2a_0^{-3/2}
+$$
+
+**$k = 2$, $l = 0$.** $\lambda = \tfrac12$. Por (@eq-5-339), $c_1 = -\dfrac{2\cdot1}{1\cdot2\cdot2}c_0 = -\dfrac{c_0}{2}$, e $c_2 = 0$. Então $y = c_0\left(\rho - \tfrac12\rho^2\right)$ e $u = c_0\,\rho\left(1 - \tfrac\rho2\right)e^{-\rho/2}$. Daí $R\propto\left(1 - \dfrac{r}{2a_0}\right)e^{-r/2a_0}$.
+
+**$k = 1$, $l = 1$.** $\lambda = \tfrac12$, $y = c_0\rho^2$, $u\propto\rho^2e^{-\rho/2}$, $R\propto\dfrac{r}{a_0}e^{-r/2a_0}$.
+:::
+
+#### Ordem de grandeza dos parâmetros atômicos
+
+As energias (@eq-5-338) e as funções (@eq-5-341)–(@eq-5-343) mostram que $E_I$ e $a_0$ dão a escala de energia e de tamanho dos estados ligados. Reescreva (@eq-5-311) e (@eq-5-312) como
+
+$$
+E_I = \frac12\alpha^2\mu c^2
+$$ {#eq-5-344}
+
+[na versão explicada: (5.339)]{.aposref}
+
+$$
+a_0 = \frac1\alpha\,\bar\lambda
+$$ {#eq-5-345}
+
+[na versão explicada: (5.340)]{.aposref}
+
+onde $\alpha$ é a **constante de estrutura fina**, adimensional:
+
+$$
+\alpha = \frac{e^2}{\hbar c} = \frac{q^2}{4\pi\epsilon_0\hbar c}\simeq\frac{1}{137}
+$$ {#eq-5-346}
+
+[na versão explicada: (5.341)]{.aposref}
+
+e
+
+$$
+\bar\lambda = \frac{\hbar}{\mu c}
+$$ {#eq-5-347}
+
+[na versão explicada: (5.342)]{.aposref}
+
+(Confira: $\alpha^2\mu c^2 = \frac{e^4}{\hbar^2c^2}\mu c^2 = \frac{\mu e^4}{\hbar^2} = 2E_I$, e $\frac{\bar\lambda}{\alpha} = \frac{\hbar}{\mu c}\cdot\frac{\hbar c}{e^2} = \frac{\hbar^2}{\mu e^2} = a_0$.)
+
+Como $\mu\approx m_e$, $\bar\lambda$ é praticamente o comprimento de onda Compton (reduzido) do elétron:
+
+$$
+\frac{\hbar}{m_ec}\simeq3{,}8\times10^{-3}\ \text{Å}
+$$ {#eq-5-348}
+
+[na versão explicada: (5.343)]{.aposref}
+
+Então $a_0$ é cerca de cem vezes ($1/\alpha\approx137$) o comprimento Compton. E por (@eq-5-344), $E_I$ fica entre $10^{-4}$ e $10^{-5}$ da energia de repouso do elétron:
+
+$$
+m_ec^2\simeq0{,}51\times10^6\ \text{eV}
+$$ {#eq-5-349}
+
+[na versão explicada: (5.344)]{.aposref}
+
+$$
+E_I\ll m_ec^2
+$$ {#eq-5-350}
+
+[na versão explicada: (5.345)]{.aposref}
+
+Isso justifica usar a equação de Schrödinger **não relativística**: o elétron se move devagar comparado com $c$ (de fato $v_0/c = \alpha$). Os pequenos efeitos relativísticos são tratados depois, com teoria de perturbação.
+
+#### Níveis de energia
+
+Para cada $l$ há infinitos níveis, $k = 1, 2, 3, \dots$, cada um com a degenerescência essencial $2l + 1$. Mas (@eq-5-338) mostra mais: **a energia só depende da soma $k + l$**. Dois níveis $E_{k,l}$ e $E_{k',l'}$ de equações radiais diferentes ($l'\neq l$) coincidem se $k + l = k' + l'$. São as **degenerescências acidentais** do hidrogênio. Por isso define-se
+
+$$
+n = k + l
+$$ {#eq-5-351}
+
+[na versão explicada: (5.346)]{.aposref}
+
+e (@eq-5-338) fica
+
+$$
+E_n = -\frac{1}{n^2}E_I
+$$ {#eq-5-352}
+
+[na versão explicada: (5.347)]{.aposref}
+
+exatamente a fórmula de Bohr (@eq-5-308).
+
+```{=html}
+<figure class="figure" style="max-width:600px;margin:1.2em auto">
+<svg viewBox="0 0 600 290" role="img" aria-label="Níveis de energia do hidrogênio organizados por l" style="width:100%;height:auto">
+<g font-size="14" fill="#1b2233" font-family="Red Hat Text, sans-serif">
+<text x="90" y="278" text-anchor="middle">l = 0 (s)</text><text x="185" y="278" text-anchor="middle">l = 1 (p)</text><text x="280" y="278" text-anchor="middle">l = 2 (d)</text><text x="375" y="278" text-anchor="middle">l = 3 (f)</text>
+</g>
+<line x1="40" y1="20" x2="40" y2="255" stroke="#9aa3b5"/>
+<line x1="40" y1="20" x2="430" y2="20" stroke="#9aa3b5" stroke-dasharray="3 4"/><text x="436" y="24" font-size="13" fill="#5a6378">E = 0</text>
+<g stroke-width="4">
+<line x1="60" x2="120" y1="245" y2="245" stroke="#c2104f"/>
+<line x1="60" x2="120" y1="80" y2="80" stroke="#0b1f4b"/><line x1="155" x2="215" y1="80" y2="80" stroke="#0b1f4b"/>
+<line x1="60" x2="120" y1="49" y2="49" stroke="#1c8c8c"/><line x1="155" x2="215" y1="49" y2="49" stroke="#1c8c8c"/><line x1="250" x2="310" y1="49" y2="49" stroke="#1c8c8c"/>
+<line x1="60" x2="120" y1="38" y2="38" stroke="#5a6378"/><line x1="155" x2="215" y1="38" y2="38" stroke="#5a6378"/><line x1="250" x2="310" y1="38" y2="38" stroke="#5a6378"/><line x1="345" x2="405" y1="38" y2="38" stroke="#5a6378"/>
+</g>
+<g font-size="13" fill="#1b2233">
+<text x="436" y="249">n = 1 · 1s · −E_I</text>
+<text x="436" y="84">n = 2 · −E_I/4</text>
+<text x="436" y="58">n = 3</text>
+<text x="436" y="40">n = 4</text>
+<text x="90" y="238" text-anchor="middle" fill="#c2104f">1s</text>
+<text x="90" y="74" text-anchor="middle">2s</text><text x="185" y="74" text-anchor="middle">2p</text>
+</g>
+</svg>
+<figcaption style="font-size:0.85rem;color:#5a6378;text-align:center">Mesma altura = mesma energia. Cada coluna é uma equação radial (um valor de l); níveis de colunas diferentes na mesma altura são as degenerescências acidentais. Escala: E ∝ −1/n².</figcaption>
+</figure>
+```
+
+Daqui em diante usamos $n$ e $l$ em vez de $k$ e $l$ (é equivalente, por (@eq-5-351)). A energia é fixada por $n$, o **número quântico principal**; cada $n$ caracteriza uma **camada** eletrônica.
+
+Como $k\geq1$, para um dado $n$ só há um número finito de $l$:
+
+$$
+l = 0, 1, 2, \dots, n - 1
+$$ {#eq-5-353}
+
+[na versão explicada: (5.348)]{.aposref}
+
+Cada camada $n$ tem $n$ subcamadas (uma para cada $l$), e cada subcamada tem $2l + 1$ estados (os valores de $m$). A degenerescência total do nível $n$ é
+
+$$
+g_n = \sum_{l=0}^{n-1}(2l + 1) = 2\frac{(n-1)n}{2} + n = n^2
+$$ {#eq-5-354}
+
+[na versão explicada: (5.349)]{.aposref}
+
+(Soma de P.A.: $\sum_{l=0}^{n-1}l = \frac{(n-1)n}{2}$, mais $n$ parcelas de 1.) **No concreto:** $n = 2$ tem $2s$ (1 estado) e $2p$ (3 estados), total $4 = 2^2$. Contando o spin 1/2 do elétron e do próton, esse número é multiplicado por 4.
+
+**Confira.** O nível $n = 3$ tem {{< qinput 9 >}} estados (sem spin), distribuídos em {{< qinput 3 >}} subcamadas. Com $E_I\simeq13{,}6$ eV, a energia do nível $n = 2$ é {{< qinput -3.4 tol=0.05 size=5 hints="−13,6/4; use o sinal de menos do teclado" >}} eV.
+
+::: {.qmulti}
+No hidrogênio, os estados $2s$ e $2p$ têm a mesma energia. Que tipo de degenerescência é essa?
+
+> Os dois estados têm o mesmo $l$?
+
+- acidental: são equações radiais diferentes ($l = 0$ e $l = 1$) com o mesmo autovalor, uma propriedade do potencial $1/r$.
+
+  > Isso. Num potencial central genérico, $2s$ e $2p$ teriam energias diferentes. É o que acontece nos átomos alcalinos.
+
+- essencial: vem da invariância por rotação, e vale para qualquer potencial central.
+
+  > A degenerescência essencial é a dos $2l+1$ valores de $m$ com o mesmo $l$ (os três estados $2p$ entre si). Entre $2s$ e $2p$ o $l$ muda.
+
+- não é degenerescência: os estados têm energias ligeiramente diferentes por causa do spin.
+
+  > Na teoria deste módulo (sem spin, sem correções relativísticas) a energia só depende de $n$. As pequenas correções vêm depois, com perturbação.
+
+:::
+
+#### Notação espectroscópica
+
+Por razões históricas (da classificação empírica das linhas espectrais, antes da mecânica quântica), cada $l$ tem uma letra:
+
+$$
+\begin{array}{ccccccc}
+l = 0 & \leftrightarrow & s\\
+l = 1 & \leftrightarrow & p\\
+l = 2 & \leftrightarrow & d\\
+l = 3 & \leftrightarrow & f\\
+l = 4 & \leftrightarrow & g\\
+\vdots & & \vdots\ \text{(ordem alfabética)}
+\end{array}
+$$ {#eq-5-355}
+
+[na versão explicada: (5.350)]{.aposref}
+
+Uma subcamada é rotulada por $n$ seguido da letra de $l$. O nível fundamental (não degenerado, por (@eq-5-354)), a "camada K", só tem a subcamada $1s$. O primeiro excitado, "camada L", tem $2s$ e $2p$. O segundo, "camada M", tem $3s$, $3p$ e $3d$. As camadas seguem as letras maiúsculas a partir de K.
+
+**Confira.** A subcamada $4f$ tem $l =$ {{< qinput 3 >}} e {{< qinput 7 >}} estados. Uma subcamada $2d$ {{< qselect "não existe, porque l vai só até n − 1|existe e tem 5 estados|existe e tem 3 estados" >}}.
+
+#### Funções de onda
+
+Os autoestados comuns de $\hat H$, $\Lop^2$ e $\Lop_z$ são rotulados por $n, l, m$. Como esses três operadores formam um C.C.O.C., os três inteiros determinam univocamente $\phi_{n,l,m}(\mathbf r)$, que é uma função radial vezes um harmônico esférico.
+
+Para os primeiros níveis (produto de $R$ de (@eq-5-341)–(@eq-5-343) com os $Y_l^m$ da @sec-orbital, com $Y_0^0 = 1/\sqrt{4\pi}$):
+
+| estado | $\phi_{n,l,m}(r,\theta,\phi)$ |
+|:--|:--|
+| $1s$: $n=1, l=0, m=0$ | $\dfrac{1}{\sqrt{\pi a_0^3}}\,e^{-r/a_0}$ |
+| $2s$: $n=2, l=0, m=0$ | $\dfrac{1}{\sqrt{8\pi a_0^3}}\left(1 - \dfrac{r}{2a_0}\right)e^{-r/2a_0}$ |
+| $2p$: $n=2, l=1, m=0$ | $\dfrac{1}{4\sqrt{2\pi a_0^3}}\,\dfrac{r}{a_0}\,e^{-r/2a_0}\cos\theta$ |
+| $2p$: $n=2, l=1, m=\pm1$ | $\mp\dfrac{1}{8\sqrt{\pi a_0^3}}\,\dfrac{r}{a_0}\,e^{-r/2a_0}\sin\theta\,e^{\pm i\phi}$ |
+
+**Exemplo: o estado $1s$ por dentro.** Três contas com a primeira linha da tabela, em páginas.
+
+::::: {.pagebypage}
+###### A integral que resolve tudo
+
+As três contas usam a mesma integral:
+$$
+\int_0^\infty r^n\,e^{-\beta r}\,\dd r = \frac{n!}{\beta^{n+1}}
+$$
+(integre por partes $n$ vezes). Para o $1s$, $\beta = 2/a_0$, porque $|\phi_{1,0,0}|^2 = \dfrac{1}{\pi a_0^3}\,e^{-2r/a_0}$.
+
+Com $n = 2$: $\int_0^\infty r^2e^{-2r/a_0}\dd r = \dfrac{2}{(2/a_0)^3} = \dfrac{a_0^3}{c}$, com $c =$ {{< qinput 4 >}}
+
+###### 1. Normalização
+
+Como $\phi_{1,0,0}$ não depende dos ângulos, $\int\dd\Omega = 4\pi$:
+$$
+\int|\phi_{1,0,0}|^2\,\dd^3r = 4\pi\cdot\frac{1}{\pi a_0^3}\int_0^\infty r^2e^{-2r/a_0}\,\dd r = \frac{4}{a_0^3}\cdot\frac{a_0^3}{4} = 1
+$$
+A constante $1/\sqrt{\pi a_0^3}$ da tabela está certa.
+
+###### 2. Onde o elétron mais provavelmente está
+
+A densidade de probabilidade **radial** é $P(r) = 4\pi r^2|\phi_{1,0,0}|^2 = \dfrac{4}{a_0^3}\,r^2e^{-2r/a_0}$. O fator $r^2$ vem do volume da casca esférica: ele zera $P$ na origem, embora $|\phi|^2$ seja máximo lá.
+
+Derive e iguale a zero: $\dfrac{\dd}{\dd r}\big(r^2e^{-2r/a_0}\big) = \left(2r - \dfrac{2r^2}{a_0}\right)e^{-2r/a_0} = 0$.
+
+O máximo fica em $r =$ {{< qselect "a_0;; \frac{a_0}{2};; 2a_0;; 0" latex=true >}}: o raio de Bohr, de acordo com (@eq-5-358) para $n = 1$.
+
+###### 3. A distância média
+
+$$
+\langle r\rangle = \int_0^\infty r\,P(r)\,\dd r = \frac{4}{a_0^3}\int_0^\infty r^3e^{-2r/a_0}\,\dd r = \frac{4}{a_0^3}\cdot\frac{3!}{(2/a_0)^4}
+$$
+
+Faça a conta: $\langle r\rangle = \kappa\,a_0$ com $\kappa =$ {{< qinput 1.5|3/2|1,5 size=4 hints="4 × 6 / 16" >}}
+
+###### 4. O que isso mostra
+
+- O valor mais provável ($a_0$) e o valor médio ($1{,}5\,a_0$) são diferentes: a distribuição $P(r)$ é assimétrica, com uma cauda longa para $r$ grande.
+- $|\phi|^2$ é máximo em $r = 0$, mas $P(r)$ é zero lá. Densidade por volume e densidade por raio são coisas diferentes.
+- Confira os dois números no gráfico radial logo abaixo, com $n = 1$, $l = 0$.
+:::::
+
+**A parte angular.** Para visualizar, marque ao longo de cada direção $(\theta,\phi)$ uma distância proporcional a $|\phi_{n,l,m}|^2$ com $r$ fixo, isto é, a $|Y_l^m|^2$. Como $Y_l^m$ só depende de $\phi$ pelo fator $e^{im\phi}$, $|Y_l^m|^2$ não depende de $\phi$, e a superfície é de revolução em torno de $Oz$. Com $m = 0$: $Y_0^0$ é constante (esfera), $|Y_1^0|^2\propto\cos^2\theta$ e $|Y_2^0|^2\propto(3\cos^2\theta - 1)^2$. Volte ao gráfico interativo da @sec-orbital e veja esses três.
+
+**A parte radial.** Perto de $r = 0$, $R_{n,l}$ vai como $r^l$. Então **só os estados $s$** ($l = 0$) têm probabilidade não nula na origem, e quanto maior $l$, maior a região perto do próton onde o elétron praticamente não está (a barreira centrífuga em ação).
+
+::: {.widget data-w="radial"}
+:::
+
+**De volta aos raios de Bohr.** A probabilidade de achar o elétron no volume $\dd^3r = r^2\dd r\,\dd\Omega$ em torno de $(r,\theta,\phi)$ é
+
+$$
+\dd^3\mathcal P_{n,l,m}(r,\theta,\phi) = |\phi_{n,l,m}(r,\theta,\phi)|^2\,r^2\dd r\,\dd\Omega = |R_{n,l}|^2r^2\dd r\times|Y_l^m(\theta,\phi)|^2\dd\Omega
+$$ {#eq-5-356}
+
+[na versão explicada: (5.351)]{.aposref}
+
+Fixando a direção e o $\dd\Omega$, a probabilidade de achar o elétron entre $r$ e $r + \dd r$ é proporcional a $r^2|R_{n,l}|^2\dd r$. A densidade de probabilidade radial é, a menos de uma constante, $r^2|R_{n,l}|^2$.
+
+Olhe os estados com $l = n - 1$ (isto é, $k = 1$). O polinômio $y$ tem um único termo, $\rho^{l+1} = \rho^n$, então $u\propto\rho^ne^{-\rho/n}$ e $R = u/r\propto(r/a_0)^{n-1}e^{-r/na_0}$. A densidade é proporcional a
+
+$$
+f_n(r) = \frac{r^2}{a_0^2}\left[\left(\frac{r}{a_0}\right)^{n-1}e^{-r/na_0}\right]^2 = \left(\frac{r}{a_0}\right)^{2n}e^{-2r/na_0}
+$$ {#eq-5-357}
+
+[na versão explicada: (5.352)]{.aposref}
+
+que tem máximo em
+
+$$
+r = r_n = n^2a_0
+$$ {#eq-5-358}
+
+[na versão explicada: (5.353)]{.aposref}
+
+(Com $\rho = r/a_0$: $\frac{\dd}{\dd\rho}\ln f_n = \frac{2n}{\rho} - \frac2n = 0$ dá $\rho = n^2$.) **É o raio da órbita de Bohr** (@eq-5-309) para a energia $E_n$. Confira no gráfico acima com $l = n - 1$: o máximo da curva magenta cai em $\rho = n^2$.
+
+**Confira.** Pelo resultado acima, o máximo da densidade radial do estado $3d$ ($n = 3$, $l = 2$) fica em $r =$ {{< qinput 9 >}} $a_0$.

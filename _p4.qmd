@@ -1,0 +1,605 @@
+### Spin {#sec-spin}
+
+::: {.callout-note appearance="simple" icon=false}
+**A pergunta desta seção.** A teoria geral permite $j$ semi-inteiro, mas o momento angular orbital só usa os inteiros. Existe na natureza um momento angular com $j = 1/2$? Como descrevê-lo?
+
+**A ideia em uma frase.** Sim: o **spin**, um momento angular intrínseco das partículas, sem análogo clássico. Para spin 1/2, o espaço de estados tem só duas dimensões, todo estado corresponde a uma direção no espaço (a esfera de Bloch), e num campo magnético essa direção gira em torno do campo (precessão de Larmor).
+:::
+
+#### Propriedades gerais
+
+O spin é definido **só** pelas relações de comutação (@eq-5-9), com $\Sop$ no lugar de $\J$:
+
+$$
+[\Sop_x,\Sop_y] = i\hbar\Sop_z
+$$ {#eq-5-162}
+
+[na versão explicada: (5.157)]{.aposref}
+
+$$
+[\Sop_y,\Sop_z] = i\hbar\Sop_x
+$$ {#eq-5-163}
+
+[na versão explicada: (5.158)]{.aposref}
+
+$$
+[\Sop_z,\Sop_x] = i\hbar\Sop_y
+$$ {#eq-5-164}
+
+[na versão explicada: (5.159)]{.aposref}
+
+Toda a @sec-teoria-geral vale. Os autoestados comuns de $\Sop^2$ e $\Sop_z$ satisfazem
+
+$$
+\Sop^2\ket{s,m} = s(s+1)\hbar^2\ket{s,m}
+$$ {#eq-5-165}
+
+[na versão explicada: (5.160)]{.aposref}
+
+$$
+\Sop_z\ket{s,m} = m\hbar\ket{s,m}
+$$ {#eq-5-166}
+
+[na versão explicada: (5.161)]{.aposref}
+
+$$
+\Sop_\pm\ket{s,m} = \hbar\sqrt{s(s+1) - m(m\pm1)}\;\ket{s,m\pm1}
+$$ {#eq-5-167}
+
+[na versão explicada: (5.162)]{.aposref}
+
+com $\Sop_\pm = \Sop_x \pm i\Sop_y$. A diferença em relação ao orbital: o spin não é uma função de $\theta$ e $\phi$, então o argumento de continuidade (@eq-5-112) não se aplica, e **nada exclui os semi-inteiros**:
+
+$$
+s = 0,\; \tfrac12,\; 1,\; \tfrac32,\; \dots
+$$ {#eq-5-168}
+
+[na versão explicada: (5.163)]{.aposref}
+
+$$
+m = -s,\; -s+1,\; \dots,\; s-1,\; s
+$$ {#eq-5-169}
+
+[na versão explicada: (5.164)]{.aposref}
+
+Cada tipo de partícula tem um valor fixo e imutável de $s$, chamado **o spin da partícula**: elétrons, prótons, nêutrons e quarks têm $s = \tfrac12$; o fóton tem $s = 1$; o bóson de Higgs, $s = 0$. Partículas de spin inteiro são **bósons**; de spin semi-inteiro, **férmions**. Já o $l$ orbital pode ser qualquer inteiro $\geq 0$, e muda conforme o estado de movimento.
+
+**Confira.** O elétron é um {{< qselect "férmion|bóson" >}}. Uma partícula de spin $s = \tfrac32$ tem {{< qinput 4 >}} estados de spin, e $\Sop^2$ vale {{< qinput 3.75|15/4|3,75 size=4 hints="s(s + 1)" >}} $\hbar^2$ para ela.
+
+#### Spin 1/2
+
+Spin 1/2 é o spin da matéria comum (elétrons, prótons, nêutrons) e é o sistema quântico não trivial mais simples que existe: só dois estados de base. É o **qubit** da computação quântica.
+
+Com $s = \tfrac12$, só há $m = \pm\tfrac12$:
+
+$$
+\ket{\tfrac12, +\tfrac12}\;\Rightarrow\;\text{spin para cima: } \ket{\uparrow}\equiv\ket{+}, \qquad \ket{\tfrac12, -\tfrac12}\;\Rightarrow\;\text{spin para baixo: } \ket{\downarrow}\equiv\ket{-}
+$$ {#eq-5-170}
+
+[na versão explicada: (5.165)]{.aposref}
+
+##### (i) O aparato de Stern-Gerlach
+
+```{=html}
+<figure class="figure" style="max-width:620px;margin:1.2em auto">
+<svg viewBox="0 0 620 225" role="img" aria-label="Esquema do experimento de Stern-Gerlach" style="width:100%;height:auto">
+<rect x="10" y="80" width="70" height="50" rx="6" fill="#0b1f4b"/><text x="45" y="110" font-size="14" fill="#fff" text-anchor="middle">forno E</text>
+<rect x="120" y="72" width="8" height="26" fill="#5a6378"/><rect x="120" y="112" width="8" height="26" fill="#5a6378"/><text x="124" y="62" font-size="13" fill="#5a6378" text-anchor="middle">fenda F</text>
+<path d="M230,40 L370,40 L350,92 L250,92 Z" fill="#c2104f" opacity="0.85"/><text x="300" y="32" font-size="13" fill="#c2104f" text-anchor="middle">polo N (pontudo)</text>
+<rect x="230" y="128" width="140" height="40" fill="#0b1f4b" opacity="0.85"/><text x="300" y="186" font-size="13" fill="#0b1f4b" text-anchor="middle">polo S</text>
+<text x="300" y="206" font-size="13" fill="#1b2233" text-anchor="middle">ímã A: campo B forte e inomogêneo</text>
+<line x1="80" y1="105" x2="230" y2="105" stroke="#1c8c8c" stroke-width="3"/>
+<path d="M230,105 Q330,105 560,55" stroke="#1c8c8c" stroke-width="3" fill="none"/>
+<path d="M230,105 Q330,105 560,155" stroke="#1c8c8c" stroke-width="3" fill="none"/>
+<path d="M230,105 L560,105" stroke="#9aa3b5" stroke-width="2" stroke-dasharray="5 5" fill="none"/>
+<rect x="560" y="20" width="10" height="170" fill="#d6dbe6"/><text x="590" y="16" font-size="13" fill="#5a6378" text-anchor="middle">placa P</text>
+<circle cx="565" cy="55" r="7" fill="#1c8c8c"/><circle cx="565" cy="155" r="7" fill="#1c8c8c"/>
+<text x="580" y="59" font-size="13" fill="#1b2233">N₁</text><text x="580" y="159" font-size="13" fill="#1b2233">N₂</text><text x="580" y="109" font-size="13" fill="#9aa3b5">H</text>
+<text x="10" y="16" font-size="12" fill="#5a6378">feixe ao longo de y · z para cima</text>
+</svg>
+<figcaption style="font-size:0.85rem;color:#5a6378;text-align:center">Classicamente se esperaria uma mancha contínua entre N₁ e N₂ (linha tracejada como centro). Observam-se só duas manchas.</figcaption>
+</figure>
+```
+
+Átomos de prata saem de um forno quente $E$, passam por uma fenda $F$ que seleciona os que andam na direção $Oy$, atravessam o ímã $A$ e se depositam na placa $P$.
+
+O campo $\mathbf B$ do ímã tem um plano de simetria $yOz$ e não depende de $y$ (desprezando efeitos de borda). A componente principal é $B_z$, que **varia fortemente com $z$**: as linhas de campo se concentram perto do polo pontudo. (Como $\nabla\cdot\mathbf B = 0$, também há uma componente $B_x$, que varia com $x$ e zera no plano de simetria.)
+
+##### (ii) Cálculo clássico da deflexão
+
+Os átomos de prata são neutros: não sofrem força de Lorentz. Mas têm um momento magnético permanente $\mathcal M$. A energia potencial dele no campo é
+
+$$
+W = -\mathcal M\cdot\mathbf B
+$$ {#eq-5-171}
+
+[na versão explicada: (5.166)]{.aposref}
+
+Num átomo, $\mathcal M$ e o momento angular $\mathbf J$ vêm dos elétrons (movimento orbital e spin). Vamos admitir que são proporcionais:
+
+$$
+\mathcal M = \gamma\mathbf J
+$$ {#eq-5-172}
+
+[na versão explicada: (5.167)]{.aposref}
+
+onde $\gamma$ é a **razão giromagnética**. (No átomo de prata no estado fundamental, $\mathbf J$ é o spin do elétron mais externo: o momento orbital dele é zero, os elétrons internos se compensam e o spin nuclear é desprezível. Por isso o átomo se comporta como um spin 1/2.)
+
+A força é menos o gradiente da energia potencial:
+
+$$
+\mathbf F = \nabla(\mathcal M\cdot\mathbf B)
+$$ {#eq-5-173}
+
+[na versão explicada: (5.168)]{.aposref}
+
+Se $\mathbf B$ fosse uniforme, o gradiente seria zero e não haveria força. É por isso que o ímã precisa ser **inomogêneo**. Já o torque existe mesmo em campo uniforme:
+
+$$
+\boldsymbol\Gamma = \mathcal M\times\mathbf B
+$$ {#eq-5-174}
+
+[na versão explicada: (5.169)]{.aposref}
+
+e muda o momento angular:
+
+$$
+\frac{\dd\mathbf J}{\dd t} = \boldsymbol\Gamma
+$$ {#eq-5-175}
+
+[na versão explicada: (5.170)]{.aposref}
+
+Com (@eq-5-172):
+
+$$
+\frac{\dd\mathbf J}{\dd t} = \gamma\,\mathbf J\times\mathbf B
+$$ {#eq-5-176}
+
+[na versão explicada: (5.171)]{.aposref}
+
+O átomo se comporta como um **giroscópio**: $\dd\mathbf J/\dd t$ é perpendicular a $\mathbf J$, então $|\mathbf J|$ não muda, e também é perpendicular a $\mathbf B$, então a componente de $\mathbf J$ ao longo de $\mathbf B$ não muda. $\mathbf J$ gira em torno de $\mathbf B$ com ângulo constante, com velocidade angular $|\gamma B|$. A componente de $\mathcal M$ perpendicular ao campo oscila em torno de zero; a paralela fica constante.
+
+::: {.passo}
+Passo a passo: a velocidade de precessão
+
+Com $\mathbf B = B_0\mathbf e_z$, (@eq-5-176) dá $\dot J_x = \gamma B_0 J_y$, $\dot J_y = -\gamma B_0 J_x$, $\dot J_z = 0$. Combine $J_+ = J_x + iJ_y$:
+$$
+\dot J_+ = \gamma B_0(J_y - iJ_x) = -i\gamma B_0(J_x + iJ_y) = -i\gamma B_0\,J_+
+\;\Rightarrow\; J_+(t) = J_+(0)\,e^{-i\gamma B_0 t}
+$$
+A projeção de $\mathbf J$ no plano $xy$ gira com velocidade angular $-\gamma B_0$. (Guarde esse número: ele vai reaparecer na versão quântica.)
+:::
+
+Como a precessão é muito rápida, só os valores médios de $\mathcal M_x$ e $\mathcal M_y$ importam, e eles são zero. Podemos desprezar esses termos em $W$ e tratar $\mathcal M_z$ como constante. O átomo sente efetivamente
+
+$$
+\mathbf F' = \nabla(\mathcal M_zB_z) = \mathcal M_z\nabla B_z(x,y,z) = \mathcal M_z\left(\frac{\partial B_z}{\partial x}\mathbf e_x + \frac{\partial B_z}{\partial y}\mathbf e_y + \frac{\partial B_z}{\partial z}\mathbf e_z\right)
+$$ {#eq-5-177}
+
+[na versão explicada: (5.172)]{.aposref}
+
+$\partial B_z/\partial y = 0$ porque o campo não depende de $y$, e $\partial B_z/\partial x = 0$ no plano de simetria. Sobra uma força **ao longo de $Oz$ e proporcional a $\mathcal M_z$**. A deflexão $HN$ na placa é proporcional a $\mathcal M_z$, isto é, a $J_z$. **Medir a deflexão é medir $J_z$.**
+
+**A previsão clássica.** Os momentos magnéticos saem do forno com direções aleatórias, então $\mathcal M_z$ deveria assumir qualquer valor entre $-|\mathcal M|$ e $+|\mathcal M|$. Na placa, uma única mancha contínua, simétrica em torno de $H$.
+
+**O resultado (Stern e Gerlach, 1922).** Duas manchas, centradas em $N_1$ e $N_2$, simétricas em relação a $H$. A previsão clássica falha.
+
+**Podemos tratar o movimento do átomo classicamente?** O átomo tem graus de liberdade externos (posição, momento) e internos (momento magnético). Para dizer que "a deflexão mede $J_z$", precisamos que a trajetória seja bem definida, isto é, que pacotes de onda com $\Delta z$ e $\Delta p_z$ pequenos sejam possíveis. A incerteza exige
+
+$$
+\Delta z\cdot\Delta p_z \gtrsim \hbar
+$$ {#eq-5-178}
+
+[na versão explicada: (5.173)]{.aposref}
+
+A massa de um átomo de prata é $M = 1{,}8\times10^{-25}$ kg. Com $\Delta v_z = \Delta p_z/M$:
+
+$$
+\Delta z\cdot\Delta v_z \gtrsim \frac{\hbar}{M} \simeq 10^{-9}\ \text{(SI)}
+$$ {#eq-5-179}
+
+[na versão explicada: (5.174)]{.aposref}
+
+As escalas do experimento: a fenda tem cerca de $0{,}1$ mm, as manchas se separam alguns milímetros, e o campo ($B\simeq10^4$ gauss, gradiente $\simeq10^5$ gauss/cm) varia apreciavelmente em $\Delta z\simeq1$ mm. As velocidades ao longo de $Oz$ variam de vários m/s. Dá para escolher, por exemplo, $\Delta z\sim10^{-5}$ m e $\Delta v_z\sim10^{-3}$ m/s: o produto, $10^{-8}$, satisfaz (@eq-5-179) e os dois são desprezíveis frente às escalas do experimento. Então o movimento do átomo pode ser tratado como uma trajetória clássica, e a deflexão $HN$ é mesmo uma medida de $J_z$.
+
+**Conclusão:** medindo a componente $J_z$ do momento angular intrínseco do átomo de prata no estado fundamental, só se obtém **um entre dois valores**. A imagem clássica de um vetor que pode fazer qualquer ângulo com o campo cai. $J_z$, que aqui é $S_z$, tem espectro com dois autovalores: o spin é $\tfrac12$.
+
+##### (iii) O observável $\Sop_z$ e o espaço de estados
+
+Notação para os autoestados de $\Sop_z$:
+
+$$
+\Sop_z\ket{+} = +\frac\hbar2\ket{+}, \qquad \Sop_z\ket{-} = -\frac\hbar2\ket{-}
+$$ {#eq-5-180}
+
+[na versão explicada: (5.175)]{.aposref}
+
+com
+
+$$
+\braket{+}{+} = \braket{-}{-} = 1, \qquad \braket{+}{-} = 0
+$$ {#eq-5-181}
+
+[na versão explicada: (5.176)]{.aposref}
+
+$\Sop_z$ sozinho é um C.C.O.C., e o espaço de spin $\mathcal E_S$ tem dimensão 2, gerado por $\ket+$ e $\ket-$:
+
+$$
+\ket{+}\bra{+} + \ket{-}\bra{-} = \hat 1
+$$ {#eq-5-182}
+
+[na versão explicada: (5.177)]{.aposref}
+
+(@eq-5-181) e (@eq-5-182) são as relações de ortonormalidade e completeza em $\mathcal E_S$. O estado mais geral, normalizado, é
+
+$$
+\ket\psi = \alpha\ket{+} + \beta\ket{-}
+$$ {#eq-5-183}
+
+[na versão explicada: (5.178)]{.aposref}
+
+com $\alpha,\beta$ complexos e
+
+$$
+|\alpha|^2 + |\beta|^2 = 1
+$$ {#eq-5-184}
+
+[na versão explicada: (5.179)]{.aposref}
+
+As matrizes de $\Sop_z$, $\Sop_x$, $\Sop_y$ já foram calculadas: são (@eq-5-78) e (@eq-5-80).
+
+$$
+(\Sop_z) = \frac\hbar2\begin{pmatrix}1&0\\0&-1\end{pmatrix}
+$$ {#eq-5-185}
+
+[na versão explicada: (5.180)]{.aposref}
+
+$$
+(\Sop_x) = \frac\hbar2\begin{pmatrix}0&1\\1&0\end{pmatrix}
+$$ {#eq-5-186}
+
+[na versão explicada: (5.181)]{.aposref}
+
+$$
+(\Sop_y) = \frac\hbar2\begin{pmatrix}0&-i\\i&0\end{pmatrix}
+$$ {#eq-5-187}
+
+[na versão explicada: (5.182)]{.aposref}
+
+**Spin ao longo de uma direção qualquer.** Seja $\mathbf u = \sin\theta\cos\phi\,\mathbf e_x + \sin\theta\sin\phi\,\mathbf e_y + \cos\theta\,\mathbf e_z$ o vetor unitário de ângulos $(\theta,\phi)$. A componente do spin ao longo dele é
+
+$$
+(\Sop_u)\equiv(\Sop\cdot\mathbf u) = \sin\theta\cos\phi\,(\Sop_x) + \sin\theta\sin\phi\,(\Sop_y) + \cos\theta\,(\Sop_z) = \frac\hbar2\begin{pmatrix}\cos\theta & e^{-i\phi}\sin\theta\\ e^{i\phi}\sin\theta & -\cos\theta\end{pmatrix}
+$$ {#eq-5-188}
+
+[na versão explicada: (5.183)]{.aposref}
+
+(O elemento de cima à direita é $\sin\theta\cos\phi - i\sin\theta\sin\phi = \sin\theta\,e^{-i\phi}$.)
+
+Os autoestados de $\Sop_x$ e $\Sop_y$ são
+
+$$
+\ket{\pm}_x = \frac{1}{\sqrt2}\big[\ket{+}\pm\ket{-}\big]
+$$ {#eq-5-189}
+
+[na versão explicada: (5.184)]{.aposref}
+
+$$
+\ket{\pm}_y = \frac{1}{\sqrt2}\big[\ket{+}\pm i\ket{-}\big]
+$$ {#eq-5-190}
+
+[na versão explicada: (5.185)]{.aposref}
+
+casos particulares ($\mathbf u = \mathbf e_x$ e $\mathbf u = \mathbf e_y$) dos autoestados de $\Sop_u$:
+
+$$
+\ket{+}_u = \cos\frac\theta2\,\ket{+} + e^{i\phi}\sin\frac\theta2\,\ket{-}
+$$ {#eq-5-191}
+
+[na versão explicada: (5.186)]{.aposref}
+
+$$
+\ket{-}_u = \sin\frac\theta2\,\ket{+} - e^{i\phi}\cos\frac\theta2\,\ket{-}
+$$ {#eq-5-192}
+
+[na versão explicada: (5.187)]{.aposref}
+
+:::: {.exercicio}
+[Lista 9 · Exercício 5]{.lista} A matriz (@eq-5-188) representa $\Sop_u$ na base de autovetores de $\Sop_z$, para spin 1/2.
+
+a. Encontre os autovalores e os autovetores normalizados de $\Sop_u$ em função de $\theta$ e $\phi$.
+
+b. A partir de (a), determine os autovetores de $\Sop_x$, $\Sop_y$ e $\Sop_z$.
+
+c. Represente os autovetores de $\Sop_x$, $\Sop_y$ e $\Sop_z$ na esfera de Bloch.
+
+O passo a passo logo abaixo resolve o item (a), por isso está trancado. A chave: os autovalores de $\Sop_u$ são {{< qselect "\pm\frac{\hbar}{2};; \pm\hbar;; 0 \text{ e } \hbar;; \pm\frac{\hbar}{2}\cos\theta" latex=true gate=g-l9q5 >}}
+
+::: {.qsolution}
+1. **Autovalores sem conta.** A matriz $\tfrac{\hbar}{2}\begin{pmatrix}\cos\theta & e^{-i\phi}\sin\theta\\ e^{i\phi}\sin\theta & -\cos\theta\end{pmatrix}$ tem traço zero e determinante $-\tfrac{\hbar^2}{4}(\cos^2\theta + \sin^2\theta) = -\tfrac{\hbar^2}{4}$. Os autovalores somam 0 e multiplicam $-\hbar^2/4$.
+2. **Autovetor de $+\hbar/2$.** A primeira linha de $(\Sop_u - \tfrac\hbar2)\,(a,b)^T = 0$ dá $b = a\,e^{i\phi}\dfrac{1-\cos\theta}{\sin\theta}$. Use $1 - \cos\theta = 2\sin^2\frac\theta2$ e $\sin\theta = 2\sin\frac\theta2\cos\frac\theta2$.
+3. **Normalize** escolhendo $a = \cos\frac\theta2$. Isso dá (@eq-5-191).
+4. **Autovetor de $-\hbar/2$.** Ele é ortogonal ao primeiro. Troque os papéis de $\cos\frac\theta2$ e $\sin\frac\theta2$ e ajuste o sinal: (@eq-5-192).
+5. **(b)** $\Sop_x$: $\mathbf u = \mathbf e_x$, $\theta = \tfrac\pi2$, $\phi = 0$. $\Sop_y$: $\theta = \tfrac\pi2$, $\phi = \tfrac\pi2$. $\Sop_z$: $\theta = 0$. Substitua em (@eq-5-191) e (@eq-5-192), descartando fases globais.
+6. **(c)** Cada $\ket{+}_u$ é o ponto $(\theta,\phi)$ da esfera, e $\ket{-}_u$ é o ponto diametralmente oposto. Os seis estados ficam nas pontas dos três eixos: $\ket\pm_z$ nos polos, $\ket\pm_x$ em $\pm x$ e $\ket\pm_y$ em $\pm y$.
+:::
+
+**Confira (b) e (c).** $\ket{+}_y$ corresponde a $\theta = \pi/2$ e $\phi =$ {{< qselect "\frac{\pi}{2};; 0;; \pi;; \frac{3\pi}{2}" latex=true >}}. $\ket{-}_x$ fica na esfera de Bloch no ponto {{< qselect "do semieixo −x|do semieixo +x|do polo sul|do semieixo −y" >}}. O ângulo, na esfera de Bloch, entre $\ket{+}_z$ e $\ket{+}_x$ é {{< qselect "90°|45°|180°|0°" >}}.
+::::
+
+:::: {.qgate name=g-l9q5}
+::: {.passo}
+Passo a passo: autovetores de $\Sop_u$
+
+Os autovalores são $\pm\hbar/2$ (direção qualquer, mesmo espectro: @eq-5-90). Para $+\hbar/2$, procure $(a,b)$ com
+$$
+\begin{pmatrix}\cos\theta & e^{-i\phi}\sin\theta\\ e^{i\phi}\sin\theta & -\cos\theta\end{pmatrix}\begin{pmatrix}a\\b\end{pmatrix} = \begin{pmatrix}a\\b\end{pmatrix}
+$$
+A primeira linha dá $a\cos\theta + b\,e^{-i\phi}\sin\theta = a$, ou seja,
+$$
+b = a\,e^{i\phi}\,\frac{1 - \cos\theta}{\sin\theta} = a\,e^{i\phi}\,\frac{2\sin^2(\theta/2)}{2\sin(\theta/2)\cos(\theta/2)} = a\,e^{i\phi}\tan\frac\theta2
+$$
+Escolhendo $a = \cos\frac\theta2$, fica $b = e^{i\phi}\sin\frac\theta2$, e $|a|^2 + |b|^2 = 1$. Isso é (@eq-5-191).
+
+Para $-\hbar/2$: o vetor tem que ser ortogonal a $\ket{+}_u$. Confira que (@eq-5-192) é: $\cos\frac\theta2\sin\frac\theta2 + (e^{i\phi}\sin\frac\theta2)^*(-e^{i\phi}\cos\frac\theta2) = 0$.
+
+**Teste:** $\mathbf u = \mathbf e_x$ é $\theta = \pi/2$, $\phi = 0$: $\ket{+}_u = \tfrac{1}{\sqrt2}(\ket+ + \ket-)$, que é (@eq-5-189).
+:::
+::::
+
+**Todo estado de spin 1/2 aponta para algum lugar.** Em (@eq-5-183) podemos tirar uma fase global (sem significado físico) para deixar $\alpha$ real e positivo. Como $|\alpha|^2 + |\beta|^2 = 1$, sempre dá para escrever $\alpha = \cos\frac\theta2$ e $\beta = e^{i\phi}\sin\frac\theta2$. Ou seja, qualquer estado normalizado é
+
+$$
+\ket\psi\equiv\ket{+}_u = \cos\frac\theta2\,\ket{+} + e^{i\phi}\sin\frac\theta2\,\ket{-}
+$$ {#eq-5-193}
+
+[na versão explicada: (5.188)]{.aposref}
+
+com
+
+$$
+0\leq\theta\leq\pi, \qquad 0\leq\phi<2\pi
+$$ {#eq-5-194}
+
+[na versão explicada: (5.189)]{.aposref}
+
+Fisicamente: **para todo estado de spin 1/2 existe uma direção $\mathbf u$ ao longo da qual o spin vale, com certeza, $+\hbar/2$.** O estado $\ket{-}_u$ corresponde à direção oposta: troque $\theta\to\pi - \theta$ e $\phi\to\phi + \pi$ em $\ket{+}_u$ (a menos de uma fase global). Essa correspondência estado ↔ ponto da esfera é a **esfera de Bloch**. (Na óptica, a mesma construção para a polarização da luz se chama esfera de Poincaré.)
+
+Repare no $\theta/2$: estados **ortogonais** ($\ket+$ e $\ket-$) correspondem a pontos **opostos** da esfera, separados por $\theta = \pi$, e não por $\pi/2$.
+
+::: {.qmulti}
+O estado $\ket\psi = \tfrac{1}{\sqrt2}\big(\ket+ - i\ket-\big)$ aponta, na esfera de Bloch, para qual direção?
+
+> Compare com (@eq-5-193): qual fase $e^{i\phi}$ dá $-i$?
+
+- o semieixo $-y$
+
+  > Isso: $\cos\frac\theta2 = \sin\frac\theta2$ dá $\theta = \frac\pi2$ (equador), e $e^{i\phi} = -i$ dá $\phi = \frac{3\pi}{2}$. É o estado $\ket{-}_y$ de (@eq-5-190).
+
+- o semieixo $+y$
+
+  > Esse seria $\tfrac{1}{\sqrt2}(\ket+ + i\ket-)$, com $e^{i\phi} = +i$.
+
+- o semieixo $-x$
+
+  > Esse seria $\tfrac{1}{\sqrt2}(\ket+ - \ket-)$, com $e^{i\phi} = -1$.
+
+- o polo sul
+
+  > O polo sul é $\ket-$ sozinho ($\theta = \pi$). Aqui os dois coeficientes têm o mesmo módulo, então o estado está no equador.
+
+:::
+
+##### (iv) Evolução num campo magnético uniforme
+
+Um átomo de prata num campo uniforme $\mathbf B_0$ ao longo de $Oz$. A energia clássica é
+
+$$
+W = -\mathcal M\cdot\mathbf B_0 = -\mathcal M_zB_0 = -\gamma B_0J_z
+$$ {#eq-5-195}
+
+[na versão explicada: (5.190)]{.aposref}
+
+Defina
+
+$$
+\omega_0 = -\gamma B_0
+$$ {#eq-5-196}
+
+[na versão explicada: (5.191)]{.aposref}
+
+que tem dimensão de velocidade angular (e é exatamente a velocidade de precessão clássica do passo a passo acima). Para a prata, $\gamma < 0$, então $\omega_0 > 0$.
+
+Quantizando só os graus internos ($J_z\to\Sop_z$), o hamiltoniano é
+
+$$
+\hat H = \omega_0\Sop_z
+$$ {#eq-5-197}
+
+[na versão explicada: (5.192)]{.aposref}
+
+Ele não depende do tempo, então basta achar seus autoestados, que são os de $\Sop_z$:
+
+$$
+\hat H\ket\pm = \pm\frac{\hbar\omega_0}{2}\ket\pm
+$$ {#eq-5-198}
+
+[na versão explicada: (5.193)]{.aposref}
+
+```{=html}
+<figure class="figure" style="max-width:420px;margin:1.2em auto">
+<svg viewBox="0 0 420 170" role="img" aria-label="Dois níveis de energia separados por hbar omega zero" style="width:100%;height:auto">
+<line x1="40" y1="40" x2="200" y2="40" stroke="#c2104f" stroke-width="4"/><text x="210" y="45" font-size="15" fill="#1b2233">E₊ = +ħω₀/2 · estado |+⟩</text>
+<line x1="40" y1="130" x2="200" y2="130" stroke="#0b1f4b" stroke-width="4"/><text x="210" y="135" font-size="15" fill="#1b2233">E₋ = −ħω₀/2 · estado |−⟩</text>
+<line x1="120" y1="48" x2="120" y2="122" stroke="#9aa3b5" stroke-width="1.5" marker-start="url(#ah2)" marker-end="url(#ah2)"/>
+<defs><marker id="ah2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#9aa3b5"/></marker></defs>
+<text x="128" y="90" font-size="15" fill="#5a6378">ħω₀</text>
+</svg>
+</figure>
+```
+
+Dois níveis, $E_\pm = \pm\hbar\omega_0/2$, separados por $\hbar\omega_0$ (proporcional ao campo). (Para conferir: se o campo dobra, a separação entre os níveis fica multiplicada por {{< qinput 2 >}}.) Uma única frequência de Bohr:
+
+$$
+\nu_{+-} = \frac1h(E_+ - E_-) = \frac{\omega_0}{2\pi}
+$$ {#eq-5-199}
+
+[na versão explicada: (5.194)]{.aposref}
+
+Se o campo apontasse ao longo de $\mathbf u$, (@eq-5-197) viraria
+
+$$
+\hat H = \omega_0\Sop_u
+$$ {#eq-5-200}
+
+[na versão explicada: (5.195)]{.aposref}
+
+##### (v) Precessão de Larmor
+
+Primeiro, mexa:
+
+::: {.widget data-w="larmor"}
+:::
+
+Agora a conta. Em $t = 0$ o spin aponta na direção $(\theta,\phi)$:
+
+$$
+\ket{\psi(0)} = \ket{+}_u = \cos\frac\theta2\ket{+} + e^{i\phi}\sin\frac\theta2\ket{-}
+$$ {#eq-5-201}
+
+[na versão explicada: (5.196)]{.aposref}
+
+Cada autoestado de $\hat H$ evolui com sua fase $e^{-iEt/\hbar}$:
+
+$$
+\ket{\psi(t)} = \cos\frac\theta2\,e^{-iE_+t/\hbar}\ket{+} + e^{i\phi}\,e^{-iE_-t/\hbar}\sin\frac\theta2\ket{-}
+$$ {#eq-5-202}
+
+[na versão explicada: (5.197)]{.aposref}
+
+Com $E_\pm = \pm\hbar\omega_0/2$:
+
+$$
+\ket{\psi(t)} = \cos\frac\theta2\,e^{-i\omega_0t/2}\ket{+} + e^{i(\phi + \omega_0t/2)}\sin\frac\theta2\ket{-}
+$$ {#eq-5-203}
+
+[na versão explicada: (5.198)]{.aposref}
+
+Coloque $e^{-i\omega_0t/2}$ em evidência (no segundo termo sobra $e^{i\omega_0t/2}/e^{-i\omega_0t/2} = e^{i\omega_0t}$):
+
+$$
+\ket{\psi(t)} = e^{-i\omega_0t/2}\left[\cos\frac\theta2\ket{+} + e^{i(\phi + \omega_0t)}\sin\frac\theta2\ket{-}\right]
+$$ {#eq-5-204}
+
+[na versão explicada: (5.199)]{.aposref}
+
+O fator da frente é uma fase global, sem efeito físico. Então
+
+$$
+\ket{\psi(t)} = \cos\frac\theta2\ket{+} + e^{i(\phi + \omega_0t)}\sin\frac\theta2\ket{-}
+$$ {#eq-5-205}
+
+[na versão explicada: (5.200)]{.aposref}
+
+Compare com (@eq-5-201): é o mesmo tipo de estado, com a direção
+
+$$
+\begin{cases}\theta(t) = \theta\\ \phi(t) = \phi + \omega_0t\end{cases}
+$$ {#eq-5-206}
+
+[na versão explicada: (5.201)]{.aposref}
+
+O ângulo com o campo fica constante e a direção gira em torno de $Oz$ com velocidade angular $\omega_0$: a mesma **precessão de Larmor** do momento magnético clássico.
+
+**O que se conserva.** $[\Sop_z,\hat H] = 0$, então $\Sop_z$ é constante de movimento. Por (@eq-5-205), as probabilidades de medir $\pm\hbar/2$ são $\cos^2\frac\theta2$ e $\sin^2\frac\theta2$, independentes de $t$. O valor médio também:
+
+$$
+\mel{\psi(t)}{\Sop_z}{\psi(t)} = \frac\hbar2\cos\theta
+$$ {#eq-5-207}
+
+[na versão explicada: (5.202)]{.aposref}
+
+Já $\Sop_x$ e $\Sop_y$ não comutam com $\hat H$, e seus valores médios giram:
+
+$$
+\mel{\psi(t)}{\Sop_x}{\psi(t)} = \frac\hbar2\sin\theta\cos(\phi + \omega_0t), \qquad \mel{\psi(t)}{\Sop_y}{\psi(t)} = \frac\hbar2\sin\theta\sin(\phi + \omega_0t)
+$$ {#eq-5-208}
+
+[na versão explicada: (5.203)]{.aposref}
+
+:::: {.exercicio}
+[Lista 9 · Exercício 6]{.lista} Para spin 1/2, considere o estado $\ket\psi = \cos\frac\theta2\ket+ + e^{i\phi}\sin\frac\theta2\ket-$, representado na base $\{\ket+,\ket-\}$ pelo vetor coluna (o **spinor**) $\begin{pmatrix}\cos(\theta/2)\\ e^{i\phi}\sin(\theta/2)\end{pmatrix}$. Usando as matrizes de $\Sop_x$, $\Sop_y$ e $\Sop_z$, determine $\langle\Sop_x\rangle$, $\langle\Sop_y\rangle$ e $\langle\Sop_z\rangle$.
+
+O passo a passo logo abaixo faz essa conta (com $\phi + \omega_0t$ no lugar de $\phi$; para o exercício, tome $t = 0$), por isso está trancado. A chave: com o spinor $(a, b)$, $\langle\Sop_x\rangle = \frac\hbar2\,(a^*b + b^*a)$, e $a^*b + b^*a =$ {{< qselect "2 Re(a* b)|2 Im(a* b)|0|a* b" gate=g-l9q6 >}}
+
+::: {.qsolution}
+1. **Monte o produto.** $\langle\Sop_i\rangle = (a^*\;\;b^*)\,(\Sop_i)\begin{pmatrix}a\\b\end{pmatrix}$ com $a = \cos\frac\theta2$ e $b = e^{i\phi}\sin\frac\theta2$.
+2. **$\Sop_z$** é diagonal: $\langle\Sop_z\rangle = \frac\hbar2(|a|^2 - |b|^2)$. Use $\cos^2\frac\theta2 - \sin^2\frac\theta2 = \cos\theta$.
+3. **$\Sop_x$** troca as componentes: $\langle\Sop_x\rangle = \frac\hbar2(a^*b + b^*a) = \hbar\,\text{Re}(a^*b)$. Com $2\sin\frac\theta2\cos\frac\theta2 = \sin\theta$, sai $\frac\hbar2\sin\theta\cos\phi$.
+4. **$\Sop_y$** troca com fases: $\langle\Sop_y\rangle = \frac\hbar2(-ia^*b + ib^*a) = \hbar\,\text{Im}(a^*b) = \frac\hbar2\sin\theta\sin\phi$.
+5. **Interprete.** $\langle\Sop\rangle = \frac\hbar2\,\mathbf u$: o valor médio do spin aponta exatamente na direção $(\theta,\phi)$ da esfera de Bloch.
+:::
+
+**Confira.** No estado com $\theta = \pi/3$ e $\phi = 0$: $\langle\Sop_z\rangle/\hbar =$ {{< qinput 0.25|1/4|0,25 size=5 >}} e $\langle\Sop_y\rangle/\hbar =$ {{< qinput 0 >}}.
+::::
+
+:::: {.qgate name=g-l9q6}
+::: {.passo}
+Passo a passo: os três valores médios
+
+Escreva $\ket{\psi(t)} = \begin{pmatrix}a\\b\end{pmatrix}$ com $a = \cos\frac\theta2$, $b = e^{i\Phi}\sin\frac\theta2$ e $\Phi = \phi + \omega_0t$. Com as matrizes (@eq-5-185)–(@eq-5-187):
+
+- $\langle\Sop_z\rangle = \frac\hbar2(|a|^2 - |b|^2) = \frac\hbar2\left(\cos^2\frac\theta2 - \sin^2\frac\theta2\right) = \frac\hbar2\cos\theta$.
+- $\langle\Sop_x\rangle = \frac\hbar2(a^*b + b^*a) = \frac\hbar2\cdot2\cos\frac\theta2\sin\frac\theta2\cos\Phi = \frac\hbar2\sin\theta\cos\Phi$.
+- $\langle\Sop_y\rangle = \frac\hbar2(-i\,a^*b + i\,b^*a) = \frac\hbar2\cos\frac\theta2\sin\frac\theta2\,(-ie^{i\Phi} + ie^{-i\Phi}) = \frac\hbar2\sin\theta\sin\Phi$.
+
+(Usamos $2\sin\frac\theta2\cos\frac\theta2 = \sin\theta$, $\cos^2\frac\theta2 - \sin^2\frac\theta2 = \cos\theta$ e $-ie^{i\Phi} + ie^{-i\Phi} = 2\sin\Phi$.)
+:::
+::::
+
+A frequência de Bohr $\omega_0/2\pi$ aparece de novo, e $(\langle\Sop_x\rangle, \langle\Sop_y\rangle, \langle\Sop_z\rangle)$ se comporta exatamente como um momento angular clássico de módulo $\hbar/2$ em precessão de Larmor.
+
+:::: {.exercicio}
+[Lista 9 · Exercício 7]{.lista} Uma partícula de spin 1/2 tem momento magnético $\hat{\mathbf M} = \gamma\Sop$. O espaço de spin é gerado por $\{\ket+,\ket-\}$, autovetores de $\Sop_z$ com autovalores $\pm\hbar/2$. Em $t = 0$, o estado é $\ket{\psi(0)} = \ket+$.
+
+a. Se $\Sop_x$ for medido em $t = 0$, quais resultados podem sair, e com quais probabilidades?
+
+b. Em vez disso, o sistema evolui num campo magnético **paralelo a $Oy$**, de módulo $B_0$. Calcule o estado no tempo $t$, na base $\{\ket+,\ket-\}$.
+
+c. No tempo $t$, medimos $\Sop_x$, $\Sop_y$ e $\Sop_z$. Quais valores podem sair, e com quais probabilidades?
+
+d. Para a medida de $\Sop_x$, qual relação entre $B_0$ e $t$ faz o resultado ser previsto com certeza?
+
+**Confira seus resultados** (use $\omega_0 = -\gamma B_0$):
+
+- (a) $\mathcal P_{\Sop_x}(+\hbar/2) =$ {{< qinput 1/2|0.5|0,5 size=4 >}}
+- (b) $\ket{\psi(t)} =$ {{< qselect "\cos\frac{\omega_0t}{2}\ket{+}+\sin\frac{\omega_0t}{2}\ket{-};; \cos\frac{\omega_0t}{2}\ket{+}+e^{i\omega_0t}\sin\frac{\omega_0t}{2}\ket{-};; e^{-i\omega_0t/2}\ket{+};; \cos(\omega_0t)\ket{+}+\sin(\omega_0t)\ket{-}" latex=true >}}
+- (c) Com $\omega_0t = \pi/3$: $\mathcal P_{\Sop_z}(+\hbar/2) =$ {{< qinput 0.75|3/4|0,75 size=5 hints="cos²(ω₀t/2)" >}}, $\;\mathcal P_{\Sop_x}(+\hbar/2) =$ {{< qinput "\frac{2+\sqrt3}{4}" latex=true tol=0.005 hints="[1 + sin(ω₀t)]/2" >}}, $\;\mathcal P_{\Sop_y}(+\hbar/2) =$ {{< qinput 1/2|0.5|0,5 size=4 >}}
+- (d) $\Sop_x$ é previsto com certeza quando $|\omega_0|t =$ {{< qselect "\frac{(2n+1)\pi}{2};; n\pi;; 2n\pi;; (2n+1)\pi" latex=true >}}, $n = 0, 1, 2, \dots$
+
+::: {.qsolution}
+1. **(a)** Projete $\ket+$ em (@eq-5-189): $_x\braket{\pm}{+} = \tfrac{1}{\sqrt2}$, então cada resultado $\pm\hbar/2$ tem probabilidade $\tfrac12$.
+2. **(b) O hamiltoniano.** Com o campo ao longo de $Oy$, (@eq-5-200) dá $\hat H = \omega_0\Sop_y$. Os autoestados são $\ket\pm_y$ (@eq-5-190), com energias $\pm\hbar\omega_0/2$.
+3. **(b) Expanda e evolua.** $\ket+ = \tfrac{1}{\sqrt2}\big(\ket+_y + \ket-_y\big)$. Cada parcela ganha sua fase: $\ket{\psi(t)} = \tfrac{1}{\sqrt2}\big(e^{-i\omega_0t/2}\ket+_y + e^{i\omega_0t/2}\ket-_y\big)$. Volte para a base $\{\ket+,\ket-\}$ com (@eq-5-190) e use $e^{ix} + e^{-ix} = 2\cos x$ e $e^{-ix} - e^{ix} = -2i\sin x$.
+4. **(b) Leitura geométrica.** O resultado é $\ket{+}_u$ com $\theta = \omega_0t$ e $\phi = 0$: o spin gira no plano $xz$, em torno do campo (eixo $y$). É a precessão de Larmor em torno de $Oy$.
+5. **(c)** $\mathcal P_{\Sop_z}(\pm) = \cos^2\frac{\omega_0t}{2}$, $\sin^2\frac{\omega_0t}{2}$. Para $\Sop_x$, projete em $\ket\pm_x$: $\mathcal P_{\Sop_x}(\pm) = \tfrac12\big(\cos\frac{\omega_0t}{2} \pm \sin\frac{\omega_0t}{2}\big)^2 = \tfrac12\big[1 \pm \sin(\omega_0t)\big]$. Para $\Sop_y$, o resultado é $\tfrac12$ para sempre: $\Sop_y$ comuta com $\hat H$, então suas probabilidades não mudam, e em $t = 0$ já eram $\tfrac12$.
+6. **(d)** Certeza significa probabilidade 1 ou 0: $\sin(\omega_0t) = \pm1$, isto é, $|\gamma|B_0t = (2n+1)\pi/2$. Na esfera de Bloch: o spin está sobre o eixo $x$.
+:::
+::::
+
+::: {.qmulti}
+No Exercício 7, por que $\mathcal P_{\Sop_y}(\pm\hbar/2)$ não depende do tempo?
+
+- Porque $\Sop_y$ comuta com o hamiltoniano $\hat H = \omega_0\Sop_y$: é uma constante de movimento.
+
+  > Isso. É a mesma razão pela qual, na precessão em torno de $Oz$, as probabilidades de $\Sop_z$ ficam constantes.
+
+- Porque o estado inicial $\ket+$ é autoestado de $\Sop_y$.
+
+  > $\ket+$ é autoestado de $\Sop_z$, não de $\Sop_y$. Tanto que $\mathcal P_{\Sop_y}(\pm) = \tfrac12$, e não 1 e 0.
+
+- Porque o spin não se move: ele está alinhado com o campo.
+
+  > O spin se move: ele gira no plano $xz$ (as probabilidades de $\Sop_x$ e $\Sop_z$ oscilam). O que fica fixo é a componente ao longo do campo.
+
+:::
