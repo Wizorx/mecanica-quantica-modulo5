@@ -2,3 +2,5 @@
 /_site/
 /.claude/
 *_files/
+
+**/*.quarto_ipynb
