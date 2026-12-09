@@ -39,3 +39,9 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width:
 
 /* diagrams drawn as PNG keep their aspect ratio on narrow screens */
 img.figure-img[src*="mermaid-figure"] { height:auto !important; }
+
+/* KaTeX places \tag numbers at the right edge of a full-width box. A hover
+   preview is only as wide as the formula, so the number would land on top of
+   it: there, put the number right after the formula. */
+.tippy-content .katex-display > .katex > .katex-html > .katex-tag,
+.tippy-content .katex-display > .katex > .katex-html > .tag { position:static; margin-left:1.5em; }
