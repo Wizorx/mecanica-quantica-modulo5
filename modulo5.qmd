@@ -11,7 +11,7 @@ format:
   html:
     output-file: index.html
     theme: [cosmo, theme.scss]
-    html-math-method: mathjax
+    html-math-method: katex
     toc: true
     toc-location: left
     toc-depth: 3
@@ -20,7 +20,8 @@ format:
     crossrefs-hover: true
     smooth-scroll: true
     include-in-header: _header.html
-    include-after-body: _widgets.html
+    include-after-body: [_katex-fast.html, _widgets.html]
+    mermaid-format: png
 filters:
   - shortiquiz
   - stepbystep

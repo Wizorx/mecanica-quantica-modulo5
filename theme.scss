@@ -36,3 +36,6 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width:
 .exemplo-paginas { margin:1.4em 0; }
 .pbp h6 { font-size:1rem; color:#0b1f4b; text-transform:none; }
 .qselect__select { max-width:100%; }
+
+/* diagrams drawn as PNG keep their aspect ratio on narrow screens */
+img.figure-img[src*="mermaid-figure"] { height:auto !important; }

@@ -17,3 +17,11 @@ Para gerar a página: `quarto render` nesta pasta. O resultado sai em `_site/ind
 - Trechos `.qgate name=...` abrem quando todas as perguntas com `gate=` igual ao `name` forem respondidas certo.
 - Nos menus `qselect`, a barra `|` separa as alternativas. Para kets, use o caractere `∣` (parecido, mas diferente). Evite aspas e apóstrofos nas alternativas.
 - Os exemplos em páginas (`.pagebypage`) usam títulos de nível 6 (`######`) para separar as páginas.
+
+## Matemática com KaTeX (carregamento rápido)
+
+- A página usa KaTeX (`html-math-method: katex` em `modulo5.qmd`), mais rápido que o MathJax.
+- Os macros em `_macros.qmd` usam `\gdef` (no KaTeX, um `\newcommand` vale só dentro da fórmula onde foi definido).
+- `_katex-fast.html` desenha todas as fórmulas de uma vez ao fim da página. O carregador padrão do Pandoc percorre uma lista "viva" de elementos e reexamina a página inteira a cada fórmula: com ~3200 fórmulas, isso levava uns 8 s. Com ele, a página fica pronta em ~3 s.
+- O diagrama do mapa do módulo é desenhado como PNG na hora de renderizar (`mermaid-format: png`), para não carregar os 2,7 MB do Mermaid. Renderizar exige o Chrome instalado. O texto alternativo do diagrama fica no fim de `_widgets.html` (o Quarto descarta o `fig-alt` de diagramas em PNG).
+- Comandos que o KaTeX não conhece aparecem em vermelho na página: confira depois de escrever fórmulas novas.

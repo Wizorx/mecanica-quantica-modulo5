@@ -44,6 +44,8 @@ Quantos valores de $m$ existem para $j = 2$? {{< qinput 5 hints="São 2j + 1 val
 
 ```{mermaid}
 %%| fig-width: 6.5
+%%| fig-alt: "O mapa do módulo: Das rotações às relações de comutação, delas à teoria geral do momento angular, que leva ao momento angular orbital e ao spin; o orbital e o problema de duas partículas levam ao potencial central."
+%%{init: {"flowchart": {"diagramPadding": 40}}}%%
 flowchart TD
   A["Rotações no espaço<br/>⇒ relações de comutação"] --> B["Teoria geral<br/>escada de m, j inteiro ou semi-inteiro"]
   B --> C["Momento angular orbital<br/>só l inteiro · harmônicos esféricos"]

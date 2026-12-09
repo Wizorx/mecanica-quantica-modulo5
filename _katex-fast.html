@@ -1,0 +1,26 @@
+<script>
+// Renders all the math with KaTeX as the page finishes loading.
+// Pandoc's own KaTeX loader walks document.getElementsByClassName("math"), a
+// *live* list that the browser rebuilds by rescanning the whole page after
+// every formula it renders. On this page (about 3200 formulas) that took
+// about 8 s. Here the list is static (querySelectorAll), and the rendered
+// spans lose the "math" class, so Pandoc's loader finds nothing left to do.
+(function () {
+  if (!window.katex) return;
+  var els = document.querySelectorAll("span.math");
+  var macros = {};
+  for (var i = 0; i < els.length; i++) {
+    var el = els[i];
+    try {
+      katex.render(el.textContent, el, {
+        displayMode: el.classList.contains("display"),
+        throwOnError: false,
+        macros: macros,
+        globalGroup: true
+      });
+    } catch (e) { /* leave the TeX source visible */ }
+    el.classList.remove("math");
+    el.classList.add("math-rendered");
+  }
+})();
+</script>

@@ -214,3 +214,9 @@ function init(){ document.querySelectorAll(".widget[data-w]").forEach(w=>{ try{ 
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",init); else init();
 }
 </script>
+<script>
+// Quarto drops fig-alt for diagrams drawn as PNG: copy it from the source here.
+document.querySelectorAll('img.figure-img[src*="mermaid-figure-1"]').forEach(function (img) {
+  img.alt = "O mapa do módulo: das rotações às relações de comutação, delas à teoria geral do momento angular, que leva ao momento angular orbital e ao spin; o orbital e o problema de duas partículas levam ao potencial central e, dele, ao átomo de hidrogênio.";
+});
+</script>
