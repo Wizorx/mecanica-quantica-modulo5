@@ -33,7 +33,7 @@ format:
     crossrefs-hover: true
     smooth-scroll: true
     include-in-header: _header.html
-    include-after-body: [_katex-fast.html, _widgets.html]
+    include-after-body: [_katex-fast.html, _overflow.html, _widgets.html]
 
 filters:
   - shortiquiz

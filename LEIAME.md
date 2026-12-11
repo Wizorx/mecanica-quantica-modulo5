@@ -25,6 +25,7 @@ Para gerar o livro: `quarto render` nesta pasta. O resultado sai em `_site/` (a 
 - A página usa KaTeX (`html-math-method: katex` em `_quarto.yml`), mais rápido que o MathJax.
 - Os macros em `_macros.qmd` usam `\gdef` (no KaTeX, um `\newcommand` vale só dentro da fórmula onde foi definido).
 - `_katex-fast.html` desenha todas as fórmulas de uma vez ao fim da página. O carregador padrão do Pandoc percorre uma lista "viva" de elementos e reexamina a página inteira a cada fórmula: com ~3200 fórmulas, isso levava uns 8 s. Com ele, a página fica pronta em ~3 s.
+- Nada passa da margem direita, nem no celular. Equações longas rolam para o lado dentro da coluna de texto (CSS em `theme.scss`). Quando o número da equação não cabe ao lado da fórmula, ele vem logo depois dela, para não ficar por cima (`_katex-fast.html`). Tabelas largas e as raras fórmulas no meio do texto mais largas que a linha também rolam dentro da coluna (`_overflow.html`).
 - Os diagramas dos mapas (do livro e de cada módulo) é desenhado como PNG na hora de renderizar (`mermaid-format: png`), para não carregar os 2,7 MB do Mermaid. Renderizar exige o Chrome instalado. O texto alternativo de cada diagrama fica no fim de `_widgets.html`, escolhido pelo título da página (o Quarto descarta o `fig-alt` de diagramas em PNG).
 - Comandos que o KaTeX não conhece aparecem em vermelho na página: confira depois de escrever fórmulas novas.
 

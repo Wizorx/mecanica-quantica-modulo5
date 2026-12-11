@@ -40,8 +40,23 @@ mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width:
 /* diagrams drawn as PNG keep their aspect ratio on narrow screens */
 img.figure-img[src*="mermaid-figure"] { height:auto !important; }
 
-/* KaTeX places \tag numbers at the right edge of a full-width box. A hover
-   preview is only as wide as the formula, so the number would land on top of
-   it: there, put the number right after the formula. */
+/* KaTeX places \tag numbers at the right edge of a full-width box. In a
+   hover preview (only as wide as the formula) and in an equation too wide for
+   formula + number, the number would land on top of the formula: there, put
+   the number right after the formula. */
 .tippy-content .katex-display > .katex > .katex-html > .katex-tag,
-.tippy-content .katex-display > .katex > .katex-html > .tag { position:static; margin-left:1.5em; }
+.tippy-content .katex-display > .katex > .katex-html > .tag,
+.katex-display.katex-wide > .katex > .katex-html > .katex-tag,
+.katex-display.katex-wide > .katex > .katex-html > .tag { position:static; margin-left:1.5em; }
+
+/* Long display equations scroll sideways inside the text column instead of
+   running past the margin (and widening the whole page). The padding keeps
+   tall limits and subscripts from being clipped by the scroll box. Equations
+   whose number doesn't fit beside them get .katex-wide from _katex-fast.html. */
+.katex-display { overflow-x:auto; overflow-y:hidden; padding:0.4em 0 0.5em; }
+
+/* Wide tables and wide inline formulas scroll inside the text column
+   (the wrappers and classes come from _overflow.html). */
+.table-scroll { overflow-x:auto; margin-bottom:1rem; }
+.table-scroll > table { margin-bottom:0; }
+.katex.katex-inline-wide { display:inline-block; max-width:100%; overflow-x:auto; overflow-y:hidden; vertical-align:middle; padding:0.2em 0; }
