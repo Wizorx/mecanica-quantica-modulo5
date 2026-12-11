@@ -599,24 +599,37 @@ $$ {#eq-5-127}
 
 Os harmônicos esféricos têm **paridade bem definida, que não depende de $m$**: pares se $l$ é par, ímpares se $l$ é ímpar.
 
-:::: {.exercicio}
-[Lista 9 · Exercício 1]{.lista} Mostre que
+:::::: {.exercicio}
+[Lista 9 · Exercício 1]{.lista} Mostre as duas propriedades dos harmônicos esféricos abaixo, uma por página. (Sugestão da lista: Complemento A do Capítulo 6 do Cohen.)
 
-a. $Y_l^m(\pi - \theta, \pi + \phi) = (-1)^l\,Y_l^m(\theta,\phi)$;
+O resto desta subseção resolve o exercício, por isso está trancado. A chave: sob a troca (@eq-5-126), o fator $e^{i\phi}$ vira {{< qselect "-e^{i\phi};; e^{i\phi};; e^{-i\phi};; ie^{i\phi}" latex=true gate=g-l9q1 >}} e $\cot\theta$ vira {{< qselect "-\cot\theta;; \cot\theta;; \tan\theta;; -\tan\theta" latex=true gate=g-l9q1 >}}
 
-b. $[Y_l^m(\theta,\phi)]^* = (-1)^m\,Y_l^{-m}(\theta,\phi)$.
+::::: {.pagebypage}
+###### a) Paridade
 
-(Sugestão da lista: Complemento A do Capítulo 6 do Cohen.) O resto desta subseção resolve o exercício, por isso está trancado. A chave: sob a troca (@eq-5-126), o fator $e^{i\phi}$ vira {{< qselect "-e^{i\phi};; e^{i\phi};; e^{-i\phi};; ie^{i\phi}" latex=true gate=g-l9q1 >}} e $\cot\theta$ vira {{< qselect "-\cot\theta;; \cot\theta;; \tan\theta;; -\tan\theta" latex=true gate=g-l9q1 >}}
+**a.** Mostre que $Y_l^m(\pi - \theta, \pi + \phi) = (-1)^l\,Y_l^m(\theta,\phi)$.
 
 ::: {.qsolution}
-1. **Estratégia para (a).** Prove para o topo $Y_l^l$ e mostre que $\Lop_-$ não muda a paridade. Todos os $Y_l^m$ vêm de $Y_l^l$ por aplicações de $\Lop_-$.
-2. **O topo.** Em $Y_l^l = c_l\sin^l\theta\,e^{il\phi}$: $\sin(\pi-\theta) = \sin\theta$ e $e^{il(\pi+\phi)} = (-1)^l e^{il\phi}$.
-3. **$\Lop_-$ é invariante.** Sob a troca: $\partial_\theta\to-\partial_\theta$, $\partial_\phi\to\partial_\phi$, $\cot\theta\to-\cot\theta$, $e^{-i\phi}\to-e^{-i\phi}$. Os dois sinais de menos se compensam em (@eq-5-102). Então $\Lop_-$ leva uma função de paridade $(-1)^l$ em outra de mesma paridade. Isso prova (a).
-4. **Estratégia para (b).** Conjugue (@eq-5-101): $(\Lop_+f)^* = \hbar e^{-i\phi}(\partial_\theta - i\cot\theta\,\partial_\phi)f^* = -\Lop_-(f^*)$. Ou seja, conjugar troca $\Lop_+$ por $-\Lop_-$.
-5. **Indução em $m$.** Suponha $Y_l^{m*} = (-1)^mY_l^{-m}$. Conjugue a recorrência $\Lop_+Y_l^m = \hbar\sqrt{l(l+1) - m(m+1)}\,Y_l^{m+1}$ e use o passo anterior: $\;-\Lop_-\big[(-1)^mY_l^{-m}\big] = \hbar\sqrt{l(l+1) - m(m+1)}\,Y_l^{m+1*}$. Como $\Lop_-Y_l^{-m} = \hbar\sqrt{l(l+1) - m(m+1)}\,Y_l^{-m-1}$ (o mesmo coeficiente), sai $Y_l^{m+1*} = (-1)^{m+1}Y_l^{-(m+1)}$.
-6. **A base da indução** ($m = -l$, ou a relação entre $Y_l^{l}$ e $Y_l^{-l}$) é a convenção de fase dos harmônicos esféricos, fixada no Complemento A$_{\text{VI}}$ do Cohen. Confira o caso $l = 1$ com o exemplo em páginas acima. $\blacksquare$
+1. **Estratégia.** Todos os $Y_l^m$ vêm de $Y_l^l$ por aplicações de $\Lop_-$. Basta provar que $Y_l^l$ tem paridade $(-1)^l$ e que $\Lop_-$ não muda a paridade.
+2. **O topo.** Em $Y_l^l = c_l\sin^l\theta\,e^{il\phi}$: $\sin(\pi - \theta) = \sin\theta$ e $e^{il(\pi+\phi)} = (e^{i\pi})^l e^{il\phi} = (-1)^le^{il\phi}$. Então $Y_l^l\to(-1)^lY_l^l$.
+3. **Como cada peça de $\Lop_-$ muda.** Com $\theta' = \pi - \theta$ e $\phi' = \pi + \phi$: $\partial_{\theta'} = -\partial_\theta$, $\partial_{\phi'} = \partial_\phi$, $\cot\theta' = -\cot\theta$ e $e^{-i\phi'} = -e^{-i\phi}$.
+4. **Substitua em (@eq-5-102).** $\hbar e^{-i\phi}(-\partial_\theta + i\cot\theta\,\partial_\phi)\to\hbar(-e^{-i\phi})(\partial_\theta - i\cot\theta\,\partial_\phi)$, que é o mesmo operador: os dois sinais de menos se compensam.
+5. **Conclua.** Se $f$ tem paridade $(-1)^l$, então $\Lop_-f$ também tem. Descendo a escada a partir de $Y_l^l$, todos os $Y_l^m$ têm paridade $(-1)^l$. $\blacksquare$
 :::
-::::
+
+###### b) Conjugação complexa
+
+**b.** Mostre que $[Y_l^m(\theta,\phi)]^* = (-1)^m\,Y_l^{-m}(\theta,\phi)$.
+
+::: {.qsolution}
+1. **Por que $Y_l^{-m}$.** Conjugar troca $e^{im\phi}$ por $e^{-im\phi}$, então $Y_l^{m*}$ é autofunção de $\Lop_z$ com $-m$ (e de $\Lop^2$ com o mesmo $l$, porque $\Lop^2$ é real em (@eq-5-100)). Logo $Y_l^{m*}\propto Y_l^{-m}$. Falta achar o fator.
+2. **Conjugue $\Lop_+$.** Em (@eq-5-101): $(\Lop_+f)^* = \hbar e^{-i\phi}(\partial_\theta - i\cot\theta\,\partial_\phi)f^* = -\Lop_-(f^*)$. Conjugar troca $\Lop_+$ por $-\Lop_-$.
+3. **Conjugue a recorrência.** De $\Lop_+Y_l^m = \hbar\sqrt{l(l+1) - m(m+1)}\,Y_l^{m+1}$ sai $-\Lop_-(Y_l^{m*}) = \hbar\sqrt{l(l+1) - m(m+1)}\,Y_l^{m+1*}$.
+4. **Passo de indução.** Suponha $Y_l^{m*} = (-1)^mY_l^{-m}$. Como $\Lop_-Y_l^{-m} = \hbar\sqrt{l(l+1) - m(m+1)}\,Y_l^{-m-1}$ (o mesmo coeficiente), o passo 3 dá $Y_l^{m+1*} = -(-1)^mY_l^{-(m+1)} = (-1)^{m+1}Y_l^{-(m+1)}$.
+5. **A base da indução** (a relação entre $Y_l^{-l}$ e $Y_l^{l}$) é a convenção de fase dos harmônicos esféricos, fixada no Complemento A$_{\text{VI}}$ do Cohen. Confira o caso $l = 1$ com o exemplo em páginas acima: $Y_1^{1*} = -Y_1^{-1}$. $\blacksquare$
+:::
+:::::
+::::::
 
 :::: {.qgate name=g-l9q1}
 ::: {.passo}
@@ -929,38 +942,91 @@ $$ {#eq-5-161}
 
 **Confira.** Se $\psi\propto f(r)\cos\theta$, uma medida de $\Lop_z$ dá $0$ com probabilidade {{< qinput 1 >}}, e uma de $\Lop^2$ dá {{< qinput 2 hints="cos θ é proporcional a qual harmônico esférico?" >}} $\hbar^2$ com certeza.
 
-:::: {.exercicio}
+:::::: {.exercicio}
 [Lista 9 · Exercício 4]{.lista} Considere a função, em coordenadas esféricas,
 $$
 \psi(r,\theta,\phi) = \frac{i}{4a^{5/2}\sqrt{2b}}\;r\,e^{-r/2a}\sin\theta\sin\phi
 $$
+Cada item está numa página.
 
-a. Para quais valores das constantes reais $a$ e $b$ a função fica normalizada?
+::::: {.pagebypage}
+###### a) Normalização
 
-b. Determine os coeficientes $b_m(r,\theta)$ da expansão $\psi = \sum_m b_m(r,\theta)\,\dfrac{e^{im\phi}}{\sqrt{2\pi}}$ nas autofunções de $\Lop_z$.
+**a.** Para quais valores das constantes reais $a$ e $b$ a função fica normalizada?
 
-c. Com base em (b), determine $\mathcal P_{\Lop_z}(m)$ para todos os $m$ possíveis.
-
-d. Determine os coeficientes $a_{l,m}(r)$ da expansão $\psi = \sum_l\sum_m a_{l,m}(r)\,Y_l^m(\theta,\phi)$.
-
-e. Com base em (d), determine $\mathcal P_{\Lop^2,\Lop_z}(l,m)$ para todos os $(l,m)$ possíveis.
-
-f. Qual o valor médio de $\Lop_z$? g. E de $\Lop^2$?
-
-**Confira seus resultados:**
-
-- (a) A condição sobre $a$ é {{< qselect "a > 0|a < 0|a = 1|qualquer a real" >}} e $b =$ {{< qinput "\pi" latex=true tol=0.002 size=8 hints="A integral de ψ ao quadrado sai π/b." >}}
-- (b) Só aparecem $m =$ {{< qselect "+1 e −1|0|+1|0, +1 e −1" >}}, com $b_{-1} =$ {{< qselect "−b₁|b₁|i b₁|0" >}}
-- (c) $\mathcal P_{\Lop_z}(+1) =$ {{< qinput 1/2|0.5|0,5 size=4 >}}
-- (d) Só aparece $l =$ {{< qinput 1 >}}, e $a_{1,1} = a_{1,-1} =$ {{< qselect "-\frac{r\,e^{-r/2a}}{4a^{5/2}\sqrt3};; \frac{r\,e^{-r/2a}}{4a^{5/2}\sqrt3};; -\frac{r\,e^{-r/2a}}{8a^{5/2}};; \frac{i\,r\,e^{-r/2a}}{4a^{5/2}\sqrt3}" latex=true >}}
-- (e) $\mathcal P_{\Lop^2,\Lop_z}(1,-1) =$ {{< qinput 1/2|0.5|0,5 size=4 >}}
-- (f) $\langle\Lop_z\rangle/\hbar =$ {{< qinput 0 >}} $\quad$ (g) $\langle\Lop^2\rangle/\hbar^2 =$ {{< qinput 2 >}}
+A condição sobre $a$ é {{< qselect "a > 0|a < 0|a = 1|qualquer a real" >}} e $b =$ {{< qinput "\pi" latex=true tol=0.002 size=8 hints="A integral de ψ ao quadrado sai π/b." >}}
 
 ::: {.qsolution}
-1. **(a) Separe a integral.** $\int|\psi|^2\dd^3r = \dfrac{1}{32a^5b}\int_0^\infty r^4e^{-r/a}\dd r\int_0^\pi\sin^3\theta\,\dd\theta\int_0^{2\pi}\sin^2\phi\,\dd\phi$. As três integrais valem $24a^5$ (precisa de $a > 0$ para convergir), $\tfrac43$ e $\pi$.
-2. **(b) Fourier em $\phi$.** Escreva $\sin\phi = \dfrac{e^{i\phi} - e^{-i\phi}}{2i}$. O $i$ da frente cancela o $2i$, e $\psi = \dfrac{r\,e^{-r/2a}\sin\theta}{8a^{5/2}\sqrt{2\pi}}\,(e^{i\phi} - e^{-i\phi})$. Compare com (@eq-5-156) e leia $b_{\pm1}$.
-3. **(c) Use (@eq-5-161).** Como $|b_{1}| = |b_{-1}|$ e a soma das probabilidades é 1, cada uma vale $\tfrac12$.
-4. **(d) Reconheça os harmônicos.** Pelo exemplo $l = 1$: $\sin\theta\,e^{\pm i\phi} = \mp\sqrt{8\pi/3}\;Y_1^{\pm1}$. Então $\sin\theta(e^{i\phi} - e^{-i\phi}) = -\sqrt{8\pi/3}\,(Y_1^1 + Y_1^{-1})$, e só aparece $l = 1$.
-5. **(e)–(g).** Use (@eq-5-150). $\langle\Lop_z\rangle = \hbar(+1)\tfrac12 + \hbar(-1)\tfrac12$, e como todo o estado tem $l = 1$, $\langle\Lop^2\rangle = 1\cdot2\cdot\hbar^2$.
+1. **O módulo ao quadrado.** $|\psi|^2 = \dfrac{1}{32a^5b}\,r^2e^{-r/a}\sin^2\theta\sin^2\phi$ (o $i$ some no módulo).
+2. **O elemento de volume separa as variáveis.** Com $\dd^3r = r^2\sin\theta\,\dd r\,\dd\theta\,\dd\phi$: $\int|\psi|^2\dd^3r = \dfrac{1}{32a^5b}\int_0^\infty r^4e^{-r/a}\dd r\int_0^\pi\sin^3\theta\,\dd\theta\int_0^{2\pi}\sin^2\phi\,\dd\phi$.
+3. **A integral radial.** $\int_0^\infty r^4e^{-r/a}\dd r = 4!\,a^5 = 24a^5$. Ela só converge se $a > 0$.
+4. **As integrais angulares.** $\int_0^\pi\sin^3\theta\,\dd\theta = \tfrac43$ e $\int_0^{2\pi}\sin^2\phi\,\dd\phi = \pi$.
+5. **Junte.** $\dfrac{24a^5\cdot\frac43\cdot\pi}{32a^5b} = \dfrac{\pi}{b} = 1$.
 :::
-::::
+
+###### b) Expansão em Lz
+
+**b.** Determine os coeficientes $b_m(r,\theta)$ da expansão $\psi = \sum_m b_m(r,\theta)\,\dfrac{e^{im\phi}}{\sqrt{2\pi}}$ nas autofunções de $\Lop_z$.
+
+Só aparecem $m =$ {{< qselect "+1 e −1|0|+1|0, +1 e −1" >}}, com $b_{-1} =$ {{< qselect "−b₁|b₁|i b₁|0" >}}
+
+::: {.qsolution}
+1. **Escreva o seno com exponenciais.** $\sin\phi = \dfrac{e^{i\phi} - e^{-i\phi}}{2i}$. Só aparecem $m = +1$ e $m = -1$.
+2. **Simplifique a constante.** Com $b = \pi$, o $i$ da frente cancela o $2i$: $\psi = \dfrac{r\,e^{-r/2a}\sin\theta}{8a^{5/2}\sqrt{2\pi}}\,(e^{i\phi} - e^{-i\phi})$.
+3. **Compare com (@eq-5-156).** Agrupe o $\sqrt{2\pi}$ com cada exponencial: $b_1(r,\theta) = \dfrac{r\,e^{-r/2a}\sin\theta}{8a^{5/2}}$ e $b_{-1} = -b_1$.
+:::
+
+###### c) Probabilidades de Lz
+
+**c.** Com base no item b, determine $\mathcal P_{\Lop_z}(m)$ para todos os valores possíveis de $m$.
+
+$\mathcal P_{\Lop_z}(+1) =$ {{< qinput 1/2|0.5|0,5 size=4 >}}
+
+::: {.qsolution}
+1. **A fórmula.** Por (@eq-5-161), $\mathcal P_{\Lop_z}(m) = \int_0^\infty\dd r\,r^2\int_0^\pi\dd\theta\,\sin\theta\,|b_m(r,\theta)|^2$.
+2. **Atalho.** $|b_1| = |b_{-1}|$, então as duas probabilidades são iguais. Como só existem esses dois valores de $m$ e o estado é normalizado, cada uma vale $\tfrac12$.
+3. **Ou faça a conta.** $\dfrac{1}{64a^5}\int_0^\infty r^4e^{-r/a}\dd r\int_0^\pi\sin^3\theta\,\dd\theta = \dfrac{24a^5\cdot\frac43}{64a^5}$.
+:::
+
+###### d) Expansão em harmônicos esféricos
+
+**d.** Determine os coeficientes $a_{l,m}(r)$ da expansão de $\psi$ normalizada nas autofunções comuns de $\Lop^2$ e $\Lop_z$: $\psi = \sum_l\sum_m a_{l,m}(r)\,Y_l^m(\theta,\phi)$.
+
+Só aparece $l =$ {{< qinput 1 >}}, e $a_{1,1} = a_{1,-1} =$ {{< qselect "-\frac{r\,e^{-r/2a}}{4a^{5/2}\sqrt3};; \frac{r\,e^{-r/2a}}{4a^{5/2}\sqrt3};; -\frac{r\,e^{-r/2a}}{8a^{5/2}};; \frac{i\,r\,e^{-r/2a}}{4a^{5/2}\sqrt3}" latex=true >}}
+
+::: {.qsolution}
+1. **Lembre os harmônicos com $l = 1$.** Do exemplo em páginas: $Y_1^{\pm1} = \mp\sqrt{\tfrac{3}{8\pi}}\sin\theta\,e^{\pm i\phi}$, ou seja, $\sin\theta\,e^{\pm i\phi} = \mp\sqrt{\tfrac{8\pi}{3}}\,Y_1^{\pm1}$.
+2. **Substitua na forma do item b.** $\sin\theta\,(e^{i\phi} - e^{-i\phi}) = -\sqrt{\tfrac{8\pi}{3}}\,\big(Y_1^1 + Y_1^{-1}\big)$. Só aparece $l = 1$.
+3. **Leia os coeficientes.** $a_{1,\pm1} = -\sqrt{\tfrac{8\pi}{3}}\cdot\dfrac{r\,e^{-r/2a}}{8a^{5/2}\sqrt{2\pi}}$. Simplifique $\sqrt{8\pi/3}/\sqrt{2\pi} = 2/\sqrt3$.
+:::
+
+###### e) Probabilidades de L² e Lz
+
+**e.** Com base no item d, determine $\mathcal P_{\Lop^2,\Lop_z}(l,m)$ para todos os valores possíveis de $(l,m)$.
+
+$\mathcal P_{\Lop^2,\Lop_z}(1,-1) =$ {{< qinput 1/2|0.5|0,5 size=4 >}}
+
+::: {.qsolution}
+1. **A fórmula.** Por (@eq-5-150), $\mathcal P_{\Lop^2,\Lop_z}(l,m) = \int_0^\infty\dd r\,r^2|a_{l,m}(r)|^2$.
+2. **Calcule para $(1,\pm1)$.** $r^2|a_{1,\pm1}|^2 = \dfrac{r^4e^{-r/a}}{48a^5}$, e a integral dá $\dfrac{24a^5}{48a^5}$.
+3. **Os outros pares** têm $a_{l,m} = 0$, então probabilidade zero.
+:::
+
+###### f) Valor médio de Lz
+
+**f.** Qual o valor médio do operador $\Lop_z$? $\;\langle\Lop_z\rangle/\hbar =$ {{< qinput 0 >}}
+
+::: {.qsolution}
+1. **Use as probabilidades do item c.** $\langle\Lop_z\rangle = \sum_m m\hbar\,\mathcal P_{\Lop_z}(m) = \hbar\cdot\tfrac12 + (-\hbar)\cdot\tfrac12$.
+:::
+
+###### g) Valor médio de L²
+
+**g.** Qual o valor médio do operador $\Lop^2$? $\;\langle\Lop^2\rangle/\hbar^2 =$ {{< qinput 2 >}}
+
+::: {.qsolution}
+1. **Use o item e.** Todo o estado tem $l = 1$, com probabilidade total 1.
+2. **Então** $\langle\Lop^2\rangle = l(l+1)\hbar^2 = 1\cdot2\cdot\hbar^2$, sem precisar de mais contas.
+:::
+:::::
+::::::

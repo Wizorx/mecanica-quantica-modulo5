@@ -32,66 +32,214 @@ $$
 :::
 ::::
 
-:::: {.exercicio}
-[Lista 6 · Exercício 3]{.lista} Sejam $\hat A$ e $\hat B$ hermitianos. a. Mostre que o comutador é anti-hermitiano: $[\hat A,\hat B]^\dagger = -[\hat A,\hat B]$. b. Mostre que o valor esperado do comutador é imaginário puro.
+:::::: {.exercicio}
+[Lista 6 · Exercício 3]{.lista} Sejam $\hat A$ e $\hat B$ dois operadores hermitianos. Cada item está numa página.
 
-**Confira.** Para um operador anti-hermitiano $\hat C$, $\langle\hat C\rangle$ é {{< qselect "imaginário puro|real|sempre zero|um complexo qualquer" >}}, e $i[\hat A,\hat B]$ é {{< qselect "hermitiano|anti-hermitiano|unitário|nulo" >}}.
+::::: {.pagebypage}
+###### a) O comutador é anti-hermitiano
+
+**a.** Mostre que o comutador é anti-hermitiano: $[\hat A,\hat B]^\dagger = -[\hat A,\hat B]$.
+
+Se $\hat C$ é anti-hermitiano, então $i\hat C$ é {{< qselect "hermitiano|anti-hermitiano|unitário|nulo" >}}.
 
 ::: {.qsolution}
-1. **(a)** Use $(\hat X\hat Y)^\dagger = \hat Y^\dagger\hat X^\dagger$: $\;[\hat A,\hat B]^\dagger = (\hat A\hat B - \hat B\hat A)^\dagger = \hat B\hat A - \hat A\hat B = -[\hat A,\hat B]$.
-2. **(b)** Para $\hat C$ anti-hermitiano: $\langle\hat C\rangle^* = \mel{\psi}{\hat C}{\psi}^* = \mel{\psi}{\hat C^\dagger}{\psi} = -\langle\hat C\rangle$. Um número igual a menos o próprio conjugado é imaginário puro. $\blacksquare$
+1. **A regra do adjunto de um produto.** $(\hat X\hat Y)^\dagger = \hat Y^\dagger\hat X^\dagger$: a ordem se inverte.
+2. **Aplique a cada termo.** $(\hat A\hat B)^\dagger = \hat B^\dagger\hat A^\dagger = \hat B\hat A$, porque $\hat A$ e $\hat B$ são hermitianos. Do mesmo jeito, $(\hat B\hat A)^\dagger = \hat A\hat B$.
+3. **Junte.** $[\hat A,\hat B]^\dagger = \hat B\hat A - \hat A\hat B = -[\hat A,\hat B]$. $\blacksquare$
 :::
-::::
 
-:::: {.exercicio}
-[Lista 6 · Exercício 4]{.lista} Para o estado estacionário da partícula livre $\phi_k(x,t) = A\,e^{i(kx - \hbar k^2t/2m)}$: a. encontre a corrente de probabilidade $J$; b. para que direção ela flui?
+###### b) O valor esperado é imaginário
 
-**Confira.** $J =$ {{< qselect "\frac{\hbar k|A|^2}{m};; \frac{\hbar k}{m};; \frac{\hbar|A|^2}{m};; 0" latex=true >}}. Para $k < 0$, a corrente flui no sentido {{< qselect "negativo de x|positivo de x|nenhum: J = 0" >}}.
+**b.** Mostre que o valor esperado do comutador é imaginário puro.
+
+Para um operador anti-hermitiano $\hat C$, $\langle\hat C\rangle$ é {{< qselect "imaginário puro|real|sempre zero|um complexo qualquer" >}}.
+
+::: {.qsolution}
+1. **Conjugue o valor esperado.** Chame $\hat C = [\hat A,\hat B]$. Pela definição do adjunto, $\mel{\psi}{\hat C}{\psi}^* = \mel{\psi}{\hat C^\dagger}{\psi}$.
+2. **Use o item a.** $\hat C^\dagger = -\hat C$, então $\langle\hat C\rangle^* = -\langle\hat C\rangle$.
+3. **Conclua.** Se $z^* = -z$, a parte real de $z$ é zero: $\langle\hat C\rangle$ é imaginário puro. $\blacksquare$
+:::
+:::::
+::::::
+
+:::::: {.exercicio}
+[Lista 6 · Exercício 4]{.lista} Considere o estado estacionário da partícula livre $\phi_k(x,t) = A\,e^{i(kx - \hbar k^2t/2m)}$. Cada item está numa página.
+
+::::: {.pagebypage}
+###### a) A corrente de probabilidade
+
+**a.** Encontre a corrente de probabilidade $J$.
+
+$J =$ {{< qselect "\frac{\hbar k|A|^2}{m};; \frac{\hbar k}{m};; \frac{\hbar|A|^2}{m};; 0" latex=true >}}
 
 ::: {.qsolution}
 1. **A definição.** $J = \dfrac{\hbar}{2mi}\left(\phi^*\partial_x\phi - \phi\,\partial_x\phi^*\right)$.
-2. **Derive.** $\partial_x\phi = ik\phi$ e $\partial_x\phi^* = -ik\phi^*$. Então o parêntese vale $2ik|A|^2$, e $J = \dfrac{\hbar k}{m}|A|^2$: densidade $|A|^2$ vezes velocidade $\hbar k/m$.
+2. **Derive.** $\partial_x\phi = ik\phi$ e $\partial_x\phi^* = -ik\phi^*$.
+3. **Substitua.** O parêntese vale $ik|\phi|^2 + ik|\phi|^2 = 2ik|A|^2$, e $J = \dfrac{\hbar}{2mi}\,2ik|A|^2 = \dfrac{\hbar k}{m}|A|^2$: densidade $|A|^2$ vezes velocidade $\hbar k/m$.
 :::
-::::
 
-:::: {.exercicio}
-[Lista 6 · Exercício 5]{.lista} Uma partícula livre tem o estado inicial $\psi(x,0) = N e^{-ax^2}$ (pacote de onda gaussiano), com $N$ e $a$ reais e positivos. a. Normalize. b. Determine $\psi(x,t)$. c. Determine $|\psi(x,t)|^2$ em termos de $\omega \equiv \sqrt{a/[1 + (2\hbar at/m)^2]}$. d. Esboce $|\psi|^2$ para $t = 0$ e $t\gg1$. e. Calcule $\langle\hat X\rangle$, $\langle\hat P\rangle$, $\langle\hat X^2\rangle$, $\langle\hat P^2\rangle$, $\Delta\hat X$ e $\Delta\hat P$. f. O princípio da incerteza é satisfeito? Quando o sistema chega mais perto do limite?
+###### b) O sentido do fluxo
 
-**Confira:**
+**b.** Para que direção a corrente flui?
 
-- (a) $N =$ {{< qselect "\left(\frac{2a}{\pi}\right)^{1/4};; \left(\frac{a}{\pi}\right)^{1/2};; \left(\frac{2a}{\pi}\right)^{1/2};; \left(\frac{a}{\pi}\right)^{1/4}" latex=true >}}
-- (c) $|\psi(x,t)|^2 = \sqrt{2/\pi}\;\omega\;e^{-c\,\omega^2x^2}$ com $c =$ {{< qinput 2 >}}
-- (d) Com o tempo, o pacote {{< qselect "se alarga e fica mais baixo|se estreita e fica mais alto|não muda de forma|se desloca para a direita" >}}
-- (e) $\Delta\hat X = \dfrac{1}{\kappa\,\omega}$ com $\kappa =$ {{< qinput 2 >}}, e $\Delta\hat P = \hbar\sqrt a$ (não depende do tempo)
-- (f) Em $t = 0$, $\Delta\hat X\,\Delta\hat P/\hbar =$ {{< qinput 0.5|1/2|0,5 size=4 >}}. O limite é atingido em {{< qselect "t=0;; t\to\infty;; t=\frac{m}{2\hbar a};; \text{nunca}" latex=true >}}
+Para $k < 0$, a corrente flui no sentido {{< qselect "negativo de x|positivo de x|nenhum: J = 0" >}}.
 
 ::: {.qsolution}
-1. **(a)** $\int_{-\infty}^{\infty}e^{-2ax^2}\dd x = \sqrt{\pi/2a}$, então $N^2\sqrt{\pi/2a} = 1$.
-2. **(b) Vá para o espaço dos momentos.** Calcule $\phi(k) = \frac{1}{\sqrt{2\pi}}\int\psi(x,0)e^{-ikx}\dd x$ (outra gaussiana, completando o quadrado). Cada onda plana evolui com $e^{-i\hbar k^2t/2m}$. Volte para $x$ com outra integral gaussiana; aparece $1 + 2i\hbar at/m$ no lugar de $1$.
-3. **(c)** Tire o módulo ao quadrado: $|1 + 2i\hbar at/m| = \sqrt{1 + (2\hbar at/m)^2}$, e a parte real do expoente produz $\omega^2$.
-4. **(e)** Com a densidade gaussiana: $\langle\hat X\rangle = 0$ por simetria e $\langle\hat X^2\rangle = 1/(4\omega^2)$. No espaço dos momentos, $|\phi(k)|^2$ não muda com o tempo (partícula livre), e $\langle\hat P\rangle = 0$, $\langle\hat P^2\rangle = \hbar^2a$.
-5. **(f)** $\Delta\hat X\,\Delta\hat P = \dfrac{\hbar\sqrt a}{2\omega} = \dfrac\hbar2\sqrt{1 + (2\hbar at/m)^2}\geq\dfrac\hbar2$, com igualdade só em $t = 0$.
+1. **O sinal de $J$ é o sinal de $k$**, porque $\hbar|A|^2/m > 0$.
+2. **Interprete.** $k > 0$: a onda vai para $+x$. $k < 0$: vai para $-x$. É o sentido do momento $\hbar k$.
 :::
-::::
+:::::
+::::::
 
-:::: {.exercicio}
-[Lista 6 · Exercício 6]{.lista} Os **estados coerentes** do oscilador harmônico são autovetores do operador de aniquilação, $\hat a\ket\alpha = \alpha\ket\alpha$, com $\alpha$ complexo. a. Determine $\langle\hat X\rangle$, $\langle\hat P\rangle$, $\langle\hat X^2\rangle$, $\langle\hat P^2\rangle$ (escreva $\hat X$ e $\hat P$ com $\hat a$ e $\hat a^\dagger$). b. Determine $\Delta\hat X$ e $\Delta\hat P$ e mostre que $\Delta\hat X\Delta\hat P = \hbar/2$. c. Com $\ket\alpha = \sum_n c_n\ket{\phi_n}$, mostre que $c_n = \dfrac{\alpha^n}{\sqrt{n!}}c_0$. d. Determine $c_0$. e. Determine $\ket{\alpha(t)}$ e mostre que ele continua autovetor de $\hat a$, com $\alpha(t) = e^{-i\omega t}\alpha$. f. O fundamental $\ket{\phi_0}$ é um estado coerente? Com qual autovalor?
+:::::: {.exercicio}
+[Lista 6 · Exercício 5]{.lista} Uma partícula livre tem o estado inicial $\psi(x,0) = N e^{-ax^2}$ (pacote de onda gaussiano), com $N$ e $a$ reais e positivos. Cada item está numa página.
 
-**Confira:**
+::::: {.pagebypage}
+###### a) Normalização
 
-- (b) $\Delta\hat X\,\Delta\hat P/\hbar =$ {{< qinput 0.5|1/2|0,5 size=4 >}} e $\Delta\hat X = \sqrt{\hbar/2m\omega}$ {{< qselect "não depende de $\alpha$;; cresce com $|\alpha|$;; diminui com $|\alpha|$" latex=true >}}
-- (d) $c_0 =$ {{< qselect "e^{-|\alpha|^2/2};; e^{-|\alpha|^2};; \frac{1}{\sqrt2};; e^{-\alpha/2}" latex=true >}} (escolhendo $c_0$ real e positivo)
-- (f) {{< qselect "Sim, com $\alpha = 0$;; \text{Não};; Sim, com $\alpha = 1$;; Sim, com $\alpha = \hbar\omega/2$" latex=true >}}
+**a.** Normalize $\psi(x,0)$.
+
+$N =$ {{< qselect "\left(\frac{2a}{\pi}\right)^{1/4};; \left(\frac{a}{\pi}\right)^{1/2};; \left(\frac{2a}{\pi}\right)^{1/2};; \left(\frac{a}{\pi}\right)^{1/4}" latex=true >}}
 
 ::: {.qsolution}
-1. **(a)** $\hat X = \sqrt{\frac{\hbar}{2m\omega}}(\hat a + \hat a^\dagger)$ e $\hat P = i\sqrt{\frac{m\hbar\omega}{2}}(\hat a^\dagger - \hat a)$. Use $\hat a\ket\alpha = \alpha\ket\alpha$ e $\bra\alpha\hat a^\dagger = \alpha^*\bra\alpha$. Para os quadrados, ponha $\hat a\hat a^\dagger = \hat a^\dagger\hat a + 1$ em ordem normal.
-2. **(b)** As contas dão $\Delta\hat X^2 = \frac{\hbar}{2m\omega}$ e $\Delta\hat P^2 = \frac{m\hbar\omega}{2}$, sem $\alpha$. O produto é $\hbar/2$.
-3. **(c)** Aplique $\hat a$ à expansão: $\hat a\ket{\phi_n} = \sqrt n\ket{\phi_{n-1}}$. Compare coeficientes de $\ket{\phi_n}$ em $\hat a\ket\alpha = \alpha\ket\alpha$: $\sqrt{n+1}\,c_{n+1} = \alpha\,c_n$. Itere.
-4. **(d)** $\sum_n|c_n|^2 = |c_0|^2\sum_n\frac{(|\alpha|^2)^n}{n!} = |c_0|^2\,e^{|\alpha|^2} = 1$.
-5. **(e)** Cada $\ket{\phi_n}$ ganha $e^{-i(n+1/2)\omega t}$. Ponha $e^{-i\omega t/2}$ em evidência: sobra $\alpha^n\to(\alpha e^{-i\omega t})^n$, que é a mesma série com $\alpha(t) = \alpha e^{-i\omega t}$.
-6. **(f)** $\hat a\ket{\phi_0} = 0 = 0\cdot\ket{\phi_0}$.
+1. **Escreva a condição.** $\int_{-\infty}^{\infty}|\psi|^2\dd x = N^2\int e^{-2ax^2}\dd x = 1$.
+2. **A integral gaussiana.** $\int_{-\infty}^{\infty}e^{-\lambda x^2}\dd x = \sqrt{\pi/\lambda}$, aqui com $\lambda = 2a$.
+3. **Resolva.** $N^2\sqrt{\pi/2a} = 1$, então $N^4 = 2a/\pi$.
 :::
-::::
+
+###### b) A evolução temporal
+
+**b.** Determine $\psi(x,t)$.
+
+::: {.qsolution}
+1. **Por que ir ao espaço dos momentos.** As ondas planas $e^{ikx}$ são autoestados de $\hat H = \hat P^2/2m$: cada uma só ganha a fase $e^{-i\hbar k^2t/2m}$.
+2. **A transformada.** $\phi(k) = \dfrac{1}{\sqrt{2\pi}}\int\psi(x,0)\,e^{-ikx}\dd x$. Complete o quadrado: $-ax^2 - ikx = -a\left(x + \tfrac{ik}{2a}\right)^2 - \tfrac{k^2}{4a}$. Sai $\phi(k) = \dfrac{N}{\sqrt{2a}}\,e^{-k^2/4a}$.
+3. **Evolua e volte.** $\psi(x,t) = \dfrac{1}{\sqrt{2\pi}}\int\phi(k)\,e^{i(kx - \hbar k^2t/2m)}\dd k$. É outra gaussiana em $k$, agora com coeficiente $\tfrac{1}{4a}\left(1 + \tfrac{2i\hbar at}{m}\right)$ no lugar de $\tfrac{1}{4a}$.
+4. **O resultado.** Completando o quadrado de novo: $\psi(x,t) = \dfrac{N}{\sqrt{1 + 2i\hbar at/m}}\exp\left[-\dfrac{a\,x^2}{1 + 2i\hbar at/m}\right]$. Em $t = 0$ volta ao estado inicial.
+:::
+
+###### c) A densidade de probabilidade
+
+**c.** Determine $|\psi(x,t)|^2$ em termos de $\omega \equiv \sqrt{a/[1 + (2\hbar at/m)^2]}$.
+
+$|\psi(x,t)|^2 = \sqrt{2/\pi}\;\omega\;e^{-c\,\omega^2x^2}$ com $c =$ {{< qinput 2 >}}
+
+::: {.qsolution}
+1. **O módulo do prefator.** Com $\beta = 2\hbar at/m$: $|1 + i\beta| = \sqrt{1 + \beta^2}$, então o prefator ao quadrado é $N^2/\sqrt{1 + \beta^2}$.
+2. **A parte real do expoente.** $|e^{z}|^2 = e^{2\,\text{Re}\,z}$, e $\text{Re}\dfrac{a}{1 + i\beta} = \dfrac{a}{1 + \beta^2} = \omega^2$. O expoente fica $-2\omega^2x^2$.
+3. **Arrume a constante.** $\dfrac{N^2}{\sqrt{1+\beta^2}} = \sqrt{\dfrac{2a}{\pi}}\dfrac{1}{\sqrt{1+\beta^2}} = \sqrt{\dfrac2\pi}\,\omega$.
+:::
+
+###### d) Esboço
+
+**d.** Esboce $|\psi|^2$ para $t = 0$ e para $t\gg1$.
+
+Com o tempo, o pacote {{< qselect "se alarga e fica mais baixo|se estreita e fica mais alto|não muda de forma|se desloca para a direita" >}}
+
+::: {.qsolution}
+1. **Leia a forma do item c.** É sempre uma gaussiana centrada em $x = 0$, com altura proporcional a $\omega$ e largura proporcional a $1/\omega$.
+2. **Como $\omega$ muda.** Em $t = 0$, $\omega = \sqrt a$. Depois, $\omega$ diminui; para $t$ grande, $\omega\approx\dfrac{m}{2\hbar\sqrt a\,t}$.
+3. **O esboço.** Duas gaussianas centradas na origem com a mesma área: a de $t\gg1$ é mais baixa e mais larga, e a largura cresce linearmente com $t$.
+:::
+
+###### e) Valores médios e incertezas
+
+**e.** Calcule $\langle\hat X\rangle$, $\langle\hat P\rangle$, $\langle\hat X^2\rangle$, $\langle\hat P^2\rangle$, $\Delta\hat X$ e $\Delta\hat P$.
+
+$\Delta\hat X = \dfrac{1}{\kappa\,\omega}$ com $\kappa =$ {{< qinput 2 >}}, e $\Delta\hat P = \hbar\sqrt a$ (não depende do tempo)
+
+::: {.qsolution}
+1. **$\langle\hat X\rangle$.** A densidade é par em $x$, então $\langle\hat X\rangle = 0$.
+2. **$\langle\hat X^2\rangle$.** Uma gaussiana $e^{-x^2/2\sigma^2}$ tem variância $\sigma^2$. Aqui $\tfrac{1}{2\sigma^2} = 2\omega^2$, então $\langle\hat X^2\rangle = \dfrac{1}{4\omega^2}$ e $\Delta\hat X = \dfrac{1}{2\omega}$.
+3. **No espaço dos momentos.** Para a partícula livre, $|\phi(k)|^2$ não muda com o tempo: a evolução só multiplica por uma fase. Pelo item b, $|\phi(k)|^2\propto e^{-k^2/2a}$.
+4. **$\langle\hat P\rangle$ e $\langle\hat P^2\rangle$.** Densidade par: $\langle\hat P\rangle = 0$. A variância de $k$ é $a$, então $\langle\hat P^2\rangle = \hbar^2a$ e $\Delta\hat P = \hbar\sqrt a$.
+:::
+
+###### f) O princípio da incerteza
+
+**f.** O princípio da incerteza é satisfeito? Em que instante o sistema chega mais perto do limite?
+
+Em $t = 0$, $\Delta\hat X\,\Delta\hat P/\hbar =$ {{< qinput 0.5|1/2|0,5 size=4 >}}. O limite é atingido em {{< qselect "t=0;; t\to\infty;; t=\frac{m}{2\hbar a};; \text{nunca}" latex=true >}}
+
+::: {.qsolution}
+1. **Multiplique os resultados do item e.** $\Delta\hat X\,\Delta\hat P = \dfrac{\hbar\sqrt a}{2\omega}$.
+2. **Substitua $\omega$.** $\dfrac{\sqrt a}{\omega} = \sqrt{1 + (2\hbar at/m)^2}$, então $\Delta\hat X\,\Delta\hat P = \dfrac\hbar2\sqrt{1 + (2\hbar at/m)^2}\geq\dfrac\hbar2$.
+3. **Conclua.** A desigualdade vale sempre, com igualdade só em $t = 0$: a gaussiana inicial é um pacote de incerteza mínima, e a dispersão o afasta do limite.
+:::
+:::::
+::::::
+
+:::::: {.exercicio}
+[Lista 6 · Exercício 6]{.lista} Os **estados coerentes** do oscilador harmônico são autovetores do operador de aniquilação, $\hat a\ket\alpha = \alpha\ket\alpha$, com $\alpha$ complexo. Cada item está numa página.
+
+::::: {.pagebypage}
+###### a) Os valores médios
+
+**a.** Determine $\langle\hat X\rangle$, $\langle\hat P\rangle$, $\langle\hat X^2\rangle$ e $\langle\hat P^2\rangle$ (escreva $\hat X$ e $\hat P$ com $\hat a$ e $\hat a^\dagger$).
+
+::: {.qsolution}
+1. **Escreva os operadores.** $\hat X = \sqrt{\frac{\hbar}{2m\omega}}(\hat a + \hat a^\dagger)$ e $\hat P = i\sqrt{\frac{m\hbar\omega}{2}}(\hat a^\dagger - \hat a)$.
+2. **A regra de ouro.** $\hat a\ket\alpha = \alpha\ket\alpha$ e, tomando o adjunto, $\bra\alpha\hat a^\dagger = \alpha^*\bra\alpha$. Então $\langle\hat a\rangle = \alpha$ e $\langle\hat a^\dagger\rangle = \alpha^*$.
+3. **Os lineares.** $\langle\hat X\rangle = \sqrt{\frac{\hbar}{2m\omega}}(\alpha + \alpha^*)$ e $\langle\hat P\rangle = i\sqrt{\frac{m\hbar\omega}{2}}(\alpha^* - \alpha)$.
+4. **Os quadrados: ordem normal.** Expanda $(\hat a + \hat a^\dagger)^2$ e troque $\hat a\hat a^\dagger = \hat a^\dagger\hat a + 1$. Com todos os $\hat a^\dagger$ à esquerda, cada um vira $\alpha^*$ e cada $\hat a$ vira $\alpha$: $\langle\hat X^2\rangle = \frac{\hbar}{2m\omega}\big[(\alpha + \alpha^*)^2 + 1\big]$.
+5. **O mesmo para $\hat P$.** $\langle\hat P^2\rangle = \frac{m\hbar\omega}{2}\big[1 - (\alpha^* - \alpha)^2\big]$.
+:::
+
+###### b) As incertezas
+
+**b.** Determine $\Delta\hat X$ e $\Delta\hat P$ e mostre que $\Delta\hat X\Delta\hat P = \hbar/2$.
+
+$\Delta\hat X\,\Delta\hat P/\hbar =$ {{< qinput 0.5|1/2|0,5 size=4 >}} e $\Delta\hat X = \sqrt{\hbar/2m\omega}$ {{< qselect "não depende de $\alpha$;; cresce com $|\alpha|$;; diminui com $|\alpha|$" latex=true >}}
+
+::: {.qsolution}
+1. **Use $\Delta\hat X^2 = \langle\hat X^2\rangle - \langle\hat X\rangle^2$.** O termo $(\alpha + \alpha^*)^2$ aparece nos dois e se cancela: $\Delta\hat X^2 = \frac{\hbar}{2m\omega}$.
+2. **O mesmo para $\hat P$.** $\langle\hat P\rangle^2 = -\frac{m\hbar\omega}{2}(\alpha^* - \alpha)^2$ cancela o termo de $\langle\hat P^2\rangle$: $\Delta\hat P^2 = \frac{m\hbar\omega}{2}$.
+3. **Multiplique.** $\Delta\hat X\,\Delta\hat P = \sqrt{\frac{\hbar}{2m\omega}\cdot\frac{m\hbar\omega}{2}} = \frac\hbar2$, para qualquer $\alpha$. $\blacksquare$
+:::
+
+###### c) Os coeficientes na base de energia
+
+**c.** Escrevendo $\ket\alpha = \sum_n c_n\ket{\phi_n}$, mostre que $c_n = \dfrac{\alpha^n}{\sqrt{n!}}c_0$.
+
+::: {.qsolution}
+1. **Aplique $\hat a$ à expansão.** Com $\hat a\ket{\phi_n} = \sqrt n\ket{\phi_{n-1}}$: $\hat a\ket\alpha = \sum_{n\geq1}c_n\sqrt n\ket{\phi_{n-1}} = \sum_{n\geq0}c_{n+1}\sqrt{n+1}\ket{\phi_n}$.
+2. **Compare os coeficientes** de $\ket{\phi_n}$ em $\hat a\ket\alpha = \alpha\ket\alpha$: $\sqrt{n+1}\,c_{n+1} = \alpha\,c_n$.
+3. **Itere.** $c_1 = \alpha c_0$, $c_2 = \frac{\alpha}{\sqrt2}c_1 = \frac{\alpha^2}{\sqrt{2}}c_0$, ... e em geral $c_n = \frac{\alpha^n}{\sqrt{n!}}c_0$. $\blacksquare$
+:::
+
+###### d) A constante c0
+
+**d.** Determine $c_0$.
+
+$c_0 =$ {{< qselect "e^{-|\alpha|^2/2};; e^{-|\alpha|^2};; \frac{1}{\sqrt2};; e^{-\alpha/2}" latex=true >}} (escolhendo $c_0$ real e positivo)
+
+::: {.qsolution}
+1. **Normalize.** $\sum_n|c_n|^2 = |c_0|^2\sum_n\frac{(|\alpha|^2)^n}{n!} = 1$.
+2. **Reconheça a série.** $\sum_n\frac{x^n}{n!} = e^x$, então $|c_0|^2e^{|\alpha|^2} = 1$.
+:::
+
+###### e) A evolução temporal
+
+**e.** Determine $\ket{\alpha(t)}$ e mostre que ele continua autovetor de $\hat a$, com autovalor $\alpha(t) = e^{-i\omega t}\alpha$.
+
+::: {.qsolution}
+1. **Evolua cada termo.** $\ket{\phi_n}$ tem energia $(n + \tfrac12)\hbar\omega$ e ganha $e^{-i(n+1/2)\omega t}$: $\ket{\alpha(t)} = e^{-|\alpha|^2/2}\sum_n\frac{\alpha^n}{\sqrt{n!}}e^{-i(n+1/2)\omega t}\ket{\phi_n}$.
+2. **Ponha a fase global em evidência.** $e^{-i\omega t/2}$ sai da soma, e sobra $\alpha^ne^{-in\omega t} = (\alpha e^{-i\omega t})^n$.
+3. **Reconheça.** Como $|\alpha e^{-i\omega t}| = |\alpha|$, a soma é exatamente $\ket{\alpha e^{-i\omega t}}$, a menos da fase global. Pelo item c, ele é autovetor de $\hat a$ com autovalor $\alpha(t) = \alpha e^{-i\omega t}$. $\blacksquare$
+:::
+
+###### f) O estado fundamental
+
+**f.** O estado fundamental $\ket{\phi_0}$ é um estado coerente? Se for, qual é o autovalor de $\hat a$?
+
+{{< qselect "Sim, com $\alpha = 0$;; \text{Não};; Sim, com $\alpha = 1$;; Sim, com $\alpha = \hbar\omega/2$" latex=true >}}
+
+::: {.qsolution}
+1. **Aplique $\hat a$.** $\hat a\ket{\phi_0} = 0$, porque não há degrau abaixo do fundamental.
+2. **Leia como autovalor.** $0 = 0\cdot\ket{\phi_0}$: $\ket{\phi_0}$ é autovetor de $\hat a$ com autovalor 0. Confira com os itens c e d: com $\alpha = 0$, só sobra $c_0 = 1$.
+:::
+:::::
+::::::
 
 ## Lista 7 {.unnumbered}
 
@@ -118,37 +266,70 @@ $$
 :::
 ::::
 
-:::: {.exercicio}
-[Lista 7 · Exercício 3]{.lista} **Degrau de potencial**: $V = 0$ para $x < 0$ (região I) e $V = V_0$ para $x > 0$ (região II). a. Para $E > V_0$, com $k_1 = \sqrt{2mE}/\hbar$ e $k_2 = \sqrt{2m(E - V_0)}/\hbar$, determine $\phi_I$, $\phi_{II}$, $R$ e $T$. b. Para $E < V_0$, com $\rho_2 = \sqrt{2m(V_0 - E)}/\hbar$, faça o mesmo. (Cohen, Cap. I, Complemento H.)
+:::::: {.exercicio}
+[Lista 7 · Exercício 3]{.lista} **Degrau de potencial**: $V = 0$ para $x < 0$ (região I) e $V = V_0$ para $x > 0$ (região II). (Cohen, Cap. I, Complemento H.) Cada item está numa página.
 
-**Confira:**
+::::: {.pagebypage}
+###### a) Energia acima do degrau
 
-- (a) $R =$ {{< qselect "\left(\frac{k_1-k_2}{k_1+k_2}\right)^2;; \frac{k_1-k_2}{k_1+k_2};; \frac{4k_1k_2}{(k_1+k_2)^2};; \frac{k_2}{k_1}" latex=true >}}. Com $E = 2V_0$: $R \approx$ {{< qinput 0.0294 tol=0.001 size=6 hints="k₂/k₁ = 1/√2" >}}
-- (b) Para $E < V_0$: $R =$ {{< qinput 1 >}} e $T =$ {{< qinput 0 >}}
+**a.** Para $E > V_0$, com $k_1 = \sqrt{2mE}/\hbar$ e $k_2 = \sqrt{2m(E - V_0)}/\hbar$, determine $\phi_I$, $\phi_{II}$, $R$ e $T$.
 
-::: {.qsolution}
-1. **(a) As soluções.** Onda incidente e refletida em I, só transmitida em II (nada vem de $+\infty$): $\phi_I = A_1e^{ik_1x} + A_1'e^{-ik_1x}$, $\phi_{II} = A_2e^{ik_2x}$.
-2. **Continuidade em $x = 0$** de $\phi$ e $\phi'$: $A_1 + A_1' = A_2$ e $k_1(A_1 - A_1') = k_2A_2$. Resolva: $\dfrac{A_1'}{A_1} = \dfrac{k_1 - k_2}{k_1 + k_2}$, $\dfrac{A_2}{A_1} = \dfrac{2k_1}{k_1 + k_2}$.
-3. **Correntes.** $R = |A_1'/A_1|^2$, mas $T = \dfrac{k_2}{k_1}|A_2/A_1|^2$ (a velocidade muda na região II). Confira que $R + T = 1$.
-4. **(b)** Em II, $\phi_{II} = B_2e^{-\rho_2x}$ (a exponencial crescente é descartada). Troque $k_2\to i\rho_2$: $A_1'/A_1 = \dfrac{k_1 - i\rho_2}{k_1 + i\rho_2}$ tem módulo 1. Então $R = 1$, mas a onda penetra uma distância $\sim1/\rho_2$ na região proibida.
-:::
-::::
-
-:::: {.exercicio}
-[Lista 7 · Exercício 4]{.lista} **Barreira de potencial**: $V = V_0$ para $0 < x < l$ e zero fora. a. Para $E > V_0$ (com $k_1$ e $k_2$ como acima), determine $\phi_I$, $\phi_{II}$, $\phi_{III}$, $R$ e $T$. b. Para $E < V_0$ (com $\rho_2$), faça o mesmo.
-
-**Confira:**
-
-- (a) $T = \left[1 + \dfrac{V_0^2\,F}{4E(E - V_0)}\right]^{-1}$ com $F =$ {{< qselect "\sin^2(k_2l);; \sinh^2(k_2l);; \cos^2(k_2l);; \sin^2(k_1l)" latex=true >}}. A transmissão é total quando {{< qselect "k_2l=n\pi;; k_1l=n\pi;; k_2l=\frac{\pi}{2};; E=V_0" latex=true >}}
-- (b) Para $E < V_0$, troca-se $F$ por {{< qselect "\sinh^2(\rho_2l);; \sin^2(\rho_2l);; e^{-2\rho_2l};; \cosh^2(\rho_2l)" latex=true >}} e $E - V_0$ por $V_0 - E$. Para uma barreira larga ($\rho_2l\gg1$), $T$ decai como {{< qselect "e^{-2\rho_2l};; \frac{1}{\rho_2l};; e^{-\rho_2l/2};; \frac{1}{(\rho_2l)^2}" latex=true >}}
+$R =$ {{< qselect "\left(\frac{k_1-k_2}{k_1+k_2}\right)^2;; \frac{k_1-k_2}{k_1+k_2};; \frac{4k_1k_2}{(k_1+k_2)^2};; \frac{k_2}{k_1}" latex=true >}}. Com $E = 2V_0$: $R \approx$ {{< qinput 0.0294 tol=0.001 size=6 hints="k₂/k₁ = 1/√2" >}}
 
 ::: {.qsolution}
-1. **As soluções.** $\phi_I = A_1e^{ik_1x} + A_1'e^{-ik_1x}$, $\phi_{II} = A_2e^{ik_2x} + A_2'e^{-ik_2x}$, $\phi_{III} = A_3e^{ik_1x}$.
-2. **Continuidade** de $\phi$ e $\phi'$ em $x = 0$ e $x = l$: quatro equações para as razões $A_1'/A_1$, $A_2/A_1$, $A_2'/A_1$, $A_3/A_1$. Elimine $A_2$ e $A_2'$ primeiro.
-3. **O resultado.** $T = |A_3/A_1|^2 = \dfrac{4E(E - V_0)}{4E(E - V_0) + V_0^2\sin^2(k_2l)}$. Ressonância: $T = 1$ quando $\sin(k_2l) = 0$.
-4. **(b)** Faça $k_2\to i\rho_2$: $\sin(k_2l)\to i\sinh(\rho_2l)$. Aparece $T = \dfrac{4E(V_0 - E)}{4E(V_0 - E) + V_0^2\sinh^2(\rho_2l)}$: o efeito túnel. Para $\rho_2l\gg1$, $\sinh^2\approx\tfrac14e^{2\rho_2l}$.
+1. **As soluções.** Onda incidente e refletida em I, só a transmitida em II (nada vem de $+\infty$): $\phi_I = A_1e^{ik_1x} + A_1'e^{-ik_1x}$, $\phi_{II} = A_2e^{ik_2x}$.
+2. **Continuidade em $x = 0$** de $\phi$ e de $\phi'$: $A_1 + A_1' = A_2$ e $k_1(A_1 - A_1') = k_2A_2$.
+3. **Resolva.** $\dfrac{A_1'}{A_1} = \dfrac{k_1 - k_2}{k_1 + k_2}$ e $\dfrac{A_2}{A_1} = \dfrac{2k_1}{k_1 + k_2}$.
+4. **Correntes.** $R = |A_1'/A_1|^2$, mas $T = \dfrac{k_2}{k_1}|A_2/A_1|^2 = \dfrac{4k_1k_2}{(k_1 + k_2)^2}$ (a velocidade muda na região II). Confira que $R + T = 1$.
 :::
-::::
+
+###### b) Energia abaixo do degrau
+
+**b.** Para $E < V_0$, com $\rho_2 = \sqrt{2m(V_0 - E)}/\hbar$, determine $\phi_I$, $\phi_{II}$, $R$ e $T$.
+
+$R =$ {{< qinput 1 >}} e $T =$ {{< qinput 0 >}}
+
+::: {.qsolution}
+1. **A solução em II.** Agora $\phi_{II}'' = \rho_2^2\phi_{II}$: $\phi_{II} = B_2e^{-\rho_2x}$. A exponencial crescente é descartada, porque não é limitada.
+2. **Atalho.** As contas do item a valem com $k_2\to i\rho_2$: $\dfrac{A_1'}{A_1} = \dfrac{k_1 - i\rho_2}{k_1 + i\rho_2}$ e $\dfrac{B_2}{A_1} = \dfrac{2k_1}{k_1 + i\rho_2}$.
+3. **Reflexão total.** $A_1'/A_1$ é a razão entre um número e seu conjugado, com módulo 1: $R = 1$.
+4. **Mas há penetração.** Uma exponencial decrescente real não transporta corrente, então $T = 0$, mesmo com $\phi_{II}\neq0$: a onda penetra uma distância $\sim1/\rho_2$ na região classicamente proibida.
+:::
+:::::
+::::::
+
+:::::: {.exercicio}
+[Lista 7 · Exercício 4]{.lista} **Barreira de potencial**: $V = V_0$ para $0 < x < l$ e zero fora. Cada item está numa página.
+
+::::: {.pagebypage}
+###### a) Energia acima da barreira
+
+**a.** Para $E > V_0$ (com $k_1$ e $k_2$ como no exercício anterior), determine $\phi_I$, $\phi_{II}$, $\phi_{III}$, $R$ e $T$.
+
+$T = \left[1 + \dfrac{V_0^2\,F}{4E(E - V_0)}\right]^{-1}$ com $F =$ {{< qselect "\sin^2(k_2l);; \sinh^2(k_2l);; \cos^2(k_2l);; \sin^2(k_1l)" latex=true >}}. A transmissão é total quando {{< qselect "k_2l=n\pi;; k_1l=n\pi;; k_2l=\frac{\pi}{2};; E=V_0" latex=true >}}
+
+::: {.qsolution}
+1. **As soluções.** $\phi_I = A_1e^{ik_1x} + A_1'e^{-ik_1x}$, $\phi_{II} = A_2e^{ik_2x} + A_2'e^{-ik_2x}$, $\phi_{III} = A_3e^{ik_1x}$ (nada vem de $+\infty$).
+2. **Continuidade** de $\phi$ e $\phi'$ em $x = 0$ e em $x = l$: quatro equações para as razões $A_1'/A_1$, $A_2/A_1$, $A_2'/A_1$, $A_3/A_1$.
+3. **Elimine $A_2$ e $A_2'$ primeiro.** As duas equações em $x = l$ dão $A_2$ e $A_2'$ em termos de $A_3$; substitua nas de $x = 0$.
+4. **O resultado.** $T = |A_3/A_1|^2 = \dfrac{4E(E - V_0)}{4E(E - V_0) + V_0^2\sin^2(k_2l)}$ e $R = 1 - T$.
+5. **Ressonância.** $T = 1$ quando $\sin(k_2l) = 0$: a barreira contém um número inteiro de meios comprimentos de onda.
+:::
+
+###### b) Efeito túnel
+
+**b.** Para $E < V_0$ (com $\rho_2$), determine $\phi_I$, $\phi_{II}$, $\phi_{III}$, $R$ e $T$.
+
+Para $E < V_0$, troca-se $F$ por {{< qselect "\sinh^2(\rho_2l);; \sin^2(\rho_2l);; e^{-2\rho_2l};; \cosh^2(\rho_2l)" latex=true >}} e $E - V_0$ por $V_0 - E$. Para uma barreira larga ($\rho_2l\gg1$), $T$ decai como {{< qselect "e^{-2\rho_2l};; \frac{1}{\rho_2l};; e^{-\rho_2l/2};; \frac{1}{(\rho_2l)^2}" latex=true >}}
+
+::: {.qsolution}
+1. **A solução na barreira.** $\phi_{II} = B_2e^{\rho_2x} + B_2'e^{-\rho_2x}$. As duas exponenciais ficam, porque a região é finita.
+2. **Atalho.** Faça $k_2\to i\rho_2$ no item a: $\sin(k_2l)\to i\sinh(\rho_2l)$ e $E - V_0\to-(V_0 - E)$.
+3. **O resultado.** $T = \dfrac{4E(V_0 - E)}{4E(V_0 - E) + V_0^2\sinh^2(\rho_2l)}$. Mesmo com $E < V_0$, $T > 0$: é o efeito túnel.
+4. **Barreira larga.** Para $\rho_2l\gg1$, $\sinh^2(\rho_2l)\approx\tfrac14e^{2\rho_2l}$, e $T\approx\dfrac{16E(V_0 - E)}{V_0^2}\,e^{-2\rho_2l}$.
+:::
+:::::
+::::::
 
 :::: {.exercicio}
 [Lista 7 · Exercício 5]{.lista} **Poço quadrado finito**: $V = -V_0$ para $|x| < a/2$ e zero fora. Para $-V_0 < E < 0$, com $\rho = \sqrt{-2mE}/\hbar$ e $k = \sqrt{2m(E + V_0)}/\hbar$, determine $\phi_I$, $\phi_{II}$ e $\phi_{III}$, e obtenha graficamente os valores de $k$ dos estados ligados.

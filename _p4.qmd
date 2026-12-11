@@ -304,28 +304,50 @@ $$ {#eq-5-192}
 
 [na versão explicada: (5.187)]{.aposref}
 
-:::: {.exercicio}
-[Lista 9 · Exercício 5]{.lista} A matriz (@eq-5-188) representa $\Sop_u$ na base de autovetores de $\Sop_z$, para spin 1/2.
+:::::: {.exercicio}
+[Lista 9 · Exercício 5]{.lista} A matriz (@eq-5-188) representa $\Sop_u$ na base de autovetores de $\Sop_z$, para spin 1/2. Cada item está numa página.
 
-a. Encontre os autovalores e os autovetores normalizados de $\Sop_u$ em função de $\theta$ e $\phi$.
+O passo a passo logo abaixo do exercício resolve o item a, por isso está trancado. A chave: os autovalores de $\Sop_u$ são {{< qselect "\pm\frac{\hbar}{2};; \pm\hbar;; 0 \text{ e } \hbar;; \pm\frac{\hbar}{2}\cos\theta" latex=true gate=g-l9q5 >}}
 
-b. A partir de (a), determine os autovetores de $\Sop_x$, $\Sop_y$ e $\Sop_z$.
+::::: {.pagebypage}
+###### a) Autovalores e autovetores de Su
 
-c. Represente os autovetores de $\Sop_x$, $\Sop_y$ e $\Sop_z$ na esfera de Bloch.
-
-O passo a passo logo abaixo resolve o item (a), por isso está trancado. A chave: os autovalores de $\Sop_u$ são {{< qselect "\pm\frac{\hbar}{2};; \pm\hbar;; 0 \text{ e } \hbar;; \pm\frac{\hbar}{2}\cos\theta" latex=true gate=g-l9q5 >}}
+**a.** Encontre os autovalores e os autovetores normalizados de $\Sop_u$ em função de $\theta$ e $\phi$.
 
 ::: {.qsolution}
-1. **Autovalores sem conta.** A matriz $\tfrac{\hbar}{2}\begin{pmatrix}\cos\theta & e^{-i\phi}\sin\theta\\ e^{i\phi}\sin\theta & -\cos\theta\end{pmatrix}$ tem traço zero e determinante $-\tfrac{\hbar^2}{4}(\cos^2\theta + \sin^2\theta) = -\tfrac{\hbar^2}{4}$. Os autovalores somam 0 e multiplicam $-\hbar^2/4$.
-2. **Autovetor de $+\hbar/2$.** A primeira linha de $(\Sop_u - \tfrac\hbar2)\,(a,b)^T = 0$ dá $b = a\,e^{i\phi}\dfrac{1-\cos\theta}{\sin\theta}$. Use $1 - \cos\theta = 2\sin^2\frac\theta2$ e $\sin\theta = 2\sin\frac\theta2\cos\frac\theta2$.
-3. **Normalize** escolhendo $a = \cos\frac\theta2$. Isso dá (@eq-5-191).
-4. **Autovetor de $-\hbar/2$.** Ele é ortogonal ao primeiro. Troque os papéis de $\cos\frac\theta2$ e $\sin\frac\theta2$ e ajuste o sinal: (@eq-5-192).
-5. **(b)** $\Sop_x$: $\mathbf u = \mathbf e_x$, $\theta = \tfrac\pi2$, $\phi = 0$. $\Sop_y$: $\theta = \tfrac\pi2$, $\phi = \tfrac\pi2$. $\Sop_z$: $\theta = 0$. Substitua em (@eq-5-191) e (@eq-5-192), descartando fases globais.
-6. **(c)** Cada $\ket{+}_u$ é o ponto $(\theta,\phi)$ da esfera, e $\ket{-}_u$ é o ponto diametralmente oposto. Os seis estados ficam nas pontas dos três eixos: $\ket\pm_z$ nos polos, $\ket\pm_x$ em $\pm x$ e $\ket\pm_y$ em $\pm y$.
+1. **Autovalores sem conta.** A matriz $\tfrac{\hbar}{2}\begin{pmatrix}\cos\theta & e^{-i\phi}\sin\theta\\ e^{i\phi}\sin\theta & -\cos\theta\end{pmatrix}$ tem traço zero e determinante $-\tfrac{\hbar^2}{4}(\cos^2\theta + \sin^2\theta) = -\tfrac{\hbar^2}{4}$. Dois números que somam 0 e multiplicam $-\hbar^2/4$ são $\pm\hbar/2$.
+2. **Autovetor de $+\hbar/2$.** A primeira linha de $(\Sop_u - \tfrac\hbar2)\,(a,b)^T = 0$ dá $b = a\,e^{i\phi}\dfrac{1 - \cos\theta}{\sin\theta}$.
+3. **Use os ângulos pela metade.** $1 - \cos\theta = 2\sin^2\frac\theta2$ e $\sin\theta = 2\sin\frac\theta2\cos\frac\theta2$, então $b = a\,e^{i\phi}\tan\frac\theta2$.
+4. **Normalize** escolhendo $a = \cos\frac\theta2$: fica $b = e^{i\phi}\sin\frac\theta2$ e $|a|^2 + |b|^2 = 1$. Isso é (@eq-5-191).
+5. **Autovetor de $-\hbar/2$.** Ele é ortogonal ao primeiro: troque os papéis de $\cos\frac\theta2$ e $\sin\frac\theta2$ e ajuste o sinal, $\ket{-}_u = \sin\frac\theta2\ket+ - e^{i\phi}\cos\frac\theta2\ket-$ (@eq-5-192).
 :::
 
-**Confira (b) e (c).** $\ket{+}_y$ corresponde a $\theta = \pi/2$ e $\phi =$ {{< qselect "\frac{\pi}{2};; 0;; \pi;; \frac{3\pi}{2}" latex=true >}}. $\ket{-}_x$ fica na esfera de Bloch no ponto {{< qselect "do semieixo −x|do semieixo +x|do polo sul|do semieixo −y" >}}. O ângulo, na esfera de Bloch, entre $\ket{+}_z$ e $\ket{+}_x$ é {{< qselect "90°|45°|180°|0°" >}}.
-::::
+###### b) Autovetores de Sx, Sy e Sz
+
+**b.** A partir do item a, determine os autovetores de $\Sop_x$, $\Sop_y$ e $\Sop_z$.
+
+$\ket{+}_y$ corresponde a $\theta = \pi/2$ e $\phi =$ {{< qselect "\frac{\pi}{2};; 0;; \pi;; \frac{3\pi}{2}" latex=true >}}
+
+::: {.qsolution}
+1. **Ache os ângulos de cada eixo.** $\mathbf e_x$: $\theta = \tfrac\pi2$, $\phi = 0$. $\;\mathbf e_y$: $\theta = \tfrac\pi2$, $\phi = \tfrac\pi2$. $\;\mathbf e_z$: $\theta = 0$.
+2. **$\Sop_x$.** Com $\cos\frac\pi4 = \sin\frac\pi4 = \frac{1}{\sqrt2}$ e $e^{i0} = 1$: $\ket\pm_x = \frac{1}{\sqrt2}\big(\ket+ \pm \ket-\big)$.
+3. **$\Sop_y$.** Agora $e^{i\pi/2} = i$: $\ket{+}_y = \frac{1}{\sqrt2}\big(\ket+ + i\ket-\big)$, e $\ket{-}_y = \frac{1}{\sqrt2}\big(\ket+ - i\ket-\big)$.
+4. **$\Sop_z$.** Com $\theta = 0$: $\ket{+}_u = \ket+$ e $\ket{-}_u = -e^{i\phi}\ket-$, que é $\ket-$ a menos de uma fase global.
+:::
+
+###### c) Na esfera de Bloch
+
+**c.** Represente os autovetores de $\Sop_x$, $\Sop_y$ e $\Sop_z$ na esfera de Bloch.
+
+$\ket{-}_x$ fica na esfera de Bloch no ponto {{< qselect "do semieixo −x|do semieixo +x|do polo sul|do semieixo −y" >}}. O ângulo, na esfera de Bloch, entre $\ket{+}_z$ e $\ket{+}_x$ é {{< qselect "90°|45°|180°|0°" >}}.
+
+::: {.qsolution}
+1. **A regra.** $\ket{+}_u$ é o ponto $(\theta,\phi)$ da esfera, e $\ket{-}_u$ é o ponto diametralmente oposto.
+2. **Os seis pontos.** $\ket\pm_z$ ficam nos polos norte e sul, $\ket\pm_x$ nas pontas $\pm x$ do equador, e $\ket\pm_y$ nas pontas $\pm y$.
+3. **Repare.** Estados ortogonais ($\ket+_x$ e $\ket-_x$) ficam em pontos opostos, a $180°$. Já $\ket+_z$ e $\ket+_x$, que não são ortogonais, ficam a $90°$.
+:::
+:::::
+::::::
 
 :::: {.qgate name=g-l9q5}
 ::: {.passo}
@@ -559,33 +581,62 @@ Escreva $\ket{\psi(t)} = \begin{pmatrix}a\\b\end{pmatrix}$ com $a = \cos\frac\th
 
 A frequência de Bohr $\omega_0/2\pi$ aparece de novo, e $(\langle\Sop_x\rangle, \langle\Sop_y\rangle, \langle\Sop_z\rangle)$ se comporta exatamente como um momento angular clássico de módulo $\hbar/2$ em precessão de Larmor.
 
-:::: {.exercicio}
-[Lista 9 · Exercício 7]{.lista} Uma partícula de spin 1/2 tem momento magnético $\hat{\mathbf M} = \gamma\Sop$. O espaço de spin é gerado por $\{\ket+,\ket-\}$, autovetores de $\Sop_z$ com autovalores $\pm\hbar/2$. Em $t = 0$, o estado é $\ket{\psi(0)} = \ket+$.
+:::::: {.exercicio}
+[Lista 9 · Exercício 7]{.lista} Uma partícula de spin 1/2 tem momento magnético $\hat{\mathbf M} = \gamma\Sop$. O espaço de spin é gerado por $\{\ket+,\ket-\}$, autovetores de $\Sop_z$ com autovalores $\pm\hbar/2$. Em $t = 0$, o estado é $\ket{\psi(0)} = \ket+$. Use $\omega_0 = -\gamma B_0$. Cada item está numa página.
 
-a. Se $\Sop_x$ for medido em $t = 0$, quais resultados podem sair, e com quais probabilidades?
+::::: {.pagebypage}
+###### a) Medida de Sx em t = 0
 
-b. Em vez disso, o sistema evolui num campo magnético **paralelo a $Oy$**, de módulo $B_0$. Calcule o estado no tempo $t$, na base $\{\ket+,\ket-\}$.
+**a.** Se $\Sop_x$ for medido em $t = 0$, quais resultados podem sair, e com quais probabilidades?
 
-c. No tempo $t$, medimos $\Sop_x$, $\Sop_y$ e $\Sop_z$. Quais valores podem sair, e com quais probabilidades?
-
-d. Para a medida de $\Sop_x$, qual relação entre $B_0$ e $t$ faz o resultado ser previsto com certeza?
-
-**Confira seus resultados** (use $\omega_0 = -\gamma B_0$):
-
-- (a) $\mathcal P_{\Sop_x}(+\hbar/2) =$ {{< qinput 1/2|0.5|0,5 size=4 >}}
-- (b) $\ket{\psi(t)} =$ {{< qselect "\cos\frac{\omega_0t}{2}\ket{+}+\sin\frac{\omega_0t}{2}\ket{-};; \cos\frac{\omega_0t}{2}\ket{+}+e^{i\omega_0t}\sin\frac{\omega_0t}{2}\ket{-};; e^{-i\omega_0t/2}\ket{+};; \cos(\omega_0t)\ket{+}+\sin(\omega_0t)\ket{-}" latex=true >}}
-- (c) Com $\omega_0t = \pi/3$: $\mathcal P_{\Sop_z}(+\hbar/2) =$ {{< qinput 0.75|3/4|0,75 size=5 hints="cos²(ω₀t/2)" >}}, $\;\mathcal P_{\Sop_x}(+\hbar/2) =$ {{< qinput "\frac{2+\sqrt3}{4}" latex=true tol=0.005 hints="[1 + sin(ω₀t)]/2" >}}, $\;\mathcal P_{\Sop_y}(+\hbar/2) =$ {{< qinput 1/2|0.5|0,5 size=4 >}}
-- (d) $\Sop_x$ é previsto com certeza quando $|\omega_0|t =$ {{< qselect "\frac{(2n+1)\pi}{2};; n\pi;; 2n\pi;; (2n+1)\pi" latex=true >}}, $n = 0, 1, 2, \dots$
+$\mathcal P_{\Sop_x}(+\hbar/2) =$ {{< qinput 1/2|0.5|0,5 size=4 >}}
 
 ::: {.qsolution}
-1. **(a)** Projete $\ket+$ em (@eq-5-189): $_x\braket{\pm}{+} = \tfrac{1}{\sqrt2}$, então cada resultado $\pm\hbar/2$ tem probabilidade $\tfrac12$.
-2. **(b) O hamiltoniano.** Com o campo ao longo de $Oy$, (@eq-5-200) dá $\hat H = \omega_0\Sop_y$. Os autoestados são $\ket\pm_y$ (@eq-5-190), com energias $\pm\hbar\omega_0/2$.
-3. **(b) Expanda e evolua.** $\ket+ = \tfrac{1}{\sqrt2}\big(\ket+_y + \ket-_y\big)$. Cada parcela ganha sua fase: $\ket{\psi(t)} = \tfrac{1}{\sqrt2}\big(e^{-i\omega_0t/2}\ket+_y + e^{i\omega_0t/2}\ket-_y\big)$. Volte para a base $\{\ket+,\ket-\}$ com (@eq-5-190) e use $e^{ix} + e^{-ix} = 2\cos x$ e $e^{-ix} - e^{ix} = -2i\sin x$.
-4. **(b) Leitura geométrica.** O resultado é $\ket{+}_u$ com $\theta = \omega_0t$ e $\phi = 0$: o spin gira no plano $xz$, em torno do campo (eixo $y$). É a precessão de Larmor em torno de $Oy$.
-5. **(c)** $\mathcal P_{\Sop_z}(\pm) = \cos^2\frac{\omega_0t}{2}$, $\sin^2\frac{\omega_0t}{2}$. Para $\Sop_x$, projete em $\ket\pm_x$: $\mathcal P_{\Sop_x}(\pm) = \tfrac12\big(\cos\frac{\omega_0t}{2} \pm \sin\frac{\omega_0t}{2}\big)^2 = \tfrac12\big[1 \pm \sin(\omega_0t)\big]$. Para $\Sop_y$, o resultado é $\tfrac12$ para sempre: $\Sop_y$ comuta com $\hat H$, então suas probabilidades não mudam, e em $t = 0$ já eram $\tfrac12$.
-6. **(d)** Certeza significa probabilidade 1 ou 0: $\sin(\omega_0t) = \pm1$, isto é, $|\gamma|B_0t = (2n+1)\pi/2$. Na esfera de Bloch: o spin está sobre o eixo $x$.
+1. **Os resultados possíveis** são os autovalores de $\Sop_x$: $\pm\hbar/2$.
+2. **Projete** $\ket+$ nos autovetores (@eq-5-189): ${}_x\braket{\pm}{+} = \tfrac{1}{\sqrt2}$.
+3. **As probabilidades** são os módulos ao quadrado: $\tfrac12$ para cada resultado.
 :::
-::::
+
+###### b) Evolução com o campo em Oy
+
+**b.** Em vez da medida anterior, o sistema evolui num campo magnético **paralelo a $Oy$**, de módulo $B_0$. Calcule o estado no tempo $t$, na base $\{\ket+,\ket-\}$.
+
+$\ket{\psi(t)} =$ {{< qselect "\cos\frac{\omega_0t}{2}\ket{+}+\sin\frac{\omega_0t}{2}\ket{-};; \cos\frac{\omega_0t}{2}\ket{+}+e^{i\omega_0t}\sin\frac{\omega_0t}{2}\ket{-};; e^{-i\omega_0t/2}\ket{+};; \cos(\omega_0t)\ket{+}+\sin(\omega_0t)\ket{-}" latex=true >}}
+
+::: {.qsolution}
+1. **O hamiltoniano.** Com o campo ao longo de $Oy$, (@eq-5-200) dá $\hat H = \omega_0\Sop_y$.
+2. **Seus autoestados** são $\ket\pm_y$ (@eq-5-190), com energias $\pm\hbar\omega_0/2$.
+3. **Expanda o estado inicial.** Somando as duas equações de (@eq-5-190): $\ket+ = \tfrac{1}{\sqrt2}\big(\ket+_y + \ket-_y\big)$.
+4. **Evolua.** Cada parcela ganha sua fase $e^{-iEt/\hbar}$: $\ket{\psi(t)} = \tfrac{1}{\sqrt2}\big(e^{-i\omega_0t/2}\ket+_y + e^{i\omega_0t/2}\ket-_y\big)$.
+5. **Volte à base $\{\ket+,\ket-\}$.** Substitua (@eq-5-190) e use $e^{ix} + e^{-ix} = 2\cos x$ e $e^{-ix} - e^{ix} = -2i\sin x$: o coeficiente de $\ket+$ é $\cos\frac{\omega_0t}{2}$ e o de $\ket-$ é $\sin\frac{\omega_0t}{2}$. Geometricamente, o spin gira no plano $xz$, em torno de $Oy$.
+:::
+
+###### c) Medidas em t
+
+**c.** No tempo $t$, medimos $\Sop_x$, $\Sop_y$ e $\Sop_z$. Quais valores podem sair, e com quais probabilidades? Confira com $\omega_0t = \pi/3$:
+
+$\mathcal P_{\Sop_z}(+\hbar/2) =$ {{< qinput 0.75|3/4|0,75 size=5 hints="cos²(ω₀t/2)" >}}, $\;\mathcal P_{\Sop_x}(+\hbar/2) =$ {{< qinput "\frac{2+\sqrt3}{4}" latex=true tol=0.005 hints="[1 + sin(ω₀t)]/2" >}}, $\;\mathcal P_{\Sop_y}(+\hbar/2) =$ {{< qinput 1/2|0.5|0,5 size=4 >}}
+
+::: {.qsolution}
+1. **Os valores** são sempre $\pm\hbar/2$, para qualquer componente.
+2. **$\Sop_z$.** Os coeficientes do item b dão direto $\mathcal P_{\Sop_z}(\pm) = \cos^2\frac{\omega_0t}{2},\ \sin^2\frac{\omega_0t}{2}$.
+3. **$\Sop_x$.** Projete em $\ket\pm_x$: ${}_x\braket{\pm}{\psi(t)} = \tfrac{1}{\sqrt2}\big(\cos\frac{\omega_0t}{2} \pm \sin\frac{\omega_0t}{2}\big)$. Eleve ao quadrado e use $2\sin\frac x2\cos\frac x2 = \sin x$: $\mathcal P_{\Sop_x}(\pm) = \tfrac12\big[1 \pm \sin(\omega_0t)\big]$.
+4. **$\Sop_y$.** $\Sop_y$ comuta com $\hat H$, então suas probabilidades não mudam com o tempo. Em $t = 0$ elas já eram $\tfrac12$ (mesma conta do item a, com $\ket\pm_y$).
+:::
+
+###### d) Quando Sx é previsto com certeza
+
+**d.** No caso da medida de $\Sop_x$, qual relação deve existir entre $B_0$ e $t$ para que o resultado seja previsto com exatidão?
+
+$|\omega_0|t =$ {{< qselect "\frac{(2n+1)\pi}{2};; n\pi;; 2n\pi;; (2n+1)\pi" latex=true >}}, $n = 0, 1, 2, \dots$
+
+::: {.qsolution}
+1. **O que "com exatidão" quer dizer.** Um dos resultados tem probabilidade 1 (e o outro, 0).
+2. **Use o item c.** $\tfrac12[1 \pm \sin(\omega_0t)]$ vale 1 ou 0 quando $\sin(\omega_0t) = \pm1$.
+3. **Resolva.** $|\omega_0|t = |\gamma|B_0t = \tfrac{(2n+1)\pi}{2}$. Na esfera de Bloch, nesses instantes o spin está sobre o eixo $x$.
+:::
+:::::
+::::::
 
 ::: {.qmulti}
 No Exercício 7, por que $\mathcal P_{\Sop_y}(\pm\hbar/2)$ não depende do tempo?
