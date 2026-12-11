@@ -1,0 +1,755 @@
+## Introdução {#sec-m4-introducao}
+
+::: {.callout-note appearance="simple" icon=false}
+**A pergunta desta seção.** Que papel a equação de Schrödinger tem na mecânica quântica?
+
+**A ideia em uma frase.** Os postulados dizem o que é um estado e o que uma medida faz com ele; a equação de Schrödinger diz **como o estado muda com o tempo** entre uma medida e outra.
+:::
+
+Até aqui, o estado de um sistema foi sempre uma "foto": um ket $\ket\psi$ num instante fixo. Com ele sabemos calcular probabilidades de resultados de medida, valores médios e incertezas. Falta o filme. Se o sistema está em $\ket{\psi(t_0)}$ agora, onde ele estará daqui a um segundo?
+
+Quem responde é a equação de Schrödinger. Ela tem um papel fundamental na mecânica quântica, porque **governa a evolução temporal dos sistemas físicos**. Ela faz o papel que a segunda lei de Newton tem na mecânica clássica.
+
+O capítulo segue em duas etapas:
+
+1. **Propriedades gerais** (esta seção e a @sec-m4-valor-medio): o que se pode dizer da evolução sem saber qual é o hamiltoniano. Determinismo, superposição, conservação da probabilidade e a evolução dos valores médios.
+2. **Sistemas conservativos e exemplos** (@sec-m4-conservativos em diante): quando $\hat H$ não depende do tempo, a evolução se reduz a achar os estados estacionários. Depois, resolvemos a equação em casos concretos: o poço infinito (@sec-m4-poco), o oscilador harmônico (@sec-m4-oscilador), a partícula livre (@sec-m4-livre) e o potencial delta (@sec-m4-delta).
+
+## Propriedades gerais {#sec-m4-propriedades}
+
+::: {.callout-note appearance="simple" icon=false}
+**A pergunta desta seção.** O que podemos afirmar sobre a evolução de **qualquer** sistema quântico, antes de escolher um hamiltoniano?
+
+**A ideia em uma frase.** A equação de Schrödinger é de primeira ordem no tempo, linear e tem um $\hat H$ hermitiano: daí saem o determinismo, o princípio da superposição e a conservação da probabilidade.
+:::
+
+Cada propriedade desta seção vem de uma característica da **forma** da equação, e não do sistema em particular:
+
+| Característica da equação | Consequência | Onde |
+|:--|:--|:--|
+| primeira ordem em $t$ | o estado inicial determina o futuro | @sec-m4-determinismo |
+| linear e homogênea | soma de soluções é solução | @sec-m4-superposicao |
+| $\hat H$ hermitiano | a norma (a probabilidade total) não muda | @sec-m4-probabilidade |
+
+### Determinismo na evolução dos sistemas físicos {#sec-m4-determinismo}
+
+::: {.callout-note appearance="simple" icon=false}
+**A pergunta desta seção.** Se conhecemos o estado agora, conhecemos o estado depois?
+
+**A ideia em uma frase.** Sim: a equação de Schrödinger é de primeira ordem no tempo, então $\ket{\psi(t_0)}$ fixa $\ket{\psi(t)}$ para todo $t$. A imprevisibilidade quântica está na medida, não na evolução.
+:::
+
+#### O caso clássico, para comparar
+
+A segunda lei de Newton, $m\ddot x = F$, é de **segunda** ordem no tempo. Para prever o movimento, você precisa de duas informações iniciais: a posição $x(t_0)$ e a velocidade $\dot x(t_0)$. Só a posição não basta: uma pedra parada e uma pedra lançada podem estar no mesmo ponto no mesmo instante.
+
+#### A equação de Schrödinger
+
+A equação de Schrödinger é
+
+$$
+i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = \hat H(t)\ket{\psi(t)}
+$$ {#eq-4-1}
+
+Ela é de **primeira** ordem em $t$: só aparece a derivada primeira. Então basta **uma** informação inicial, o próprio estado $\ket{\psi(t_0)}$. Não precisamos (nem podemos) dar separadamente "a velocidade do ket": ela já é fixada pela equação, $\frac{\dd}{\dd t}\ket{\psi} = \frac{1}{i\hbar}\hat H\ket\psi$.
+
+::: {.passo}
+Passo a passo: por que $\ket{\psi(t_0)}$ basta
+
+1. Escreva (@eq-4-1) para um intervalo pequeno $\delta t$, trocando a derivada pela razão incremental:
+$$\ket{\psi(t_0 + \delta t)} \simeq \ket{\psi(t_0)} + \frac{\delta t}{i\hbar}\,\hat H(t_0)\ket{\psi(t_0)}$$
+
+2. O lado direito só usa coisas conhecidas: o estado em $t_0$ e o hamiltoniano. Então $\ket{\psi(t_0 + \delta t)}$ fica determinado.
+
+3. Repita o passo a partir de $t_0 + \delta t$, depois de $t_0 + 2\delta t$, e assim por diante. No limite $\delta t\to 0$, cada passo é exato, e o estado fica determinado para **qualquer** instante $t$.
+:::
+
+**Um exemplo concreto.** Suponha $\hat H$ independente do tempo e $\ket{\psi(t_0)}$ autovetor de $\hat H$, com $\hat H\ket{\psi(t_0)} = E\ket{\psi(t_0)}$. Então
+
+$$
+\ket{\psi(t)} = e^{-iE(t - t_0)/\hbar}\ket{\psi(t_0)}
+$$
+
+é a solução. Confira: derivando, $i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = E\,\ket{\psi(t)} = \hat H\ket{\psi(t)}$. O estado só ganha uma fase. Essa conta vai ser a base dos estados estacionários (@sec-m4-estacionarios).
+
+**Confira.** Para prever $\ket{\psi(t)}$ pela equação de Schrödinger, precisamos conhecer em $t_0$ {{< qselect "só o estado ∣ψ(t0)⟩|o estado e a sua derivada no tempo|o estado e o resultado de uma medida|nada: a evolução é aleatória" >}}.
+
+#### Onde está a indeterminação
+
+Então **não há indeterminação na evolução temporal** de um sistema quântico. Ela aparece em outro lugar: quando uma grandeza física é **medida**, o estado sofre uma modificação que não pode ser prevista (a redução do pacote de onda). Antes da medida sabemos as probabilidades de cada resultado, mas não qual resultado vai sair.
+
+Resumindo: entre duas medidas, o vetor de estado evolui de forma perfeitamente determinística, de acordo com (@eq-4-1).
+
+(A apostila traz aqui uma foto de Erwin Schrödinger, físico austríaco, 1887–1961.)
+
+::: {.qmulti}
+Um elétron está num estado $\ket{\psi(t_0)}$ conhecido exatamente. Nenhuma medida é feita até o instante $t$. O que podemos afirmar?
+
+> Lembre onde entra o acaso na mecânica quântica: na evolução ou na medida?
+
+- $\ket{\psi(t)}$ fica determinado, mas o resultado de uma medida em $t$ continua, em geral, imprevisível.
+
+  > Isso. A equação de Schrödinger fixa o estado. O que o estado dá são probabilidades para os resultados de medida.
+
+- $\ket{\psi(t)}$ fica determinado, e portanto o resultado de qualquer medida em $t$ também.
+
+  > O estado fica determinado, mas só os resultados de medida em autoestados do observável medido são certos. Em geral, o estado dá apenas probabilidades.
+
+- $\ket{\psi(t)}$ não fica determinado, porque a mecânica quântica é intrinsecamente aleatória.
+
+  > A aleatoriedade está na medida. Entre medidas, a evolução por (@eq-4-1) é determinística.
+
+:::
+
+### O princípio da superposição {#sec-m4-superposicao}
+
+::: {.callout-note appearance="simple" icon=false}
+**A pergunta desta seção.** Se dois estados evoluem de um jeito conhecido, como evolui uma combinação deles?
+
+**A ideia em uma frase.** A equação de Schrödinger é linear e homogênea: cada parcela de uma superposição evolui sozinha, e por isso a evolução é dada por um operador linear $\hat U(t, t_0)$.
+:::
+
+#### Linear e homogênea: o que cada palavra quer dizer
+
+Olhe para (@eq-4-1) com outros olhos: ela tem a forma "um operador aplicado a $\ket{\psi}$ é igual a zero",
+
+$$
+\left(i\hbar\frac{\dd}{\dd t} - \hat H(t)\right)\ket{\psi(t)} = 0.
+$$
+
+- **Linear:** o operador entre parênteses é linear. A derivada de uma soma é a soma das derivadas, e $\hat H$ é um operador linear.
+- **Homogênea:** não há nenhum termo que não contenha $\ket\psi$. Do lado direito, só o zero.
+
+Juntas, essas duas propriedades garantem que **uma combinação linear de duas ou mais soluções também é solução**.
+
+::: {.passo}
+Passo a passo: a combinação de duas soluções é solução
+
+1. Sejam $\ket{\psi_1(t)}$ e $\ket{\psi_2(t)}$ duas soluções de (@eq-4-1), e $\lambda_1$, $\lambda_2$ dois números complexos constantes. Defina $\ket{\psi(t)} = \lambda_1\ket{\psi_1(t)} + \lambda_2\ket{\psi_2(t)}$.
+
+2. Derive. Na primeira linha, as constantes saem da derivada. Na segunda, use que cada $\ket{\psi_i}$ é solução. Na terceira, use que $\hat H$ é linear para juntar os dois termos:
+$$
+\begin{aligned}
+i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} &= \lambda_1\, i\hbar\frac{\dd}{\dd t}\ket{\psi_1(t)} + \lambda_2\, i\hbar\frac{\dd}{\dd t}\ket{\psi_2(t)}\\
+&= \lambda_1\hat H(t)\ket{\psi_1(t)} + \lambda_2\hat H(t)\ket{\psi_2(t)}\\
+&= \hat H(t)\big[\lambda_1\ket{\psi_1(t)} + \lambda_2\ket{\psi_2(t)}\big]\\
+&= \hat H(t)\ket{\psi(t)}
+\end{aligned}
+$$
+:::
+
+**Por que "homogênea" importa.** Imagine uma equação com um termo extra fixo, $i\hbar\frac{\dd}{\dd t}\ket\psi = \hat H\ket\psi + \ket\chi$. Se $\ket{\psi_1}$ e $\ket{\psi_2}$ fossem soluções, a soma satisfaria a equação com $2\ket\chi$ no lugar de $\ket\chi$. Não seria solução.
+
+**Confira.** Se $\ket{\psi_1(t)}$ é solução de (@eq-4-1), então $3i\ket{\psi_1(t)}$ {{< qselect "também é solução|só é solução se for normalizado|nunca é solução|só é solução se H não depender do tempo" >}}.
+
+#### O operador de evolução
+
+Agora a consequência. Se o estado inicial é
+
+$$
+\ket{\psi(t_0)} = \lambda_1\ket{\psi_1(t_0)} + \lambda_2\ket{\psi_2(t_0)},
+$$
+
+o passo a passo acima, junto com o determinismo da @sec-m4-determinismo, diz que o estado no instante $t$ será
+
+$$
+\ket{\psi(t)} = \lambda_1\ket{\psi_1(t)} + \lambda_2\ket{\psi_2(t)}.
+$$
+
+Ou seja, a regra que leva $\ket{\psi(t_0)}$ a $\ket{\psi(t)}$ respeita combinações lineares: é um **operador linear**. É o operador de evolução, já visto no módulo anterior:
+
+$$
+\ket{\psi(t)} = \hat U(t, t_0)\ket{\psi(t_0)}
+$$ {#eq-4-2}
+
+Duas propriedades saem direto da definição: $\hat U(t_0, t_0) = \hat 1$ (em $t = t_0$ nada mudou) e $\hat U$ depende só de $\hat H$, não do estado inicial. Na próxima subseção veremos que a conservação da norma faz de $\hat U$ um operador **unitário**.
+
+**Um exemplo concreto.** Com $\hat H$ independente do tempo, sejam $\ket{\phi_1}$ e $\ket{\phi_2}$ autovetores de energias $E_1$ e $E_2$. Pelo exemplo da @sec-m4-determinismo, cada um só ganha a sua fase. Pela superposição,
+
+$$
+\lambda_1\ket{\phi_1} + \lambda_2\ket{\phi_2}\quad\longrightarrow\quad \lambda_1 e^{-iE_1(t - t_0)/\hbar}\ket{\phi_1} + \lambda_2 e^{-iE_2(t - t_0)/\hbar}\ket{\phi_2}.
+$$
+
+Cada parcela evolui sozinha, sem "conversar" com a outra. Essa é a receita que vamos usar para todos os sistemas conservativos (@sec-m4-conservativos): decompor o estado inicial em autovetores de $\hat H$ e pôr uma fase em cada um.
+
+**Confira.** Nesse exemplo, com $\lambda_1 = \lambda_2 = 1/\sqrt2$, a probabilidade de medir $E_1$ no instante $t$ vale {{< qinput 0.5|1/2|0,5 size=4 hints="O módulo de uma fase é 1." >}}
+
+### Conservação da probabilidade {#sec-m4-probabilidade}
+
+::: {.callout-note appearance="simple" icon=false}
+**A pergunta desta seção.** Se $|\psi(\mathbf r, t)|^2$ é uma densidade de probabilidade, a probabilidade total continua igual a 1 com o passar do tempo? E como a probabilidade "anda" de um lugar para outro?
+
+**A ideia em uma frase.** Como $\hat H$ é hermitiano, a norma do estado não muda (conservação **global**). Mais do que isso: existe uma corrente de probabilidade $\mathbf J$ que obedece à mesma equação de continuidade da carga elétrica (conservação **local**).
+:::
+
+#### A norma do vetor de estado permanece constante
+
+##### Por que isso não é automático
+
+Comece por um contraexemplo. Imagine um "hamiltoniano" com uma parte imaginária, $\hat H = E - i\Gamma/2$ (um número, com $E$ e $\Gamma > 0$ reais), agindo num estado $\ket{\psi_0}$ normalizado. A solução de (@eq-4-1) é
+
+$$
+\ket{\psi(t)} = e^{-iEt/\hbar}\,e^{-\Gamma t/2\hbar}\ket{\psi_0}, \qquad \braket{\psi(t)}{\psi(t)} = e^{-\Gamma t/\hbar}.
+$$
+
+A norma **diminui**: a partícula estaria "sumindo". Esse $\hat H$ não é hermitiano ($\hat H^\dagger = E + i\Gamma/2 \neq \hat H$). Então o que segura a norma tem que ser a hermiticidade.
+
+**Confira.** Nesse contraexemplo, no instante $t = \hbar/\Gamma$, a norma ao quadrado vale (2 casas decimais) {{< qinput 0.3679 tol=0.01 size=6 hints="e elevado a −1." >}}
+
+##### A conta com $\hat H$ hermitiano
+
+O hamiltoniano $\hat H(t)$ que aparece na equação de Schrödinger é hermitiano, porque é um observável (a energia). Vamos mostrar que, por isso, o quadrado da norma $\braket{\psi(t)}{\psi(t)}$ não depende do tempo.
+
+::: {.passo}
+Passo a passo: $\frac{\dd}{\dd t}\braket{\psi(t)}{\psi(t)} = 0$
+
+1. O produto escalar é um "produto" de um bra por um ket. Derive como um produto (regra de Leibniz):
+$$
+\frac{\dd}{\dd t}\braket{\psi(t)}{\psi(t)} = \left[\frac{\dd}{\dd t}\bra{\psi(t)}\right]\ket{\psi(t)} + \bra{\psi(t)}\left[\frac{\dd}{\dd t}\ket{\psi(t)}\right]
+$$ {#eq-4-3}
+
+2. A derivada do ket sai de (@eq-4-1), dividindo por $i\hbar$:
+$$
+\frac{\dd}{\dd t}\ket{\psi(t)} = \frac{1}{i\hbar}\hat H(t)\ket{\psi(t)}
+$$ {#eq-4-4}
+
+3. A derivada do bra sai tomando o conjugado hermitiano de (@eq-4-4). O conjugado de um número troca $i$ por $-i$, então $\frac{1}{i\hbar}\to-\frac{1}{i\hbar}$. O conjugado de $\hat H\ket\psi$ é $\bra\psi\hat H^\dagger$. Como $\hat H^\dagger = \hat H$:
+$$
+\frac{\dd}{\dd t}\bra{\psi(t)} = -\frac{1}{i\hbar}\bra{\psi(t)}\hat H^\dagger(t) = -\frac{1}{i\hbar}\bra{\psi(t)}\hat H(t)
+$$ {#eq-4-5}
+
+4. Substitua (@eq-4-4) e (@eq-4-5) em (@eq-4-3). Os dois termos são o mesmo elemento de matriz, com sinais opostos:
+$$
+\frac{\dd}{\dd t}\braket{\psi(t)}{\psi(t)} = -\frac{1}{i\hbar}\mel{\psi(t)}{\hat H(t)}{\psi(t)} + \frac{1}{i\hbar}\mel{\psi(t)}{\hat H(t)}{\psi(t)} = 0
+$$ {#eq-4-6}
+:::
+
+Onde exatamente a hermiticidade entrou? No passo 3. Sem ela, o primeiro termo de (@eq-4-6) teria $\hat H^\dagger$ e o segundo $\hat H$, e eles não se cancelariam. No contraexemplo acima, sobraria $\frac{1}{i\hbar}\big(\hat H - \hat H^\dagger\big) = -\Gamma/\hbar$ vezes a norma, que é exatamente a taxa de decaimento de $e^{-\Gamma t/\hbar}$.
+
+::: {.qmulti}
+Num passo de (@eq-4-6), usamos $\hat H^\dagger = \hat H$. Se o hamiltoniano tivesse uma parte anti-hermitiana, $\hat H = \hat H_0 - i\hat\Gamma/2$ com $\hat H_0$ e $\hat\Gamma$ hermitianos e $\hat\Gamma$ positivo, o que aconteceria com a norma?
+
+> Calcule $\hat H - \hat H^\dagger$ e substitua no passo 4.
+
+- Diminuiria com o tempo: $\frac{\dd}{\dd t}\braket\psi\psi = -\frac1\hbar\mel\psi{\hat\Gamma}\psi < 0$.
+
+  > Isso. $\hat H - \hat H^\dagger = -i\hat\Gamma$, e o passo 4 dá $\frac{1}{i\hbar}\mel\psi{(\hat H - \hat H^\dagger)}\psi = -\frac1\hbar\langle\hat\Gamma\rangle$. Hamiltonianos assim são usados para descrever, de forma aproximada, partículas que decaem.
+
+- Continuaria constante, porque $\hat H_0$ é hermitiano.
+
+  > A parte hermitiana não muda a norma, mas a parte anti-hermitiana sim: ela não se cancela no passo 4.
+
+- Cresceria com o tempo.
+
+  > Cresceria com $+i\hat\Gamma/2$. Com o sinal $-i\hat\Gamma/2$, a norma diminui (confira com o contraexemplo do começo).
+
+:::
+
+##### O que isso significa
+
+A conservação da norma é muito importante na mecânica quântica, porque é indispensável para interpretar $|\psi(\mathbf r, t)|^2$, para uma partícula sem spin, como a **densidade de probabilidade** de posição.
+
+Dizer que o estado está normalizado no instante $t_0$ é dizer que
+
+$$
+\braket{\psi(t_0)}{\psi(t_0)} = \int|\psi(\mathbf r, t_0)|^2\,\dd^3r = 1
+$$ {#eq-4-7}
+
+Em palavras: a probabilidade total de encontrar a partícula em algum lugar do espaço é 1. A conservação da norma diz que isso continua valendo depois:
+
+$$
+\braket{\psi(t)}{\psi(t)} = \int|\psi(\mathbf r, t)|^2\,\dd^3r = \braket{\psi(t_0)}{\psi(t_0)} = 1
+$$ {#eq-4-8}
+
+onde $\ket{\psi(t)}$ é a solução de (@eq-4-1) que corresponde ao estado inicial $\ket{\psi(t_0)}$.
+
+Resumindo: **a conservação da norma garante que a evolução temporal não modifica a probabilidade global de encontrar a partícula em todo o espaço**, que permanece igual a 1. É isso que permite interpretar $|\psi(\mathbf r)|^2$ como uma densidade de probabilidade em qualquer instante, e não só no instante em que normalizamos.
+
+Em termos de (@eq-4-2): $\mel{\psi(t_0)}{\hat U^\dagger\hat U}{\psi(t_0)} = \braket{\psi(t_0)}{\psi(t_0)}$ para **todo** estado inicial. Isso só acontece se $\hat U^\dagger\hat U = \hat 1$: o operador de evolução é **unitário**.
+
+**Confira.** O que garante que $\int|\psi(\mathbf r, t)|^2\dd^3r$ não muda com o tempo é {{< qselect "H ser hermitiano|H não depender do tempo|o potencial ser nulo|a partícula não ter spin" >}}. Repare que a conta não precisou de $\hat H$ independente do tempo: vale também para $\hat H(t)$.
+
+#### Conservação local da probabilidade: densidades e correntes
+
+##### A densidade de probabilidade
+
+Considere agora um sistema físico formado por **uma única partícula sem spin**. Se $\psi(\mathbf r, t)$ está normalizada,
+
+$$
+\rho(\mathbf r, t) = |\psi(\mathbf r, t)|^2
+$$ {#eq-4-9}
+
+é uma densidade de probabilidade: a probabilidade $\dd\mathcal P(\mathbf r, t)$ de encontrar a partícula, no instante $t$, num volume infinitesimal $\dd^3r$ centrado no ponto $\mathbf r$ é
+
+$$
+\dd\mathcal P(\mathbf r, t) = \rho(\mathbf r, t)\,\dd^3r
+$$ {#eq-4-10}
+
+**Global não é local.** A integral de $\rho$ no espaço todo é constante, mas isso **não** quer dizer que $\rho$ seja constante em cada ponto. Pense num pacote de onda que anda para a direita: a probabilidade diminui à esquerda e aumenta à direita, e o total continua 1. A probabilidade **flui** de uma região para outra.
+
+**Confira.** Um pacote de onda anda para a direita sem mudar de forma. Num ponto $\mathbf r$ fixo, à frente do pacote, $\rho(\mathbf r, t)$ {{< qselect "primeiro aumenta e depois diminui|fica constante, porque a norma se conserva|só diminui|só aumenta" >}}.
+
+##### A analogia com a carga elétrica
+
+A situação é análoga à conservação da carga no eletromagnetismo. Num sistema isolado, com carga distribuída no espaço com densidade volumétrica $\rho(\mathbf r, t)$, a carga total (a integral de $\rho$ no espaço todo) é conservada. Mas, dentro do sistema, a distribuição da carga pode mudar, e isso dá origem a correntes elétricas. A conservação **global** da carga se apoia numa conservação **local**, como veremos agora. Depois, faremos o mesmo com a probabilidade.
+
+**A densidade de corrente.** Quando um fluxo de carga se espalha por uma região tridimensional, descrevemos esse fluxo por uma **densidade de corrente**. Considere um "tubo" fino, paralelo ao fluxo, de volume infinitesimal $\dd V$ e seção reta infinitesimal $\dd a_\perp$ (perpendicular ao fluxo).
+
+```{=html}
+<figure class="figure" style="max-width:340px;margin:1.2em auto">
+<svg viewBox="0 0 320 170" role="img" aria-label="Um tubo fino paralelo ao fluxo, com seção reta da perpendicular e o vetor J ao longo do tubo" style="width:100%;height:auto">
+<defs><marker id="m4ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#c2104f"/></marker></defs>
+<path d="M40,60 C120,40 200,40 280,60" stroke="#9aa3b5" stroke-width="1.2" fill="none" stroke-dasharray="4 4"/>
+<path d="M40,120 C120,140 200,140 280,120" stroke="#9aa3b5" stroke-width="1.2" fill="none" stroke-dasharray="4 4"/>
+<path d="M70,80 L250,80 L250,100 L70,100 Z" fill="rgba(28,140,140,0.12)" stroke="#1c8c8c" stroke-width="1.6"/>
+<ellipse cx="70" cy="90" rx="6" ry="10" fill="rgba(28,140,140,0.35)" stroke="#1c8c8c" stroke-width="1.6"/>
+<line x1="150" y1="90" x2="230" y2="90" stroke="#c2104f" stroke-width="3" marker-end="url(#m4ah)"/>
+<text x="232" y="76" font-size="16" fill="#c2104f" font-weight="700">J</text>
+<line x1="70" y1="104" x2="58" y2="140" stroke="#1c8c8c" stroke-width="1"/>
+<text x="20" y="156" font-size="14" fill="#1c8c8c">da⊥ (seção reta)</text>
+<text x="160" y="122" font-size="14" fill="#0b1f4b">tubo de volume dV</text>
+</svg>
+<figcaption style="font-size:0.85rem;color:#5a6378;text-align:center">Um tubo fino paralelo ao fluxo. A corrente dI atravessa a seção reta da⊥, e J aponta ao longo do tubo (Fig. 4.2 da apostila).</figcaption>
+</figure>
+```
+
+Se a corrente no tubo é $\dd\mathbf I$, a densidade de corrente é
+
+$$
+\mathbf J \equiv \frac{\dd\mathbf I}{\dd a_\perp}
+$$ {#eq-4-11}
+
+Portanto $\mathbf J$ é a **corrente por unidade de área perpendicular ao fluxo**. Sua direção é a do fluxo.
+
+**A corrente através de uma superfície.** Para saber a corrente que atravessa uma superfície $S$ qualquer, some as contribuições de cada pedacinho. Se o pedacinho $\dd\mathbf a$ (vetor normal à superfície, de módulo igual à área) está inclinado em relação ao fluxo, só a projeção conta: $J\,\dd a_\perp = \mathbf J\cdot\dd\mathbf a$. Então
+
+$$
+I = \int_S J(\mathbf r, t)\,\dd a_\perp = \int_S \mathbf J(\mathbf r, t)\cdot\dd\mathbf a
+$$ {#eq-4-12}
+
+**Uma superfície fechada.** Se $S$ é fechada e delimita um volume $\mathcal V$, a carga total que **sai** de $\mathcal V$ por unidade de tempo é
+
+$$
+\oint_S J(\mathbf r, t)\,\dd a_\perp = \oint_S \mathbf J(\mathbf r, t)\cdot\dd\mathbf a
+$$ {#eq-4-13}
+
+onde, por convenção, o vetor $\dd\mathbf a$ aponta sempre **para fora** da superfície. Assim, carga saindo conta positivo e carga entrando conta negativo.
+
+**Do fluxo para o volume.** O teorema da divergência troca a integral na superfície por uma integral no volume:
+
+$$
+\oint_S \mathbf J(\mathbf r, t)\cdot\dd\mathbf a = \int_{\mathcal V}\nabla\cdot\mathbf J(\mathbf r, t)\,\dd V
+$$ {#eq-4-14}
+
+**A conservação entra aqui.** A carga é conservada: ela não é criada nem destruída. Então toda carga que sai de $\mathcal V$ pela superfície tem que corresponder a uma diminuição da carga $Q$ dentro de $\mathcal V$:
+
+$$
+\int_{\mathcal V}\nabla\cdot\mathbf J(\mathbf r, t)\,\dd V = -\frac{\dd Q}{\dd t} = -\frac{\dd}{\dd t}\int_{\mathcal V}\rho(\mathbf r, t)\,\dd V = -\int_{\mathcal V}\frac{\partial}{\partial t}\rho(\mathbf r, t)\,\dd V
+$$ {#eq-4-15}
+
+Na última igualdade, a derivada entrou na integral e virou parcial, porque o volume $\mathcal V$ está parado e só $\rho$ depende de $t$.
+
+::: {.passo}
+Passo a passo: de (@eq-4-15) para a equação local
+
+1. Passe tudo para o mesmo lado de (@eq-4-15) e junte numa só integral:
+$$\int_{\mathcal V}\left[\nabla\cdot\mathbf J + \frac{\partial\rho}{\partial t}\right]\dd V = 0$$
+
+2. Isso vale para **qualquer** volume $\mathcal V$. Se o colchete fosse positivo em algum ponto, bastaria escolher um volume pequeno em torno desse ponto para a integral dar positiva. Contradição. O mesmo para negativo.
+
+3. Logo o colchete é zero em cada ponto.
+:::
+
+O resultado é
+
+$$
+\nabla\cdot\mathbf J(\mathbf r, t) = -\frac{\partial}{\partial t}\rho(\mathbf r, t)
+$$ {#eq-4-16}
+
+que é a **equação de continuidade**. Ela expressa a conservação **local** da carga: se a densidade diminui num ponto ($\partial_t\rho < 0$), é porque há corrente "divergindo" desse ponto ($\nabla\cdot\mathbf J > 0$). A carga não some de um lugar para reaparecer em outro: ela viaja.
+
+**Confira.** Em três dimensões, uma densidade de probabilidade $\rho$ tem unidade de 1/m³. Pela equação de continuidade, a corrente $\mathbf J$ tem unidade de {{< qselect "1/(m² s)|1/(m³ s)|m/s|1/s" >}}.
+
+##### A corrente de probabilidade
+
+Na mecânica quântica, a grandeza conservada é a probabilidade global: a integral de $\rho(\mathbf r, t) = |\psi(\mathbf r, t)|^2$ no espaço todo vale sempre 1.
+
+Vamos mostrar que existe um vetor **corrente de probabilidade** $\mathbf J(\mathbf r, t)$ que satisfaz uma equação idêntica a (@eq-4-16). Então há também uma conservação **local** da probabilidade: se a probabilidade de encontrar a partícula num elemento de volume fixo $\dd^3r$ em torno de $\mathbf r$ varia com o tempo, é porque há um fluxo não nulo de corrente de probabilidade através da superfície que delimita esse elemento de volume.
+
+**O ponto de partida.** Comece com uma partícula sujeita a um potencial escalar $V(\mathbf r, t)$. O hamiltoniano é
+
+$$
+\hat H = \frac{\hat{\mathbf P}^2}{2m} + V(\hat{\mathbf R}, t)
+$$ {#eq-4-17}
+
+Na representação $\{\ket{\mathbf r}\}$, $\hat{\mathbf P}\to\frac\hbar i\nabla$, então $\frac{\hat{\mathbf P}^2}{2m}\to-\frac{\hbar^2}{2m}\nabla^2$, e a equação de Schrödinger fica
+
+$$
+i\hbar\frac{\partial}{\partial t}\psi(\mathbf r, t) = -\frac{\hbar^2}{2m}\nabla^2\psi(\mathbf r, t) + V(\mathbf r, t)\psi(\mathbf r, t)
+$$ {#eq-4-18}
+
+Para que $\hat H$ seja hermitiano, $V(\mathbf r, t)$ precisa ser **real**. Tomando o complexo conjugado de (@eq-4-18), $i$ vira $-i$, $\psi$ vira $\psi^*$, e $V$ e $\nabla^2$ não mudam (são reais):
+
+$$
+-i\hbar\frac{\partial}{\partial t}\psi^*(\mathbf r, t) = -\frac{\hbar^2}{2m}\nabla^2\psi^*(\mathbf r, t) + V(\mathbf r, t)\psi^*(\mathbf r, t)
+$$ {#eq-4-19}
+
+**A ideia.** Queremos $\partial_t\rho = \partial_t(\psi^*\psi) = \psi^*\,\partial_t\psi + \psi\,\partial_t\psi^*$. Então multiplicamos (@eq-4-18) por $\psi^*$, (@eq-4-19) por $-\psi$, e somamos. O sinal de menos é escolhido para que os dois lados esquerdos fiquem com o mesmo $i\hbar$.
+
+::: {.passo}
+Passo a passo: de (@eq-4-18) e (@eq-4-19) até $\partial_t\rho$
+
+1. Multiplique os dois lados de (@eq-4-18) por $\psi^*(\mathbf r, t)$:
+$$
+i\hbar\,\psi^*(\mathbf r, t)\frac{\partial}{\partial t}\psi(\mathbf r, t) = -\frac{\hbar^2}{2m}\psi^*(\mathbf r, t)\nabla^2\psi(\mathbf r, t) + V(\mathbf r, t)\psi^*(\mathbf r, t)\psi(\mathbf r, t)
+$$ {#eq-4-20}
+
+2. Multiplique os dois lados de (@eq-4-19) por $-\psi(\mathbf r, t)$. O $-i\hbar$ vira $+i\hbar$ e os sinais da direita se invertem:
+$$
+i\hbar\,\psi(\mathbf r, t)\frac{\partial}{\partial t}\psi^*(\mathbf r, t) = \frac{\hbar^2}{2m}\psi(\mathbf r, t)\nabla^2\psi^*(\mathbf r, t) - V(\mathbf r, t)\psi(\mathbf r, t)\psi^*(\mathbf r, t)
+$$ {#eq-4-21}
+
+3. Some (@eq-4-20) e (@eq-4-21). À esquerda, $\psi^*\partial_t\psi + \psi\,\partial_t\psi^*$ é a derivada do produto $\psi^*\psi$. À direita, os termos com $V$ se cancelam (é aqui que $V$ real importa):
+$$
+i\hbar\frac{\partial}{\partial t}\big[\psi^*(\mathbf r, t)\psi(\mathbf r, t)\big] = -\frac{\hbar^2}{2m}\Big[\psi^*(\mathbf r, t)\nabla^2\psi(\mathbf r, t) - \psi(\mathbf r, t)\nabla^2\psi^*(\mathbf r, t)\Big]
+$$ {#eq-4-22}
+
+4. Divida por $i\hbar$ e reconheça $\rho = \psi^*\psi$. Como $\frac{\hbar^2}{2m}\cdot\frac{1}{i\hbar} = \frac{\hbar}{2mi}$:
+$$
+\frac{\partial}{\partial t}\rho(\mathbf r, t) = -\frac{\hbar}{2mi}\Big[\psi^*(\mathbf r, t)\nabla^2\psi(\mathbf r, t) - \psi(\mathbf r, t)\nabla^2\psi^*(\mathbf r, t)\Big]
+$$ {#eq-4-23}
+:::
+
+**Confira.** Se $V$ tivesse uma parte imaginária, $V = V_r + iV_i$, o termo com $V$ não se cancelaria no passo 3. Sobraria em $\partial_t\rho$ o termo $\frac{2V_i}{\hbar}\rho$. Com $V_i < 0$, a probabilidade total {{< qselect "diminuiria|aumentaria|continuaria constante" >}}.
+
+**Achando a corrente.** O lado direito de (@eq-4-23) ainda não é um divergente. A tentativa natural é "tirar um $\nabla$" de cada $\nabla^2$. Definimos
+
+$$
+\mathbf J(\mathbf r, t) \equiv \frac{\hbar}{2mi}\Big[\psi^*(\mathbf r, t)\nabla\psi(\mathbf r, t) - \psi(\mathbf r, t)\nabla\psi^*(\mathbf r, t)\Big]
+$$ {#eq-4-24}
+
+ou, de forma equivalente,
+
+$$
+\mathbf J(\mathbf r, t) = \frac1m\,\text{Re}\left[\psi^*(\mathbf r, t)\left(\frac\hbar i\nabla\psi(\mathbf r, t)\right)\right]
+$$ {#eq-4-25}
+
+::: {.passo}
+Passo a passo: (@eq-4-24) e (@eq-4-25) são a mesma coisa
+
+1. Chame $z = \psi^*\,\frac\hbar i\nabla\psi$. Seu conjugado é $z^* = \psi\,\left(-\frac\hbar i\right)\nabla\psi^*$, porque $\left(\frac1i\right)^* = -\frac1i$.
+
+2. A parte real é a média de $z$ e $z^*$. Substitua e ponha $\frac\hbar i$ em evidência:
+$$
+\begin{aligned}
+\text{Re}\,z &= \frac{z + z^*}{2}\\
+&= \frac12\left[\frac\hbar i\,\psi^*\nabla\psi - \frac\hbar i\,\psi\nabla\psi^*\right]\\
+&= \frac{\hbar}{2i}\Big[\psi^*\nabla\psi - \psi\nabla\psi^*\Big]
+\end{aligned}
+$$
+
+3. Divida por $m$: sai (@eq-4-24).
+:::
+
+A forma (@eq-4-25) mostra que $\mathbf J$ é **real** e tem uma leitura simples: $\frac1m\text{Re}\big[\psi^*\,\hat{\mathbf P}\psi\big]$ é "densidade vezes momento dividido pela massa", ou seja, densidade vezes velocidade. É o mesmo que $\mathbf J = \rho\mathbf v$ para um fluido.
+
+**Confira.** Se $\psi(\mathbf r, t)$ é **real** num instante (a menos de uma fase constante), a corrente (@eq-4-25) nesse instante vale {{< qselect "zero|ρ vezes ħ/m|um vetor imaginário|depende do potencial" >}}.
+
+**A verificação.** Falta conferir que essa $\mathbf J$ faz o serviço.
+
+::: {.passo}
+Passo a passo: o divergente de $\mathbf J$
+
+1. Tome o divergente de (@eq-4-24) e use a regra do produto, $\nabla\cdot(f\,\mathbf g) = \nabla f\cdot\mathbf g + f\,\nabla\cdot\mathbf g$, em cada termo. Com $\nabla\cdot\nabla = \nabla^2$:
+$$
+\begin{aligned}
+\nabla\cdot\mathbf J(\mathbf r, t) &= \nabla\cdot\left(\frac{\hbar}{2mi}\Big[\psi^*\nabla\psi - \psi\nabla\psi^*\Big]\right)\\
+&= \frac{\hbar}{2mi}\Big[\nabla\psi^*\cdot\nabla\psi + \psi^*\nabla^2\psi - \nabla\psi\cdot\nabla\psi^* - \psi\nabla^2\psi^*\Big]\\
+&= \frac{\hbar}{2mi}\Big[\psi^*(\mathbf r, t)\nabla^2\psi(\mathbf r, t) - \psi(\mathbf r, t)\nabla^2\psi^*(\mathbf r, t)\Big]
+\end{aligned}
+$$ {#eq-4-26}
+
+2. Na última linha, o primeiro e o terceiro termos se cancelaram: o produto escalar é comutativo, $\nabla\psi^*\cdot\nabla\psi = \nabla\psi\cdot\nabla\psi^*$.
+
+3. Compare com (@eq-4-23): o colchete é o mesmo. Então $\partial_t\rho = -\nabla\cdot\mathbf J$.
+:::
+
+Finalmente, (@eq-4-23) pode ser escrita como
+
+$$
+\frac{\partial}{\partial t}\rho(\mathbf r, t) = -\nabla\cdot\mathbf J(\mathbf r, t)
+$$ {#eq-4-27}
+
+que é idêntica a (@eq-4-16). Encontramos a equação de **conservação local da probabilidade** e a expressão da corrente de probabilidade em termos da função de onda normalizada $\psi(\mathbf r, t)$.
+
+::: {.callout-tip}
+### Como lembrar
+$\mathbf J = \frac1m\text{Re}\big[\psi^*\,\hat{\mathbf P}\psi\big]$ com $\hat{\mathbf P} = \frac\hbar i\nabla$. Para uma onda plana, isso dá "densidade $\times$ velocidade", $|A|^2\,\hbar\mathbf k/m$.
+:::
+
+##### Primeira aplicação: a onda plana
+
+O primeiro teste da fórmula é o estado mais simples que existe: a onda plana da partícula livre (que vamos estudar na @sec-m4-livre). Em uma dimensão, (@eq-4-24) fica $J = \frac{\hbar}{2mi}\left(\psi^*\partial_x\psi - \psi\,\partial_x\psi^*\right)$.
+
+:::::: {.exercicio}
+[Lista 6 · Exercício 4]{.lista} Considere o estado estacionário da partícula livre $\phi_k(x,t) = A\,e^{i(kx - \hbar k^2t/2m)}$. Cada item está numa página.
+
+::::: {.pagebypage}
+###### a) A corrente de probabilidade
+
+**a.** Encontre a corrente de probabilidade $J$.
+
+$J =$ {{< qselect "\frac{\hbar k|A|^2}{m};; \frac{\hbar k}{m};; \frac{\hbar|A|^2}{m};; 0" latex=true >}}
+
+::: {.qsolution}
+1. **A definição.** Por (@eq-4-24), em uma dimensão: $J = \dfrac{\hbar}{2mi}\left(\phi^*\partial_x\phi - \phi\,\partial_x\phi^*\right)$.
+2. **Derive.** $\partial_x\phi = ik\phi$ e $\partial_x\phi^* = -ik\phi^*$.
+3. **Substitua.** Use $\phi^*\phi = |\phi|^2 = |A|^2$ (o módulo da exponencial é 1):
+   $$
+   \begin{aligned}
+   J &= \frac{\hbar}{2mi}\big(\phi^*\,ik\phi - \phi\,(-ik)\phi^*\big)\\
+   &= \frac{\hbar}{2mi}\,2ik\,|\phi|^2\\
+   &= \frac{\hbar k}{m}|A|^2
+   \end{aligned}
+   $$
+   É a densidade $|A|^2$ vezes a velocidade $\hbar k/m$.
+:::
+
+###### b) O sentido do fluxo
+
+**b.** Para que direção a corrente flui?
+
+Para $k < 0$, a corrente flui no sentido {{< qselect "negativo de x|positivo de x|nenhum: J = 0" >}}.
+
+::: {.qsolution}
+1. **O sinal de $J$ é o sinal de $k$**, porque $\hbar|A|^2/m > 0$.
+2. **Interprete.** $k > 0$: a onda vai para $+x$. $k < 0$: vai para $-x$. É o sentido do momento $\hbar k$.
+:::
+:::::
+::::::
+
+Repare que a densidade $|\phi_k|^2 = |A|^2$ é a mesma em todo ponto e não muda com o tempo, e mesmo assim há corrente. Não há contradição com (@eq-4-27): $J$ também é constante, então $\partial_xJ = 0 = -\partial_t\rho$. A probabilidade flui como a água num cano cheio, em que a quantidade de água em cada trecho não muda.
+
+##### Subindo um degrau: duas ondas planas
+
+Na prática, a corrente aparece sobretudo em problemas de espalhamento, em que uma onda incidente e uma refletida convivem na mesma região. O exemplo abaixo faz essa conta passo a passo.
+
+::::: {.pagebypage}
+###### O plano
+
+Tome a função de onda (num instante fixo; a fase temporal comum não muda $J$)
+$$
+\psi(x) = A\,e^{ikx} + B\,e^{-ikx}, \qquad k > 0.
+$$
+É uma onda indo para a direita (amplitude $A$) somada a uma indo para a esquerda (amplitude $B$). Vamos usar a forma (@eq-4-25) em uma dimensão:
+$$
+J = \frac{\hbar}{m}\,\text{Im}\big(\psi^*\,\partial_x\psi\big),
+$$
+que é a mesma coisa, porque $\text{Re}\left(\frac1i z\right) = \text{Im}\,z$.
+
+Pelo exercício anterior, se $B = 0$, $J/(\hbar k/m)$ vale {{< qselect "|A|^2;; |A|;; 0;; -|A|^2" latex=true >}}
+
+###### 1. A derivada
+
+Derive termo a termo:
+$$
+\partial_x\psi = ik\big(A\,e^{ikx} - B\,e^{-ikx}\big)
+$$
+O sinal de menos vem da derivada de $e^{-ikx}$.
+
+###### 2. O produto
+
+Multiplique por $\psi^* = A^*e^{-ikx} + B^*e^{ikx}$ e abra os quatro termos:
+$$
+\psi^*\partial_x\psi = ik\Big[|A|^2 - |B|^2 + \underbrace{A B^* e^{2ikx} - A^* B\,e^{-2ikx}}_{\text{termos cruzados}}\Big]
+$$
+Os termos cruzados são a **interferência** entre as duas ondas: são eles que fazem $\rho = |\psi|^2$ oscilar no espaço.
+
+###### 3. A parte imaginária
+
+Chame $w = AB^*e^{2ikx}$. Os termos cruzados são $w - w^* = 2i\,\text{Im}\,w$, e $ik\cdot 2i\,\text{Im}\,w = -2k\,\text{Im}\,w$ é **real**. Então eles não contribuem para a parte imaginária. Sobra
+$$
+J = \frac{\hbar k}{m}\big(|A|^2 - |B|^2\big)
+$$
+A interferência some da corrente: o fluxo líquido é o que vai para a direita menos o que vai para a esquerda.
+
+Com $A = 1$ e $B = 1/2$, quanto vale $J/(\hbar k/m)$? {{< qinput 0.75|3/4|0,75 size=5 hints="1 − (1/2)²" >}}
+
+###### 4. Conferindo
+
+Dois casos-limite:
+
+- **Onda estacionária real**, $B = A$ real: $\psi = 2A\cos kx$ é real, e a fórmula dá $J = 0$, como deveria (a corrente de uma função real é zero).
+- **Reflexão.** Se $A$ é a onda incidente e $B$ a refletida, a fração refletida da corrente é $R = |B|^2/|A|^2$. No exemplo da página anterior, $R =$ {{< qinput 0.25|1/4|0,25 size=5 >}}. Essa é a definição de coeficiente de reflexão usada nos problemas de degrau e barreira.
+:::::
+
+##### Partícula num campo eletromagnético
+
+Se a partícula está num campo eletromagnético descrito pelos potenciais $U(\mathbf r, t)$ (escalar) e $\mathbf A(\mathbf r, t)$ (vetor), podemos fazer uma dedução semelhante à anterior. O ponto de partida é o hamiltoniano da Eq. (3.58) da apostila (Módulo 3). De onde ele vem? Da lagrangiana clássica de uma carga no campo, que é o assunto do exercício abaixo.
+
+:::: {.exercicio}
+[Lista 8 · Exercício 1 (opcional)]{.lista} Mostre que a lagrangiana $\mathcal L(\mathbf r,\dot{\mathbf r},t) = \frac12m\dot{\mathbf r}^2 + q\,\dot{\mathbf r}\cdot\mathbf A(\mathbf r,t) - qU(\mathbf r,t)$ leva à equação de movimento $m\ddot{\mathbf r} = q\big[\mathbf E(\mathbf r,t) + \dot{\mathbf r}\times\mathbf B(\mathbf r,t)\big]$.
+
+**Confira.** O momento canônico $\mathbf p = \partial\mathcal L/\partial\dot{\mathbf r}$ dessa lagrangiana é {{< qselect "m\dot{\mathbf r} + q\mathbf A;; m\dot{\mathbf r};; m\dot{\mathbf r} - q\mathbf A;; q\mathbf A" latex=true >}}. Por isso, no hamiltoniano, a velocidade aparece como $m\dot{\mathbf r} = \mathbf p - q\mathbf A$.
+
+::: {.qsolution}
+1. **As derivadas parciais.** Na lagrangiana, $\mathbf r$ e $\dot{\mathbf r}$ são variáveis independentes. Derivando termo a termo:
+   $$
+   \begin{aligned}
+   \frac{\partial\mathcal L}{\partial\dot{\mathbf r}} &= \frac{\partial}{\partial\dot{\mathbf r}}\Big(\tfrac12m\dot{\mathbf r}^2\Big) + \frac{\partial}{\partial\dot{\mathbf r}}\big(q\,\dot{\mathbf r}\cdot\mathbf A\big) = m\dot{\mathbf r} + q\mathbf A\\
+   \frac{\partial\mathcal L}{\partial\mathbf r} &= q\nabla(\dot{\mathbf r}\cdot\mathbf A) - q\nabla U
+   \end{aligned}
+   $$
+2. **A derivada total no tempo.** $\mathbf A(\mathbf r(t), t)$ depende de $t$ diretamente e pela posição. Pela regra da cadeia:
+   $$
+   \begin{aligned}
+   \frac{\dd}{\dd t}\frac{\partial\mathcal L}{\partial\dot{\mathbf r}} &= m\ddot{\mathbf r} + q\frac{\dd\mathbf A}{\dd t}\\
+   &= m\ddot{\mathbf r} + q\frac{\partial\mathbf A}{\partial t} + q\Big(\dot x\frac{\partial\mathbf A}{\partial x} + \dot y\frac{\partial\mathbf A}{\partial y} + \dot z\frac{\partial\mathbf A}{\partial z}\Big)\\
+   &= m\ddot{\mathbf r} + q\frac{\partial\mathbf A}{\partial t} + q(\dot{\mathbf r}\cdot\nabla)\mathbf A
+   \end{aligned}
+   $$
+3. **Euler-Lagrange.** Iguale ao resultado do passo 1, $\frac{\dd}{\dd t}\frac{\partial\mathcal L}{\partial\dot{\mathbf r}} = \frac{\partial\mathcal L}{\partial\mathbf r}$, e isole $m\ddot{\mathbf r}$:
+   $$
+   \begin{aligned}
+   m\ddot{\mathbf r} + q\frac{\partial\mathbf A}{\partial t} + q(\dot{\mathbf r}\cdot\nabla)\mathbf A &= q\nabla(\dot{\mathbf r}\cdot\mathbf A) - q\nabla U\\
+   m\ddot{\mathbf r} &= q\Big(-\nabla U - \frac{\partial\mathbf A}{\partial t}\Big) + q\big[\nabla(\dot{\mathbf r}\cdot\mathbf A) - (\dot{\mathbf r}\cdot\nabla)\mathbf A\big]
+   \end{aligned}
+   $$
+4. **Identidade vetorial.** Com $\dot{\mathbf r}$ fixo (não depende de $\mathbf r$), olhe a componente $x$ do colchete e agrupe os termos em $\dot y$ e em $\dot z$:
+   $$
+   \begin{aligned}
+   \big[\nabla(\dot{\mathbf r}\cdot\mathbf A) - (\dot{\mathbf r}\cdot\nabla)\mathbf A\big]_x &= \dot x\,\partial_xA_x + \dot y\,\partial_xA_y + \dot z\,\partial_xA_z - \dot x\,\partial_xA_x - \dot y\,\partial_yA_x - \dot z\,\partial_zA_x\\
+   &= \dot y\,(\partial_xA_y - \partial_yA_x) - \dot z\,(\partial_zA_x - \partial_xA_z)\\
+   &= \dot y\,B_z - \dot z\,B_y = (\dot{\mathbf r}\times\mathbf B)_x
+   \end{aligned}
+   $$
+   usando $\mathbf B = \nabla\times\mathbf A$. As outras componentes saem por permutação cíclica.
+5. **Conclua.** Com $\mathbf E = -\nabla U - \partial_t\mathbf A$, o passo 3 fica $m\ddot{\mathbf r} = q\big[\mathbf E + \dot{\mathbf r}\times\mathbf B\big]$. $\blacksquare$
+:::
+::::
+
+Com a energia cinética escrita em termos de $m\dot{\mathbf r} = \mathbf p - q\mathbf A$, o hamiltoniano quântico troca $\hat{\mathbf P}$ por $\hat{\mathbf P} - q\mathbf A(\hat{\mathbf R}, t)$. A apostila escreve a energia potencial escalar como $V$; no exercício seguinte ela aparece como $qU$. É a mesma coisa: $V = qU$.
+
+:::: {.exercicio}
+[Lista 8 · Exercício 2 (opcional)]{.lista} Mostre que a densidade de corrente de probabilidade de uma partícula num campo eletromagnético de potenciais $U$ e $\mathbf A$ é $\mathbf J = \dfrac1m\,\text{Re}\left[\psi^*\left(\dfrac\hbar i\nabla - q\mathbf A\right)\psi\right]$.
+
+O trecho logo abaixo resolve este exercício, por isso está trancado. Antes de abrir, responda: comparada com a corrente sem campo (@eq-4-25), a corrente no campo eletromagnético tem o termo a mais {{< qselect "-\frac{q}{m}\mathbf A\,|\psi|^2;; +\frac{q}{m}\mathbf A\,|\psi|^2;; -\frac{q}{m}\mathbf A\,\psi;; 0" latex=true gate=g-l8q2 >}}
+
+::: {.qsolution}
+1. **O hamiltoniano.** $\hat H = \dfrac{1}{2m}\big(\hat{\mathbf P} - q\mathbf A\big)^2 + qU$. Na representação $\{\ket{\mathbf r}\}$, $\hat{\mathbf P}\to\frac\hbar i\nabla$.
+2. **Derivada da densidade.** Substitua $\partial_t\psi = \frac{1}{i\hbar}\hat H\psi$ e o seu conjugado. Um número menos o seu conjugado é $2i$ vezes a parte imaginária:
+   $$
+   \begin{aligned}
+   \partial_t|\psi|^2 &= \psi^*\partial_t\psi + \psi\,\partial_t\psi^*\\
+   &= \frac{1}{i\hbar}\Big[\psi^*\hat H\psi - \big(\psi^*\hat H\psi\big)^*\Big]\\
+   &= \frac{2}{\hbar}\,\text{Im}\big(\psi^*\hat H\psi\big)
+   \end{aligned}
+   $$
+   O termo $\psi^*qU\psi = qU|\psi|^2$ é real e não contribui: ele se cancela.
+3. **Abra o quadrado.** O $\nabla$ da esquerda também deriva o $\mathbf A\psi$ da direita, $\nabla\cdot(\mathbf A\psi) = (\nabla\cdot\mathbf A)\psi + \mathbf A\cdot\nabla\psi$:
+   $$
+   \begin{aligned}
+   \Big(\frac\hbar i\nabla - q\mathbf A\Big)^2\psi &= -\hbar^2\nabla^2\psi - \frac{\hbar q}{i}\nabla\cdot(\mathbf A\psi) - \frac{\hbar q}{i}\mathbf A\cdot\nabla\psi + q^2A^2\psi\\
+   &= -\hbar^2\nabla^2\psi + i\hbar q\Big[(\nabla\cdot\mathbf A)\psi + 2\,\mathbf A\cdot\nabla\psi\Big] + q^2A^2\psi
+   \end{aligned}
+   $$
+4. **A parte imaginária, termo a termo.** Multiplique por $\psi^*/2m$. O termo $q^2A^2|\psi|^2$ é real. O primeiro dá a corrente sem campo, $\mathbf J_0 = \frac\hbar m\text{Im}(\psi^*\nabla\psi)$, como em (@eq-4-26). No termo cruzado, $\text{Im}(i\,w) = \text{Re}\,w$ e $2\,\text{Re}(\psi^*\nabla\psi) = \nabla|\psi|^2$:
+   $$
+   \begin{aligned}
+   \frac2\hbar\,\text{Im}\Big(-\frac{\hbar^2}{2m}\psi^*\nabla^2\psi\Big) &= -\frac\hbar m\,\text{Im}\big(\psi^*\nabla^2\psi\big) = -\nabla\cdot\mathbf J_0\\
+   \frac2\hbar\,\text{Im}\Big(\frac{i\hbar q}{2m}\big[(\nabla\cdot\mathbf A)|\psi|^2 + 2\psi^*\mathbf A\cdot\nabla\psi\big]\Big) &= \frac qm\Big[(\nabla\cdot\mathbf A)|\psi|^2 + \mathbf A\cdot\nabla|\psi|^2\Big]\\
+   &= \frac qm\nabla\cdot\big(\mathbf A|\psi|^2\big)
+   \end{aligned}
+   $$
+5. **Conclua.** Some os dois resultados e escreva tudo como um único divergente:
+   $$
+   \begin{aligned}
+   \partial_t|\psi|^2 &= -\nabla\cdot\Big(\mathbf J_0 - \frac qm\mathbf A|\psi|^2\Big)\\
+   \mathbf J &= \frac1m\text{Re}\Big[\psi^*\frac\hbar i\nabla\psi\Big] - \frac1m\text{Re}\big[\psi^*q\mathbf A\psi\big]\\
+   &= \frac1m\text{Re}\Big[\psi^*\Big(\frac\hbar i\nabla - q\mathbf A\Big)\psi\Big]
+   \end{aligned}
+   $$
+   e vale $\partial_t|\psi|^2 + \nabla\cdot\mathbf J = 0$. $\blacksquare$
+:::
+::::
+
+:::: {.qgate name=g-l8q2}
+O hamiltoniano de uma partícula de carga $q$ no campo eletromagnético é
+
+$$
+\hat H(t) = \frac{1}{2m}\big[\hat{\mathbf P} - q\mathbf A(\hat{\mathbf R}, t)\big]^2 + V(\hat{\mathbf R}, t)
+$$ {#eq-4-28}
+
+Neste caso, a corrente de probabilidade é
+
+$$
+\mathbf J(\mathbf r, t) = \frac1m\,\text{Re}\left[\psi^*(\mathbf r, t)\left(\frac\hbar i\nabla - q\mathbf A(\mathbf r, t)\right)\psi(\mathbf r, t)\right]
+$$ {#eq-4-29}
+
+A apostila só afirma que a dedução é "semelhante à anterior". Ela está abaixo, inteira.
+
+::: {.passo}
+Passo a passo: de (@eq-4-28) até (@eq-4-29)
+
+1. **O hamiltoniano na representação $\{\ket{\mathbf r}\}$.** Com $\hat{\mathbf P}\to\frac\hbar i\nabla$, abra o quadrado aplicado a $\psi$. Cuidado: o $\nabla$ da esquerda também deriva o $\mathbf A$ da direita, então $\nabla\cdot(\mathbf A\psi) = (\nabla\cdot\mathbf A)\psi + \mathbf A\cdot\nabla\psi$:
+$$
+\begin{aligned}
+\Big(\frac\hbar i\nabla - q\mathbf A\Big)^2\psi &= \Big(\frac\hbar i\nabla - q\mathbf A\Big)\cdot\Big(\frac\hbar i\nabla\psi - q\mathbf A\psi\Big)\\
+&= \Big(\frac\hbar i\Big)^2\nabla^2\psi - \frac{\hbar q}{i}\nabla\cdot(\mathbf A\psi) - \frac{\hbar q}{i}\mathbf A\cdot\nabla\psi + q^2A^2\psi\\
+&= -\hbar^2\nabla^2\psi - \frac{\hbar q}{i}\Big[(\nabla\cdot\mathbf A)\psi + 2\,\mathbf A\cdot\nabla\psi\Big] + q^2A^2\psi
+\end{aligned}
+$$
+
+2. **A derivada da densidade.** Como em (@eq-4-20)–(@eq-4-22), $\partial_t\rho = \psi^*\partial_t\psi + \psi\,\partial_t\psi^*$ com $\partial_t\psi = \frac{1}{i\hbar}\hat H\psi$. Um número menos o seu conjugado é $2i$ vezes a parte imaginária:
+$$
+\begin{aligned}
+\frac{\partial\rho}{\partial t} &= \frac{1}{i\hbar}\psi^*\hat H\psi - \frac{1}{i\hbar}\big(\psi^*\hat H\psi\big)^*\\
+&= \frac{1}{i\hbar}\,2i\,\text{Im}\big(\psi^*\hat H\psi\big)\\
+&= \frac{2}{\hbar}\,\text{Im}\big(\psi^*\hat H\psi\big)
+\end{aligned}
+$$
+
+3. **Os termos que não contribuem.** $\psi^*V\psi = V|\psi|^2$ e $\psi^*\frac{q^2A^2}{2m}\psi$ são reais ($V$ e $\mathbf A$ são reais): parte imaginária zero.
+
+4. **O termo cinético usual.** Chame $\mathbf J_0 = \frac{\hbar}{m}\text{Im}(\psi^*\nabla\psi)$, que é (@eq-4-25) escrita com $\text{Re}\big(\frac zi\big) = \text{Im}\,z$. Como $\nabla\psi^*\cdot\nabla\psi = |\nabla\psi|^2$ é real, ele some da parte imaginária:
+$$
+\begin{aligned}
+\frac2\hbar\,\text{Im}\Big(-\frac{\hbar^2}{2m}\psi^*\nabla^2\psi\Big) &= -\frac\hbar m\,\text{Im}\big(\psi^*\nabla^2\psi\big)\\
+&= -\frac\hbar m\,\text{Im}\big(\nabla\psi^*\cdot\nabla\psi + \psi^*\nabla^2\psi\big)\\
+&= -\frac\hbar m\,\text{Im}\big(\nabla\cdot(\psi^*\nabla\psi)\big) = -\nabla\cdot\mathbf J_0
+\end{aligned}
+$$
+
+5. **O termo cruzado.** Com $-\frac1i = i$, ele vale $\frac{i\hbar q}{2m}\big[(\nabla\cdot\mathbf A)|\psi|^2 + 2\,\psi^*\mathbf A\cdot\nabla\psi\big]$. A parte imaginária de $i$ vezes algo é a parte real desse algo, e $2\,\text{Re}(\psi^*\nabla\psi) = \nabla|\psi|^2$:
+$$
+\begin{aligned}
+\frac2\hbar\,\text{Im}\Big(\frac{i\hbar q}{2m}\big[(\nabla\cdot\mathbf A)|\psi|^2 + 2\,\psi^*\mathbf A\cdot\nabla\psi\big]\Big) &= \frac{q}{m}\,\text{Re}\big[(\nabla\cdot\mathbf A)|\psi|^2 + 2\,\psi^*\mathbf A\cdot\nabla\psi\big]\\
+&= \frac{q}{m}\Big[(\nabla\cdot\mathbf A)|\psi|^2 + \mathbf A\cdot\nabla|\psi|^2\Big]\\
+&= \frac{q}{m}\,\nabla\cdot\big(\mathbf A\,\rho\big)
+\end{aligned}
+$$
+Na última linha, usamos a regra do produto ao contrário.
+
+6. **Junte** os passos 3 a 5 num só divergente:
+$$
+\begin{aligned}
+\frac{\partial\rho}{\partial t} &= -\nabla\cdot\mathbf J_0 + \frac{q}{m}\nabla\cdot(\mathbf A\rho)\\
+&= -\nabla\cdot\Big(\mathbf J_0 - \frac qm\mathbf A\rho\Big)
+\end{aligned}
+$$
+
+7. **Reconheça (@eq-4-29).** O que está dentro do divergente é a corrente. Como $\mathbf A$ é real, $\mathbf A|\psi|^2 = \text{Re}\big[\psi^*\mathbf A\psi\big]$:
+$$
+\begin{aligned}
+\mathbf J &= \mathbf J_0 - \frac qm\mathbf A|\psi|^2\\
+&= \frac1m\text{Re}\Big[\psi^*\frac\hbar i\nabla\psi\Big] - \frac1m\text{Re}\big[\psi^*q\mathbf A\psi\big]\\
+&= \frac1m\text{Re}\Big[\psi^*\Big(\frac\hbar i\nabla - q\mathbf A\Big)\psi\Big]
+\end{aligned}
+$$
+que é (@eq-4-29). E vale de novo $\partial_t\rho = -\nabla\cdot\mathbf J$.
+:::
+
+Repare que (@eq-4-29) pode ser obtida de (@eq-4-25) simplesmente trocando $\hat{\mathbf P}$ por $\hat{\mathbf P} - q\mathbf A$. Faz sentido: $\hat{\mathbf P} - q\mathbf A$ é $m$ vezes a velocidade (veja o Exercício 1), e a corrente continua sendo "densidade vezes velocidade".
+::::
+
+**Confira.** Num campo eletromagnético, a corrente de probabilidade é "densidade vezes velocidade" com a velocidade dada por {{< qselect "(P − qA)/m|P/m|(P + qA)/m|qA/m" >}}.

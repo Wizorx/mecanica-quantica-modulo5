@@ -69,8 +69,26 @@ A dedução logo abaixo resolve o exercício, por isso está trancada. Para abri
 
 ::: {.qsolution}
 1. **Estratégia.** Escreva $\J_\pm = \J_x \pm i\J_y$, abra os comutadores por linearidade e use só (@eq-5-9). Guarde os dois que aparecem sempre: $[\J_z,\J_x] = i\hbar\J_y$ (ordem cíclica) e $[\J_z,\J_y] = -i\hbar\J_x$ (ordem anticíclica).
-2. **$[\J_z,\J_\pm]$.** $[\J_z,\J_x] \pm i[\J_z,\J_y] = i\hbar\J_y \pm i(-i\hbar\J_x) = \pm\hbar\J_x + i\hbar\J_y = \pm\hbar(\J_x \pm i\J_y) = \pm\hbar\J_\pm$.
-3. **$[\J_+,\J_-]$.** Os termos $[\J_x,\J_x]$ e $[\J_y,\J_y]$ somem: $[\J_x + i\J_y, \J_x - i\J_y] = -i[\J_x,\J_y] + i[\J_y,\J_x] = -i(i\hbar\J_z) + i(-i\hbar\J_z) = 2\hbar\J_z$.
+2. **$[\J_z,\J_\pm]$.** Abra por linearidade e use $i(-i) = 1$; no fim, ponha $\pm\hbar$ em evidência (repare que $(\pm)(\pm) = +$):
+   $$
+   \begin{aligned}
+   [\J_z,\J_\pm] &= [\J_z,\J_x] \pm i[\J_z,\J_y]\\
+   &= i\hbar\J_y \pm i(-i\hbar\J_x)\\
+   &= \pm\hbar\J_x + i\hbar\J_y\\
+   &= \pm\hbar(\J_x \pm i\J_y)\\
+   &= \pm\hbar\J_\pm
+   \end{aligned}
+   $$
+3. **$[\J_+,\J_-]$.** Abra em quatro termos. Os termos $[\J_x,\J_x]$ e $[\J_y,\J_y]$ somem:
+   $$
+   \begin{aligned}
+   [\J_+,\J_-] &= [\J_x + i\J_y,\; \J_x - i\J_y]\\
+   &= [\J_x,\J_x] - i[\J_x,\J_y] + i[\J_y,\J_x] + [\J_y,\J_y]\\
+   &= -i(i\hbar\J_z) + i(-i\hbar\J_z)\\
+   &= \hbar\J_z + \hbar\J_z\\
+   &= 2\hbar\J_z
+   \end{aligned}
+   $$
 4. **$[\J^2,\cdot\,]$.** $\J_\pm$ e $\J_z$ são combinações lineares de $\J_x$, $\J_y$, $\J_z$, e $\J^2$ comuta com cada um deles pela 1ª parte do exercício. $\blacksquare$
 :::
 ::::
@@ -81,14 +99,34 @@ Passo a passo: de onde vêm (@eq-5-16) a (@eq-5-19)
 
 Todas saem de (@eq-5-9), usando que o comutador é linear.
 
-**(@eq-5-16)**: $[\J_z,\J_+] = [\J_z,\J_x] + i[\J_z,\J_y] = i\hbar\J_y + i(-i\hbar\J_x) = \hbar\J_x + i\hbar\J_y = \hbar\J_+$.
+**(@eq-5-16)**: usamos $[\J_z,\J_x] = i\hbar\J_y$ (ordem cíclica) e $[\J_z,\J_y] = -i\hbar\J_x$ (ordem anti-cíclica), e $i(-i) = 1$:
+$$
+\begin{aligned}
+[\J_z,\J_+] &= [\J_z,\J_x] + i[\J_z,\J_y]\\
+&= i\hbar\J_y + i(-i\hbar\J_x)\\
+&= \hbar\J_x + i\hbar\J_y\\
+&= \hbar(\J_x + i\J_y) = \hbar\J_+
+\end{aligned}
+$$
 
-Aqui usamos $[\J_z,\J_x] = i\hbar\J_y$ (ordem cíclica) e $[\J_z,\J_y] = -i\hbar\J_x$ (ordem anti-cíclica).
-
-**(@eq-5-17)**: $[\J_z,\J_-] = [\J_z,\J_x] - i[\J_z,\J_y] = i\hbar\J_y - i(-i\hbar\J_x) = i\hbar\J_y - \hbar\J_x = -\hbar(\J_x - i\J_y) = -\hbar\J_-$.
+**(@eq-5-17)**: a mesma conta, com o sinal da parte em $\J_y$ trocado:
+$$
+\begin{aligned}
+[\J_z,\J_-] &= [\J_z,\J_x] - i[\J_z,\J_y]\\
+&= i\hbar\J_y - i(-i\hbar\J_x)\\
+&= i\hbar\J_y - \hbar\J_x\\
+&= -\hbar(\J_x - i\J_y) = -\hbar\J_-
+\end{aligned}
+$$
 
 **(@eq-5-18)**: abrindo, os termos $[\J_x,\J_x]$ e $[\J_y,\J_y]$ são zero:
-$$[\J_x + i\J_y,\; \J_x - i\J_y] = -i[\J_x,\J_y] + i[\J_y,\J_x] = -i(i\hbar\J_z) + i(-i\hbar\J_z) = 2\hbar\J_z.$$
+$$
+\begin{aligned}
+[\J_x + i\J_y,\; \J_x - i\J_y] &= [\J_x,\J_x] - i[\J_x,\J_y] + i[\J_y,\J_x] + [\J_y,\J_y]\\
+&= -i(i\hbar\J_z) + i(-i\hbar\J_z)\\
+&= \hbar\J_z + \hbar\J_z = 2\hbar\J_z
+\end{aligned}
+$$
 
 **(@eq-5-19)**: $\J_\pm$ são combinações de $\J_x$ e $\J_y$, e $\J^2$ comuta com cada uma delas por (@eq-5-11).
 :::
@@ -106,8 +144,15 @@ Estes dois produtos aparecem em quase toda conta desta seção, porque calculam 
 ::: {.passo}
 Passo a passo
 
-Distribua o produto, sem trocar a ordem dos operadores:
-$$\J_+\J_- = (\J_x + i\J_y)(\J_x - i\J_y) = \J_x^2 - i\J_x\J_y + i\J_y\J_x + \J_y^2 = \J_x^2 + \J_y^2 - i[\J_x,\J_y]$$
+Distribua o produto, sem trocar a ordem dos operadores, e junte os dois termos mistos num comutador:
+$$
+\begin{aligned}
+\J_+\J_- &= (\J_x + i\J_y)(\J_x - i\J_y)\\
+&= \J_x^2 - i\J_x\J_y + i\J_y\J_x + \J_y^2\\
+&= \J_x^2 + \J_y^2 - i(\J_x\J_y - \J_y\J_x)\\
+&= \J_x^2 + \J_y^2 - i[\J_x,\J_y]
+\end{aligned}
+$$
 
 Use $[\J_x,\J_y] = i\hbar\J_z$: $-i \cdot i\hbar\J_z = +\hbar\J_z$.
 $$
@@ -118,7 +163,15 @@ $$ {#eq-5-20}
 
 Do mesmo jeito, com os sinais trocados:
 $$
-\J_-\J_+ = \J_x^2 + \J_y^2 + i[\J_x,\J_y] = \J_x^2 + \J_y^2 - \hbar\J_z
+\begin{aligned}
+\J_-\J_+ &= (\J_x - i\J_y)(\J_x + i\J_y)\\
+&= \J_x^2 + i\J_x\J_y - i\J_y\J_x + \J_y^2\\
+&= \J_x^2 + \J_y^2 + i[\J_x,\J_y]
+\end{aligned}
+$$
+e agora $+i \cdot i\hbar\J_z = -\hbar\J_z$:
+$$
+\J_-\J_+ =\J_x^2 + \J_y^2 + i[\J_x,\J_y] = \J_x^2 + \J_y^2 - \hbar\J_z
 $$ {#eq-5-21}
 
 [na versão explicada: (5.21)]{.aposref}
@@ -287,9 +340,17 @@ $$ {#eq-5-37}
 
 A última linha é só fatoração. Para conferir, expanda: $(j-m)(j+m+1) = j^2 + jm + j - mj - m^2 - m = j^2 + j - m^2 - m$.
 
-Com (@eq-5-22), do mesmo jeito:
+Com (@eq-5-22), do mesmo jeito (só muda o sinal do termo em $\J_z$):
 $$
-\mel{k,j,m}{\J_+\J_-}{k,j,m} = [\,j(j+1) - m(m-1)\,]\hbar^2 = (j-m+1)(j+m)\hbar^2
+\begin{aligned}
+\mel{k,j,m}{\J_+\J_-}{k,j,m} &= \mel{k,j,m}{\J^2 - \J_z^2 + \hbar\J_z}{k,j,m}\\
+&= j(j+1)\hbar^2 - m^2\hbar^2 + m\hbar^2\\
+&= [\,j(j+1) - m(m-1)\,]\hbar^2
+\end{aligned}
+$$
+A fatoração confere: $(j-m+1)(j+m) = j^2 + jm - mj - m^2 + j + m = j^2 + j - m^2 + m$. Então
+$$
+\mel{k,j,m}{\J_+\J_-}{k,j,m} =[\,j(j+1) - m(m-1)\,]\hbar^2 = (j-m+1)(j+m)\hbar^2
 $$ {#eq-5-38}
 
 [na versão explicada: (5.33)]{.aposref}
@@ -838,11 +899,50 @@ Cada item está numa página. Respostas em unidades de $\hbar$ ou $\hbar^2$; dec
 $\langle\J_x\rangle/\hbar =$ {{< qinput 0 tol=0.01 >}}, $\;\langle\J_y\rangle/\hbar =$ {{< qinput "-\frac{1+\sqrt3}{3}" latex=true tol=0.01 hints="Escreva em LaTeX (\frac, \sqrt) ou como decimal." >}}, $\;\langle\J_z\rangle/\hbar =$ {{< qinput -0.3333 tol=0.01 >}}
 
 ::: {.qsolution}
-1. **Escreva o estado como vetor coluna.** $\ket\psi \to (a, b, c) = \left(\tfrac{i}{\sqrt6}, \tfrac{1}{\sqrt3}, -\tfrac{i}{\sqrt2}\right)$. Confira a normalização: $\tfrac16 + \tfrac13 + \tfrac12 = 1$. Repare: $a$ e $c$ são imaginários puros, $b$ é real.
-2. **$\langle\J_z\rangle$ sai das probabilidades.** $\J_z$ é diagonal: $\langle\J_z\rangle = \hbar\big(|a|^2\cdot1 + |b|^2\cdot0 + |c|^2\cdot(-1)\big) = \hbar\left(\tfrac16 - \tfrac12\right)$.
-3. **Aplique $\J_x$.** Pela matriz (@eq-5-84), $\J_x\ket\psi = \tfrac{\hbar}{\sqrt2}(b,\; a + c,\; b)$. O produto escalar com $(a^*, b^*, c^*)$ dá $\langle\J_x\rangle = \tfrac{\hbar}{\sqrt2}\,2\,\text{Re}\big[b\,(a+c)^*\big]$. Como $b$ é real e $a + c$ é imaginário puro, a parte real é zero.
-4. **Aplique $\J_y$.** $\J_y\ket\psi = \tfrac{\hbar}{\sqrt2}(-ib,\; i(a - c),\; ib)$. Com $b$ real, o produto escalar fica $\langle\J_y\rangle = -\sqrt2\,\hbar\,b\;\text{Im}(a - c)$, e $\text{Im}(a - c) = \tfrac{1}{\sqrt6} + \tfrac{1}{\sqrt2}$.
-5. **Junte.** $\langle\J_y\rangle = -\sqrt{\tfrac23}\left(\tfrac{1}{\sqrt6} + \tfrac{1}{\sqrt2}\right)\hbar = -\left(\tfrac13 + \tfrac{1}{\sqrt3}\right)\hbar$, e $\langle\J\rangle = -\tfrac{1+\sqrt3}{3}\hbar\,\mathbf e_y - \tfrac{\hbar}{3}\,\mathbf e_z$.
+1. **Escreva o estado como vetor coluna.** $\ket\psi \to (a, b, c) = \left(\tfrac{i}{\sqrt6}, \tfrac{1}{\sqrt3}, -\tfrac{i}{\sqrt2}\right)$. Repare: $a$ e $c$ são imaginários puros, $b$ é real. Confira a normalização:
+   $$
+   \begin{aligned}
+   |a|^2 + |b|^2 + |c|^2 &= \tfrac16 + \tfrac13 + \tfrac12\\
+   &= \tfrac16 + \tfrac26 + \tfrac36 = 1
+   \end{aligned}
+   $$
+2. **$\langle\J_z\rangle$ sai das probabilidades.** $\J_z$ é diagonal, com $(\hbar, 0, -\hbar)$:
+   $$
+   \begin{aligned}
+   \langle\J_z\rangle &= \hbar\big(|a|^2\cdot1 + |b|^2\cdot0 + |c|^2\cdot(-1)\big)\\
+   &= \hbar\left(\tfrac16 - \tfrac36\right)\\
+   &= -\tfrac{\hbar}{3}
+   \end{aligned}
+   $$
+3. **Aplique $\J_x$.** Pela matriz (@eq-5-84), $\J_x\ket\psi = \tfrac{\hbar}{\sqrt2}(b,\; a + c,\; b)$. Faça o produto escalar com $(a^*, b^*, c^*)$ e junte o primeiro e o terceiro termos ($b$ é real, então $a^*b + c^*b = b\,(a+c)^*$):
+   $$
+   \begin{aligned}
+   \langle\J_x\rangle &= \tfrac{\hbar}{\sqrt2}\big[a^*b + b^*(a+c) + c^*b\big]\\
+   &= \tfrac{\hbar}{\sqrt2}\big[b\,(a+c)^* + b\,(a+c)\big]\\
+   &= \tfrac{\hbar}{\sqrt2}\,2\,\text{Re}\big[b\,(a+c)\big]
+   \end{aligned}
+   $$
+   Como $a + c = i\left(\tfrac{1}{\sqrt6} - \tfrac{1}{\sqrt2}\right)$ é imaginário puro e $b$ é real, a parte real é zero: $\langle\J_x\rangle = 0$.
+4. **Aplique $\J_y$.** $\J_y\ket\psi = \tfrac{\hbar}{\sqrt2}(-ib,\; i(a - c),\; ib)$. Com $b$ real, e usando $z - z^* = 2i\,\text{Im}\,z$:
+   $$
+   \begin{aligned}
+   \langle\J_y\rangle &= \tfrac{\hbar}{\sqrt2}\big[-ia^*b + ib(a - c) + ic^*b\big]\\
+   &= \tfrac{\hbar}{\sqrt2}\,ib\big[(a - c) - (a - c)^*\big]\\
+   &= \tfrac{\hbar}{\sqrt2}\,ib\cdot2i\,\text{Im}(a - c)\\
+   &= -\sqrt2\,\hbar\,b\;\text{Im}(a - c)
+   \end{aligned}
+   $$
+   e $a - c = i\left(\tfrac{1}{\sqrt6} + \tfrac{1}{\sqrt2}\right)$, então $\text{Im}(a - c) = \tfrac{1}{\sqrt6} + \tfrac{1}{\sqrt2}$.
+5. **Junte.** Com $b = \tfrac{1}{\sqrt3}$, $\sqrt{18} = 3\sqrt2$ e $\tfrac{1}{\sqrt3} = \tfrac{\sqrt3}{3}$:
+   $$
+   \begin{aligned}
+   \langle\J_y\rangle &= -\sqrt2\cdot\tfrac{1}{\sqrt3}\left(\tfrac{1}{\sqrt6} + \tfrac{1}{\sqrt2}\right)\hbar\\
+   &= -\left(\tfrac{\sqrt2}{\sqrt{18}} + \tfrac{\sqrt2}{\sqrt6}\right)\hbar\\
+   &= -\left(\tfrac13 + \tfrac{1}{\sqrt3}\right)\hbar\\
+   &= -\tfrac{1+\sqrt3}{3}\,\hbar
+   \end{aligned}
+   $$
+   Logo $\langle\J\rangle = -\tfrac{1+\sqrt3}{3}\hbar\,\mathbf e_y - \tfrac{\hbar}{3}\,\mathbf e_z$.
 :::
 
 ###### b) Os quadrados das componentes
@@ -852,11 +952,55 @@ $\langle\J_x\rangle/\hbar =$ {{< qinput 0 tol=0.01 >}}, $\;\langle\J_y\rangle/\h
 $\langle\J_x^2\rangle/\hbar^2 =$ {{< qinput "\frac{4-\sqrt3}{6}" latex=true tol=0.01 hints="Escreva em LaTeX (\frac, \sqrt) ou como decimal." >}}, $\;\langle\J_y^2\rangle/\hbar^2 =$ {{< qinput 0.9553 tol=0.01 >}}, $\;\langle\J_z^2\rangle/\hbar^2 =$ {{< qinput 0.6667 tol=0.01 >}}
 
 ::: {.qsolution}
-1. **$\langle\J_z^2\rangle$ é o mais fácil.** $\J_z^2$ é diagonal com $(\hbar^2, 0, \hbar^2)$: $\langle\J_z^2\rangle = \hbar^2(|a|^2 + |c|^2) = \hbar^2\left(\tfrac16 + \tfrac12\right)$.
-2. **Eleve a matriz de $\J_x$ ao quadrado.** $(\J_x^2) = \tfrac{\hbar^2}{2}\begin{pmatrix}1&0&1\\0&2&0\\1&0&1\end{pmatrix}$. Os elementos dos cantos misturam $a$ e $c$.
-3. **Calcule $\langle\J_x^2\rangle$.** $\langle\J_x^2\rangle = \tfrac{\hbar^2}{2}\big[|a|^2 + |c|^2 + 2|b|^2 + 2\,\text{Re}(a^*c)\big]$, com $a^*c = \left(-\tfrac{i}{\sqrt6}\right)\left(-\tfrac{i}{\sqrt2}\right) = -\tfrac{1}{\sqrt{12}}$. Fica $\tfrac{\hbar^2}{2}\left[\tfrac43 - \tfrac{1}{\sqrt3}\right]$.
-4. **Agora $\J_y^2$.** $(\J_y^2) = \tfrac{\hbar^2}{2}\begin{pmatrix}1&0&-1\\0&2&0\\-1&0&1\end{pmatrix}$: a mesma conta, com o sinal do termo cruzado trocado. $\langle\J_y^2\rangle = \tfrac{\hbar^2}{2}\left[\tfrac43 + \tfrac{1}{\sqrt3}\right]$.
-5. **Teste de consistência.** A soma dos três tem que dar $\langle\J^2\rangle = 2\hbar^2$: $\tfrac{4-\sqrt3}{6} + \tfrac{4+\sqrt3}{6} + \tfrac23 = 2$. ✓
+1. **$\langle\J_z^2\rangle$ é o mais fácil.** $\J_z^2$ é diagonal com $(\hbar^2, 0, \hbar^2)$:
+   $$
+   \begin{aligned}
+   \langle\J_z^2\rangle &= \hbar^2(|a|^2 + |c|^2)\\
+   &= \hbar^2\left(\tfrac16 + \tfrac36\right)\\
+   &= \tfrac23\,\hbar^2
+   \end{aligned}
+   $$
+2. **Eleve a matriz de $\J_x$ ao quadrado.** Cada elemento é linha vezes coluna; por exemplo, o canto de cima à direita é $(0,1,0)\cdot(0,1,0) = 1$ e o centro é $(1,0,1)\cdot(1,0,1) = 2$:
+   $$
+   \begin{aligned}
+   (\J_x^2) &= \tfrac{\hbar^2}{2}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}\begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}\\
+   &= \tfrac{\hbar^2}{2}\begin{pmatrix}1&0&1\\0&2&0\\1&0&1\end{pmatrix}
+   \end{aligned}
+   $$
+   Os elementos dos cantos misturam $a$ e $c$.
+3. **Calcule $\langle\J_x^2\rangle$.** O termo cruzado é $a^*c = \left(-\tfrac{i}{\sqrt6}\right)\left(-\tfrac{i}{\sqrt2}\right) = \tfrac{i^2}{\sqrt{12}} = -\tfrac{1}{\sqrt{12}}$, real, e $\tfrac{2}{\sqrt{12}} = \tfrac{1}{\sqrt3}$:
+   $$
+   \begin{aligned}
+   \langle\J_x^2\rangle &= \tfrac{\hbar^2}{2}\big[|a|^2 + a^*c + 2|b|^2 + c^*a + |c|^2\big]\\
+   &= \tfrac{\hbar^2}{2}\big[|a|^2 + |c|^2 + 2|b|^2 + 2\,\text{Re}(a^*c)\big]\\
+   &= \tfrac{\hbar^2}{2}\left[\tfrac16 + \tfrac12 + \tfrac23 - \tfrac{2}{\sqrt{12}}\right]\\
+   &= \tfrac{\hbar^2}{2}\left[\tfrac43 - \tfrac{1}{\sqrt3}\right]\\
+   &= \left(\tfrac23 - \tfrac{\sqrt3}{6}\right)\hbar^2 = \tfrac{4-\sqrt3}{6}\,\hbar^2
+   \end{aligned}
+   $$
+4. **Agora $\J_y^2$.** O mesmo produto linha vezes coluna. Nos cantos de fora da diagonal, $(0,-i,0)\cdot(0,-i,0) = (-i)^2 = -1$ e $(0,i,0)\cdot(0,i,0) = i^2 = -1$; no centro, $(i,0,-i)\cdot(-i,0,i) = 1 + 1 = 2$:
+   $$
+   \begin{aligned}
+   (\J_y^2) &= \tfrac{\hbar^2}{2}\begin{pmatrix}0&-i&0\\i&0&-i\\0&i&0\end{pmatrix}\begin{pmatrix}0&-i&0\\i&0&-i\\0&i&0\end{pmatrix}\\
+   &= \tfrac{\hbar^2}{2}\begin{pmatrix}1&0&-1\\0&2&0\\-1&0&1\end{pmatrix}
+   \end{aligned}
+   $$
+   É a mesma conta do passo anterior, com o sinal do termo cruzado trocado:
+   $$
+   \begin{aligned}
+   \langle\J_y^2\rangle &= \tfrac{\hbar^2}{2}\big[|a|^2 + |c|^2 + 2|b|^2 - 2\,\text{Re}(a^*c)\big]\\
+   &= \tfrac{\hbar^2}{2}\left[\tfrac43 + \tfrac{1}{\sqrt3}\right]\\
+   &= \tfrac{4+\sqrt3}{6}\,\hbar^2
+   \end{aligned}
+   $$
+5. **Teste de consistência.** A soma dos três tem que dar $\langle\J^2\rangle = 2\hbar^2$:
+   $$
+   \begin{aligned}
+   \tfrac{4-\sqrt3}{6} + \tfrac{4+\sqrt3}{6} + \tfrac23 &= \tfrac{4 - \sqrt3 + 4 + \sqrt3 + 4}{6}\\
+   &= \tfrac{12}{6} = 2
+   \end{aligned}
+   $$
+   ✓
 :::
 :::::
 ::::::
@@ -898,9 +1042,15 @@ Escolhemos $z$ como eixo de quantização por conveniência. Fisicamente todas a
 ::: {.passo}
 Passo a passo: autovalores de $(\J_x)^{(1)}$
 
-Seja $M = \begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}$, de modo que $(\J_x)^{(1)} = \tfrac{\hbar}{\sqrt2}M$. Pela primeira linha:
+Seja $M = \begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}$, de modo que $(\J_x)^{(1)} = \tfrac{\hbar}{\sqrt2}M$. Expandindo o determinante pela primeira linha (o terceiro termo tem fator 0):
 $$
-\det(M - \mu\hat 1) = -\mu(\mu^2 - 1) - 1\cdot(-\mu - 0) = -\mu^3 + 2\mu = -\mu(\mu^2 - 2)
+\begin{aligned}
+\det(M - \mu\hat 1) &= \begin{vmatrix}-\mu&1&0\\1&-\mu&1\\0&1&-\mu\end{vmatrix}\\
+&= -\mu\begin{vmatrix}-\mu&1\\1&-\mu\end{vmatrix} - 1\cdot\begin{vmatrix}1&1\\0&-\mu\end{vmatrix}\\
+&= -\mu(\mu^2 - 1) - 1\cdot(-\mu - 0)\\
+&= -\mu^3 + \mu + \mu\\
+&= -\mu(\mu^2 - 2)
+\end{aligned}
 $$
 Raízes: $\mu = 0, \pm\sqrt2$. Multiplicando por $\hbar/\sqrt2$: autovalores $\hbar,\; 0,\; -\hbar$. Os mesmos de $\J_z$.
 :::
@@ -937,8 +1087,15 @@ O autovetor de $\J_x$ com autovalor $+\hbar$ (e $j = 1$) é {{< qselect "\tfrac1
 1. **Separe os blocos.** $\J$ não mistura $j = 0$ com $j = 1$. O bloco $j = 0$ tem um vetor só, e $\J_x\ket{0,0}_z = 0$: então $\ket{0,0}_x = \ket{0,0}_z$, com autovalor 0.
 2. **O bloco $j = 1$.** Nele, $(\J_x) = \tfrac{\hbar}{\sqrt2}M$ com $M = \begin{pmatrix}0&1&0\\1&0&1\\0&1&0\end{pmatrix}$ (@eq-5-84). Os autovalores de $M$ você já tem do passo a passo acima: $\mu = \sqrt2, 0, -\sqrt2$, isto é, $\J_x = \hbar, 0, -\hbar$.
 3. **Escreva as equações.** Para $M(a,b,c)^T = \mu(a,b,c)^T$: a 1ª linha dá $b = \mu a$, a 3ª dá $b = \mu c$, a 2ª dá $a + c = \mu b$.
-4. **$\mu = \sqrt2$.** $b = \sqrt2 a$ e $c = a$. Normalize: $|a|^2(1 + 2 + 1) = 1$, $a = \tfrac12$. Logo $\ket{1,1}_x = \tfrac12\big(\ket{1,1}_z + \sqrt2\ket{1,0}_z + \ket{1,-1}_z\big)$.
-5. **$\mu = 0$ e $\mu = -\sqrt2$.** Com $\mu = 0$: $b = 0$, $c = -a$, então $\ket{1,0}_x = \tfrac{1}{\sqrt2}\big(-\ket{1,1}_z + \ket{1,-1}_z\big)$ (a fase global é escolha). Com $\mu = -\sqrt2$: $b = -\sqrt2a$, $c = a$, e $\ket{1,-1}_x = \tfrac12\big(\ket{1,1}_z - \sqrt2\ket{1,0}_z + \ket{1,-1}_z\big)$.
+4. **$\mu = \sqrt2$.** A 1ª linha dá $b = \sqrt2 a$, e a 3ª dá $c = b/\sqrt2 = a$ (a 2ª, $a + c = 2a = \sqrt2 b$, confere). Normalize, escolhendo $a$ real e positivo:
+   $$
+   \begin{aligned}
+   |a|^2 + |b|^2 + |c|^2 &= |a|^2 + 2|a|^2 + |a|^2\\
+   &= 4|a|^2 = 1 \;\Rightarrow\; a = \tfrac12
+   \end{aligned}
+   $$
+   Logo $\ket{1,1}_x = \tfrac12\big(\ket{1,1}_z + \sqrt2\ket{1,0}_z + \ket{1,-1}_z\big)$.
+5. **$\mu = 0$ e $\mu = -\sqrt2$.** Com $\mu = 0$: $b = 0$ e $a + c = 0$, então $c = -a$ e $|a|^2 + |c|^2 = 2|a|^2 = 1$; escolhendo $a = -\tfrac{1}{\sqrt2}$ (a fase global é escolha), $\ket{1,0}_x = \tfrac{1}{\sqrt2}\big(-\ket{1,1}_z + \ket{1,-1}_z\big)$. Com $\mu = -\sqrt2$: $b = -\sqrt2a$, $c = b/(-\sqrt2) = a$, de novo $4|a|^2 = 1$, e $\ket{1,-1}_x = \tfrac12\big(\ket{1,1}_z - \sqrt2\ket{1,0}_z + \ket{1,-1}_z\big)$.
 :::
 
 ###### b) (i) e (ii): medidas de J²
@@ -949,9 +1106,23 @@ O autovetor de $\J_x$ com autovalor $+\hbar$ (e $j = 1$) é {{< qselect "\tfrac1
 
 ::: {.qsolution}
 1. **A base já é a certa.** Os $\ket{j,m}_z$ são autovetores comuns de $\J^2$ e $\J_z$, então as probabilidades são os módulos ao quadrado dos coeficientes de $\ket\psi$.
-2. **Calcule os quatro.** $\left|\tfrac{1}{2\sqrt2}\right|^2 = \tfrac18$, $\left|\tfrac i2\right|^2 = \tfrac14$, $\left|-\tfrac i2\right|^2 = \tfrac14$, $\left|\tfrac{\sqrt6}{4}\right|^2 = \tfrac38$. Confira que somam 1.
-3. **(i)** $2\hbar^2$ e $\hbar$ juntos é $j = 1$, $m = 1$: só o primeiro coeficiente.
-4. **(ii)** $2\hbar^2$ é $j = 1$, com qualquer $m$: some as três probabilidades com $j = 1$.
+2. **Calcule os quatro.**
+   $$
+   \begin{aligned}
+   \left|\tfrac{1}{2\sqrt2}\right|^2 &= \tfrac{1}{4\cdot2} = \tfrac18\\
+   \left|\tfrac i2\right|^2 = \left|-\tfrac i2\right|^2 &= \tfrac{|i|^2}{4} = \tfrac14\\
+   \left|\tfrac{\sqrt6}{4}\right|^2 &= \tfrac{6}{16} = \tfrac38
+   \end{aligned}
+   $$
+   Confira que somam 1: $\tfrac18 + \tfrac28 + \tfrac28 + \tfrac38 = \tfrac88 = 1$.
+3. **(i)** $2\hbar^2$ e $\hbar$ juntos é $j = 1$, $m = 1$: só o primeiro coeficiente, $\mathcal P = \tfrac18$.
+4. **(ii)** $2\hbar^2$ é $j = 1$, com qualquer $m$: some as três probabilidades com $j = 1$,
+   $$
+   \begin{aligned}
+   \mathcal P_{\J^2}(2\hbar^2) &= \tfrac18 + \tfrac14 + \tfrac14\\
+   &= \tfrac18 + \tfrac28 + \tfrac28 = \tfrac58
+   \end{aligned}
+   $$
 :::
 
 ###### b) (iii): medida de Jz
@@ -962,8 +1133,15 @@ $\mathcal P(+\hbar) =$ {{< qinput 1/8|0.125|0,125 size=5 >}}, $\;\mathcal P(0) =
 
 ::: {.qsolution}
 1. **Agrupe por $m$.** Medindo só $\J_z$, somam-se todos os estados com o mesmo $m$, qualquer que seja $j$.
-2. **$m = 0$ aparece duas vezes:** em $\ket{1,0}_z$ e em $\ket{0,0}_z$. Então $\mathcal P(0) = \tfrac14 + \tfrac38$. Os outros: $\mathcal P(+\hbar) = \tfrac18$, $\mathcal P(-\hbar) = \tfrac14$.
-3. **O valor médio.** $\langle\J_z\rangle = \hbar\cdot\tfrac18 + 0\cdot\tfrac58 - \hbar\cdot\tfrac28$.
+2. **$m = 0$ aparece duas vezes:** em $\ket{1,0}_z$ e em $\ket{0,0}_z$. Então $\mathcal P(0) = \tfrac14 + \tfrac38 = \tfrac28 + \tfrac38 = \tfrac58$. Os outros: $\mathcal P(+\hbar) = \tfrac18$, $\mathcal P(-\hbar) = \tfrac14$.
+3. **O valor médio.**
+   $$
+   \begin{aligned}
+   \langle\J_z\rangle &= \hbar\cdot\tfrac18 + 0\cdot\tfrac58 - \hbar\cdot\tfrac28\\
+   &= \tfrac{1 - 2}{8}\,\hbar\\
+   &= -\tfrac{\hbar}{8}
+   \end{aligned}
+   $$
 :::
 
 ###### b) (iv): medida de Jx
@@ -974,9 +1152,44 @@ $\mathcal P_{\J_x}(0) =$ {{< qinput 9/16|0.5625|0,5625 size=6 >}}, $\;\langle\J_
 
 ::: {.qsolution}
 1. **Agora é preciso projetar.** A base $\ket{j,m}_z$ não é de autovetores de $\J_x$. Use os $\ket{j,m}_x$ do item a: $\mathcal P_{\J_x}(m\hbar) = \sum_j\big|{}_x\braket{j,m}{\psi}\big|^2$.
-2. **$\mathcal P_{\J_x}(+\hbar)$.** ${}_x\braket{1,1}{\psi} = \tfrac12\left[\tfrac{1}{2\sqrt2} + \sqrt2\cdot\tfrac i2 - \tfrac i2\right] = \tfrac12\left[\tfrac{1}{2\sqrt2} + i\,\tfrac{\sqrt2 - 1}{2}\right]$. O módulo ao quadrado é $\tfrac{7 - 4\sqrt2}{32}$.
-3. **$\mathcal P_{\J_x}(0)$: dois vetores.** ${}_x\braket{1,0}{\psi} = \tfrac{1}{\sqrt2}\left[-\tfrac{1}{2\sqrt2} - \tfrac i2\right]$ dá $\tfrac{3}{16}$, e ${}_x\braket{0,0}{\psi} = \tfrac{\sqrt6}{4}$ dá $\tfrac38$. Some.
-4. **O que sobra e o valor médio.** $\mathcal P_{\J_x}(-\hbar) = 1 - \tfrac{7-4\sqrt2}{32} - \tfrac{9}{16} = \tfrac{7+4\sqrt2}{32}$. Então $\langle\J_x\rangle = \hbar\left[\tfrac{7-4\sqrt2}{32} - \tfrac{7+4\sqrt2}{32}\right] = -\tfrac{8\sqrt2}{32}\hbar$.
+2. **$\mathcal P_{\J_x}(+\hbar)$.** Os coeficientes de $\ket{1,1}_x$ são reais, então o bra só troca kets por bras. Multiplique cada coeficiente de $\ket{1,1}_x$ pelo coeficiente correspondente de $\ket\psi$:
+   $$
+   \begin{aligned}
+   {}_x\braket{1,1}{\psi} &= \tfrac12\left[1\cdot\tfrac{1}{2\sqrt2} + \sqrt2\cdot\tfrac i2 + 1\cdot\left(-\tfrac i2\right)\right]\\
+   &= \tfrac12\left[\tfrac{1}{2\sqrt2} + i\,\tfrac{\sqrt2 - 1}{2}\right]
+   \end{aligned}
+   $$
+   O módulo ao quadrado é parte real ao quadrado mais parte imaginária ao quadrado, com $(\sqrt2 - 1)^2 = 3 - 2\sqrt2$:
+   $$
+   \begin{aligned}
+   \big|{}_x\braket{1,1}{\psi}\big|^2 &= \tfrac14\left[\tfrac18 + \tfrac{(\sqrt2 - 1)^2}{4}\right]\\
+   &= \tfrac14\left[\tfrac18 + \tfrac{6 - 4\sqrt2}{8}\right]\\
+   &= \tfrac{7 - 4\sqrt2}{32}
+   \end{aligned}
+   $$
+3. **$\mathcal P_{\J_x}(0)$: dois vetores.** Com $\ket{1,0}_x = \tfrac{1}{\sqrt2}\big(-\ket{1,1}_z + \ket{1,-1}_z\big)$ e $\ket{0,0}_x = \ket{0,0}_z$:
+   $$
+   \begin{aligned}
+   \big|{}_x\braket{1,0}{\psi}\big|^2 &= \tfrac12\left|-\tfrac{1}{2\sqrt2} - \tfrac i2\right|^2 = \tfrac12\left(\tfrac18 + \tfrac14\right) = \tfrac{3}{16}\\
+   \big|{}_x\braket{0,0}{\psi}\big|^2 &= \left|\tfrac{\sqrt6}{4}\right|^2 = \tfrac{6}{16}
+   \end{aligned}
+   $$
+   Some: $\mathcal P_{\J_x}(0) = \tfrac{3}{16} + \tfrac{6}{16} = \tfrac{9}{16}$.
+4. **O que sobra e o valor médio.** As probabilidades somam 1, e $\tfrac{9}{16} = \tfrac{18}{32}$:
+   $$
+   \begin{aligned}
+   \mathcal P_{\J_x}(-\hbar) &= 1 - \tfrac{7-4\sqrt2}{32} - \tfrac{18}{32}\\
+   &= \tfrac{32 - 7 + 4\sqrt2 - 18}{32} = \tfrac{7+4\sqrt2}{32}
+   \end{aligned}
+   $$
+   Então
+   $$
+   \begin{aligned}
+   \langle\J_x\rangle &= \hbar\cdot\tfrac{7-4\sqrt2}{32} + 0\cdot\tfrac{9}{16} - \hbar\cdot\tfrac{7+4\sqrt2}{32}\\
+   &= -\tfrac{8\sqrt2}{32}\,\hbar\\
+   &= -\tfrac{\sqrt2}{4}\,\hbar
+   \end{aligned}
+   $$
 :::
 
 ###### b) (v): o valor médio de Jz²
@@ -985,7 +1198,13 @@ $\mathcal P_{\J_x}(0) =$ {{< qinput 9/16|0.5625|0,5625 size=6 >}}, $\;\langle\J_
 
 ::: {.qsolution}
 1. **Use as probabilidades do item (iii).** $\langle\J_z^2\rangle = \sum_m(m\hbar)^2\,\mathcal P(m\hbar)$.
-2. **Só $m = \pm1$ contribuem**, cada um com $\hbar^2$: $\langle\J_z^2\rangle = \hbar^2\left(\tfrac18 + \tfrac28\right)$.
+2. **Só $m = \pm1$ contribuem**, cada um com $(\pm\hbar)^2 = \hbar^2$:
+   $$
+   \begin{aligned}
+   \langle\J_z^2\rangle &= \hbar^2\cdot\tfrac18 + 0\cdot\tfrac58 + \hbar^2\cdot\tfrac28\\
+   &= \tfrac38\,\hbar^2
+   \end{aligned}
+   $$
 :::
 :::::
 ::::::

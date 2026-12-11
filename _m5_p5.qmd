@@ -180,9 +180,19 @@ Passo a passo: componentes de $\mathbf L$ em coordenadas esféricas
 
 $\mathbf r = r\,\mathbf e_r$ e $\mathbf v = v_r\mathbf e_r + v_\theta\mathbf e_\theta + v_\phi\mathbf e_\phi$. Os versores formam um triedro direito: $\mathbf e_r\times\mathbf e_\theta = \mathbf e_\phi$ e $\mathbf e_r\times\mathbf e_\phi = -\mathbf e_\theta$. Então
 $$
-\mathbf L = \mu r\,\mathbf e_r\times(v_r\mathbf e_r + v_\theta\mathbf e_\theta + v_\phi\mathbf e_\phi) = \mu r\,(v_\theta\,\mathbf e_\phi - v_\phi\,\mathbf e_\theta)
+\begin{aligned}
+\mathbf L &= \mu r\,\mathbf e_r\times(v_r\mathbf e_r + v_\theta\mathbf e_\theta + v_\phi\mathbf e_\phi)\\
+&= \mu r\,(v_r\,\underbrace{\mathbf e_r\times\mathbf e_r}_{0} + v_\theta\,\mathbf e_\phi - v_\phi\,\mathbf e_\theta)\\
+&= \mu r\,(v_\theta\,\mathbf e_\phi - v_\phi\,\mathbf e_\theta)
+\end{aligned}
 $$
-Use (@eq-5-219) e depois (@eq-5-222)–(@eq-5-223).
+Use (@eq-5-219) e depois (@eq-5-222)–(@eq-5-223); na componente $\theta$, multiplique e divida por $\sin\theta$ para formar $p_\phi$:
+$$
+\begin{aligned}
+L_\theta &= -\mu rv_\phi = -\mu r^2\sin\theta\,\dot\phi = -\frac{\mu r^2\sin^2\theta\,\dot\phi}{\sin\theta} = -\frac{p_\phi}{\sin\theta}\\
+L_\phi &= \mu rv_\theta = \mu r^2\dot\theta = p_\theta
+\end{aligned}
+$$
 :::
 
 $$
@@ -280,10 +290,46 @@ Este exercício justifica, em linguagem de operadores, a frase acima: $\Lop$ com
 
 ::: {.qsolution}
 1. **Um caso concreto primeiro.** $[\Lop_z,\hat X] = [\hat X\hat P_y - \hat Y\hat P_x,\; \hat X] = -\hat Y[\hat P_x,\hat X] = -\hat Y(-i\hbar) = i\hbar\hat Y$. Como $\epsilon_{zxy} = +1$ (permutação cíclica), isso é $i\hbar\,\epsilon_{zxk}\hat R_k$.
-2. **O caso geral com $\hat R_j$.** Escreva $\Lop_i = \epsilon_{ilm}\hat R_l\hat P_m$. Então $[\Lop_i,\hat R_j] = \epsilon_{ilm}\hat R_l[\hat P_m,\hat R_j] = \epsilon_{ilm}\hat R_l(-i\hbar\,\delta_{mj}) = -i\hbar\,\epsilon_{ilj}\hat R_l$. Troque os dois últimos índices ($\epsilon_{ilj} = -\epsilon_{ijl}$) e renomeie $l\to k$.
-3. **Com $\hat P_j$.** Do mesmo jeito: $[\Lop_i,\hat P_j] = \epsilon_{ilm}[\hat R_l,\hat P_j]\hat P_m = \epsilon_{ilm}(i\hbar\,\delta_{lj})\hat P_m = i\hbar\,\epsilon_{ijm}\hat P_m$.
-4. **Os escalares.** Para $\hat{\mathbf R}^2 = \sum_j\hat R_j\hat R_j$: $[\Lop_i,\hat R_j\hat R_j] = [\Lop_i,\hat R_j]\hat R_j + \hat R_j[\Lop_i,\hat R_j] = i\hbar\,\epsilon_{ijk}(\hat R_k\hat R_j + \hat R_j\hat R_k)$. O parêntese é simétrico em $j\leftrightarrow k$ e $\epsilon_{ijk}$ é antissimétrico: a soma em $j,k$ dá zero.
-5. **O mesmo argumento** serve para $\hat{\mathbf P}^2$ e para $\hat{\mathbf R}\cdot\hat{\mathbf P} = \sum_j\hat R_j\hat P_j$: aparece $\epsilon_{ijk}(\hat R_k\hat P_j + \hat R_j\hat P_k)$, de novo simétrico em $j\leftrightarrow k$. Leitura física: um escalar não muda sob rotações, então comuta com o gerador das rotações. $\blacksquare$
+2. **O caso geral com $\hat R_j$.** Escreva $\Lop_i = \epsilon_{ilm}\hat R_l\hat P_m$. Só o par $(\hat P_m,\hat R_j)$ não comuta, e $[\hat P_m,\hat R_j] = -i\hbar\,\delta_{mj}$. No fim, troque os dois últimos índices ($\epsilon_{ilj} = -\epsilon_{ijl}$) e renomeie $l\to k$:
+   $$
+   \begin{aligned}
+   [\Lop_i,\hat R_j] &= \epsilon_{ilm}[\hat R_l\hat P_m,\hat R_j] = \epsilon_{ilm}\hat R_l[\hat P_m,\hat R_j]\\
+   &= \epsilon_{ilm}\hat R_l(-i\hbar\,\delta_{mj})\\
+   &= -i\hbar\,\epsilon_{ilj}\hat R_l = i\hbar\,\epsilon_{ijl}\hat R_l\\
+   &= i\hbar\,\epsilon_{ijk}\hat R_k
+   \end{aligned}
+   $$
+3. **Com $\hat P_j$.** Do mesmo jeito, agora o par que não comuta é $(\hat R_l,\hat P_j)$, com $[\hat R_l,\hat P_j] = i\hbar\,\delta_{lj}$:
+   $$
+   \begin{aligned}
+   [\Lop_i,\hat P_j] &= \epsilon_{ilm}[\hat R_l\hat P_m,\hat P_j] = \epsilon_{ilm}[\hat R_l,\hat P_j]\hat P_m\\
+   &= \epsilon_{ilm}(i\hbar\,\delta_{lj})\hat P_m\\
+   &= i\hbar\,\epsilon_{ijm}\hat P_m = i\hbar\,\epsilon_{ijk}\hat P_k
+   \end{aligned}
+   $$
+4. **Os escalares.** Para $\hat{\mathbf R}^2 = \sum_j\hat R_j\hat R_j$, use $[A,BC] = [A,B]C + B[A,C]$ e o passo 2:
+   $$
+   \begin{aligned}
+   [\Lop_i,\hat{\mathbf R}^2] &= \sum_j\big([\Lop_i,\hat R_j]\hat R_j + \hat R_j[\Lop_i,\hat R_j]\big)\\
+   &= i\hbar\sum_{j,k}\epsilon_{ijk}(\hat R_k\hat R_j + \hat R_j\hat R_k)
+   \end{aligned}
+   $$
+   O parêntese $S_{jk} = \hat R_k\hat R_j + \hat R_j\hat R_k$ é simétrico em $j\leftrightarrow k$ e $\epsilon_{ijk}$ é antissimétrico. Trocando o nome dos índices mudos $j\leftrightarrow k$, a soma vira menos ela mesma:
+   $$
+   \begin{aligned}
+   \sum_{j,k}\epsilon_{ijk}S_{jk} &= \sum_{j,k}\epsilon_{ikj}S_{kj}\\
+   &= -\sum_{j,k}\epsilon_{ijk}S_{jk}
+   \end{aligned}
+   $$
+   Logo ela é zero, e $[\Lop_i,\hat{\mathbf R}^2] = 0$.
+5. **O mesmo argumento** serve para $\hat{\mathbf P}^2$ (com o passo 3 no lugar do 2) e para $\hat{\mathbf R}\cdot\hat{\mathbf P} = \sum_j\hat R_j\hat P_j$:
+   $$
+   \begin{aligned}
+   [\Lop_i,\hat{\mathbf R}\cdot\hat{\mathbf P}] &= \sum_j\big([\Lop_i,\hat R_j]\hat P_j + \hat R_j[\Lop_i,\hat P_j]\big)\\
+   &= i\hbar\sum_{j,k}\epsilon_{ijk}(\hat R_k\hat P_j + \hat R_j\hat P_k)
+   \end{aligned}
+   $$
+   de novo com um parêntese simétrico em $j\leftrightarrow k$, então zero. Leitura física: um escalar não muda sob rotações, então comuta com o gerador das rotações. $\blacksquare$
 :::
 ::::
 
@@ -390,10 +436,21 @@ $$ {#eq-5-244}
 ::: {.passo}
 Passo a passo: qual potência?
 
-1. Termo cinético: $\frac1r\frac{\dd^2}{\dd r^2}(r\cdot r^s) = \frac1r(s+1)s\,r^{s-1} = s(s+1)\,r^{s-2}$.
-2. Termo centrífugo: $l(l+1)\,r^{s-2}$.
+1. Termo cinético: derive $r\cdot r^s = r^{s+1}$ duas vezes e divida por $r$:
+$$
+\begin{aligned}
+\frac1r\frac{\dd^2}{\dd r^2}(r\cdot r^s) &= \frac1r\frac{\dd}{\dd r}\big[(s+1)\,r^s\big]\\
+&= \frac1r(s+1)s\,r^{s-1}\\
+&= s(s+1)\,r^{s-2}
+\end{aligned}
+$$
+2. Termo centrífugo: $\dfrac{l(l+1)}{r^2}\,r^s = l(l+1)\,r^{s-2}$.
 3. Os termos $V(r)\,r^s$ e $E\,r^s$ crescem mais devagar que $r^{s-2}$ quando $r\to0$ (porque $V$ não diverge mais rápido que $1/r$). Perto da origem eles são desprezíveis.
-4. Sobra, multiplicando por $-2\mu/\hbar^2$ e dividindo por $Cr^{s-2}$:
+4. Sobram os dois primeiros termos de (@eq-5-240), cada um multiplicado por $C$:
+$$
+-\frac{\hbar^2}{2\mu}\,s(s+1)\,Cr^{s-2} + \frac{\hbar^2}{2\mu}\,l(l+1)\,Cr^{s-2} = 0
+$$
+Multiplicando por $2\mu/\hbar^2$ e dividindo por $Cr^{s-2}$:
 :::
 
 $$
@@ -439,7 +496,7 @@ $$ {#eq-5-248}
 Para estados ligados, a função tem que ser normalizável:
 
 $$
-\int\dd r\,\dd\Omega\;r^2\,|\phi_{k,l,m}(r,\theta,\phi)|^2 = 1
+\int|\phi_{k,l,m}(r,\theta,\phi)|^2\,r^2\,\dd r\,\dd\Omega = 1
 $$ {#eq-5-249}
 
 [na versão explicada: (5.244)]{.aposref}
@@ -447,7 +504,7 @@ $$ {#eq-5-249}
 O produto (@eq-5-248) separa a integral:
 
 $$
-\int\dd r\,\dd\Omega\;r^2|\phi_{k,l,m}|^2 = \int_0^\infty\dd r\,r^2|R_{k,l}(r)|^2\int\dd\Omega\,|Y_l^m(\theta,\phi)|^2
+\int|\phi_{k,l,m}|^2\,r^2\,\dd r\,\dd\Omega = \int_0^\infty r^2|R_{k,l}(r)|^2\,\dd r\int|Y_l^m(\theta,\phi)|^2\,\dd\Omega
 $$ {#eq-5-250}
 
 [na versão explicada: (5.245)]{.aposref}
@@ -455,7 +512,7 @@ $$ {#eq-5-250}
 Os $Y_l^m$ já são normalizados (@eq-5-108). Sobra (e com $R = u/r$, o $r^2$ some):
 
 $$
-\int_0^\infty\dd r\,r^2|R_{k,l}(r)|^2 = \int_0^\infty\dd r\,|u_{k,l}(r)|^2 = 1
+\int_0^\infty r^2|R_{k,l}(r)|^2\,\dd r = \int_0^\infty|u_{k,l}(r)|^2\,\dd r = 1
 $$ {#eq-5-251}
 
 [na versão explicada: (5.246)]{.aposref}
@@ -463,7 +520,7 @@ $$ {#eq-5-251}
 Às vezes é conveniente aceitar autofunções que não são de quadrado integrável. Se o espectro tem parte contínua, pedimos só ortonormalização no sentido estendido:
 
 $$
-\int_0^\infty\dd r\,r^2R_{k',l}^*(r)\,R_{k,l}(r) = \int_0^\infty\dd r\,u_{k',l}^*(r)\,u_{k,l}(r) = \delta(k' - k)
+\int_0^\infty r^2R_{k',l}^*(r)\,R_{k,l}(r)\,\dd r = \int_0^\infty u_{k',l}^*(r)\,u_{k,l}(r)\,\dd r = \delta(k' - k)
 $$ {#eq-5-252}
 
 [na versão explicada: (5.247)]{.aposref}

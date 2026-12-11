@@ -1,0 +1,50 @@
+# Como usar este livro {.unnumbered}
+
+{{< include _macros.qmd >}}
+
+Este livro reescreve os **Módulos 4 e 5** da apostila de Mecânica Quântica I (notas de aula da Profa. Malena Hor-Meyll, IF-UFRJ, baseadas no livro de Cohen-Tannoudji, Diu e Laloë). São os dois módulos cobertos pelas Listas 5 a 9 da disciplina. Cada capítulo é um módulo, com o número dele na apostila:
+
+- **Capítulo 4 · A equação de Schrödinger** (@sec-m4): propriedades gerais da evolução, sistemas conservativos e as aplicações (poço infinito, oscilador harmônico, partícula livre, potencial delta).
+- **Capítulo 5 · Sistemas quânticos em três dimensões** (@sec-m5): momento angular, spin, potencial central e o átomo de hidrogênio.
+
+O conteúdo, a ordem e a numeração são os da apostila: **cada equação tem o mesmo número que na apostila**, de (4.1) a (4.227) e de (5.1) a (5.358). O que muda é o jeito de contar:
+
+- **Toda conta é feita passo a passo.** Onde a apostila diz "pode-se mostrar que" ou "cálculos semelhantes levam a", aqui a conta aparece inteira, numa caixa como esta:
+
+::: {.passo}
+Passo a passo
+
+Cada linha diz *o que* foi feito para chegar à próxima.
+:::
+
+- **Concreto antes do abstrato.** Antes de um resultado geral, você vê um caso específico com números (por exemplo $j = 1$ antes de $j$ qualquer, ou o estado fundamental antes do estado $n$). Depois o texto sobe para o caso geral e, no fim, desce de novo para conferir.
+- **O porquê antes do como.** Cada seção abre com a pergunta que ela responde e com a ideia central em uma frase.
+- **Gráficos interativos.** Alguns conceitos ficam mais claros quando você mexe neles: há controles para explorar as funções de onda do poço e do oscilador, o pacote de onda que se espalha, o efeito túnel, a escada de $m$, os harmônicos esféricos, a precessão do spin, o potencial efetivo e as funções de onda do hidrogênio.
+
+**Referências cruzadas sem rolar a página.** Passe o mouse (ou toque) sobre uma referência como "Eq. 5.22" e a equação aparece numa janelinha, mesmo quando ela está em outro capítulo. Clicar leva até ela.
+
+**Equações sem número** são passos intermediários que não existem na apostila: foram acrescentados para a conta ficar completa, e não têm número para não deslocar a numeração da apostila.
+
+**Versão explicada.** No Módulo 4, a numeração da versão explicada da apostila é a mesma. No Módulo 5 elas diferem a partir da (5.28), e cada equação numerada tem uma etiqueta discreta com o número dela na versão explicada (o @sec-m5 explica).
+
+**Exercícios e perguntas para conferir.** Os exercícios das Listas 5 a 9 estão espalhados pelo texto, cada um no lugar onde ele se encaixa: as Listas 5, 6 e 7 e os exercícios opcionais da Lista 8 no capítulo 4, o resto das Listas 8 e 9 no capítulo 5. Você vai encontrar cinco tipos de elemento interativo:
+
+- **Perguntas no meio do texto**, com menu ou campo para digitar. Por exemplo: o operador que *sobe* um degrau de energia do oscilador harmônico é {{< qselect "\hat a^\dagger;; \hat a;; \hat N;; \hat H" latex=true >}}. A resposta fica verde se você acertar de primeira.
+- **Perguntas de múltipla escolha**, com um comentário para cada alternativa.
+- **Demonstrações passo a passo** ("mostre que..."): o botão "Mostrar o próximo passo" revela uma etapa de cada vez. Tente fazer a etapa antes de clicar.
+- **Exemplos e exercícios em páginas**: um exemplo resolvido, ou um exercício com itens (a, b, c...), dividido em páginas, uma por etapa ou por item. Quando a página tem uma pergunta, a seguinte só abre depois que você responde.
+- **Trechos trancados (🔒)**: quando o texto da apostila resolve um exercício da lista, a resolução fica trancada até você responder a pergunta-chave do exercício. O número ao lado do cadeado diz quantas respostas faltam.
+
+Nos campos de texto, escreva frações como `1/8` ou decimais com ponto ou vírgula (`0.125`, `0,125`), use o sinal de menos do teclado (`-0.5`) e aperte Enter. Onde o campo pede uma expressão, vale escrever em LaTeX (`\frac{\sqrt3}{2}`) ou como conta (`sqrt(3)/2`). Depois de três tentativas erradas, aparece um "?" com uma dica.
+
+:::: {.exercicio}
+[Exemplo]{.lista} Um exercício aparece assim. Cada um traz o número na lista, o enunciado, perguntas para conferir o resultado e, quando é uma demonstração, os passos escondidos.
+
+Quantos valores de $m$ existem para $j = 2$? {{< qinput 5 hints="São 2j + 1 valores." >}}
+::::
+
+**O mapa do livro.**
+
+![](figuras/mapa-livro.png){fig-alt="O mapa do livro: da equação de Schrödinger aos valores médios e aos sistemas conservativos com seus estados estacionários; deles saem as aplicações em uma dimensão (poço, oscilador, partícula livre, delta) e, em três dimensões, o momento angular e o spin, que levam ao potencial central e ao átomo de hidrogênio." width="45%" fig-align="center"}
+
+A história em uma frase: **a equação de Schrödinger diz como um estado evolui; para um hamiltoniano que não depende do tempo, tudo se reduz a achar os estados estacionários, primeiro em uma dimensão (capítulo 4) e depois em três, onde o momento angular separa a parte angular do problema (capítulo 5).**

@@ -1,0 +1,9 @@
+Este capítulo reescreve o **Módulo 4** da apostila: as seções vão de 4.1 a 4.4.4 e as equações de (4.1) a (4.227), com os mesmos números da apostila. Na versão explicada da apostila a numeração do Módulo 4 é a mesma, por isso aqui as equações não têm etiqueta extra.
+
+**Exercícios deste capítulo.** A Lista 5 (oscilador harmônico) está toda na @sec-m4-oscilador. As Listas 6 e 7 e os exercícios opcionais 1 e 2 da Lista 8 aparecem onde cada um se encaixa: corrente de probabilidade, teorema de Ehrenfest, estados estacionários, pacote gaussiano, degraus e barreiras.
+
+**O mapa do módulo.**
+
+![](figuras/mapa-m4.png){fig-alt="O mapa do módulo 4: a equação de Schrödinger leva às propriedades gerais (determinismo, superposição, conservação da probabilidade e corrente, valores médios e Ehrenfest) e, quando H não depende do tempo, aos estados estacionários; deles saem o poço infinito, o oscilador harmônico, a partícula livre e o potencial delta." width="100%" fig-align="center"}
+
+A história em uma frase: **a equação de Schrödinger é de primeira ordem no tempo, linear e conserva a probabilidade; quando o hamiltoniano não depende do tempo, resolvê-la se reduz a achar os estados estacionários, e as quatro aplicações mostram como a forma do potencial decide se a energia é discreta, contínua ou as duas coisas.**

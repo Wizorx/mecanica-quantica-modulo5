@@ -1,0 +1,997 @@
+#### Autoestados de $\hat H$ {#sec-m4-autoestados-oscilador}
+
+Já sabemos quais energias o oscilador pode ter: $E_n = \hbar\omega\left(n + \tfrac12\right)$, com $n = 0, 1, 2, \dots$, e cada nível é não degenerado (@sec-m4-autovalores-oscilador). Falta construir os **vetores** $\ket{\phi_n}$. A estratégia é a da escada: achar o degrau de baixo, $\ket{\phi_0}$, e subir com $\hat a^\dagger$, um degrau de cada vez, acertando a normalização em cada passo.
+
+Antes, uma observação sobre bases. $\hat H$ é um observável, e $\hat N$ também (os dois diferem por uma constante e um fator). Então os autovetores de cada um formam uma base de $\mathcal E_x$. Como nenhum autovalor é degenerado, **um número $n$ basta para identificar um vetor da base**: $\hat H$ sozinho (ou $\hat N$ sozinho) é um C.C.O.C. em $\mathcal E_x$.
+
+##### O degrau de baixo e o primeiro degrau
+
+O vetor $\ket{\phi_0}\in\mathcal E_x$, associado a $n = 0$, é aquele que $\hat a$ aniquila:
+
+$$
+\hat a\ket{\phi_0} = 0
+$$ {#eq-4-130}
+
+Vamos tomar $\ket{\phi_0}$ normalizado. Pelo Lema III, $\hat a^\dagger\ket{\phi_0}$ é um autovetor não nulo de $\hat N$ com autovalor 1. Como o nível $n = 1$ não é degenerado, $\ket{\phi_1}$ só pode ser proporcional a ele:
+
+$$
+\ket{\phi_1} = c_1\,\hat a^\dagger\ket{\phi_0}
+$$ {#eq-4-131}
+
+Vamos escolher $c_1$ para que $\ket{\phi_1}$ fique normalizado. A fase de $\ket{\phi_1}$ (relativa a $\ket{\phi_0}$) é livre: escolhemos $c_1$ real e positivo.
+
+::: {.passo}
+Passo a passo: a norma de $\ket{\phi_1}$
+
+1. O bra correspondente a $c_1\hat a^\dagger\ket{\phi_0}$ é $c_1^*\bra{\phi_0}\hat a$: o adjunto de $\hat a^\dagger$ é $\hat a$, e o número vai conjugado.
+
+2. Então $\braket{\phi_1}{\phi_1} = |c_1|^2\mel{\phi_0}{\hat a\hat a^\dagger}{\phi_0}$. Para calcular, queremos o $\hat a$ à direita, onde ele aniquila $\ket{\phi_0}$. A relação $[\hat a,\hat a^\dagger] = 1$ (@eq-4-100) dá $\hat a\hat a^\dagger = \hat a^\dagger\hat a + 1$:
+$$
+\begin{aligned}
+\braket{\phi_1}{\phi_1} &= |c_1|^2\mel{\phi_0}{\hat a\hat a^\dagger}{\phi_0}\\
+&= |c_1|^2\mel{\phi_0}{(\hat a^\dagger\hat a + 1)}{\phi_0}
+\end{aligned}
+$$ {#eq-4-132}
+
+3. O termo $\hat a^\dagger\hat a\ket{\phi_0}$ é zero por (@eq-4-130). Sobra $\braket{\phi_0}{\phi_0} = 1$:
+$$
+\braket{\phi_1}{\phi_1} = |c_1|^2 = 1
+$$ {#eq-4-133}
+:::
+
+Com a convenção de fase, $c_1 = 1$ e, portanto:
+
+$$
+\ket{\phi_1} = \hat a^\dagger\ket{\phi_0}
+$$ {#eq-4-134}
+
+**Confira.** No passo 3, o que fez o termo $\hat a^\dagger\hat a$ sumir foi {{< qselect "\hat a\ket{\phi_0} = 0;; \hat a^\dagger\ket{\phi_0} = 0;; [\hat a,\hat a^\dagger] = 1;; \braket{\phi_0}{\phi_0} = 1" latex=true >}}
+
+##### O segundo degrau
+
+O mesmo raciocínio leva de $\ket{\phi_1}$ a $\ket{\phi_2}$:
+
+$$
+\ket{\phi_2} = c_2\,\hat a^\dagger\ket{\phi_1}
+$$ {#eq-4-135}
+
+com $c_2$ real e positivo e $\ket{\phi_2}$ normalizado. A única diferença está no último passo: agora $\hat a^\dagger\hat a = \hat N$ não aniquila o vetor, mas o multiplica pelo autovalor dele.
+
+::: {.passo}
+Passo a passo: a norma de $\ket{\phi_2}$
+
+1. Como antes, $\braket{\phi_2}{\phi_2} = |c_2|^2\mel{\phi_1}{\hat a\hat a^\dagger}{\phi_1}$, e trocamos $\hat a\hat a^\dagger$ por $\hat a^\dagger\hat a + 1 = \hat N + 1$.
+
+2. $\ket{\phi_1}$ é autovetor de $\hat N$ com autovalor 1, então $(\hat N + 1)\ket{\phi_1} = 2\ket{\phi_1}$. Com $\braket{\phi_1}{\phi_1} = 1$:
+$$
+\begin{aligned}
+\braket{\phi_2}{\phi_2} &= |c_2|^2\mel{\phi_1}{\hat a\hat a^\dagger}{\phi_1}\\
+&= |c_2|^2\mel{\phi_1}{(\hat a^\dagger\hat a + 1)}{\phi_1}\\
+&= 2|c_2|^2 = 1
+\end{aligned}
+$$ {#eq-4-136}
+
+3. Logo $c_2 = 1/\sqrt2$. Substitua (@eq-4-134) para escrever tudo a partir de $\ket{\phi_0}$.
+:::
+
+Portanto:
+
+$$
+\ket{\phi_2} = \frac{1}{\sqrt2}\,\hat a^\dagger\ket{\phi_1} = \frac{1}{\sqrt2}\,(\hat a^\dagger)^2\ket{\phi_0}
+$$ {#eq-4-137}
+
+##### O degrau $n$ qualquer
+
+Subindo um degrau de abstração: se já temos o vetor normalizado $\ket{\phi_{n-1}}$, obtemos o vetor normalizado $\ket{\phi_n}$ da mesma forma,
+
+$$
+\ket{\phi_n} = c_n\,\hat a^\dagger\ket{\phi_{n-1}}
+$$ {#eq-4-138}
+
+A conta da norma é a do segundo degrau, agora com $(\hat N + 1)\ket{\phi_{n-1}} = \big((n - 1) + 1\big)\ket{\phi_{n-1}} = n\ket{\phi_{n-1}}$:
+
+$$
+\begin{aligned}
+\braket{\phi_n}{\phi_n} &= |c_n|^2\mel{\phi_{n-1}}{\hat a\hat a^\dagger}{\phi_{n-1}}\\
+&= |c_n|^2\mel{\phi_{n-1}}{(\hat a^\dagger\hat a + 1)}{\phi_{n-1}}\\
+&= n|c_n|^2 = 1
+\end{aligned}
+$$ {#eq-4-139}
+
+Com a mesma convenção de fase (real e positivo):
+
+$$
+c_n = \frac{1}{\sqrt n}
+$$ {#eq-4-140}
+
+Para $n = 1$ e $n = 2$ isso reproduz $c_1 = 1$ e $c_2 = 1/\sqrt2$. Agora aplique (@eq-4-138) repetidamente, descendo o índice até chegar a $\ket{\phi_0}$. Cada degrau deixa um fator $1/\sqrt{k}$:
+
+$$
+\ket{\phi_n} = \frac{1}{\sqrt n}\,\hat a^\dagger\ket{\phi_{n-1}} = \frac{1}{\sqrt n}\frac{1}{\sqrt{n-1}}\,(\hat a^\dagger)^2\ket{\phi_{n-2}} = \dots = \frac{1}{\sqrt n}\frac{1}{\sqrt{n-1}}\cdots\frac{1}{\sqrt2}\,(\hat a^\dagger)^n\ket{\phi_0}
+$$ {#eq-4-141}
+
+O produto $\sqrt n\,\sqrt{n-1}\cdots\sqrt2\cdot\sqrt1$ é $\sqrt{n!}$. Resulta:
+
+$$
+\ket{\phi_n} = \frac{1}{\sqrt{n!}}\,(\hat a^\dagger)^n\ket{\phi_0}
+$$ {#eq-4-142}
+
+Todo o espectro sai de um único vetor, $\ket{\phi_0}$, e de um único operador, $\hat a^\dagger$.
+
+**Confira.** $\ket{\phi_3} = \kappa\,(\hat a^\dagger)^3\ket{\phi_0}$ com $\kappa =$ {{< qinput "\frac{1}{\sqrt6}" latex=true tol=0.002 hints="É 1 sobre a raiz de 3!. Escreva em LaTeX (\frac, \sqrt) ou como decimal." >}} e, no passo de $\ket{\phi_4}$ para $\ket{\phi_5}$, o fator é $c_5 =$ {{< qselect "\frac{1}{\sqrt5};; \frac{1}{\sqrt4};; \frac15;; \frac{1}{\sqrt{5!}}" latex=true >}}
+
+#### Relações de ortonormalização e completeza
+
+Os $\ket{\phi_n}$ são autovetores de $\hat H$, que é hermitiano. Autovetores de um operador hermitiano com autovalores diferentes são ortogonais. Como eles também são normalizados (foi o que garantimos acima), satisfazem a relação de ortonormalização:
+
+$$
+\braket{\phi_{n'}}{\phi_n} = \delta_{nn'}
+$$ {#eq-4-143}
+
+Além disso, como $\hat H$ é um observável, o conjunto dos $\ket{\phi_n}$ é uma base de $\mathcal E_x$. Isso se escreve como uma relação de completeza:
+
+$$
+\sum_n\ket{\phi_n}\bra{\phi_n} = \mathbb{I}
+$$ {#eq-4-144}
+
+Na prática: qualquer estado do oscilador é uma combinação $\ket\psi = \sum_n c_n\ket{\phi_n}$, com $c_n = \braket{\phi_n}{\psi}$, exatamente como na @sec-m4-estacionarios.
+
+A ortogonalidade veio de graça, do fato geral sobre operadores hermitianos. O exercício abaixo pede para obtê-la de outro jeito, só com a álgebra de $\hat a$ e $\hat a^\dagger$.
+
+:::: {.exercicio}
+[Lista 5 · Exercício 6]{.lista} Mostre, a partir da relação
+$$
+\ket{\phi_n} = \frac{1}{\sqrt{n!}}(\hat a^\dagger)^n\ket{\phi_0}
+$$
+que os autoestados de energia $\ket{\phi_n}$ são ortonormais.
+
+**Confira** antes de abrir a solução. O comutador $[\hat a,(\hat a^\dagger)^2]$ vale {{< qselect "2\hat a^\dagger;; 2;; (\hat a^\dagger)^2;; 0" latex=true >}}. Movendo os $\hat a$ para a direita, $\hat a^3(\hat a^\dagger)^5\ket{\phi_0} = \kappa\,(\hat a^\dagger)^2\ket{\phi_0}$ com $\kappa =$ {{< qinput 60 hints="Cada a que atravessa (a†)ᵏ deixa um fator k: 5 · 4 · 3." >}}
+
+::: {.qsolution}
+1. **Escreva o produto escalar.** O bra de $(\hat a^\dagger)^m\ket{\phi_0}$ é $\bra{\phi_0}\hat a^m$. Então
+   $$\braket{\phi_m}{\phi_n} = \frac{1}{\sqrt{m!\,n!}}\mel{\phi_0}{\hat a^m(\hat a^\dagger)^n}{\phi_0}$$
+2. **O comutador útil.** De $[\hat a,\hat a^\dagger] = 1$, por indução: $[\hat a,(\hat a^\dagger)^k] = k(\hat a^\dagger)^{k-1}$. Para $k = 1$ é a própria relação. Se vale para $k$, separe $(\hat a^\dagger)^{k+1} = (\hat a^\dagger)^k\hat a^\dagger$ e use $[A, BC] = [A,B]C + B[A,C]$:
+   $$
+   \begin{aligned}
+   [\hat a,(\hat a^\dagger)^{k+1}] &= [\hat a,(\hat a^\dagger)^k]\,\hat a^\dagger + (\hat a^\dagger)^k[\hat a,\hat a^\dagger] \\
+   &= k(\hat a^\dagger)^{k-1}\hat a^\dagger + (\hat a^\dagger)^k \\
+   &= (k+1)(\hat a^\dagger)^k
+   \end{aligned}
+   $$
+3. **Um $\hat a$ atravessa os $\hat a^\dagger$.** Escreva $\hat a(\hat a^\dagger)^k = [\hat a,(\hat a^\dagger)^k] + (\hat a^\dagger)^k\hat a$ e use $\hat a\ket{\phi_0} = 0$:
+   $$
+   \begin{aligned}
+   \hat a(\hat a^\dagger)^k\ket{\phi_0} &= [\hat a,(\hat a^\dagger)^k]\ket{\phi_0} + (\hat a^\dagger)^k\hat a\ket{\phi_0} \\
+   &= k(\hat a^\dagger)^{k-1}\ket{\phi_0} + 0 \\
+   &= k(\hat a^\dagger)^{k-1}\ket{\phi_0}
+   \end{aligned}
+   $$
+4. **Caso $m\leq n$.** Aplique o passo 3 $m$ vezes, cada vez com um expoente uma unidade menor:
+   $$
+   \begin{aligned}
+   \hat a^m(\hat a^\dagger)^n\ket{\phi_0} &= \hat a^{m-1}\,n\,(\hat a^\dagger)^{n-1}\ket{\phi_0} \\
+   &= \hat a^{m-2}\,n(n-1)\,(\hat a^\dagger)^{n-2}\ket{\phi_0} \\
+   &= \dots \\
+   &= n(n-1)\cdots(n-m+1)\,(\hat a^\dagger)^{n-m}\ket{\phi_0}
+   \end{aligned}
+   $$
+5. **Normalização ($m = n$).** O produto vira $n!$ e sobra $(\hat a^\dagger)^0 = 1$:
+   $$
+   \begin{aligned}
+   \braket{\phi_n}{\phi_n} &= \frac{1}{n!}\mel{\phi_0}{\hat a^n(\hat a^\dagger)^n}{\phi_0} \\
+   &= \frac{n!}{n!}\braket{\phi_0}{\phi_0} \\
+   &= 1
+   \end{aligned}
+   $$
+6. **Ortogonalidade ($m < n$).** Sobra uma potência positiva de $\hat a^\dagger$. Tomando o complexo conjugado, ela vira uma potência de $\hat a$ agindo em $\ket{\phi_0}$:
+   $$
+   \begin{aligned}
+   \braket{\phi_m}{\phi_n} &= \frac{n(n-1)\cdots(n-m+1)}{\sqrt{m!\,n!}}\mel{\phi_0}{(\hat a^\dagger)^{n-m}}{\phi_0} \\
+   &\propto \mel{\phi_0}{\hat a^{n-m}}{\phi_0}^* \\
+   &= 0
+   \end{aligned}
+   $$
+   O caso $m > n$ sai do mesmo jeito, porque $\braket{\phi_m}{\phi_n} = \braket{\phi_n}{\phi_m}^*$. Logo $\braket{\phi_m}{\phi_n} = \delta_{mn}$. $\blacksquare$
+:::
+::::
+
+**Confira.** $\braket{\phi_2}{\phi_5} =$ {{< qinput 0 >}} e, pela completeza (@eq-4-144), $\sum_n|\braket{\phi_n}{\psi}|^2$ para um $\ket\psi$ normalizado vale {{< qinput 1 >}}.
+
+#### Ação dos operadores
+
+Os observáveis $\hat X$ e $\hat P$ são combinações lineares de $\hat a$ e $\hat a^\dagger$. Então **toda grandeza física do oscilador pode ser escrita com $\hat a$ e $\hat a^\dagger$**. E a ação de $\hat a$ e $\hat a^\dagger$ sobre os $\ket{\phi_n}$ é muito simples: cada um só desloca o índice de uma unidade. Por isso, na maioria dos casos, é mais fácil calcular elementos de matriz e valores médios na representação $\{\ket{\phi_n}\}$ do que integrando funções de onda.
+
+A ação de $\hat a$ e $\hat a^\dagger$ nos vetores da base $\{\ket{\phi_n}\}$ é:
+
+$$
+\hat a^\dagger\ket{\phi_n} = \sqrt{n+1}\,\ket{\phi_{n+1}}
+$$ {#eq-4-145}
+
+A primeira já está pronta: é (@eq-4-138) com (@eq-4-140), escrita para o degrau $n + 1$. Ela diz $\ket{\phi_{n+1}} = \frac{1}{\sqrt{n+1}}\hat a^\dagger\ket{\phi_n}$; multiplique por $\sqrt{n+1}$. A segunda, para $\hat a$, pede uma conta.
+
+:::: {.exercicio}
+[Lista 5 · Exercício 7]{.lista} Mostre que
+$$
+\hat a\ket{\phi_n} = \sqrt n\,\ket{\phi_{n-1}}
+$$
+
+A conta logo abaixo resolve este exercício, por isso está trancada. Antes de abrir, responda: usando $\hat a\hat a^\dagger = \hat N + 1$, o vetor $\hat a\hat a^\dagger\ket{\phi_{n-1}}$ vale {{< qselect "n\ket{\phi_{n-1}};; (n-1)\ket{\phi_{n-1}};; (n+1)\ket{\phi_{n-1}};; \sqrt n\ket{\phi_n}" latex=true gate=g-l5q7 >}}
+
+::: {.qsolution}
+1. **Escreva $\ket{\phi_n}$ a partir do degrau de baixo.** Por (@eq-4-138) e (@eq-4-140), $\ket{\phi_n} = \frac{1}{\sqrt n}\hat a^\dagger\ket{\phi_{n-1}}$, para $n\geq1$.
+2. **Aplique $\hat a$ e troque a ordem.** Use $\hat a\hat a^\dagger = \hat a^\dagger\hat a + 1 = \hat N + 1$ e o autovalor $n - 1$ de $\ket{\phi_{n-1}}$:
+   $$
+   \begin{aligned}
+   \hat a\ket{\phi_n} &= \frac{1}{\sqrt n}\,\hat a\hat a^\dagger\ket{\phi_{n-1}} \\
+   &= \frac{1}{\sqrt n}\,(\hat N + 1)\ket{\phi_{n-1}} \\
+   &= \frac{1}{\sqrt n}\,\big[(n-1) + 1\big]\ket{\phi_{n-1}} \\
+   &= \frac{n}{\sqrt n}\ket{\phi_{n-1}} \\
+   &= \sqrt n\,\ket{\phi_{n-1}}
+   \end{aligned}
+   $$
+3. **O caso $n = 0$.** A fórmula dá $\sqrt0 = 0$, que é (@eq-4-130). $\blacksquare$
+:::
+::::
+
+:::: {.qgate name=g-l5q7}
+::: {.passo}
+Passo a passo: $\hat a\ket{\phi_n}$
+
+1. Por (@eq-4-138) e (@eq-4-140), $\ket{\phi_n} = \frac{1}{\sqrt n}\hat a^\dagger\ket{\phi_{n-1}}$. Aplique $\hat a$ dos dois lados:
+$$\hat a\ket{\phi_n} = \frac{1}{\sqrt n}\,\hat a\hat a^\dagger\ket{\phi_{n-1}}$$
+
+2. Troque $\hat a\hat a^\dagger$ por $\hat N + 1$ (de (@eq-4-100) e (@eq-4-101)) e use que $\ket{\phi_{n-1}}$ tem autovalor $n - 1$:
+$$\hat a\ket{\phi_n} = \frac{1}{\sqrt n}\,(\hat N + 1)\ket{\phi_{n-1}} = \frac{n}{\sqrt n}\ket{\phi_{n-1}}$$
+
+3. Simplifique $n/\sqrt n = \sqrt n$:
+$$
+\hat a\ket{\phi_n} = \sqrt n\,\ket{\phi_{n-1}}
+$$ {#eq-4-146}
+:::
+
+Repare na assimetria: subir de $n$ custa $\sqrt{n+1}$ e descer custa $\sqrt n$. Para $n = 0$, o fator $\sqrt0$ faz a escada parar, como em (@eq-4-130).
+::::
+
+**Confira.** $\hat a^\dagger\ket{\phi_3} =$ {{< qselect "2\ket{\phi_4};; \sqrt3\ket{\phi_4};; \sqrt3\ket{\phi_2};; 4\ket{\phi_4}" latex=true >}} e $\hat a\ket{\phi_3} =$ {{< qselect "\sqrt3\ket{\phi_2};; 2\ket{\phi_2};; \sqrt2\ket{\phi_2};; 3\ket{\phi_2}" latex=true >}}. E $\hat a^\dagger\hat a\ket{\phi_3} = \kappa\ket{\phi_3}$ com $\kappa =$ {{< qinput 3 hints="Desça com √3 e suba de volta com √3." >}} (é o $\hat N$, como devia).
+
+##### $\hat X$ e $\hat P$ na base $\{\ket{\phi_n}\}$
+
+Para aplicar $\hat X$ e $\hat P$, primeiro os escrevemos com $\hat a$ e $\hat a^\dagger$, invertendo as definições (@eq-4-98) e (@eq-4-99).
+
+::: {.passo}
+Passo a passo: $\hat X$ e $\hat P$ em função de $\hat a$ e $\hat a^\dagger$
+
+1. Some (@eq-4-98) e (@eq-4-99): os termos em $\hat P$ se cancelam. Depois isole $\hat X$:
+$$
+\begin{aligned}
+\hat a^\dagger + \hat a &= \sqrt{\frac{m\omega}{2\hbar}}\left(\hat X - i\frac{\hat P}{m\omega} + \hat X + i\frac{\hat P}{m\omega}\right) = 2\sqrt{\frac{m\omega}{2\hbar}}\,\hat X \\
+\hat X &= \frac12\sqrt{\frac{2\hbar}{m\omega}}\,(\hat a^\dagger + \hat a) \\
+&= \sqrt{\frac{\hbar}{2m\omega}}\,(\hat a^\dagger + \hat a)
+\end{aligned}
+$$
+
+2. Subtraia: agora os termos em $\hat X$ se cancelam. Isole $\hat P$ e use $\frac{1}{i} = -i$:
+$$
+\begin{aligned}
+\hat a - \hat a^\dagger &= 2i\sqrt{\frac{m\omega}{2\hbar}}\,\frac{\hat P}{m\omega} \\
+\hat P &= \frac{m\omega}{2i}\sqrt{\frac{2\hbar}{m\omega}}\,(\hat a - \hat a^\dagger) \\
+&= -i\sqrt{\frac{m\hbar\omega}{2}}\,(\hat a - \hat a^\dagger) \\
+&= i\sqrt{\frac{m\hbar\omega}{2}}\,(\hat a^\dagger - \hat a)
+\end{aligned}
+$$
+:::
+
+Agora é só aplicar (@eq-4-145) e (@eq-4-146) termo a termo:
+
+$$
+\begin{aligned}
+\hat X\ket{\phi_n} &= \sqrt{\frac{\hbar}{2m\omega}}\,(\hat a^\dagger + \hat a)\ket{\phi_n}\\
+&= \sqrt{\frac{\hbar}{2m\omega}}\left[\sqrt{n+1}\,\ket{\phi_{n+1}} + \sqrt n\,\ket{\phi_{n-1}}\right]
+\end{aligned}
+$$ {#eq-4-147}
+
+$$
+\begin{aligned}
+\hat P\ket{\phi_n} &= i\sqrt{\frac{m\hbar\omega}{2}}\,(\hat a^\dagger - \hat a)\ket{\phi_n}\\
+&= i\sqrt{\frac{m\hbar\omega}{2}}\left[\sqrt{n+1}\,\ket{\phi_{n+1}} - \sqrt n\,\ket{\phi_{n-1}}\right]
+\end{aligned}
+$$ {#eq-4-148}
+
+$\hat X$ e $\hat P$ **só ligam vizinhos**: aplicados a $\ket{\phi_n}$, dão uma mistura de $\ket{\phi_{n+1}}$ e $\ket{\phi_{n-1}}$, e nada de $\ket{\phi_n}$.
+
+::: {.qmulti}
+Num estado estacionário $\ket{\phi_n}$ do oscilador, quanto vale $\langle\hat X\rangle$?
+
+> Projete (@eq-4-147) em $\bra{\phi_n}$ e use a ortonormalidade.
+
+- zero, para todo $n$.
+
+  > Isso. $\hat X\ket{\phi_n}$ só tem componentes em $\ket{\phi_{n\pm1}}$, que são ortogonais a $\ket{\phi_n}$. O mesmo vale para $\langle\hat P\rangle$. Num estado estacionário nada se move, de acordo com o teorema de Ehrenfest (@sec-m4-ehrenfest).
+
+- $\sqrt{\hbar/2m\omega}\,\sqrt n$, a distância típica do nível $n$.
+
+  > Esse é o tamanho de um elemento de matriz **fora** da diagonal, $\mel{\phi_{n-1}}{\hat X}{\phi_n}$. O valor médio é o elemento **da diagonal**, e ele é zero.
+
+- zero só para $n = 0$; para $n\geq1$ a partícula está deslocada.
+
+  > O potencial é simétrico e cada $\ket{\phi_n}$ tem paridade definida (veremos que $\phi_n(x)$ é par ou ímpar). Nenhum nível prefere um dos lados.
+
+:::
+
+Os elementos de matriz de $\hat a$, $\hat a^\dagger$, $\hat X$ e $\hat P$ na representação $\{\ket{\phi_n}\}$ saem projetando (@eq-4-145) a (@eq-4-148) em $\bra{\phi_{n'}}$ e usando (@eq-4-143):
+
+$$
+\mel{\phi_{n'}}{\hat a}{\phi_n} = \sqrt n\,\delta_{n',n-1}
+$$ {#eq-4-149}
+
+$$
+\mel{\phi_{n'}}{\hat a^\dagger}{\phi_n} = \sqrt{n+1}\,\delta_{n',n+1}
+$$ {#eq-4-150}
+
+$$
+\mel{\phi_{n'}}{\hat X}{\phi_n} = \sqrt{\frac{\hbar}{2m\omega}}\left[\sqrt{n+1}\,\delta_{n',n+1} + \sqrt n\,\delta_{n',n-1}\right]
+$$ {#eq-4-151}
+
+$$
+\mel{\phi_{n'}}{\hat P}{\phi_n} = i\sqrt{\frac{m\hbar\omega}{2}}\left[\sqrt{n+1}\,\delta_{n',n+1} - \sqrt n\,\delta_{n',n-1}\right]
+$$ {#eq-4-152}
+
+Para montar as matrizes, numere linhas e colunas a partir de zero: a linha é $n'$ e a coluna é $n$. Por (@eq-4-149), o único elemento não nulo da coluna $n$ de $\hat a$ está na linha $n' = n - 1$, logo acima da diagonal, e vale $\sqrt n$. Para $\hat a^\dagger$, ele fica logo abaixo da diagonal, na linha $n + 1$, e vale $\sqrt{n+1}$:
+
+$$
+\hat a := \begin{pmatrix}
+0 & \sqrt1 & 0 & 0 & \cdots\\
+0 & 0 & \sqrt2 & 0 & \cdots\\
+0 & 0 & 0 & \sqrt3 & \cdots\\
+\vdots & \vdots & \vdots & \vdots & \ddots
+\end{pmatrix}
+$$ {#eq-4-153}
+
+$$
+\hat a^\dagger := \begin{pmatrix}
+0 & 0 & 0 & \cdots\\
+\sqrt1 & 0 & 0 & \cdots\\
+0 & \sqrt2 & 0 & \cdots\\
+0 & 0 & \sqrt3 & \cdots\\
+\vdots & \vdots & \vdots & \ddots
+\end{pmatrix}
+$$ {#eq-4-154}
+
+As duas matrizes são **conjugadas hermitianas uma da outra**: transpor $\hat a$ (e conjugar, o que aqui não muda nada, porque os elementos são reais) dá $\hat a^\dagger$. Nenhuma das duas é hermitiana, o que combina com $\hat a$ e $\hat a^\dagger$ não serem observáveis. As matrizes de $\hat X$ e $\hat P$, que são hermitianas, saem diretamente de (@eq-4-153) e (@eq-4-154). Isso fica para o exercício.
+
+**Confira.** O elemento da linha 2, coluna 3 de $\hat a$ (contando de zero) é {{< qselect "\sqrt3;; \sqrt2;; 0;; 3" latex=true >}}, e o da linha 3, coluna 2 é {{< qinput 0 >}}.
+
+:::: {.exercicio}
+[Lista 5 · Exercício 8]{.lista} Escreva explicitamente as matrizes que representam os operadores $\hat X$ e $\hat P$ na base $\{\ket{\phi_n}\}$ dos autovetores do operador de energia do oscilador harmônico.
+
+**Confira** (linhas e colunas contadas a partir de zero):
+
+- $\mel{\phi_1}{\hat X}{\phi_2} = \sqrt{\dfrac{\hbar}{2m\omega}}\;\kappa$ com $\kappa =$ {{< qinput "\sqrt2" latex=true tol=0.002 hints="Por (4.151), com n = 2 e n′ = n − 1." >}}
+- $\mel{\phi_0}{\hat P}{\phi_1} =$ {{< qselect "-i\sqrt{\frac{m\hbar\omega}{2}};; i\sqrt{\frac{m\hbar\omega}{2}};; \sqrt{\frac{m\hbar\omega}{2}};; 0" latex=true >}}
+- A matriz de $\hat X$ é {{< qselect "real e simétrica|real e antissimétrica|imaginária e simétrica|diagonal" >}}, e a de $\hat P$ é {{< qselect "imaginária e antissimétrica|real e simétrica|imaginária e simétrica|diagonal" >}}.
+
+::: {.qsolution}
+1. **Os elementos, um a um.** Por (@eq-4-151), na coluna $n$ só há elementos nas linhas $n' = n + 1$ e $n' = n - 1$. Por exemplo, para as primeiras colunas (em unidades de $\sqrt{\hbar/2m\omega}$):
+   $$
+   \begin{aligned}
+   \hat X\ket{\phi_0} &= \sqrt1\,\ket{\phi_1} \\
+   \hat X\ket{\phi_1} &= \sqrt2\,\ket{\phi_2} + \sqrt1\,\ket{\phi_0} \\
+   \hat X\ket{\phi_2} &= \sqrt3\,\ket{\phi_3} + \sqrt2\,\ket{\phi_1}
+   \end{aligned}
+   $$
+   Cada linha dá uma coluna da matriz.
+2. **Some as matrizes.** Como $\hat X = \sqrt{\frac{\hbar}{2m\omega}}(\hat a^\dagger + \hat a)$, a matriz é a soma de (@eq-4-153) e (@eq-4-154): $\hat a$ ocupa a diagonal logo acima da principal e $\hat a^\dagger$ a de baixo, com os mesmos números $\sqrt1, \sqrt2, \sqrt3, \dots$:
+   $$
+   \begin{aligned}
+   \hat X &:= \sqrt{\frac{\hbar}{2m\omega}}\left[\begin{pmatrix} 0 & \sqrt1 & 0 & \cdots\\ 0 & 0 & \sqrt2 & \cdots\\ 0 & 0 & 0 & \cdots\\ \vdots & \vdots & \vdots & \ddots\end{pmatrix} + \begin{pmatrix} 0 & 0 & 0 & \cdots\\ \sqrt1 & 0 & 0 & \cdots\\ 0 & \sqrt2 & 0 & \cdots\\ \vdots & \vdots & \vdots & \ddots\end{pmatrix}\right] \\
+   &= \sqrt{\frac{\hbar}{2m\omega}}\begin{pmatrix} 0 & \sqrt1 & 0 & 0 & \cdots\\ \sqrt1 & 0 & \sqrt2 & 0 & \cdots\\ 0 & \sqrt2 & 0 & \sqrt3 & \cdots\\ 0 & 0 & \sqrt3 & 0 & \cdots\\ \vdots & \vdots & \vdots & \vdots & \ddots\end{pmatrix}
+   \end{aligned}
+   $$
+3. **Para $\hat P$, subtraia.** $\hat P = i\sqrt{\frac{m\hbar\omega}{2}}(\hat a^\dagger - \hat a)$: a diagonal de baixo (de $\hat a^\dagger$) entra com $+$ e a de cima (de $\hat a$) com $-$:
+   $$
+   \begin{aligned}
+   \hat P &:= i\sqrt{\frac{m\hbar\omega}{2}}\left[\begin{pmatrix} 0 & 0 & 0 & \cdots\\ \sqrt1 & 0 & 0 & \cdots\\ 0 & \sqrt2 & 0 & \cdots\\ \vdots & \vdots & \vdots & \ddots\end{pmatrix} - \begin{pmatrix} 0 & \sqrt1 & 0 & \cdots\\ 0 & 0 & \sqrt2 & \cdots\\ 0 & 0 & 0 & \cdots\\ \vdots & \vdots & \vdots & \ddots\end{pmatrix}\right] \\
+   &= i\sqrt{\frac{m\hbar\omega}{2}}\begin{pmatrix} 0 & -\sqrt1 & 0 & 0 & \cdots\\ \sqrt1 & 0 & -\sqrt2 & 0 & \cdots\\ 0 & \sqrt2 & 0 & -\sqrt3 & \cdots\\ 0 & 0 & \sqrt3 & 0 & \cdots\\ \vdots & \vdots & \vdots & \vdots & \ddots\end{pmatrix}
+   \end{aligned}
+   $$
+4. **Confira a hermiticidade.** $\hat X$ é real e simétrica. Em $\hat P$, a matriz entre parênteses é real e antissimétrica, $M^T = -M$. Com o $i$ na frente:
+   $$
+   \begin{aligned}
+   (iM)^\dagger &= -i\,M^T \\
+   &= -i(-M) \\
+   &= iM
+   \end{aligned}
+   $$
+   As duas são hermitianas, como devem ser.
+:::
+::::
+
+#### Funções de onda associadas aos estados estacionários {#sec-m4-funcoes-oscilador}
+
+Até aqui trabalhamos só com vetores. Para desenhar os estados, precisamos da representação $\{\ket x\}$. Na @sec-m4-autovalores-oscilador já encontramos a função que representa o estado fundamental, resolvendo $\hat a\ket{\phi_0} = 0$ como equação diferencial:
+
+$$
+\phi_0(x) = \braket{x}{\phi_0} = c\,e^{-\frac12\frac{m\omega}{\hbar}x^2}
+$$ {#eq-4-155}
+
+É uma gaussiana centrada na origem. Falta a constante $c$, fixada pela normalização.
+
+:::: {.exercicio}
+[Lista 5 · Exercício 10]{.lista} Determine a constante de normalização $C$ do estado fundamental do oscilador harmônico:
+$$
+\phi_0(x) = C\,e^{-\frac12\frac{m\omega}{\hbar}x^2}
+$$
+
+O trecho logo abaixo resolve este exercício, por isso está trancado. Antes de abrir, responda: $\int_{-\infty}^{\infty}e^{-\frac{m\omega}{\hbar}x^2}\dd x =$ {{< qselect "\sqrt{\frac{\pi\hbar}{m\omega}};; \sqrt{\frac{m\omega}{\pi\hbar}};; \frac{\pi\hbar}{m\omega};; \sqrt{\frac{2\pi\hbar}{m\omega}}" latex=true gate=g-l5q10 >}}
+
+::: {.qsolution}
+1. **Escreva a condição.** Ao elevar ao quadrado, o $\tfrac12$ do expoente some:
+   $$
+   \begin{aligned}
+   \int_{-\infty}^{\infty}|\phi_0|^2\dd x &= |C|^2\int_{-\infty}^{\infty}\left(e^{-\frac12\frac{m\omega}{\hbar}x^2}\right)^2\dd x \\
+   &= |C|^2\int_{-\infty}^{\infty}e^{-\frac{m\omega}{\hbar}x^2}\dd x = 1
+   \end{aligned}
+   $$
+2. **Integre a gaussiana.** Use $\int_{-\infty}^{\infty}e^{-ax^2}\dd x = \sqrt{\pi/a}$ com $a = m\omega/\hbar$:
+   $$
+   \begin{aligned}
+   |C|^2\int_{-\infty}^{\infty}e^{-\frac{m\omega}{\hbar}x^2}\dd x &= |C|^2\sqrt{\frac{\pi}{m\omega/\hbar}} \\
+   &= |C|^2\sqrt{\frac{\pi\hbar}{m\omega}} = 1
+   \end{aligned}
+   $$
+3. **Resolva.** Escolhendo $C$ real e positivo:
+   $$
+   \begin{aligned}
+   |C|^2 &= \sqrt{\frac{m\omega}{\pi\hbar}} \\
+   C &= \left(\frac{m\omega}{\pi\hbar}\right)^{1/4}
+   \end{aligned}
+   $$
+:::
+::::
+
+:::: {.qgate name=g-l5q10}
+A condição de normalização é
+
+$$
+\int|c|^2\,e^{-\frac{m\omega}{\hbar}x^2}\,\dd x = 1
+$$
+
+Lembrando a integral gaussiana
+
+$$
+\int_{-\infty}^{\infty}e^{-ax^2}\,\dd x = \sqrt{\frac\pi a}
+$$ {#eq-4-156}
+
+com $a = m\omega/\hbar$, sai:
+
+$$
+\begin{aligned}
+|c|^2\sqrt{\frac{\pi\hbar}{m\omega}} &= 1 \\
+|c| &= \left(\frac{m\omega}{\pi\hbar}\right)^{1/4}
+\end{aligned}
+$$
+
+Escolhendo $c$ real e positivo:
+
+$$
+\phi_0(x) = \left(\frac{m\omega}{\pi\hbar}\right)^{1/4}e^{-\frac12\frac{m\omega}{\hbar}x^2}
+$$ {#eq-4-157}
+::::
+
+**Confira.** $\phi_0$ é uma gaussiana $e^{-x^2/2\sigma^2}$ com largura $\sigma =$ {{< qselect "\sqrt{\frac{\hbar}{m\omega}};; \frac{\hbar}{m\omega};; \sqrt{\frac{m\omega}{\hbar}};; \sqrt{\frac{2\hbar}{m\omega}}" latex=true >}}. Essa é a escala natural de comprimento do oscilador.
+
+##### Os outros estados: aplicar $\hat a^\dagger$ como operador diferencial
+
+Para obter os $\phi_n(x)$ dos outros estados estacionários, juntamos duas coisas: a fórmula (@eq-4-142) para o ket $\ket{\phi_n}$, e o fato de que, na representação $\{\ket x\}$, $\hat X$ age como $x$ e $\hat P$ como $\frac\hbar i\frac{\dd}{\dd x}$. Então $\hat a^\dagger$, definido em (@eq-4-99), vira um operador diferencial:
+
+::: {.passo}
+Passo a passo: $\hat a^\dagger$ na representação $\{\ket x\}$
+
+1. Troque $\hat P$ por $\frac\hbar i\frac{\dd}{\dd x}$ em $-i\frac{\hat P}{m\omega}$, usando $-i\cdot\frac1i = -1$:
+$$
+\begin{aligned}
+-i\frac{\hat P}{m\omega} &:= -i\,\frac{1}{m\omega}\,\frac\hbar i\frac{\dd}{\dd x} \\
+&= -\frac{\hbar}{m\omega}\frac{\dd}{\dd x}
+\end{aligned}
+$$
+
+2. Distribua o prefator $\sqrt{m\omega/2\hbar}$ nos dois termos:
+$$
+\begin{aligned}
+\sqrt{\frac{m\omega}{2\hbar}}\,x &= \frac{1}{\sqrt2}\sqrt{\frac{m\omega}{\hbar}}\,x \\
+\sqrt{\frac{m\omega}{2\hbar}}\,\frac{\hbar}{m\omega}\frac{\dd}{\dd x} &= \frac{1}{\sqrt2}\sqrt{\frac{m\omega}{\hbar}\cdot\frac{\hbar^2}{m^2\omega^2}}\frac{\dd}{\dd x} \\
+&= \frac{1}{\sqrt2}\sqrt{\frac{\hbar}{m\omega}}\frac{\dd}{\dd x}
+\end{aligned}
+$$
+:::
+
+$$
+\hat a^\dagger = \sqrt{\frac{m\omega}{2\hbar}}\left(\hat X - i\frac{\hat P}{m\omega}\right) := \sqrt{\frac{m\omega}{2\hbar}}\left(x - \frac{\hbar}{m\omega}\frac{\dd}{\dd x}\right) = \frac{1}{\sqrt2}\left(\sqrt{\frac{m\omega}{\hbar}}\,x - \sqrt{\frac{\hbar}{m\omega}}\frac{\dd}{\dd x}\right)
+$$ {#eq-4-158}
+
+Agora projete (@eq-4-142) em $\bra x$. Cada $\hat a^\dagger$ vira o operador diferencial acima, aplicado $n$ vezes a $\phi_0(x)$:
+
+$$
+\begin{aligned}
+\phi_n(x) &= \braket{x}{\phi_n} = \frac{1}{\sqrt{n!}}\mel{x}{(\hat a^\dagger)^n}{\phi_0}\\
+&= \frac{1}{\sqrt{n!}}\frac{1}{\sqrt{2^n}}\left(\sqrt{\frac{m\omega}{\hbar}}\,x - \sqrt{\frac{\hbar}{m\omega}}\frac{\dd}{\dd x}\right)^n\phi_0(x)
+\end{aligned}
+$$ {#eq-4-159}
+
+Para deixar mais limpo, ponha $\sqrt{\hbar/m\omega}$ em evidência dentro do parêntese e substitua (@eq-4-157):
+
+::: {.passo}
+Passo a passo: de (@eq-4-159) a (@eq-4-160)
+
+1. Dentro do parêntese, ponha $\sqrt{\hbar/m\omega}$ em evidência (note que $\sqrt{m\omega/\hbar} = \sqrt{\hbar/m\omega}\cdot\frac{m\omega}{\hbar}$):
+$$
+\sqrt{\frac{m\omega}{\hbar}}\,x - \sqrt{\frac{\hbar}{m\omega}}\frac{\dd}{\dd x} = \sqrt{\frac{\hbar}{m\omega}}\left(\frac{m\omega}{\hbar}x - \frac{\dd}{\dd x}\right)
+$$
+
+2. Elevado a $n$, o fator sai como $\left(\frac{\hbar}{m\omega}\right)^{n/2}$. Junte com os outros prefatores numa raiz só:
+$$
+\begin{aligned}
+\frac{1}{\sqrt{n!}}\frac{1}{\sqrt{2^n}}\left(\frac{\hbar}{m\omega}\right)^{n/2} &= \left[\frac{1}{n!}\cdot\frac{1}{2^n}\cdot\left(\frac{\hbar}{m\omega}\right)^n\right]^{1/2} \\
+&= \left[\frac{1}{2^nn!}\left(\frac{\hbar}{m\omega}\right)^n\right]^{1/2}
+\end{aligned}
+$$
+
+3. Substitua $\phi_0(x)$ por (@eq-4-157).
+:::
+
+que resulta:
+
+$$
+\phi_n(x) = \left[\frac{1}{2^nn!}\left(\frac{\hbar}{m\omega}\right)^n\right]^{1/2}\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}\left(\frac{m\omega}{\hbar}x - \frac{\dd}{\dd x}\right)^n e^{-\frac12\frac{m\omega}{\hbar}x^2}
+$$ {#eq-4-160}
+
+Cada aplicação de $\left(\frac{m\omega}{\hbar}x - \frac{\dd}{\dd x}\right)$ a "polinômio vezes gaussiana" dá outro polinômio vezes a mesma gaussiana, com grau uma unidade maior. Então $\phi_n(x)$ é o produto de $e^{-\frac12\frac{m\omega}{\hbar}x^2}$ por um polinômio de grau $n$ e paridade $(-1)^n$, chamado **polinômio de Hermite**.
+
+**Confira.** $\phi_3(x)$ é uma função {{< qselect "ímpar|par|sem paridade definida" >}} e o polinômio que multiplica a gaussiana tem grau {{< qinput 3 >}}.
+
+##### Um exemplo inteiro: $\phi_1(x)$
+
+Vamos fazer o primeiro degrau até o fim. O exemplo está dividido em páginas; quando uma página tem pergunta, a seguinte só abre depois da resposta.
+
+::::: {.pagebypage}
+###### O plano
+
+Queremos $\phi_1(x) = \mel{x}{\hat a^\dagger}{\phi_0}$, isto é, (@eq-4-159) com $n = 1$. Para não carregar constantes, use a variável sem dimensão
+$$
+\xi = \sqrt{\frac{m\omega}{\hbar}}\,x
+$$
+Com ela, $\frac{\dd}{\dd x} = \sqrt{\frac{m\omega}{\hbar}}\frac{\dd}{\dd\xi}$, e (@eq-4-158) fica bem simples:
+$$
+\hat a^\dagger := \frac{1}{\sqrt2}\left(\xi - \frac{\dd}{\dd\xi}\right), \qquad \phi_0 = C\,e^{-\xi^2/2}, \quad C = \left(\frac{m\omega}{\pi\hbar}\right)^{1/4}
+$$
+
+Em termos de $\xi$, o expoente de $\phi_0$ é $-\xi^2/\kappa$ com $\kappa =$ {{< qinput 2 >}}
+
+###### 1. Derivar a gaussiana
+
+Precisamos de $\frac{\dd}{\dd\xi}e^{-\xi^2/2}$. Pela regra da cadeia:
+$$
+\frac{\dd}{\dd\xi}e^{-\xi^2/2} = -\xi\,e^{-\xi^2/2}
+$$
+Então $\left(\xi - \frac{\dd}{\dd\xi}\right)e^{-\xi^2/2} = \xi e^{-\xi^2/2} + \xi e^{-\xi^2/2}$.
+
+O resultado é $\lambda\,\xi\,e^{-\xi^2/2}$ com $\lambda =$ {{< qinput 2 >}}
+
+###### 2. Montar $\phi_1$
+
+Com o fator $\frac{1}{\sqrt2}$ de $\hat a^\dagger$:
+$$
+\phi_1 = \frac{1}{\sqrt2}\cdot2\xi\cdot C\,e^{-\xi^2/2} = \sqrt2\,\xi\,\phi_0
+$$
+Voltando para $x$: $\sqrt2\,\xi\,C = \sqrt2\left(\frac{m\omega}{\hbar}\right)^{1/2}\left(\frac{m\omega}{\pi\hbar}\right)^{1/4}x = \left[\frac4\pi\left(\frac{m\omega}{\hbar}\right)^3\right]^{1/4}x$.
+
+Na última igualdade, o $\sqrt2$ entrou na raiz quarta como {{< qselect "4;; 2;; \sqrt2;; 16" latex=true >}}
+
+###### 3. Conferir a normalização
+
+Não precisamos normalizar de novo: (@eq-4-142) já garante $\braket{\phi_1}{\phi_1} = 1$. Mas vale conferir. Com $\dd x = \sqrt{\hbar/m\omega}\,\dd\xi$ e $C^2\sqrt{\hbar/m\omega} = 1/\sqrt\pi$:
+$$
+\int|\phi_1|^2\dd x = \frac{2}{\sqrt\pi}\int_{-\infty}^{\infty}\xi^2e^{-\xi^2}\dd\xi
+$$
+
+A integral $\int_{-\infty}^\infty\xi^2e^{-\xi^2}\dd\xi$ vale (decimal com 3 casas) {{< qinput "\frac{\sqrt\pi}{2}" latex=true tol=0.003 hints="É metade de √π. Derive a integral gaussiana em relação a a e ponha a = 1." >}}, e o total dá 1. ✓
+
+###### 4. O que mudou de $\phi_0$ para $\phi_1$
+
+Compare as duas funções:
+
+- $\phi_0\propto e^{-\xi^2/2}$ é par e não tem nós.
+- $\phi_1\propto\xi\,e^{-\xi^2/2}$ é ímpar e tem um nó, em $\xi = 0$.
+
+Um degrau de $\hat a^\dagger$ acrescentou um fator de grau 1 e trocou a paridade. Pela mesma lógica, $\phi_n$ tem {{< qselect "n nós|n + 1 nós|2n nós|nenhum nó" >}}
+:::::
+
+O próximo degrau é o Exercício 9 da Lista 5.
+
+:::: {.exercicio}
+[Lista 5 · Exercício 9]{.lista} Obtenha $\phi_2(x)$ a partir de $\phi_0(x)$.
+
+É o exemplo acima com mais um degrau: $\phi_2 = \frac{1}{\sqrt2}\hat a^\dagger\phi_1$, por (@eq-4-137). As expressões de $\phi_1$ e $\phi_2$ logo abaixo resolvem o exercício, por isso estão trancadas. Antes de abrir, responda: $\left(\xi - \frac{\dd}{\dd\xi}\right)\left(\xi\,e^{-\xi^2/2}\right) =$ {{< qselect "(2\xi^2 - 1)\,e^{-\xi^2/2};; 2\xi^2\,e^{-\xi^2/2};; (1 - 2\xi^2)\,e^{-\xi^2/2};; (\xi^2 - 1)\,e^{-\xi^2/2}" latex=true gate=g-l5q9 >}}
+
+**Confira** também: $\phi_2 = \beta\,(2\xi^2 - 1)\,\phi_0$ com $\beta =$ {{< qinput "\frac{1}{\sqrt2}" latex=true tol=0.002 hints="Lembre que φ₁ = √2 ξ φ₀ e que c₂ = 1/√2." >}}
+
+::: {.qsolution}
+1. **Ponto de partida.** Do exemplo: $\phi_1 = \sqrt2\,\xi\,\phi_0 = \sqrt2\,C\,\xi\,e^{-\xi^2/2}$, com $\xi = \sqrt{m\omega/\hbar}\,x$ e $\hat a^\dagger := \frac{1}{\sqrt2}\left(\xi - \frac{\dd}{\dd\xi}\right)$.
+2. **Derive (regra do produto).**
+   $$
+   \begin{aligned}
+   \frac{\dd}{\dd\xi}\left(\xi e^{-\xi^2/2}\right) &= 1\cdot e^{-\xi^2/2} + \xi\cdot(-\xi)\,e^{-\xi^2/2} \\
+   &= (1 - \xi^2)\,e^{-\xi^2/2}
+   \end{aligned}
+   $$
+3. **Monte o parêntese.**
+   $$
+   \begin{aligned}
+   \left(\xi - \frac{\dd}{\dd\xi}\right)\left(\xi e^{-\xi^2/2}\right) &= \xi^2e^{-\xi^2/2} - (1 - \xi^2)\,e^{-\xi^2/2} \\
+   &= (2\xi^2 - 1)\,e^{-\xi^2/2}
+   \end{aligned}
+   $$
+4. **Aplique $\hat a^\dagger$ e divida por $\sqrt2$** (o fator $c_2$ de (@eq-4-137)):
+   $$
+   \begin{aligned}
+   \phi_2 &= \frac{1}{\sqrt2}\,\hat a^\dagger\phi_1 \\
+   &= \frac{1}{\sqrt2}\cdot\frac{1}{\sqrt2}\left(\xi - \frac{\dd}{\dd\xi}\right)\left(\sqrt2\,C\,\xi\,e^{-\xi^2/2}\right) \\
+   &= \frac{C}{\sqrt2}\,(2\xi^2 - 1)\,e^{-\xi^2/2}
+   \end{aligned}
+   $$
+5. **Volte para $x$.** Com $\sqrt2 = 4^{1/4}$ e $\xi^2 = \frac{m\omega}{\hbar}x^2$:
+   $$
+   \begin{aligned}
+   \frac{C}{\sqrt2} &= \left(\frac{m\omega}{\pi\hbar}\right)^{1/4}4^{-1/4} = \left(\frac{m\omega}{4\pi\hbar}\right)^{1/4} \\
+   \phi_2(x) &= \left(\frac{m\omega}{4\pi\hbar}\right)^{1/4}\left(2\frac{m\omega}{\hbar}x^2 - 1\right)e^{-\frac12\frac{m\omega}{\hbar}x^2}
+   \end{aligned}
+   $$
+:::
+::::
+
+:::: {.qgate name=g-l5q9}
+As expressões para $\phi_1(x)$ e $\phi_2(x)$ são:
+
+$$
+\begin{aligned}
+\phi_1(x) &= \left[\frac4\pi\left(\frac{m\omega}{\hbar}\right)^3\right]^{1/4}x\,e^{-\frac12\frac{m\omega}{\hbar}x^2}\\
+\phi_2(x) &= \left(\frac{m\omega}{4\pi\hbar}\right)^{1/4}\left(2\frac{m\omega}{\hbar}x^2 - 1\right)e^{-\frac12\frac{m\omega}{\hbar}x^2}
+\end{aligned}
+$$ {#eq-4-161}
+
+::: {.passo}
+Passo a passo: $\phi_2$ a partir de $\phi_1$
+
+1. Com $\xi = \sqrt{m\omega/\hbar}\,x$, o exemplo em páginas deu $\phi_1 = \sqrt2\,\xi\,\phi_0$.
+
+2. Por (@eq-4-137), aplique $\hat a^\dagger$ e derive o produto $\xi e^{-\xi^2/2}$ (a derivada dá $(1 - \xi^2)e^{-\xi^2/2}$):
+$$
+\begin{aligned}
+\phi_2 &= \frac{1}{\sqrt2}\hat a^\dagger\phi_1 = \frac12\left(\xi - \frac{\dd}{\dd\xi}\right)\left(\sqrt2\,C\,\xi\,e^{-\xi^2/2}\right) \\
+&= \frac{C}{\sqrt2}\left[\xi^2 - (1 - \xi^2)\right]e^{-\xi^2/2} \\
+&= \frac{1}{\sqrt2}(2\xi^2 - 1)\,\phi_0
+\end{aligned}
+$$
+
+3. Volte para $x$, com $\sqrt2 = 4^{1/4}$:
+$$
+\frac{1}{\sqrt2}\left(\frac{m\omega}{\pi\hbar}\right)^{1/4} = \left(\frac{m\omega}{4\pi\hbar}\right)^{1/4}
+$$
+:::
+
+$\phi_2$ é par, como $(-1)^2$, e tem dois nós, em $\xi = \pm1/\sqrt2$.
+::::
+
+Em termos dos polinômios de Hermite usuais, $H_0 = 1$, $H_1 = 2\xi$, $H_2 = 4\xi^2 - 2$, todos os resultados acima cabem numa fórmula: $\phi_n = \left(\frac{m\omega}{\pi\hbar}\right)^{1/4}\frac{1}{\sqrt{2^nn!}}H_n(\xi)\,e^{-\xi^2/2}$. Confira com $\phi_2$: $\frac{1}{\sqrt8}(4\xi^2 - 2) = \frac{1}{\sqrt2}(2\xi^2 - 1)$.
+
+##### Como são essas funções
+
+A apostila mostra dois gráficos, para os três primeiros níveis: as funções de onda $\phi_0$, $\phi_1$, $\phi_2$ (Fig. 4.7) e as densidades de probabilidade $|\phi_0|^2$, $|\phi_1|^2$, $|\phi_2|^2$ (Fig. 4.8), em função de $\xi$. $\phi_0$ é um sino centrado na origem; $\phi_1$ é ímpar, com um vale à esquerda e um pico à direita; $\phi_2$ é par, com dois picos laterais e um vale no centro. As densidades têm 1, 2 e 3 picos.
+
+O gráfico abaixo mostra o mesmo para $n$ até 10. Cada $\phi_n$ está desenhada **na altura da sua energia**, sobre a parábola $V = \frac12m\omega^2x^2$. Os pontos verdes são os **pontos de retorno clássicos**, onde $E_n = V$: com $\xi$, $\frac12\xi^2 = n + \frac12$, ou seja, $\xi_0 = \sqrt{2n+1}$.
+
+::: {.widget data-w="m4oscilador"}
+:::
+
+Três coisas para observar no gráfico:
+
+- **Os níveis são igualmente espaçados**, de $\hbar\omega$, ao contrário do poço infinito (@sec-m4-poco), onde $E_n$ cresce como $n^2$.
+- **A função de onda entra na região proibida.** Fora dos pontos de retorno, onde $E < V$, uma partícula clássica nunca está. A quântica tem probabilidade não nula de estar lá: para $n = 0$, cerca de 16%.
+- **Para $n$ grande, o clássico reaparece.** Ligue a comparação com a densidade clássica: a partícula clássica é mais lenta perto dos pontos de retorno e passa mais tempo lá. Em média, $|\phi_n|^2$ segue essa curva, com oscilações cada vez mais rápidas.
+
+**Confira com o gráfico.** Para $n = 0$, a probabilidade de achar a partícula fora da região clássica é (3 casas) {{< qinput 0.157 tol=0.002 hints="Leia o valor no painel do gráfico com n = 0." >}}. Ela {{< qselect "diminui|aumenta|não muda" >}} quando $n$ cresce.
+
+##### Exercícios: superposições e mudanças de potencial
+
+Os dois exercícios abaixo usam tudo o que vimos: a evolução de estados estacionários (@sec-m4-estacionarios), a ação de $\hat X$ e $\hat P$ na base $\{\ket{\phi_n}\}$ e as funções de onda.
+
+:::::: {.exercicio}
+[Lista 5 · Exercício 11]{.lista} Uma partícula no potencial do oscilador harmônico está no estado inicial
+$$
+\psi(x,0) = A\left[3\,\phi_0(x) + 4\,\phi_1(x)\right]
+$$
+Cada item está numa página.
+
+::::: {.pagebypage}
+###### a) Normalização
+
+**a.** Determine $A$ (real e positivo).
+
+$A =$ {{< qinput 1/5|0.2|0,2 size=5 hints="Os φₙ são ortonormais: some os quadrados dos coeficientes." >}}
+
+::: {.qsolution}
+1. **Expanda e use a ortonormalidade** (@eq-4-143): os termos cruzados são zero.
+   $$
+   \begin{aligned}
+   \braket{\psi}{\psi} &= |A|^2\left(9\braket{\phi_0}{\phi_0} + 12\braket{\phi_0}{\phi_1} + 12\braket{\phi_1}{\phi_0} + 16\braket{\phi_1}{\phi_1}\right) \\
+   &= |A|^2(9 + 0 + 0 + 16) \\
+   &= 25|A|^2 = 1
+   \end{aligned}
+   $$
+2. **Resolva.** $|A|^2 = 1/25$, e com $A$ real e positivo, $A = 1/5$.
+:::
+
+###### b) A evolução temporal
+
+**b.** Obtenha $\psi(x,t)$ e $|\psi(x,t)|^2$.
+
+$|\psi(x,t)|^2 = \frac{1}{25}\left[9\phi_0^2 + 16\phi_1^2 + \gamma\,\phi_0\phi_1\cos(\Omega t)\right]$ com $\gamma =$ {{< qinput 24 >}} e $\Omega =$ {{< qselect "\omega;; 2\omega;; \omega/2;; 3\omega/2" latex=true >}}
+
+::: {.qsolution}
+1. **Cada estado estacionário ganha a sua fase.** $\phi_n$ tem energia $E_n = (n + \tfrac12)\hbar\omega$ e evolui com $e^{-iE_nt/\hbar}$: $e^{-i\omega t/2}$ para $n = 0$ e $e^{-3i\omega t/2}$ para $n = 1$.
+2. **Escreva $\psi(x,t)$.**
+   $$\psi(x,t) = \frac15\left[3\,\phi_0(x)\,e^{-i\omega t/2} + 4\,\phi_1(x)\,e^{-3i\omega t/2}\right]$$
+3. **Tome o módulo ao quadrado.** As funções $\phi_0$ e $\phi_1$ são reais. Multiplique $\psi^*\psi$ e junte os termos cruzados com $e^{i\theta} + e^{-i\theta} = 2\cos\theta$:
+   $$
+   \begin{aligned}
+   |\psi(x,t)|^2 &= \frac{1}{25}\left[3\phi_0e^{i\omega t/2} + 4\phi_1e^{3i\omega t/2}\right]\left[3\phi_0e^{-i\omega t/2} + 4\phi_1e^{-3i\omega t/2}\right] \\
+   &= \frac{1}{25}\left[9\,\phi_0^2 + 16\,\phi_1^2 + 12\,\phi_0\phi_1\left(e^{-i\omega t} + e^{i\omega t}\right)\right] \\
+   &= \frac{1}{25}\left[9\,\phi_0^2 + 16\,\phi_1^2 + 24\,\phi_0\phi_1\cos(\omega t)\right]
+   \end{aligned}
+   $$
+4. **Leia o resultado.** A densidade oscila com a diferença das energias dividida por $\hbar$, $(E_1 - E_0)/\hbar = \omega$. Como $\phi_0\phi_1$ é ímpar, o pacote balança de um lado para o outro.
+:::
+
+###### c) Os valores médios
+
+**c.** Calcule $\langle\hat X\rangle$ e $\langle\hat P\rangle$.
+
+$\langle\hat X\rangle = \kappa\sqrt{\dfrac{\hbar}{2m\omega}}\cos(\omega t)$ com $\kappa =$ {{< qinput 24/25|0.96|0,96 size=6 >}}, e $\langle\hat P\rangle =$ {{< qselect "-\frac{24}{25}\sqrt{\frac{m\hbar\omega}{2}}\sin(\omega t);; \frac{24}{25}\sqrt{\frac{m\hbar\omega}{2}}\sin(\omega t);; -\frac{24}{25}\sqrt{\frac{m\hbar\omega}{2}}\cos(\omega t);; 0" latex=true >}}
+
+::: {.qsolution}
+1. **Só os termos cruzados contam.** Por (@eq-4-151), $\mel{\phi_n}{\hat X}{\phi_n} = 0$, e os únicos elementos entre $\phi_0$ e $\phi_1$ são $\mel{\phi_0}{\hat X}{\phi_1} = \mel{\phi_1}{\hat X}{\phi_0} = \sqrt{\frac{\hbar}{2m\omega}}$.
+2. **$\langle\hat X\rangle$.** Com os coeficientes $c_0 = \frac35e^{-i\omega t/2}$ e $c_1 = \frac45e^{-3i\omega t/2}$, sobram os dois termos cruzados:
+   $$
+   \begin{aligned}
+   \langle\hat X\rangle &= c_0^*c_1\mel{\phi_0}{\hat X}{\phi_1} + c_1^*c_0\mel{\phi_1}{\hat X}{\phi_0} \\
+   &= \frac{12}{25}\sqrt{\frac{\hbar}{2m\omega}}\left(e^{i\omega t/2}e^{-3i\omega t/2} + e^{3i\omega t/2}e^{-i\omega t/2}\right) \\
+   &= \frac{12}{25}\sqrt{\frac{\hbar}{2m\omega}}\left(e^{-i\omega t} + e^{i\omega t}\right) \\
+   &= \frac{24}{25}\sqrt{\frac{\hbar}{2m\omega}}\cos(\omega t)
+   \end{aligned}
+   $$
+3. **Os elementos de $\hat P$.** Por (@eq-4-152), $\mel{\phi_0}{\hat P}{\phi_1} = -i\sqrt{\frac{m\hbar\omega}{2}}$ (termo $-\sqrt n\,\delta_{n',n-1}$ com $n = 1$) e $\mel{\phi_1}{\hat P}{\phi_0} = +i\sqrt{\frac{m\hbar\omega}{2}}$ (termo $\sqrt{n+1}\,\delta_{n',n+1}$ com $n = 0$).
+4. **$\langle\hat P\rangle$.** Mesma estrutura, agora com $e^{i\theta} - e^{-i\theta} = 2i\sin\theta$:
+   $$
+   \begin{aligned}
+   \langle\hat P\rangle &= \frac{12}{25}\sqrt{\frac{m\hbar\omega}{2}}\left(-i\,e^{-i\omega t} + i\,e^{i\omega t}\right) \\
+   &= \frac{12}{25}\sqrt{\frac{m\hbar\omega}{2}}\;i\cdot2i\sin(\omega t) \\
+   &= -\frac{24}{25}\sqrt{\frac{m\hbar\omega}{2}}\sin(\omega t)
+   \end{aligned}
+   $$
+5. **Confira com Ehrenfest** (@sec-m4-ehrenfest). Derive $\langle\hat X\rangle$ e use $m\omega\sqrt{\hbar/2m\omega} = \sqrt{m\hbar\omega/2}$:
+   $$
+   \begin{aligned}
+   m\frac{\dd}{\dd t}\langle\hat X\rangle &= -\frac{24}{25}\,m\omega\sqrt{\frac{\hbar}{2m\omega}}\sin(\omega t) \\
+   &= -\frac{24}{25}\sqrt{\frac{m\hbar\omega}{2}}\sin(\omega t) \\
+   &= \langle\hat P\rangle \quad ✓
+   \end{aligned}
+   $$
+   O valor médio oscila como um oscilador clássico.
+:::
+
+###### d) Medidas de energia
+
+**d.** Ao medir a energia da partícula, que valores podem ser obtidos e com que probabilidades?
+
+$\mathcal P\left(\tfrac12\hbar\omega\right) =$ {{< qinput 9/25|0.36|0,36 size=6 >}}, $\;\mathcal P\left(\tfrac32\hbar\omega\right) =$ {{< qinput 16/25|0.64|0,64 size=6 >}} e $\langle\hat H\rangle/\hbar\omega =$ {{< qinput 1.14|57/50|1,14 size=6 >}}
+
+::: {.qsolution}
+1. **Os valores possíveis** são os autovalores de $\hat H$ que aparecem na expansão: $E_0 = \frac12\hbar\omega$ e $E_1 = \frac32\hbar\omega$.
+2. **As probabilidades** são os módulos ao quadrado dos coeficientes. As fases têm módulo 1, então não dependem do tempo:
+   $$
+   \begin{aligned}
+   \mathcal P(E_0) &= \left|\tfrac35e^{-i\omega t/2}\right|^2 = \frac{9}{25} \\
+   \mathcal P(E_1) &= \left|\tfrac45e^{-3i\omega t/2}\right|^2 = \frac{16}{25}
+   \end{aligned}
+   $$
+3. **O valor médio.** Some cada energia vezes a sua probabilidade:
+   $$
+   \begin{aligned}
+   \langle\hat H\rangle &= \frac{9}{25}\cdot\frac12\hbar\omega + \frac{16}{25}\cdot\frac32\hbar\omega \\
+   &= \frac{9 + 48}{50}\hbar\omega \\
+   &= \frac{57}{50}\hbar\omega
+   \end{aligned}
+   $$
+:::
+:::::
+::::::
+
+:::: {.exercicio}
+[Lista 5 · Exercício 12]{.lista} Uma partícula está no estado fundamental do oscilador harmônico com frequência clássica $\omega$ quando, repentinamente, a constante da mola quadruplica, fazendo com que $\omega' = 2\omega$, sem mudar inicialmente a função de onda. Qual a probabilidade de uma medida de energia resultar no valor $\hbar\omega/2$? Qual a probabilidade de se obter $\hbar\omega$?
+
+**Confira.** Os valores possíveis de energia no novo oscilador são {{< qselect "\hbar\omega,\ 3\hbar\omega,\ 5\hbar\omega,\dots;; \tfrac12\hbar\omega,\ \tfrac32\hbar\omega,\ \tfrac52\hbar\omega,\dots;; \hbar\omega,\ 2\hbar\omega,\ 3\hbar\omega,\dots;; 2\hbar\omega,\ 4\hbar\omega,\ 6\hbar\omega,\dots" latex=true >}}
+
+$\mathcal P(\hbar\omega/2) =$ {{< qinput 0 >}} e $\mathcal P(\hbar\omega) =$ {{< qinput "\frac{2\sqrt2}{3}" latex=true tol=0.003 hints="É o quadrado da integral do produto das duas gaussianas fundamentais. Escreva em LaTeX ou como decimal." >}}
+
+::: {.qsolution}
+1. **O novo espectro.** Depois da mudança, $E'_n = \hbar\omega'\left(n + \frac12\right) = \hbar\omega(2n + 1)$: $\hbar\omega$, $3\hbar\omega$, $5\hbar\omega$, ...
+2. **$\hbar\omega/2$ não é autovalor.** Uma medida só pode dar um autovalor do hamiltoniano **novo**. Então $\mathcal P(\hbar\omega/2) = 0$, embora essa fosse a energia antes da mudança.
+3. **$\hbar\omega$ é o novo fundamental.** A probabilidade é $|\braket{\phi'_0}{\phi_0}|^2$, com as duas gaussianas de (@eq-4-157): $\phi_0 = \left(\frac{\alpha}{\pi}\right)^{1/4}e^{-\alpha x^2/2}$ com $\alpha = m\omega/\hbar$, e $\phi'_0$ igual com $\alpha' = 2\alpha$.
+4. **A integral.** Os expoentes se somam; integre a gaussiana com (@eq-4-156), $a = (\alpha + \alpha')/2$, e ponha $\alpha' = 2\alpha$:
+   $$
+   \begin{aligned}
+   \braket{\phi'_0}{\phi_0} &= \frac{(\alpha\alpha')^{1/4}}{\sqrt\pi}\int_{-\infty}^{\infty}e^{-\frac{\alpha + \alpha'}{2}x^2}\dd x \\
+   &= \frac{(\alpha\alpha')^{1/4}}{\sqrt\pi}\sqrt{\frac{2\pi}{\alpha + \alpha'}} \\
+   &= (\alpha\alpha')^{1/4}\sqrt{\frac{2}{\alpha + \alpha'}} \\
+   &= (2\alpha^2)^{1/4}\sqrt{\frac{2}{3\alpha}} \\
+   &= \frac{2^{1/4}\sqrt2}{\sqrt3} = \frac{2^{3/4}}{\sqrt3}
+   \end{aligned}
+   $$
+5. **Eleve ao quadrado.**
+   $$
+   \begin{aligned}
+   \mathcal P(\hbar\omega) &= \left(\frac{2^{3/4}}{\sqrt3}\right)^2 \\
+   &= \frac{2^{3/2}}{3} = \frac{2\sqrt2}{3}\approx0{,}943
+   \end{aligned}
+   $$
+   O resto (cerca de 6%) vai para $5\hbar\omega$, $9\hbar\omega$, ...: os estados ímpares do novo oscilador ($3\hbar\omega$, $7\hbar\omega$, ...) não aparecem, porque $\phi_0$ é par.
+:::
+::::
+
+Para fechar a seção, os **estados coerentes**: superposições de todos os $\ket{\phi_n}$ que se comportam quase como um oscilador clássico. O exercício abaixo, da Lista 6, usa (@eq-4-145) a (@eq-4-148) em todos os itens.
+
+:::::: {.exercicio}
+[Lista 6 · Exercício 6]{.lista} Os **estados coerentes** do oscilador harmônico são autovetores do operador de aniquilação, $\hat a\ket\alpha = \alpha\ket\alpha$, com $\alpha$ complexo. Cada item está numa página.
+
+::::: {.pagebypage}
+###### a) Os valores médios
+
+**a.** Determine $\langle\hat X\rangle$, $\langle\hat P\rangle$, $\langle\hat X^2\rangle$ e $\langle\hat P^2\rangle$ (escreva $\hat X$ e $\hat P$ com $\hat a$ e $\hat a^\dagger$).
+
+::: {.qsolution}
+1. **Escreva os operadores.** $\hat X = \sqrt{\frac{\hbar}{2m\omega}}(\hat a + \hat a^\dagger)$ e $\hat P = i\sqrt{\frac{m\hbar\omega}{2}}(\hat a^\dagger - \hat a)$.
+2. **A regra de ouro.** $\hat a\ket\alpha = \alpha\ket\alpha$ e, tomando o adjunto, $\bra\alpha\hat a^\dagger = \alpha^*\bra\alpha$. Então $\langle\hat a\rangle = \alpha$ e $\langle\hat a^\dagger\rangle = \alpha^*$.
+3. **Os lineares.** Troque cada operador pelo seu valor médio:
+   $$
+   \begin{aligned}
+   \langle\hat X\rangle &= \sqrt{\frac{\hbar}{2m\omega}}\left(\langle\hat a\rangle + \langle\hat a^\dagger\rangle\right) = \sqrt{\frac{\hbar}{2m\omega}}(\alpha + \alpha^*) \\
+   \langle\hat P\rangle &= i\sqrt{\frac{m\hbar\omega}{2}}\left(\langle\hat a^\dagger\rangle - \langle\hat a\rangle\right) = i\sqrt{\frac{m\hbar\omega}{2}}(\alpha^* - \alpha)
+   \end{aligned}
+   $$
+4. **Os quadrados: ordem normal.** Expanda $(\hat a + \hat a^\dagger)^2$ e troque $\hat a\hat a^\dagger = \hat a^\dagger\hat a + 1$. Com todos os $\hat a^\dagger$ à esquerda, cada um vira $\alpha^*$ (agindo no bra) e cada $\hat a$ vira $\alpha$ (agindo no ket):
+   $$
+   \begin{aligned}
+   (\hat a + \hat a^\dagger)^2 &= \hat a^2 + \hat a\hat a^\dagger + \hat a^\dagger\hat a + \hat a^{\dagger2} \\
+   &= \hat a^2 + 2\hat a^\dagger\hat a + 1 + \hat a^{\dagger2} \\
+   \langle\hat X^2\rangle &= \frac{\hbar}{2m\omega}\left(\alpha^2 + 2\alpha^*\alpha + 1 + \alpha^{*2}\right) \\
+   &= \frac{\hbar}{2m\omega}\big[(\alpha + \alpha^*)^2 + 1\big]
+   \end{aligned}
+   $$
+5. **O mesmo para $\hat P$.** Agora com $i^2 = -1$ na frente e os sinais trocados nos termos cruzados:
+   $$
+   \begin{aligned}
+   (\hat a^\dagger - \hat a)^2 &= \hat a^{\dagger2} - \hat a^\dagger\hat a - \hat a\hat a^\dagger + \hat a^2 \\
+   &= \hat a^{\dagger2} - 2\hat a^\dagger\hat a - 1 + \hat a^2 \\
+   \langle\hat P^2\rangle &= -\frac{m\hbar\omega}{2}\left(\alpha^{*2} - 2\alpha^*\alpha - 1 + \alpha^2\right) \\
+   &= \frac{m\hbar\omega}{2}\big[1 - (\alpha^* - \alpha)^2\big]
+   \end{aligned}
+   $$
+:::
+
+###### b) As incertezas
+
+**b.** Determine $\Delta\hat X$ e $\Delta\hat P$ e mostre que $\Delta\hat X\Delta\hat P = \hbar/2$.
+
+$\Delta\hat X\,\Delta\hat P/\hbar =$ {{< qinput 0.5|1/2|0,5 size=4 >}} e $\Delta\hat X = \sqrt{\hbar/2m\omega}$ {{< qselect "não depende de $\alpha$;; cresce com $|\alpha|$;; diminui com $|\alpha|$" latex=true >}}
+
+::: {.qsolution}
+1. **Use $\Delta\hat X^2 = \langle\hat X^2\rangle - \langle\hat X\rangle^2$.** O termo $(\alpha + \alpha^*)^2$ aparece nos dois e se cancela:
+   $$
+   \begin{aligned}
+   \Delta\hat X^2 &= \frac{\hbar}{2m\omega}\big[(\alpha + \alpha^*)^2 + 1\big] - \frac{\hbar}{2m\omega}(\alpha + \alpha^*)^2 \\
+   &= \frac{\hbar}{2m\omega}
+   \end{aligned}
+   $$
+2. **O mesmo para $\hat P$.** Como $i^2 = -1$, $\langle\hat P\rangle^2 = -\frac{m\hbar\omega}{2}(\alpha^* - \alpha)^2$:
+   $$
+   \begin{aligned}
+   \Delta\hat P^2 &= \frac{m\hbar\omega}{2}\big[1 - (\alpha^* - \alpha)^2\big] + \frac{m\hbar\omega}{2}(\alpha^* - \alpha)^2 \\
+   &= \frac{m\hbar\omega}{2}
+   \end{aligned}
+   $$
+3. **Multiplique.** Para qualquer $\alpha$:
+   $$
+   \begin{aligned}
+   \Delta\hat X\,\Delta\hat P &= \sqrt{\frac{\hbar}{2m\omega}\cdot\frac{m\hbar\omega}{2}} \\
+   &= \sqrt{\frac{\hbar^2}{4}} = \frac\hbar2 \quad\blacksquare
+   \end{aligned}
+   $$
+:::
+
+###### c) Os coeficientes na base de energia
+
+**c.** Escrevendo $\ket\alpha = \sum_n c_n\ket{\phi_n}$, mostre que $c_n = \dfrac{\alpha^n}{\sqrt{n!}}c_0$.
+
+::: {.qsolution}
+1. **Aplique $\hat a$ à expansão.** Use $\hat a\ket{\phi_n} = \sqrt n\ket{\phi_{n-1}}$ (@eq-4-146) (o termo $n = 0$ some) e troque o índice para $n\to n+1$:
+   $$
+   \begin{aligned}
+   \hat a\ket\alpha &= \sum_{n\geq0}c_n\,\hat a\ket{\phi_n} \\
+   &= \sum_{n\geq1}c_n\sqrt n\ket{\phi_{n-1}} \\
+   &= \sum_{n\geq0}c_{n+1}\sqrt{n+1}\ket{\phi_n}
+   \end{aligned}
+   $$
+2. **Compare os coeficientes** de $\ket{\phi_n}$ em $\hat a\ket\alpha = \alpha\ket\alpha$: $\sqrt{n+1}\,c_{n+1} = \alpha\,c_n$.
+3. **Itere.** Cada passo traz um $\alpha$ e um $1/\sqrt{k}$:
+   $$
+   \begin{aligned}
+   c_n &= \frac{\alpha}{\sqrt n}\,c_{n-1} \\
+   &= \frac{\alpha}{\sqrt n}\frac{\alpha}{\sqrt{n-1}}\,c_{n-2} \\
+   &= \dots \\
+   &= \frac{\alpha^n}{\sqrt{n(n-1)\cdots1}}\,c_0 = \frac{\alpha^n}{\sqrt{n!}}\,c_0 \quad\blacksquare
+   \end{aligned}
+   $$
+:::
+
+###### d) A constante c0
+
+**d.** Determine $c_0$.
+
+$c_0 =$ {{< qselect "e^{-|\alpha|^2/2};; e^{-|\alpha|^2};; \frac{1}{\sqrt2};; e^{-\alpha/2}" latex=true >}} (escolhendo $c_0$ real e positivo)
+
+::: {.qsolution}
+1. **Normalize e reconheça a série.** Use $|\alpha^n|^2 = (|\alpha|^2)^n$ e $\sum_n\frac{x^n}{n!} = e^x$:
+   $$
+   \begin{aligned}
+   \sum_n|c_n|^2 &= |c_0|^2\sum_n\frac{(|\alpha|^2)^n}{n!} \\
+   &= |c_0|^2e^{|\alpha|^2} = 1
+   \end{aligned}
+   $$
+2. **Resolva.** $|c_0|^2 = e^{-|\alpha|^2}$; com $c_0$ real e positivo, $c_0 = e^{-|\alpha|^2/2}$.
+:::
+
+###### e) A evolução temporal
+
+**e.** Determine $\ket{\alpha(t)}$ e mostre que ele continua autovetor de $\hat a$, com autovalor $\alpha(t) = e^{-i\omega t}\alpha$.
+
+::: {.qsolution}
+1. **Evolua cada termo e ponha a fase global em evidência.** $\ket{\phi_n}$ tem energia $(n + \tfrac12)\hbar\omega$ e ganha $e^{-i(n+1/2)\omega t}$. O fator $e^{-i\omega t/2}$ sai da soma:
+   $$
+   \begin{aligned}
+   \ket{\alpha(t)} &= e^{-|\alpha|^2/2}\sum_n\frac{\alpha^n}{\sqrt{n!}}e^{-i(n+1/2)\omega t}\ket{\phi_n} \\
+   &= e^{-i\omega t/2}\,e^{-|\alpha|^2/2}\sum_n\frac{\alpha^ne^{-in\omega t}}{\sqrt{n!}}\ket{\phi_n} \\
+   &= e^{-i\omega t/2}\,e^{-|\alpha|^2/2}\sum_n\frac{(\alpha e^{-i\omega t})^n}{\sqrt{n!}}\ket{\phi_n}
+   \end{aligned}
+   $$
+2. **Reconheça.** Como $|\alpha e^{-i\omega t}| = |\alpha|$, a soma é exatamente $\ket{\alpha e^{-i\omega t}}$, a menos da fase global. Pelo item c, ele é autovetor de $\hat a$ com autovalor $\alpha(t) = \alpha e^{-i\omega t}$. $\blacksquare$
+:::
+
+###### f) O estado fundamental
+
+**f.** O estado fundamental $\ket{\phi_0}$ é um estado coerente? Se for, qual é o autovalor de $\hat a$?
+
+{{< qselect "Sim, com $\alpha = 0$;; \text{Não};; Sim, com $\alpha = 1$;; Sim, com $\alpha = \hbar\omega/2$" latex=true >}}
+
+::: {.qsolution}
+1. **Aplique $\hat a$.** $\hat a\ket{\phi_0} = 0$ (@eq-4-130), porque não há degrau abaixo do fundamental.
+2. **Leia como autovalor.**
+   $$
+   \begin{aligned}
+   \hat a\ket{\phi_0} &= 0 \\
+   &= 0\cdot\ket{\phi_0}
+   \end{aligned}
+   $$
+   Então $\ket{\phi_0}$ é autovetor de $\hat a$ com autovalor 0. Confira com os itens c e d: com $\alpha = 0$, só sobra $c_0 = 1$.
+:::
+:::::
+::::::

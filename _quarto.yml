@@ -1,5 +1,42 @@
 project:
-  type: default
+  type: book
   output-dir: _site
-  render: [modulo5.qmd]
+  post-render: tools/renumber.py
+
 lang: pt
+
+book:
+  title: "Mecânica Quântica I"
+  subtitle: "Módulos 4 e 5, reescritos passo a passo"
+  site-url: https://wizorx.github.io/mecanica-quantica-modulo5/
+  search: true
+  page-navigation: true
+  chapters:
+    - index.qmd
+    - modulo4.qmd
+    - modulo5.qmd
+
+number-sections: true
+number-depth: 3
+crossref:
+  chapters: true
+  eq-prefix: "Eq."
+
+format:
+  html:
+    theme: [cosmo, theme.scss]
+    html-math-method: katex
+    toc: true
+    toc-depth: 3
+    toc-expand: 2
+    toc-title: "Nesta página"
+    crossrefs-hover: true
+    smooth-scroll: true
+    include-in-header: _header.html
+    include-after-body: [_katex-fast.html, _widgets.html]
+
+filters:
+  - shortiquiz
+  - stepbystep
+stepbystep:
+  headers-level: 6

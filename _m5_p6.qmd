@@ -63,7 +63,14 @@ $$ {#eq-5-258}
 ::: {.passo}
 Passo a passo: por que os termos cruzados somem
 
-Abra os quadrados. Chame $M = m_1 + m_2$.
+Abra os quadrados. Chame $M = m_1 + m_2$. Com $(\mathbf a \pm \mathbf b)^2 = \mathbf a^2 \pm 2\,\mathbf a\cdot\mathbf b + \mathbf b^2$:
+$$
+\begin{aligned}
+\tfrac12m_1\Big(\dot{\mathbf r}_G + \tfrac{m_2}{M}\dot{\mathbf r}\Big)^2 &= \tfrac12m_1\dot{\mathbf r}_G^2 + \tfrac{m_1m_2}{M}\,\dot{\mathbf r}_G\cdot\dot{\mathbf r} + \tfrac12\tfrac{m_1m_2^2}{M^2}\,\dot{\mathbf r}^2\\
+\tfrac12m_2\Big(\dot{\mathbf r}_G - \tfrac{m_1}{M}\dot{\mathbf r}\Big)^2 &= \tfrac12m_2\dot{\mathbf r}_G^2 - \tfrac{m_1m_2}{M}\,\dot{\mathbf r}_G\cdot\dot{\mathbf r} + \tfrac12\tfrac{m_2m_1^2}{M^2}\,\dot{\mathbf r}^2
+\end{aligned}
+$$
+Agora some as duas linhas, termo a termo:
 
 - Termos em $\dot{\mathbf r}_G^2$: $\frac12m_1 + \frac12m_2 = \frac12M$.
 - Termos cruzados $\dot{\mathbf r}_G\cdot\dot{\mathbf r}$: $m_1\frac{m_2}{M} - m_2\frac{m_1}{M} = 0$. **Somem.**
@@ -231,12 +238,36 @@ com análogos em $y$ e $z$, e **todos os outros comutadores são zero**.
 ::: {.passo}
 Passo a passo: os quatro comutadores em $x$
 
-Só sobrevivem os pares $(\hat X_1,\hat P_{1x})$ e $(\hat X_2,\hat P_{2x})$, cada um dando $i\hbar$.
+Substitua as definições (@eq-5-271)–(@eq-5-274) e abra cada comutador por linearidade. Só sobrevivem os pares $(\hat X_1,\hat P_{1x})$ e $(\hat X_2,\hat P_{2x})$, cada um dando $i\hbar$; os pares de partículas diferentes, como $[\hat X_1,\hat P_{2x}]$, são zero.
 
-- $[\hat X_G,\hat P_{Gx}] = \frac{1}{M}\big(m_1[\hat X_1,\hat P_{1x}] + m_2[\hat X_2,\hat P_{2x}]\big) = \frac{(m_1 + m_2)\,i\hbar}{M} = i\hbar$.
-- $[\hat X,\hat P_x] = \frac{1}{M}\big(m_2[\hat X_1,\hat P_{1x}] + m_1[\hat X_2,\hat P_{2x}]\big) = \frac{(m_2 + m_1)\,i\hbar}{M} = i\hbar$. (O sinal do segundo: $(-\hat X_2)$ com $(-m_1\hat P_{2x})$ dá $+m_1$.)
-- $[\hat X_G,\hat P_x] = \frac{1}{M^2}\big(m_1m_2[\hat X_1,\hat P_{1x}] - m_2m_1[\hat X_2,\hat P_{2x}]\big) = 0$.
-- $[\hat X,\hat P_{Gx}] = [\hat X_1,\hat P_{1x}] - [\hat X_2,\hat P_{2x}] = i\hbar - i\hbar = 0$.
+$$
+\begin{aligned}
+[\hat X_G,\hat P_{Gx}] &= \Big[\tfrac{m_1\hat X_1 + m_2\hat X_2}{M},\; \hat P_{1x} + \hat P_{2x}\Big]\\
+&= \tfrac{1}{M}\big(m_1[\hat X_1,\hat P_{1x}] + m_2[\hat X_2,\hat P_{2x}]\big)\\
+&= \tfrac{(m_1 + m_2)\,i\hbar}{M} = i\hbar
+\end{aligned}
+$$
+
+No próximo, o sinal do segundo termo: $(-\hat X_2)$ com $(-m_1\hat P_{2x})$ dá $+m_1$.
+$$
+\begin{aligned}
+[\hat X,\hat P_x] &= \Big[\hat X_1 - \hat X_2,\; \tfrac{m_2\hat P_{1x} - m_1\hat P_{2x}}{M}\Big]\\
+&= \tfrac{1}{M}\big(m_2[\hat X_1,\hat P_{1x}] + m_1[\hat X_2,\hat P_{2x}]\big)\\
+&= \tfrac{(m_2 + m_1)\,i\hbar}{M} = i\hbar
+\end{aligned}
+$$
+
+Os dois comutadores cruzados se cancelam:
+$$
+\begin{aligned}
+[\hat X_G,\hat P_x] &= \Big[\tfrac{m_1\hat X_1 + m_2\hat X_2}{M},\; \tfrac{m_2\hat P_{1x} - m_1\hat P_{2x}}{M}\Big]\\
+&= \tfrac{1}{M^2}\big(m_1m_2[\hat X_1,\hat P_{1x}] - m_2m_1[\hat X_2,\hat P_{2x}]\big)\\
+&= \tfrac{m_1m_2\,(i\hbar - i\hbar)}{M^2} = 0\\[4pt]
+[\hat X,\hat P_{Gx}] &= [\hat X_1 - \hat X_2,\; \hat P_{1x} + \hat P_{2x}]\\
+&= [\hat X_1,\hat P_{1x}] - [\hat X_2,\hat P_{2x}]\\
+&= i\hbar - i\hbar = 0
+\end{aligned}
+$$
 :::
 
 Então $\{\hat{\mathbf R},\hat{\mathbf P}\}$ e $\{\hat{\mathbf R}_G,\hat{\mathbf P}_G\}$ obedecem, cada um, às relações canônicas, e cada observável de um conjunto comuta com cada um do outro. Podemos pensar neles como posição e momento de **duas partículas fictícias independentes**.
@@ -262,12 +293,22 @@ $$ {#eq-5-279}
 ::: {.passo}
 Passo a passo: a energia cinética nas novas variáveis
 
-Use (@eq-5-275):
+Use (@eq-5-275). Como $\hat{\mathbf P}_G$ e $\hat{\mathbf P}$ comutam, $\hat{\mathbf P}_G\cdot\hat{\mathbf P}$ e $\hat{\mathbf P}\cdot\hat{\mathbf P}_G$ são iguais, e o termo cruzado aparece com fator 2:
 $$
-\frac{\hat{\mathbf P}_1^2}{2m_1} = \frac{m_1}{2M^2}\hat{\mathbf P}_G^2 + \frac{\hat{\mathbf P}_G\cdot\hat{\mathbf P}}{M} + \frac{\hat{\mathbf P}^2}{2m_1}, \qquad
-\frac{\hat{\mathbf P}_2^2}{2m_2} = \frac{m_2}{2M^2}\hat{\mathbf P}_G^2 - \frac{\hat{\mathbf P}_G\cdot\hat{\mathbf P}}{M} + \frac{\hat{\mathbf P}^2}{2m_2}
+\begin{aligned}
+\frac{\hat{\mathbf P}_1^2}{2m_1} &= \frac{1}{2m_1}\Big(\frac{m_1}{M}\hat{\mathbf P}_G + \hat{\mathbf P}\Big)^2 = \frac{1}{2m_1}\Big(\frac{m_1^2}{M^2}\hat{\mathbf P}_G^2 + 2\frac{m_1}{M}\hat{\mathbf P}_G\cdot\hat{\mathbf P} + \hat{\mathbf P}^2\Big)\\
+&= \frac{m_1}{2M^2}\hat{\mathbf P}_G^2 + \frac{\hat{\mathbf P}_G\cdot\hat{\mathbf P}}{M} + \frac{\hat{\mathbf P}^2}{2m_1}\\
+\frac{\hat{\mathbf P}_2^2}{2m_2} &= \frac{1}{2m_2}\Big(\frac{m_2}{M}\hat{\mathbf P}_G - \hat{\mathbf P}\Big)^2 = \frac{1}{2m_2}\Big(\frac{m_2^2}{M^2}\hat{\mathbf P}_G^2 - 2\frac{m_2}{M}\hat{\mathbf P}_G\cdot\hat{\mathbf P} + \hat{\mathbf P}^2\Big)\\
+&= \frac{m_2}{2M^2}\hat{\mathbf P}_G^2 - \frac{\hat{\mathbf P}_G\cdot\hat{\mathbf P}}{M} + \frac{\hat{\mathbf P}^2}{2m_2}
+\end{aligned}
 $$
-(como $\hat{\mathbf P}_G$ e $\hat{\mathbf P}$ comutam, $(\hat{\mathbf P}_G\cdot\hat{\mathbf P})$ e $(\hat{\mathbf P}\cdot\hat{\mathbf P}_G)$ são iguais e o termo cruzado aparece com fator 2). Somando: os termos cruzados se cancelam, $\frac{m_1 + m_2}{2M^2}\hat{\mathbf P}_G^2 = \frac{\hat{\mathbf P}_G^2}{2M}$, e $\frac{\hat{\mathbf P}^2}{2}\left(\frac{1}{m_1} + \frac{1}{m_2}\right) = \frac{\hat{\mathbf P}^2}{2\mu}$ por (@eq-5-261).
+Somando, os termos cruzados se cancelam; use $m_1 + m_2 = M$ e (@eq-5-261):
+$$
+\begin{aligned}
+\frac{\hat{\mathbf P}_1^2}{2m_1} + \frac{\hat{\mathbf P}_2^2}{2m_2} &= \frac{m_1 + m_2}{2M^2}\hat{\mathbf P}_G^2 + \frac{\hat{\mathbf P}^2}{2}\left(\frac{1}{m_1} + \frac{1}{m_2}\right)\\
+&= \frac{\hat{\mathbf P}_G^2}{2M} + \frac{\hat{\mathbf P}^2}{2\mu}
+\end{aligned}
+$$
 :::
 
 O hamiltoniano é uma soma de dois termos
@@ -419,12 +460,20 @@ os momentos angulares das duas partículas fictícias. ($\Lop_G$ e $\Lop$ são m
 ::: {.passo}
 Passo a passo: (@eq-5-296)
 
-Substitua (@eq-5-257) (versão operador) e (@eq-5-275):
+Substitua (@eq-5-257) (versão operador) e (@eq-5-275), e distribua o produto vetorial (sem trocar a ordem dos fatores):
 $$
 \begin{aligned}
-\hat{\mathbf R}_1\times\hat{\mathbf P}_1 &= \tfrac{m_1}{M}\hat{\mathbf R}_G\times\hat{\mathbf P}_G + \hat{\mathbf R}_G\times\hat{\mathbf P} + \tfrac{m_1m_2}{M^2}\hat{\mathbf R}\times\hat{\mathbf P}_G + \tfrac{m_2}{M}\hat{\mathbf R}\times\hat{\mathbf P}\\
-\hat{\mathbf R}_2\times\hat{\mathbf P}_2 &= \tfrac{m_2}{M}\hat{\mathbf R}_G\times\hat{\mathbf P}_G - \hat{\mathbf R}_G\times\hat{\mathbf P} - \tfrac{m_1m_2}{M^2}\hat{\mathbf R}\times\hat{\mathbf P}_G + \tfrac{m_1}{M}\hat{\mathbf R}\times\hat{\mathbf P}
+\hat{\mathbf R}_1\times\hat{\mathbf P}_1 &= \Big(\hat{\mathbf R}_G + \tfrac{m_2}{M}\hat{\mathbf R}\Big)\times\Big(\tfrac{m_1}{M}\hat{\mathbf P}_G + \hat{\mathbf P}\Big)\\
+&= \tfrac{m_1}{M}\hat{\mathbf R}_G\times\hat{\mathbf P}_G + \hat{\mathbf R}_G\times\hat{\mathbf P} + \tfrac{m_1m_2}{M^2}\hat{\mathbf R}\times\hat{\mathbf P}_G + \tfrac{m_2}{M}\hat{\mathbf R}\times\hat{\mathbf P}\\
+\hat{\mathbf R}_2\times\hat{\mathbf P}_2 &= \Big(\hat{\mathbf R}_G - \tfrac{m_1}{M}\hat{\mathbf R}\Big)\times\Big(\tfrac{m_2}{M}\hat{\mathbf P}_G - \hat{\mathbf P}\Big)\\
+&= \tfrac{m_2}{M}\hat{\mathbf R}_G\times\hat{\mathbf P}_G - \hat{\mathbf R}_G\times\hat{\mathbf P} - \tfrac{m_1m_2}{M^2}\hat{\mathbf R}\times\hat{\mathbf P}_G + \tfrac{m_1}{M}\hat{\mathbf R}\times\hat{\mathbf P}
 \end{aligned}
 $$
-Somando, os termos mistos se cancelam e sobra $\hat{\mathbf R}_G\times\hat{\mathbf P}_G + \hat{\mathbf R}\times\hat{\mathbf P}$.
+Somando, os termos mistos se cancelam e $m_1 + m_2 = M$:
+$$
+\begin{aligned}
+\Lop_1 + \Lop_2 &= \tfrac{m_1 + m_2}{M}\hat{\mathbf R}_G\times\hat{\mathbf P}_G + (1 - 1)\,\hat{\mathbf R}_G\times\hat{\mathbf P} + \tfrac{m_1m_2 - m_1m_2}{M^2}\hat{\mathbf R}\times\hat{\mathbf P}_G + \tfrac{m_2 + m_1}{M}\hat{\mathbf R}\times\hat{\mathbf P}\\
+&= \hat{\mathbf R}_G\times\hat{\mathbf P}_G + \hat{\mathbf R}\times\hat{\mathbf P}
+\end{aligned}
+$$
 :::

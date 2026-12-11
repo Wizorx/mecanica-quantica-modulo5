@@ -162,11 +162,16 @@ O átomo se comporta como um **giroscópio**: $\dd\mathbf J/\dd t$ é perpendicu
 ::: {.passo}
 Passo a passo: a velocidade de precessão
 
-Com $\mathbf B = B_0\mathbf e_z$, (@eq-5-176) dá $\dot J_x = \gamma B_0 J_y$, $\dot J_y = -\gamma B_0 J_x$, $\dot J_z = 0$. Combine $J_+ = J_x + iJ_y$:
+Com $\mathbf B = B_0\mathbf e_z$, as componentes de $\mathbf J\times\mathbf B$ são $(J_yB_0,\; -J_xB_0,\; 0)$, e (@eq-5-176) dá $\dot J_x = \gamma B_0 J_y$, $\dot J_y = -\gamma B_0 J_x$, $\dot J_z = 0$. Combine $J_+ = J_x + iJ_y$ e ponha $-i\gamma B_0$ em evidência (note que $-i\cdot iJ_y = J_y$):
 $$
-\dot J_+ = \gamma B_0(J_y - iJ_x) = -i\gamma B_0(J_x + iJ_y) = -i\gamma B_0\,J_+
-\;\Rightarrow\; J_+(t) = J_+(0)\,e^{-i\gamma B_0 t}
+\begin{aligned}
+\dot J_+ &= \dot J_x + i\dot J_y\\
+&= \gamma B_0J_y - i\gamma B_0J_x\\
+&= -i\gamma B_0(J_x + iJ_y)\\
+&= -i\gamma B_0\,J_+
+\end{aligned}
 $$
+É a equação $\dot f = cf$, cuja solução é a exponencial: $J_+(t) = J_+(0)\,e^{-i\gamma B_0 t}$.
 A projeção de $\mathbf J$ no plano $xy$ gira com velocidade angular $-\gamma B_0$. (Guarde esse número: ele vai reaparecer na versão quântica.)
 :::
 
@@ -315,11 +320,39 @@ O passo a passo logo abaixo do exercício resolve o item a, por isso está tranc
 **a.** Encontre os autovalores e os autovetores normalizados de $\Sop_u$ em função de $\theta$ e $\phi$.
 
 ::: {.qsolution}
-1. **Autovalores sem conta.** A matriz $\tfrac{\hbar}{2}\begin{pmatrix}\cos\theta & e^{-i\phi}\sin\theta\\ e^{i\phi}\sin\theta & -\cos\theta\end{pmatrix}$ tem traço zero e determinante $-\tfrac{\hbar^2}{4}(\cos^2\theta + \sin^2\theta) = -\tfrac{\hbar^2}{4}$. Dois números que somam 0 e multiplicam $-\hbar^2/4$ são $\pm\hbar/2$.
-2. **Autovetor de $+\hbar/2$.** A primeira linha de $(\Sop_u - \tfrac\hbar2)\,(a,b)^T = 0$ dá $b = a\,e^{i\phi}\dfrac{1 - \cos\theta}{\sin\theta}$.
-3. **Use os ângulos pela metade.** $1 - \cos\theta = 2\sin^2\frac\theta2$ e $\sin\theta = 2\sin\frac\theta2\cos\frac\theta2$, então $b = a\,e^{i\phi}\tan\frac\theta2$.
-4. **Normalize** escolhendo $a = \cos\frac\theta2$: fica $b = e^{i\phi}\sin\frac\theta2$ e $|a|^2 + |b|^2 = 1$. Isso é (@eq-5-191).
-5. **Autovetor de $-\hbar/2$.** Ele é ortogonal ao primeiro: troque os papéis de $\cos\frac\theta2$ e $\sin\frac\theta2$ e ajuste o sinal, $\ket{-}_u = \sin\frac\theta2\ket+ - e^{i\phi}\cos\frac\theta2\ket-$ (@eq-5-192).
+1. **Autovalores quase sem conta.** A matriz $\tfrac{\hbar}{2}\begin{pmatrix}\cos\theta & e^{-i\phi}\sin\theta\\ e^{i\phi}\sin\theta & -\cos\theta\end{pmatrix}$ tem traço zero, e o determinante é
+   $$
+   \begin{aligned}
+   \det(\Sop_u) &= \tfrac{\hbar^2}{4}\big[\cos\theta\,(-\cos\theta) - e^{-i\phi}\sin\theta\;e^{i\phi}\sin\theta\big]\\
+   &= -\tfrac{\hbar^2}{4}(\cos^2\theta + \sin^2\theta)\\
+   &= -\tfrac{\hbar^2}{4}
+   \end{aligned}
+   $$
+   Os autovalores somam o traço e multiplicam o determinante: são as raízes de $\lambda^2 - 0\cdot\lambda - \tfrac{\hbar^2}{4} = 0$, isto é, $\lambda = \pm\hbar/2$.
+2. **Autovetor de $+\hbar/2$.** Divida $\Sop_u(a,b)^T = \tfrac\hbar2(a,b)^T$ por $\tfrac\hbar2$ e olhe a primeira linha. Isole $b$, usando $1/e^{-i\phi} = e^{i\phi}$:
+   $$
+   \begin{aligned}
+   a\cos\theta + b\,e^{-i\phi}\sin\theta &= a\\
+   b\,e^{-i\phi}\sin\theta &= a(1 - \cos\theta)\\
+   b &= a\,e^{i\phi}\,\frac{1 - \cos\theta}{\sin\theta}
+   \end{aligned}
+   $$
+3. **Use os ângulos pela metade.** Com $1 - \cos\theta = 2\sin^2\frac\theta2$ e $\sin\theta = 2\sin\frac\theta2\cos\frac\theta2$:
+   $$
+   \begin{aligned}
+   b &= a\,e^{i\phi}\,\frac{2\sin^2(\theta/2)}{2\sin(\theta/2)\cos(\theta/2)}\\
+   &= a\,e^{i\phi}\tan\frac\theta2
+   \end{aligned}
+   $$
+4. **Normalize** escolhendo $a = \cos\frac\theta2$: fica $b = e^{i\phi}\cos\frac\theta2\tan\frac\theta2 = e^{i\phi}\sin\frac\theta2$, e $|a|^2 + |b|^2 = \cos^2\frac\theta2 + \sin^2\frac\theta2 = 1$. Isso é (@eq-5-191).
+5. **Autovetor de $-\hbar/2$.** Ele é ortogonal ao primeiro: troque os papéis de $\cos\frac\theta2$ e $\sin\frac\theta2$ e ajuste o sinal, $\ket{-}_u = \sin\frac\theta2\ket+ - e^{i\phi}\cos\frac\theta2\ket-$ (@eq-5-192). Confira a ortogonalidade:
+   $$
+   \begin{aligned}
+   {}_u\braket{+}{-}_u &= \cos\tfrac\theta2\,\sin\tfrac\theta2 + \big(e^{i\phi}\sin\tfrac\theta2\big)^*\big(-e^{i\phi}\cos\tfrac\theta2\big)\\
+   &= \cos\tfrac\theta2\,\sin\tfrac\theta2 - e^{-i\phi}e^{i\phi}\sin\tfrac\theta2\,\cos\tfrac\theta2\\
+   &= 0
+   \end{aligned}
+   $$
 :::
 
 ###### b) Autovetores de Sx, Sy e Sz
@@ -330,8 +363,20 @@ $\ket{+}_y$ corresponde a $\theta = \pi/2$ e $\phi =$ {{< qselect "\frac{\pi}{2}
 
 ::: {.qsolution}
 1. **Ache os ângulos de cada eixo.** $\mathbf e_x$: $\theta = \tfrac\pi2$, $\phi = 0$. $\;\mathbf e_y$: $\theta = \tfrac\pi2$, $\phi = \tfrac\pi2$. $\;\mathbf e_z$: $\theta = 0$.
-2. **$\Sop_x$.** Com $\cos\frac\pi4 = \sin\frac\pi4 = \frac{1}{\sqrt2}$ e $e^{i0} = 1$: $\ket\pm_x = \frac{1}{\sqrt2}\big(\ket+ \pm \ket-\big)$.
-3. **$\Sop_y$.** Agora $e^{i\pi/2} = i$: $\ket{+}_y = \frac{1}{\sqrt2}\big(\ket+ + i\ket-\big)$, e $\ket{-}_y = \frac{1}{\sqrt2}\big(\ket+ - i\ket-\big)$.
+2. **$\Sop_x$.** Com $\theta/2 = \pi/4$, $\cos\frac\pi4 = \sin\frac\pi4 = \frac{1}{\sqrt2}$ e $e^{i0} = 1$, em (@eq-5-191) e (@eq-5-192):
+   $$
+   \begin{aligned}
+   \ket{+}_x &= \cos\tfrac\pi4\ket+ + e^{i0}\sin\tfrac\pi4\ket- = \tfrac{1}{\sqrt2}\big(\ket+ + \ket-\big)\\
+   \ket{-}_x &= \sin\tfrac\pi4\ket+ - e^{i0}\cos\tfrac\pi4\ket- = \tfrac{1}{\sqrt2}\big(\ket+ - \ket-\big)
+   \end{aligned}
+   $$
+3. **$\Sop_y$.** Agora $e^{i\pi/2} = i$:
+   $$
+   \begin{aligned}
+   \ket{+}_y &= \cos\tfrac\pi4\ket+ + e^{i\pi/2}\sin\tfrac\pi4\ket- = \tfrac{1}{\sqrt2}\big(\ket+ + i\ket-\big)\\
+   \ket{-}_y &= \sin\tfrac\pi4\ket+ - e^{i\pi/2}\cos\tfrac\pi4\ket- = \tfrac{1}{\sqrt2}\big(\ket+ - i\ket-\big)
+   \end{aligned}
+   $$
 4. **$\Sop_z$.** Com $\theta = 0$: $\ket{+}_u = \ket+$ e $\ket{-}_u = -e^{i\phi}\ket-$, que é $\ket-$ a menos de uma fase global.
 :::
 
@@ -556,9 +601,30 @@ O passo a passo logo abaixo faz essa conta (com $\phi + \omega_0t$ no lugar de $
 
 ::: {.qsolution}
 1. **Monte o produto.** $\langle\Sop_i\rangle = (a^*\;\;b^*)\,(\Sop_i)\begin{pmatrix}a\\b\end{pmatrix}$ com $a = \cos\frac\theta2$ e $b = e^{i\phi}\sin\frac\theta2$.
-2. **$\Sop_z$** é diagonal: $\langle\Sop_z\rangle = \frac\hbar2(|a|^2 - |b|^2)$. Use $\cos^2\frac\theta2 - \sin^2\frac\theta2 = \cos\theta$.
-3. **$\Sop_x$** troca as componentes: $\langle\Sop_x\rangle = \frac\hbar2(a^*b + b^*a) = \hbar\,\text{Re}(a^*b)$. Com $2\sin\frac\theta2\cos\frac\theta2 = \sin\theta$, sai $\frac\hbar2\sin\theta\cos\phi$.
-4. **$\Sop_y$** troca com fases: $\langle\Sop_y\rangle = \frac\hbar2(-ia^*b + ib^*a) = \hbar\,\text{Im}(a^*b) = \frac\hbar2\sin\theta\sin\phi$.
+2. **$\Sop_z$** é diagonal. Use $|e^{i\phi}| = 1$ e $\cos^2\frac\theta2 - \sin^2\frac\theta2 = \cos\theta$:
+   $$
+   \begin{aligned}
+   \langle\Sop_z\rangle &= \tfrac\hbar2\,(a^*\;\;b^*)\begin{pmatrix}a\\-b\end{pmatrix} = \tfrac\hbar2(|a|^2 - |b|^2)\\
+   &= \tfrac\hbar2\left(\cos^2\tfrac\theta2 - \sin^2\tfrac\theta2\right)\\
+   &= \tfrac\hbar2\cos\theta
+   \end{aligned}
+   $$
+3. **$\Sop_x$** troca as componentes. A soma $a^*b + b^*a = a^*b + (a^*b)^*$ é duas vezes a parte real, e $2\sin\frac\theta2\cos\frac\theta2 = \sin\theta$:
+   $$
+   \begin{aligned}
+   \langle\Sop_x\rangle &= \tfrac\hbar2\,(a^*\;\;b^*)\begin{pmatrix}b\\a\end{pmatrix} = \tfrac\hbar2(a^*b + b^*a)\\
+   &= \hbar\,\text{Re}(a^*b) = \hbar\,\text{Re}\big(\cos\tfrac\theta2\sin\tfrac\theta2\,e^{i\phi}\big)\\
+   &= \hbar\cos\tfrac\theta2\sin\tfrac\theta2\cos\phi = \tfrac\hbar2\sin\theta\cos\phi
+   \end{aligned}
+   $$
+4. **$\Sop_y$** troca com fases. Agora aparece $-i(z - z^*) = -i\cdot2i\,\text{Im}\,z = 2\,\text{Im}\,z$, com $z = a^*b$:
+   $$
+   \begin{aligned}
+   \langle\Sop_y\rangle &= \tfrac\hbar2\,(a^*\;\;b^*)\begin{pmatrix}-ib\\ia\end{pmatrix} = \tfrac\hbar2(-ia^*b + ib^*a)\\
+   &= \tfrac\hbar2\,(-i)\big[a^*b - (a^*b)^*\big] = \hbar\,\text{Im}(a^*b)\\
+   &= \hbar\cos\tfrac\theta2\sin\tfrac\theta2\sin\phi = \tfrac\hbar2\sin\theta\sin\phi
+   \end{aligned}
+   $$
 5. **Interprete.** $\langle\Sop\rangle = \frac\hbar2\,\mathbf u$: o valor médio do spin aponta exatamente na direção $(\theta,\phi)$ da esfera de Bloch.
 :::
 
@@ -571,11 +637,36 @@ Passo a passo: os três valores médios
 
 Escreva $\ket{\psi(t)} = \begin{pmatrix}a\\b\end{pmatrix}$ com $a = \cos\frac\theta2$, $b = e^{i\Phi}\sin\frac\theta2$ e $\Phi = \phi + \omega_0t$. Com as matrizes (@eq-5-185)–(@eq-5-187):
 
-- $\langle\Sop_z\rangle = \frac\hbar2(|a|^2 - |b|^2) = \frac\hbar2\left(\cos^2\frac\theta2 - \sin^2\frac\theta2\right) = \frac\hbar2\cos\theta$.
-- $\langle\Sop_x\rangle = \frac\hbar2(a^*b + b^*a) = \frac\hbar2\cdot2\cos\frac\theta2\sin\frac\theta2\cos\Phi = \frac\hbar2\sin\theta\cos\Phi$.
-- $\langle\Sop_y\rangle = \frac\hbar2(-i\,a^*b + i\,b^*a) = \frac\hbar2\cos\frac\theta2\sin\frac\theta2\,(-ie^{i\Phi} + ie^{-i\Phi}) = \frac\hbar2\sin\theta\sin\Phi$.
+Usamos $2\sin\frac\theta2\cos\frac\theta2 = \sin\theta$, $\cos^2\frac\theta2 - \sin^2\frac\theta2 = \cos\theta$, $e^{i\Phi} + e^{-i\Phi} = 2\cos\Phi$ e $-ie^{i\Phi} + ie^{-i\Phi} = -i(e^{i\Phi} - e^{-i\Phi}) = -i\cdot2i\sin\Phi = 2\sin\Phi$.
 
-(Usamos $2\sin\frac\theta2\cos\frac\theta2 = \sin\theta$, $\cos^2\frac\theta2 - \sin^2\frac\theta2 = \cos\theta$ e $-ie^{i\Phi} + ie^{-i\Phi} = 2\sin\Phi$.)
+$\Sop_z$ é diagonal, e $|b|^2 = \sin^2\frac\theta2$ porque $|e^{i\Phi}| = 1$:
+$$
+\begin{aligned}
+\langle\Sop_z\rangle &= \tfrac\hbar2(|a|^2 - |b|^2)\\
+&= \tfrac\hbar2\left(\cos^2\tfrac\theta2 - \sin^2\tfrac\theta2\right)\\
+&= \tfrac\hbar2\cos\theta
+\end{aligned}
+$$
+
+$\Sop_x$ troca as duas componentes, com $a^*b = \cos\frac\theta2\sin\frac\theta2\,e^{i\Phi}$ e $b^*a = \cos\frac\theta2\sin\frac\theta2\,e^{-i\Phi}$:
+$$
+\begin{aligned}
+\langle\Sop_x\rangle &= \tfrac\hbar2(a^*b + b^*a)\\
+&= \tfrac\hbar2\cos\tfrac\theta2\sin\tfrac\theta2\,(e^{i\Phi} + e^{-i\Phi})\\
+&= \tfrac\hbar2\cdot2\cos\tfrac\theta2\sin\tfrac\theta2\cos\Phi\\
+&= \tfrac\hbar2\sin\theta\cos\Phi
+\end{aligned}
+$$
+
+$\Sop_y$ troca as componentes com os fatores $-i$ e $i$:
+$$
+\begin{aligned}
+\langle\Sop_y\rangle &= \tfrac\hbar2(-i\,a^*b + i\,b^*a)\\
+&= \tfrac\hbar2\cos\tfrac\theta2\sin\tfrac\theta2\,(-ie^{i\Phi} + ie^{-i\Phi})\\
+&= \tfrac\hbar2\cdot2\cos\tfrac\theta2\sin\tfrac\theta2\sin\Phi\\
+&= \tfrac\hbar2\sin\theta\sin\Phi
+\end{aligned}
+$$
 :::
 ::::
 
@@ -593,8 +684,11 @@ $\mathcal P_{\Sop_x}(+\hbar/2) =$ {{< qinput 1/2|0.5|0,5 size=4 >}}
 
 ::: {.qsolution}
 1. **Os resultados possíveis** são os autovalores de $\Sop_x$: $\pm\hbar/2$.
-2. **Projete** $\ket+$ nos autovetores (@eq-5-189): ${}_x\braket{\pm}{+} = \tfrac{1}{\sqrt2}$.
-3. **As probabilidades** são os módulos ao quadrado: $\tfrac12$ para cada resultado.
+2. **Projete** $\ket+$ nos autovetores (@eq-5-189), com $\braket{+}{+} = 1$ e $\braket{-}{+} = 0$:
+   $$
+   {}_x\braket{\pm}{+} = \tfrac{1}{\sqrt2}\big(\braket{+}{+} \pm \braket{-}{+}\big) = \tfrac{1}{\sqrt2}
+   $$
+3. **As probabilidades** são os módulos ao quadrado: $\big|\tfrac{1}{\sqrt2}\big|^2 = \tfrac12$ para cada resultado.
 :::
 
 ###### b) Evolução com o campo em Oy
@@ -606,9 +700,18 @@ $\ket{\psi(t)} =$ {{< qselect "\cos\frac{\omega_0t}{2}\ket{+}+\sin\frac{\omega_0
 ::: {.qsolution}
 1. **O hamiltoniano.** Com o campo ao longo de $Oy$, (@eq-5-200) dá $\hat H = \omega_0\Sop_y$.
 2. **Seus autoestados** são $\ket\pm_y$ (@eq-5-190), com energias $\pm\hbar\omega_0/2$.
-3. **Expanda o estado inicial.** Somando as duas equações de (@eq-5-190): $\ket+ = \tfrac{1}{\sqrt2}\big(\ket+_y + \ket-_y\big)$.
-4. **Evolua.** Cada parcela ganha sua fase $e^{-iEt/\hbar}$: $\ket{\psi(t)} = \tfrac{1}{\sqrt2}\big(e^{-i\omega_0t/2}\ket+_y + e^{i\omega_0t/2}\ket-_y\big)$.
-5. **Volte à base $\{\ket+,\ket-\}$.** Substitua (@eq-5-190) e use $e^{ix} + e^{-ix} = 2\cos x$ e $e^{-ix} - e^{ix} = -2i\sin x$: o coeficiente de $\ket+$ é $\cos\frac{\omega_0t}{2}$ e o de $\ket-$ é $\sin\frac{\omega_0t}{2}$. Geometricamente, o spin gira no plano $xz$, em torno de $Oy$.
+3. **Expanda o estado inicial.** Somando as duas equações de (@eq-5-190), os termos em $\ket-$ se cancelam: $\ket+_y + \ket-_y = \tfrac{2}{\sqrt2}\ket+ = \sqrt2\ket+$, ou seja, $\ket+ = \tfrac{1}{\sqrt2}\big(\ket+_y + \ket-_y\big)$.
+4. **Evolua.** Cada parcela ganha sua fase $e^{-iEt/\hbar}$, com $E = \pm\hbar\omega_0/2$: $\ket{\psi(t)} = \tfrac{1}{\sqrt2}\big(e^{-i\omega_0t/2}\ket+_y + e^{i\omega_0t/2}\ket-_y\big)$.
+5. **Volte à base $\{\ket+,\ket-\}$.** Escreva $x = \omega_0t/2$, substitua (@eq-5-190), junte os coeficientes de $\ket+$ e de $\ket-$ e use $e^{ix} + e^{-ix} = 2\cos x$ e $e^{-ix} - e^{ix} = -2i\sin x$:
+   $$
+   \begin{aligned}
+   \ket{\psi(t)} &= \tfrac{1}{\sqrt2}\Big[e^{-ix}\,\tfrac{1}{\sqrt2}\big(\ket+ + i\ket-\big) + e^{ix}\,\tfrac{1}{\sqrt2}\big(\ket+ - i\ket-\big)\Big]\\
+   &= \tfrac12\Big[(e^{-ix} + e^{ix})\ket+ + i\,(e^{-ix} - e^{ix})\ket-\Big]\\
+   &= \tfrac12\Big[2\cos x\ket+ + i(-2i\sin x)\ket-\Big]\\
+   &= \cos\tfrac{\omega_0t}{2}\ket+ + \sin\tfrac{\omega_0t}{2}\ket-
+   \end{aligned}
+   $$
+   Geometricamente, o spin gira no plano $xz$, em torno de $Oy$.
 :::
 
 ###### c) Medidas em t
@@ -620,8 +723,16 @@ $\mathcal P_{\Sop_z}(+\hbar/2) =$ {{< qinput 0.75|3/4|0,75 size=5 hints="cos²(�
 ::: {.qsolution}
 1. **Os valores** são sempre $\pm\hbar/2$, para qualquer componente.
 2. **$\Sop_z$.** Os coeficientes do item b dão direto $\mathcal P_{\Sop_z}(\pm) = \cos^2\frac{\omega_0t}{2},\ \sin^2\frac{\omega_0t}{2}$.
-3. **$\Sop_x$.** Projete em $\ket\pm_x$: ${}_x\braket{\pm}{\psi(t)} = \tfrac{1}{\sqrt2}\big(\cos\frac{\omega_0t}{2} \pm \sin\frac{\omega_0t}{2}\big)$. Eleve ao quadrado e use $2\sin\frac x2\cos\frac x2 = \sin x$: $\mathcal P_{\Sop_x}(\pm) = \tfrac12\big[1 \pm \sin(\omega_0t)\big]$.
-4. **$\Sop_y$.** $\Sop_y$ comuta com $\hat H$, então suas probabilidades não mudam com o tempo. Em $t = 0$ elas já eram $\tfrac12$ (mesma conta do item a, com $\ket\pm_y$).
+3. **$\Sop_x$.** Projete em $\ket\pm_x = \tfrac{1}{\sqrt2}(\ket+ \pm \ket-)$: ${}_x\braket{\pm}{\psi(t)} = \tfrac{1}{\sqrt2}\big(\cos\frac{\omega_0t}{2} \pm \sin\frac{\omega_0t}{2}\big)$. Eleve ao quadrado e use $\cos^2 + \sin^2 = 1$ e $2\sin\frac x2\cos\frac x2 = \sin x$:
+   $$
+   \begin{aligned}
+   \mathcal P_{\Sop_x}(\pm) &= \tfrac12\Big(\cos\tfrac{\omega_0t}{2} \pm \sin\tfrac{\omega_0t}{2}\Big)^2\\
+   &= \tfrac12\Big(\cos^2\tfrac{\omega_0t}{2} + \sin^2\tfrac{\omega_0t}{2} \pm 2\sin\tfrac{\omega_0t}{2}\cos\tfrac{\omega_0t}{2}\Big)\\
+   &= \tfrac12\big[1 \pm \sin(\omega_0t)\big]
+   \end{aligned}
+   $$
+   Com $\omega_0t = \pi/3$: $\mathcal P_{\Sop_x}(+) = \tfrac12\big(1 + \tfrac{\sqrt3}{2}\big) = \tfrac{2+\sqrt3}{4}$.
+4. **$\Sop_y$.** $\Sop_y$ comuta com $\hat H$, então suas probabilidades não mudam com o tempo. Em $t = 0$ elas já eram $\tfrac12$: a mesma conta do item a, agora com ${}_y\braket{\pm}{+} = \tfrac{1}{\sqrt2}\big(\braket{+}{+} \mp i\braket{-}{+}\big) = \tfrac{1}{\sqrt2}$ (o bra conjuga o $\pm i$).
 :::
 
 ###### d) Quando Sx é previsto com certeza
@@ -633,7 +744,14 @@ $|\omega_0|t =$ {{< qselect "\frac{(2n+1)\pi}{2};; n\pi;; 2n\pi;; (2n+1)\pi" lat
 ::: {.qsolution}
 1. **O que "com exatidão" quer dizer.** Um dos resultados tem probabilidade 1 (e o outro, 0).
 2. **Use o item c.** $\tfrac12[1 \pm \sin(\omega_0t)]$ vale 1 ou 0 quando $\sin(\omega_0t) = \pm1$.
-3. **Resolva.** $|\omega_0|t = |\gamma|B_0t = \tfrac{(2n+1)\pi}{2}$. Na esfera de Bloch, nesses instantes o spin está sobre o eixo $x$.
+3. **Resolva.** O seno vale $\pm1$ nos ângulos $\tfrac\pi2 + n\pi$; com $t \geq 0$:
+   $$
+   \begin{aligned}
+   |\omega_0|t &= \tfrac\pi2 + n\pi\\
+   |\gamma|B_0t &= \tfrac{(2n+1)\pi}{2}, \qquad n = 0, 1, 2, \dots
+   \end{aligned}
+   $$
+   Na esfera de Bloch, nesses instantes o spin está sobre o eixo $x$.
 :::
 :::::
 ::::::

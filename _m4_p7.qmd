@@ -1,0 +1,696 @@
+### Partícula livre {#sec-m4-livre}
+
+::: {.callout-note appearance="simple" icon=false}
+**A pergunta desta seção.** Como é a evolução de uma partícula sobre a qual não age força nenhuma? Ela pode ter energia bem definida? E com que velocidade ela anda?
+
+**A ideia em uma frase.** Os estados estacionários da partícula livre são ondas planas $e^{ikx}$, com qualquer $k$ real. Elas não são normalizáveis, então um estado físico é sempre um **pacote de onda**, uma superposição de muitos $k$. O pacote anda com a **velocidade de grupo** $\hbar k_0/m$, que é a velocidade clássica, e não com a velocidade de fase de cada onda, que é a metade disso.
+:::
+
+#### Autovalores e autovetores
+
+Uma partícula é **livre** quando a energia potencial é zero em todos os pontos do espaço (ou uma constante, que pode ser posta igual a zero mudando o zero de energia). Nenhuma força age sobre ela. Com $V(\mathbf r, t) = 0$, a equação de Schrödinger na representação $\{\ket{\mathbf r}\}$ fica só com o termo cinético:
+
+$$
+i\hbar\frac{\partial}{\partial t}\psi(\mathbf r,t) = -\frac{\hbar^2}{2m}\nabla^2\psi(\mathbf r,t)
+$$ {#eq-4-162}
+
+##### O caso concreto: uma dimensão
+
+Comece com uma dimensão. Como o potencial não depende do tempo, procuramos estados estacionários (@sec-m4-estacionarios): $\psi(x,t) = \phi(x)\,e^{-iEt/\hbar}$. A parte espacial obedece à equação de Schrödinger independente do tempo:
+
+$$
+-\frac{\hbar^2}{2m}\frac{\dd^2\phi(x)}{\dd x^2} = E\phi(x)
+$$ {#eq-4-163}
+
+Multiplique os dois lados por $-2m/\hbar^2$:
+
+$$
+\frac{\dd^2\phi(x)}{\dd x^2} = -k^2\phi(x)
+$$ {#eq-4-164}
+
+onde
+
+$$
+k \equiv \frac{\sqrt{2mE}}{\hbar} \qquad (E > 0)
+$$ {#eq-4-165}
+
+**Por que só $E > 0$?** Se fosse $E < 0$, a equação seria $\phi'' = +\kappa^2\phi$, com $\kappa = \sqrt{-2mE}/\hbar$, e as soluções seriam $e^{\kappa x}$ e $e^{-\kappa x}$. A primeira explode em $x\to+\infty$ e a segunda em $x\to-\infty$: nenhuma combinação fica limitada nos dois lados. Classicamente é a mesma coisa: a energia de uma partícula livre é só cinética, e não pode ser negativa.
+
+A equação (@eq-4-164) é a do oscilador (em $x$, não em $t$). A solução geral é
+
+$$
+\phi_k(x) = Ae^{ikx} + Be^{-ikx}
+$$ {#eq-4-166}
+
+onde $A$ e $B$ são constantes.
+
+**Confira.** Derivando $e^{ikx}$ duas vezes, sai {{< qselect "-k^2e^{ikx};; k^2e^{ikx};; ik\,e^{ikx};; -ik\,e^{ikx}" latex=true >}}, como pede (@eq-4-164).
+
+##### Não há quantização
+
+Compare com o poço quadrado infinito (@sec-m4-poco). Lá, a função de onda tinha que se anular nas paredes, e só alguns valores de $k$ cabiam: a energia ficava quantizada. Aqui **não há paredes nem condições de contorno**. Qualquer $k$ serve, e a energia pode ter qualquer valor não negativo. O espectro é **contínuo**.
+
+Com $t_0 = 0$, os estados estacionários são
+
+$$
+\begin{aligned}
+\phi_k(x,t) &= \left[Ae^{ikx} + Be^{-ikx}\right]e^{-iEt/\hbar}\\
+&= Ae^{ik\left(x - \frac{\hbar k}{2m}t\right)} + Be^{-ik\left(x + \frac{\hbar k}{2m}t\right)}
+\end{aligned}
+$$ {#eq-4-167}
+
+::: {.passo}
+Passo a passo: da primeira para a segunda linha de (@eq-4-167)
+
+1. Por (@eq-4-165), $E = \dfrac{\hbar^2k^2}{2m}$, então a fase temporal é
+$$\frac{Et}{\hbar} = \frac{\hbar k^2}{2m}t = k\cdot\frac{\hbar k}{2m}t$$
+
+2. No primeiro termo, junte os expoentes e ponha $ik$ em evidência:
+$$\begin{aligned}
+e^{ikx}e^{-iEt/\hbar} &= e^{ikx - ik\frac{\hbar k}{2m}t} \\
+&= e^{ik\left(x - \frac{\hbar k}{2m}t\right)}
+\end{aligned}$$
+
+3. No segundo, ponha $-ik$ em evidência:
+$$\begin{aligned}
+e^{-ikx}e^{-iEt/\hbar} &= e^{-ikx - ik\frac{\hbar k}{2m}t} \\
+&= e^{-ik\left(x + \frac{\hbar k}{2m}t\right)}
+\end{aligned}$$
+:::
+
+Cada termo depende de $x$ e $t$ só pela combinação $x \mp vt$. Uma função de $x - vt$ é um perfil que anda para a direita com velocidade $v$: o ponto de fase zero, $x - vt = 0$, está em $x = vt$. Então o primeiro termo de (@eq-4-167) é uma onda plana que se propaga no sentido **positivo** de $x$, e o segundo no sentido **negativo**, as duas com velocidade
+
+$$
+v = \frac{\hbar k}{2m}
+$$ {#eq-4-168}
+
+**Confira.** O termo $Be^{-ik(x + vt)}$ anda para a {{< qselect "esquerda|direita|lugar nenhum: é uma onda parada" >}}.
+
+##### Um rótulo só: $k$ com sinal
+
+Os dois termos de (@eq-4-167) só diferem pelo sinal de $k$: o segundo é o primeiro com $k\to-k$. Então basta um termo, se deixarmos $k$ ter qualquer sinal:
+
+$$
+\phi_k(x,t) = Ae^{i\left(kx - \frac{\hbar k^2}{2m}t\right)} = Ae^{i(kx - \omega(k)t)}
+$$ {#eq-4-169}
+
+com $\omega(k) = \dfrac{\hbar k^2}{2m}$ e
+
+$$
+k \equiv \pm\frac{\sqrt{2mE}}{\hbar}, \qquad
+\begin{cases}
+k > 0 & \to \text{ partícula se movendo para a direita}\\
+k < 0 & \to \text{ partícula se movendo para a esquerda}
+\end{cases}
+$$ {#eq-4-170}
+
+Repare que $\omega(k) = \omega(-k)$: as ondas com $k$ e $-k$ têm a mesma energia. Cada nível $E > 0$ é **duplamente degenerado**, e (@eq-4-166) é a combinação geral dentro desse nível.
+
+**Confira.** O valor de $k$ que corresponde a uma partícula com energia $E$ indo para a esquerda é {{< qselect "-\frac{\sqrt{2mE}}{\hbar};; \frac{\sqrt{2mE}}{\hbar};; -\frac{2mE}{\hbar^2};; \frac{\sqrt{mE}}{\hbar}" latex=true >}}.
+
+Com isso, redefinimos os autoestados de $\hat H$ como
+
+$$
+\phi_k(x) = Ne^{ikx}
+$$ {#eq-4-171}
+
+onde $N$ será uma constante real. Cada $\phi_k$ também é autoestado de $\hat P = \frac\hbar i\frac{\dd}{\dd x}$, com autovalor $\hbar k$: na partícula livre, $\hat H = \hat P^2/2m$ e $\hat P$ têm as mesmas autofunções.
+
+##### Normalização no sentido generalizado
+
+Como $k$ é contínuo, não dá para pedir $\braket{\phi_k}{\phi_k} = 1$. O que se pede para uma base contínua é a ortonormalização com a delta de Dirac:
+
+$$
+\int_{-\infty}^{+\infty}\phi_{k'}^*(x)\,\phi_k(x)\,\dd x = \delta(k - k')
+$$ {#eq-4-172}
+
+A ferramenta para a conta é a representação integral da delta:
+
+$$
+\int_{-\infty}^{+\infty}e^{iqx}\,\dd x = 2\pi\,\delta(q)
+$$
+
+Com ela,
+
+$$
+\int_{-\infty}^{+\infty}Ne^{-ik'x}Ne^{ikx}\,\dd x = N^2\int_{-\infty}^{+\infty}e^{i(k - k')x}\,\dd x = 2\pi N^2\,\delta(k - k') \;\;\Rightarrow\;\; N = \frac{1}{\sqrt{2\pi}}
+$$ {#eq-4-173}
+
+Resulta que
+
+$$
+\phi_k(x) = \frac{1}{\sqrt{2\pi}}e^{ikx}
+$$ {#eq-4-174}
+
+**Confira.** Para (@eq-4-172) valer, $2\pi N^2$ tem que ser igual a {{< qinput 1 >}}.
+
+##### As ondas planas não são estados físicos
+
+A densidade de probabilidade de uma onda plana é a mesma em todo lugar: $|\phi_k|^2 = 1/2\pi$. A integral dela sobre a reta inteira diverge:
+
+$$
+\int_{-\infty}^{+\infty}\phi_k^*(x,t)\,\phi_k(x,t)\,\dd x = \frac{1}{2\pi}\int_{-\infty}^{+\infty}\dd x \;\to\;\infty
+$$ {#eq-4-175}
+
+Os estados estacionários da partícula livre **não são normalizáveis**, e portanto não correspondem a estados físicos. Na mecânica quântica, **uma partícula livre não pode ter energia bem definida**.
+
+::: {.qmulti}
+Por que a divergência em (@eq-4-175) impede que $\phi_k$ seja um estado físico?
+
+> Pense no que $|\psi|^2$ significa e no que acontece com uma constante integrada numa reta infinita.
+
+- Porque $|\psi|^2$ é uma densidade de probabilidade: a probabilidade total precisa dar 1, e uma densidade constante numa reta infinita dá infinito.
+
+  > Isso. Não existe constante $N$ que faça $\int|N|^2\dd x = 1$. A partícula estaria "igualmente espalhada" pelo universo inteiro.
+
+- Porque $\phi_k$ não satisfaz a equação de Schrödinger.
+
+  > Satisfaz: é exatamente a solução de (@eq-4-164). O problema não é a equação, é a normalização.
+
+- Porque $\phi_k$ tem energia negativa.
+
+  > Pelo contrário: $E = \hbar^2k^2/2m\geq0$. O problema é outro.
+
+:::
+
+Uma observação que liga com a @sec-m4-probabilidade: mesmo sem ser normalizável, uma onda plana $Ae^{i(kx - \omega t)}$ tem uma corrente de probabilidade bem definida, $J = \frac{\hbar k}{m}|A|^2$. Por isso as ondas planas continuam úteis para descrever **feixes** de partículas, como no potencial delta (@sec-m4-delta). Guarde a velocidade que aparece em $J$: é $\hbar k/m$, o **dobro** de (@eq-4-168). Essa diferença vai ser explicada logo adiante.
+
+##### O estado físico: um pacote de onda
+
+A equação de Schrödinger é linear, então qualquer superposição de estados estacionários também é solução. A função de onda geral dependente do tempo é uma combinação linear dos $\phi_k(x,t)$ de (@eq-4-169), agora com uma integral no lugar da soma, porque $k$ é contínuo:
+
+$$
+\psi(x,t) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}\bar\psi(k)\,e^{i\left(kx - \frac{\hbar k^2}{2m}t\right)}\,\dd k
+$$ {#eq-4-176}
+
+A função $\bar\psi(k)$ faz o papel dos coeficientes $c_n$ do poço infinito ou do oscilador (@sec-m4-oscilador): diz quanto de cada onda plana entra na mistura. Com $\bar\psi(k)$ apropriado, a função de onda (@eq-4-176) pode ser normalizada. Mas ela envolve **necessariamente um intervalo contínuo de valores de $k$**, e portanto um intervalo contínuo de velocidades e de energias. Por isso (@eq-4-176) é chamada de **pacote de onda**.
+
+Como achar $\bar\psi(k)$ a partir do estado inicial? É a componente de $\ket{\psi(0)}$ na base $\{\ket{\phi_k}\}$:
+
+$$
+\bar\psi(k) = \braket{\phi_k}{\psi(0)} = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}e^{-ikx}\psi(x,0)\,\dd x
+$$ {#eq-4-177}
+
+::: {.passo}
+Passo a passo: conferindo (@eq-4-177) a partir de (@eq-4-176)
+
+1. Faça $t = 0$ em (@eq-4-176), com a variável de integração chamada $k'$:
+$$\psi(x,0) = \frac{1}{\sqrt{2\pi}}\int\bar\psi(k')\,e^{ik'x}\,\dd k'$$
+
+2. Multiplique por $\dfrac{1}{\sqrt{2\pi}}e^{-ikx}$ e integre em $x$. Troque a ordem das integrais; o colchete é $\delta(k' - k)$ pela representação integral da delta, e a integral em $k'$ pega o valor em $k' = k$:
+$$\begin{aligned}
+\frac{1}{\sqrt{2\pi}}\int e^{-ikx}\psi(x,0)\,\dd x &= \frac{1}{2\pi}\int\!\!\int\bar\psi(k')\,e^{i(k' - k)x}\,\dd k'\,\dd x \\
+&= \int\bar\psi(k')\left[\frac{1}{2\pi}\int e^{i(k' - k)x}\,\dd x\right]\dd k' \\
+&= \int\bar\psi(k')\,\delta(k' - k)\,\dd k' \\
+&= \bar\psi(k)
+\end{aligned}$$
+
+3. Em linguagem de kets: o lado esquerdo é $\int\phi_k^*(x)\psi(x,0)\,\dd x = \braket{\phi_k}{\psi(0)}$, com $\phi_k$ de (@eq-4-174).
+:::
+
+$\bar\psi(k)$ é a **transformada de Fourier** de $\psi(x,0)$, e (@eq-4-176) em $t = 0$ é a transformada inversa. A evolução no tempo é simples no espaço de $k$: cada componente só ganha a fase $e^{-i\omega(k)t}$.
+
+**O que quer dizer "$\bar\psi(k)$ apropriado".** A norma do pacote pode ser calculada no espaço de $k$:
+
+$$
+\int_{-\infty}^{+\infty}|\psi(x,t)|^2\,\dd x = \int_{-\infty}^{+\infty}|\bar\psi(k)|^2\,\dd k
+$$
+
+::: {.passo}
+Passo a passo: a norma no espaço de $k$
+
+1. Escreva $|\psi|^2 = \psi^*\psi$ com (@eq-4-176), usando $k'$ no fator conjugado:
+$$|\psi(x,t)|^2 = \frac{1}{2\pi}\int\!\!\int\bar\psi^*(k')\bar\psi(k)\,e^{i(k - k')x}\,e^{-i[\omega(k) - \omega(k')]t}\,\dd k\,\dd k'$$
+
+2. Integre em $x$ primeiro. Só o fator $e^{i(k - k')x}$ depende de $x$, e $\frac{1}{2\pi}\int e^{i(k - k')x}\,\dd x = \delta(k - k')$. A delta faz $k' = k$, as fases temporais se cancelam ($e^{0} = 1$) e $\bar\psi^*(k)\bar\psi(k) = |\bar\psi(k)|^2$:
+$$\begin{aligned}
+\int|\psi(x,t)|^2\,\dd x &= \int\!\!\int\bar\psi^*(k')\bar\psi(k)\,e^{-i[\omega(k) - \omega(k')]t}\left[\frac{1}{2\pi}\int e^{i(k - k')x}\,\dd x\right]\dd k\,\dd k' \\
+&= \int\!\!\int\bar\psi^*(k')\bar\psi(k)\,e^{-i[\omega(k) - \omega(k')]t}\,\delta(k - k')\,\dd k\,\dd k' \\
+&= \int\bar\psi^*(k)\bar\psi(k)\,\dd k \\
+&= \int|\bar\psi(k)|^2\,\dd k
+\end{aligned}$$
+:::
+
+Então "apropriado" significa $\int|\bar\psi(k)|^2\dd k = 1$. E a norma não muda com o tempo, como deve ser.
+
+**Confira.** No espaço de $k$, a densidade $|\bar\psi(k)|^2$ de uma partícula livre {{< qselect "não muda com o tempo|se alarga com o tempo|se desloca com velocidade constante|oscila com frequência ω(k)" >}}.
+
+##### Um exemplo inteiro: um pacote retangular em $k$
+
+Vale a pena montar um pacote com números. O exemplo está dividido em páginas; quando uma página tem pergunta, a seguinte só abre depois da resposta.
+
+::::: {.pagebypage}
+###### O plano
+
+Vamos misturar, com o mesmo peso, todas as ondas planas com $k$ numa faixa de largura $\Delta k$ em torno de $k_0$:
+$$
+\bar\psi(k) = \begin{cases}\dfrac{1}{\sqrt{\Delta k}} & \text{se } |k - k_0| < \Delta k/2\\[4pt] 0 & \text{fora da faixa}\end{cases}
+$$
+A receita: conferir a normalização em $k$, calcular $\psi(x,0)$ por (@eq-4-176) com $t = 0$, e ver que ela é normalizável, ao contrário de cada onda plana.
+
+Primeiro: $\int|\bar\psi(k)|^2\dd k$ vale {{< qinput 1 hints="A altura ao quadrado é 1/Δk e a largura é Δk." >}}
+
+###### 1. A função de onda em t = 0
+
+Por (@eq-4-176) em $t = 0$, a integral só corre na faixa:
+$$
+\psi(x,0) = \frac{1}{\sqrt{2\pi\Delta k}}\int_{k_0 - \Delta k/2}^{k_0 + \Delta k/2}e^{ikx}\,\dd k
+$$
+A primitiva de $e^{ikx}$ em $k$ é $e^{ikx}/ix$. Ponha $e^{ik_0x}$ em evidência:
+$$
+\int_{k_0 - \Delta k/2}^{k_0 + \Delta k/2}e^{ikx}\,\dd k = e^{ik_0x}\,\frac{e^{i\Delta k\,x/2} - e^{-i\Delta k\,x/2}}{ix} = e^{ik_0x}\,\frac{2\sin(\Delta k\,x/2)}{x}
+$$
+Então
+$$
+\psi(x,0) = \frac{1}{\sqrt{2\pi\Delta k}}\;e^{ik_0x}\;\frac{2\sin(\Delta k\,x/2)}{x}
+$$
+É uma onda plana $e^{ik_0x}$ (as ondulações) multiplicada por um **envelope** $\sin(\Delta k\,x/2)/x$, que vai a zero longe da origem.
+
+A identidade usada no último passo foi $e^{i\theta} - e^{-i\theta} =$ {{< qselect "2i\sin\theta;; 2\cos\theta;; 2\sin\theta;; 2i\cos\theta" latex=true >}}
+
+###### 2. A densidade de probabilidade
+
+O fator $e^{ik_0x}$ tem módulo 1 e some de $|\psi|^2$:
+$$
+|\psi(x,0)|^2 = \frac{2}{\pi\Delta k}\,\frac{\sin^2(\Delta k\,x/2)}{x^2}
+$$
+Em $x\to0$, use $\sin u\approx u$: $\sin^2(\Delta k\,x/2)/x^2\to\Delta k^2/4$, e $|\psi(0,0)|^2 = \Delta k/2\pi$.
+
+Com $\Delta k = 1$ (em unidades inversas de comprimento), $|\psi(0,0)|^2 \approx$ {{< qinput 0.159 tol=0.003 size=6 hints="Δk/2π com Δk = 1." >}} (3 casas)
+
+###### 3. Agora é normalizável
+
+Longe da origem, $|\psi|^2$ cai como $1/x^2$, e isso basta para a integral convergir. Com a integral conhecida $\int_{-\infty}^{\infty}\frac{\sin^2(bx)}{x^2}\dd x = \pi b$, aqui com $b = \Delta k/2$:
+$$
+\int_{-\infty}^{+\infty}|\psi(x,0)|^2\dd x = \frac{2}{\pi\Delta k}\cdot\pi\frac{\Delta k}{2} = 1
+$$
+Exatamente o valor de $\int|\bar\psi|^2\dd k$ da primeira página, como garante a igualdade das normas vista acima.
+
+Cada onda plana sozinha tem norma infinita, mas a mistura delas tem norma {{< qselect "finita, igual a 1|infinita também|zero|que depende do tempo" >}}
+
+###### 4. Largo em k, estreito em x
+
+O pico central vai até o primeiro zero do seno: $\Delta k\,x/2 = \pi$, ou seja, $x = \pm2\pi/\Delta k$.
+
+Com $\Delta k = 1$, o primeiro zero fica em $x \approx$ {{< qinput 6.28 tol=0.02 size=6 hints="2π/Δk." >}}
+
+A largura do pico em $x$ é inversamente proporcional a $\Delta k$: o produto (largura em $x$)$\times\Delta k\approx4\pi$ não depende de $\Delta k$. Se você estreitar a faixa de $k$ pela metade, o pico em $x$ {{< qselect "dobra de largura|fica com metade da largura|não muda" >}}. No limite $\Delta k\to0$ volta a onda plana, espalhada pela reta inteira.
+
+###### 5. O preço: energia não definida
+
+O pacote contém todos os $k$ da faixa, então uma medida de energia pode dar qualquer valor entre $\frac{\hbar^2(k_0 - \Delta k/2)^2}{2m}$ e $\frac{\hbar^2(k_0 + \Delta k/2)^2}{2m}$ (com $k_0 > \Delta k/2$). Para localizar a partícula, abrimos mão de uma energia bem definida. É o que a apostila disse logo depois de (@eq-4-175).
+
+Como $|\bar\psi(k)|^2$ é simétrica em torno de $k_0$, o valor médio do momento é $\langle\hat P\rangle =$ {{< qselect "\hbar k_0;; 0;; \hbar\Delta k;; \frac{\hbar k_0}{2}" latex=true >}}
+:::::
+
+O mesmo roteiro, com uma gaussiana no lugar do retângulo, é o exercício abaixo. A gaussiana tem uma vantagem: todas as integrais saem em forma fechada também para $t > 0$, e dá para ver o pacote evoluir.
+
+:::::: {.exercicio}
+[Lista 6 · Exercício 5]{.lista} Uma partícula livre tem o estado inicial $\psi(x,0) = N e^{-ax^2}$ (pacote de onda gaussiano), com $N$ e $a$ reais e positivos. Cada item está numa página.
+
+::::: {.pagebypage}
+###### a) Normalização
+
+**a.** Normalize $\psi(x,0)$.
+
+$N =$ {{< qselect "\left(\frac{2a}{\pi}\right)^{1/4};; \left(\frac{a}{\pi}\right)^{1/2};; \left(\frac{2a}{\pi}\right)^{1/2};; \left(\frac{a}{\pi}\right)^{1/4}" latex=true >}}
+
+::: {.qsolution}
+1. **Escreva a condição.** Como $N$ e $a$ são reais, $|\psi(x,0)|^2 = N^2e^{-2ax^2}$:
+   $$
+   \int_{-\infty}^{\infty}|\psi(x,0)|^2\dd x = N^2\int_{-\infty}^{\infty}e^{-2ax^2}\dd x = 1
+   $$
+2. **A integral gaussiana.** Usando $\int_{-\infty}^{\infty}e^{-\lambda x^2}\dd x = \sqrt{\pi/\lambda}$ com $\lambda = 2a$:
+   $$
+   N^2\int_{-\infty}^{\infty}e^{-2ax^2}\dd x = N^2\sqrt{\frac{\pi}{2a}} = 1
+   $$
+3. **Resolva para $N$.** Isole $N^2$ e tire a raiz (positiva):
+   $$
+   \begin{aligned}
+   N^2 &= \sqrt{\frac{2a}{\pi}} \\
+   N &= \left(\frac{2a}{\pi}\right)^{1/4}
+   \end{aligned}
+   $$
+:::
+
+###### b) A evolução temporal
+
+**b.** Determine $\psi(x,t)$.
+
+::: {.qsolution}
+1. **Por que ir ao espaço dos momentos.** As ondas planas $e^{ikx}$ são autoestados de $\hat H = \hat P^2/2m$: cada uma só ganha a fase $e^{-i\hbar k^2t/2m}$. Então a receita é: achar $\bar\psi(k)$ por (@eq-4-177), multiplicar pela fase e voltar por (@eq-4-176).
+2. **Complete o quadrado no expoente da transformada.** Em (@eq-4-177) aparece $e^{-ax^2}e^{-ikx}$:
+   $$
+   \begin{aligned}
+   -ax^2 - ikx &= -a\left(x^2 + \frac{ik}{a}x\right) \\
+   &= -a\left[\left(x + \frac{ik}{2a}\right)^2 - \left(\frac{ik}{2a}\right)^2\right] \\
+   &= -a\left(x + \frac{ik}{2a}\right)^2 - \frac{k^2}{4a}
+   \end{aligned}
+   $$
+3. **Calcule $\bar\psi(k)$.** O fator $e^{-k^2/4a}$ sai da integral. O que sobra é uma gaussiana deslocada, com a mesma integral $\sqrt{\pi/a}$ de uma centrada na origem:
+   $$
+   \begin{aligned}
+   \bar\psi(k) &= \frac{N}{\sqrt{2\pi}}\int_{-\infty}^{\infty}e^{-ax^2 - ikx}\dd x \\
+   &= \frac{N}{\sqrt{2\pi}}\,e^{-k^2/4a}\int_{-\infty}^{\infty}e^{-a\left(x + \frac{ik}{2a}\right)^2}\dd x \\
+   &= \frac{N}{\sqrt{2\pi}}\,e^{-k^2/4a}\sqrt{\frac{\pi}{a}} \\
+   &= \frac{N}{\sqrt{2a}}\,e^{-k^2/4a}
+   \end{aligned}
+   $$
+4. **Evolua e monte a integral de volta.** Em (@eq-4-176), junte os dois termos em $k^2$ num só coeficiente $\gamma$:
+   $$
+   \begin{aligned}
+   \psi(x,t) &= \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\frac{N}{\sqrt{2a}}\,e^{-k^2/4a}\,e^{ikx - i\hbar k^2t/2m}\dd k \\
+   &= \frac{N}{2\sqrt{\pi a}}\int_{-\infty}^{\infty}e^{-\gamma k^2 + ikx}\dd k, \qquad \gamma = \frac{1}{4a} + \frac{i\hbar t}{2m} = \frac{1}{4a}\left(1 + \frac{2i\hbar at}{m}\right)
+   \end{aligned}
+   $$
+5. **Complete o quadrado em $k$.** O mesmo truque do passo 2, agora com $\gamma$ no lugar de $a$ e $x$ no lugar de $k$:
+   $$
+   \begin{aligned}
+   -\gamma k^2 + ikx &= -\gamma\left(k^2 - \frac{ix}{\gamma}k\right) \\
+   &= -\gamma\left(k - \frac{ix}{2\gamma}\right)^2 - \frac{x^2}{4\gamma}
+   \end{aligned}
+   $$
+6. **Faça a integral em $k$.** De novo uma gaussiana deslocada, com integral $\sqrt{\pi/\gamma}$ (vale para $\gamma$ complexo com parte real positiva):
+   $$
+   \begin{aligned}
+   \psi(x,t) &= \frac{N}{2\sqrt{\pi a}}\,e^{-x^2/4\gamma}\int_{-\infty}^{\infty}e^{-\gamma\left(k - \frac{ix}{2\gamma}\right)^2}\dd k \\
+   &= \frac{N}{2\sqrt{\pi a}}\sqrt{\frac{\pi}{\gamma}}\,e^{-x^2/4\gamma} \\
+   &= \frac{N}{\sqrt{4a\gamma}}\,e^{-x^2/4\gamma}
+   \end{aligned}
+   $$
+7. **Substitua $4a\gamma = 1 + 2i\hbar at/m$.** Então $\dfrac{x^2}{4\gamma} = \dfrac{a\,x^2}{4a\gamma}$ e
+   $$
+   \psi(x,t) = \frac{N}{\sqrt{1 + 2i\hbar at/m}}\exp\left[-\frac{a\,x^2}{1 + 2i\hbar at/m}\right]
+   $$
+   Em $t = 0$, volta ao estado inicial $Ne^{-ax^2}$.
+:::
+
+###### c) A densidade de probabilidade
+
+**c.** Determine $|\psi(x,t)|^2$ em termos de $\omega \equiv \sqrt{a/[1 + (2\hbar at/m)^2]}$.
+
+$|\psi(x,t)|^2 = \sqrt{2/\pi}\;\omega\;e^{-c\,\omega^2x^2}$ com $c =$ {{< qinput 2 >}}
+
+::: {.qsolution}
+1. **O módulo do prefator.** Chame $\beta = 2\hbar at/m$. O módulo de $\sqrt{z}$ é $\sqrt{|z|}$:
+   $$
+   \begin{aligned}
+   \left|\frac{N}{\sqrt{1 + i\beta}}\right|^2 &= \frac{N^2}{|1 + i\beta|} \\
+   &= \frac{N^2}{\sqrt{1 + \beta^2}}
+   \end{aligned}
+   $$
+2. **A parte real do expoente.** Use $|e^{z}|^2 = e^{z}e^{z^*} = e^{2\,\text{Re}\,z}$. Para achar a parte real, multiplique em cima e embaixo pelo conjugado $1 - i\beta$:
+   $$
+   \begin{aligned}
+   \text{Re}\left[-\frac{a\,x^2}{1 + i\beta}\right] &= -a\,x^2\,\text{Re}\left[\frac{1 - i\beta}{(1 + i\beta)(1 - i\beta)}\right] \\
+   &= -a\,x^2\,\text{Re}\left[\frac{1 - i\beta}{1 + \beta^2}\right] \\
+   &= -\frac{a}{1 + \beta^2}\,x^2 = -\omega^2x^2
+   \end{aligned}
+   $$
+   Então o expoente de $|\psi|^2$ é o dobro disso, $-2\omega^2x^2$.
+3. **Arrume a constante.** Use $N^2 = \sqrt{2a/\pi}$ do item a e a definição de $\omega$:
+   $$
+   \begin{aligned}
+   \frac{N^2}{\sqrt{1+\beta^2}} &= \sqrt{\frac{2a}{\pi}}\,\frac{1}{\sqrt{1+\beta^2}} \\
+   &= \sqrt{\frac2\pi}\,\sqrt{\frac{a}{1+\beta^2}} \\
+   &= \sqrt{\frac2\pi}\,\omega
+   \end{aligned}
+   $$
+   Juntando: $|\psi(x,t)|^2 = \sqrt{2/\pi}\;\omega\;e^{-2\omega^2x^2}$.
+:::
+
+###### d) Esboço
+
+**d.** Esboce $|\psi|^2$ para $t = 0$ e para $t\gg1$.
+
+Com o tempo, o pacote {{< qselect "se alarga e fica mais baixo|se estreita e fica mais alto|não muda de forma|se desloca para a direita" >}}
+
+::: {.qsolution}
+1. **Leia a forma do item c.** É sempre uma gaussiana centrada em $x = 0$, com altura proporcional a $\omega$ e largura proporcional a $1/\omega$.
+2. **Como $\omega$ muda.** Em $t = 0$, $\omega = \sqrt a$. Depois, $\omega$ diminui. Para $t$ grande, $\beta = 2\hbar at/m\gg1$ e o $1$ some perto de $\beta^2$:
+   $$
+   \begin{aligned}
+   \omega &= \frac{\sqrt a}{\sqrt{1 + \beta^2}} \approx \frac{\sqrt a}{\beta} \\
+   &= \frac{\sqrt a\,m}{2\hbar a t} = \frac{m}{2\hbar\sqrt a\,t}
+   \end{aligned}
+   $$
+3. **O esboço.** Duas gaussianas centradas na origem com a mesma área: a de $t\gg1$ é mais baixa e mais larga, e a largura cresce linearmente com $t$.
+:::
+
+###### e) Valores médios e incertezas
+
+**e.** Calcule $\langle\hat X\rangle$, $\langle\hat P\rangle$, $\langle\hat X^2\rangle$, $\langle\hat P^2\rangle$, $\Delta\hat X$ e $\Delta\hat P$.
+
+$\Delta\hat X = \dfrac{1}{\kappa\,\omega}$ com $\kappa =$ {{< qinput 2 >}}, e $\Delta\hat P = \hbar\sqrt a$ (não depende do tempo)
+
+::: {.qsolution}
+1. **$\langle\hat X\rangle$.** Pela @sec-m4-valor-medio, $\langle\hat X\rangle = \int x\,|\psi|^2\dd x$. A densidade do item c é par em $x$ e $x$ é ímpar, então o integrando é ímpar e $\langle\hat X\rangle = 0$.
+2. **$\langle\hat X^2\rangle$.** Use $\int_{-\infty}^{\infty}x^2e^{-\lambda x^2}\dd x = \dfrac{\sqrt\pi}{2\lambda^{3/2}}$ com $\lambda = 2\omega^2$:
+   $$
+   \begin{aligned}
+   \langle\hat X^2\rangle &= \sqrt{\frac2\pi}\,\omega\int_{-\infty}^{\infty}x^2e^{-2\omega^2x^2}\dd x \\
+   &= \sqrt{\frac2\pi}\,\omega\,\frac{\sqrt\pi}{2(2\omega^2)^{3/2}} \\
+   &= \frac{\sqrt2\,\omega}{2\cdot2\sqrt2\,\omega^3} = \frac{1}{4\omega^2}
+   \end{aligned}
+   $$
+   Então $\Delta\hat X = \sqrt{\langle\hat X^2\rangle - \langle\hat X\rangle^2} = \dfrac{1}{2\omega}$.
+3. **No espaço dos momentos.** Para a partícula livre, $|\bar\psi(k)|^2$ não muda com o tempo: a evolução só multiplica cada componente por uma fase. Pelo item b, com $N^2 = \sqrt{2a/\pi}$:
+   $$
+   \begin{aligned}
+   |\bar\psi(k)|^2 &= \frac{N^2}{2a}\,e^{-k^2/2a} \\
+   &= \frac{1}{\sqrt{2\pi a}}\,e^{-k^2/2a}
+   \end{aligned}
+   $$
+4. **$\langle\hat P\rangle$.** $\hat P$ age em $\bar\psi(k)$ multiplicando por $\hbar k$. A densidade é par em $k$, então $\langle\hat P\rangle = \hbar\int k\,|\bar\psi|^2\dd k = 0$.
+5. **$\langle\hat P^2\rangle$.** A mesma integral do passo 2, agora com $\lambda = 1/2a$:
+   $$
+   \begin{aligned}
+   \langle\hat P^2\rangle &= \hbar^2\,\frac{1}{\sqrt{2\pi a}}\int_{-\infty}^{\infty}k^2e^{-k^2/2a}\dd k \\
+   &= \hbar^2\,\frac{1}{\sqrt{2\pi a}}\,\frac{\sqrt\pi}{2}(2a)^{3/2} \\
+   &= \hbar^2\,\frac{2a\sqrt{2a}}{2\sqrt{2a}} = \hbar^2a
+   \end{aligned}
+   $$
+   Então $\Delta\hat P = \sqrt{\langle\hat P^2\rangle - \langle\hat P\rangle^2} = \hbar\sqrt a$, para todo $t$.
+:::
+
+###### f) O princípio da incerteza
+
+**f.** O princípio da incerteza é satisfeito? Em que instante o sistema chega mais perto do limite?
+
+Em $t = 0$, $\Delta\hat X\,\Delta\hat P/\hbar =$ {{< qinput 0.5|1/2|0,5 size=4 >}}. O limite é atingido em {{< qselect "t=0;; t\to\infty;; t=\frac{m}{2\hbar a};; \text{nunca}" latex=true >}}
+
+::: {.qsolution}
+1. **Multiplique os resultados do item e e substitua $\omega$.** Pela definição, $\sqrt a/\omega = \sqrt{1 + (2\hbar at/m)^2}$:
+   $$
+   \begin{aligned}
+   \Delta\hat X\,\Delta\hat P &= \frac{1}{2\omega}\,\hbar\sqrt a \\
+   &= \frac\hbar2\,\frac{\sqrt a}{\omega} \\
+   &= \frac\hbar2\sqrt{1 + \left(\frac{2\hbar at}{m}\right)^2}\;\geq\;\frac\hbar2
+   \end{aligned}
+   $$
+2. **Conclua.** A desigualdade vale sempre, com igualdade só em $t = 0$: a gaussiana inicial é um pacote de incerteza mínima, e a dispersão o afasta do limite.
+:::
+:::::
+::::::
+
+O alargamento do item d aparece em movimento no gráfico interativo da próxima subseção.
+
+#### Velocidade de fase e velocidade de grupo {#sec-m4-livre-grupo}
+
+##### O paradoxo
+
+Cada estado estacionário é uma onda plana com comprimento de onda $\lambda = 2\pi/|k|$. Pela relação de de Broglie, ela tem momento
+
+$$
+p = \hbar k
+$$ {#eq-4-178}
+
+A velocidade de propagação da onda plana, dada por (@eq-4-168), é a velocidade com que anda um ponto de fase fixa. Ela se chama **velocidade de fase**:
+
+$$
+v_{fase} = \frac{\omega}{k} = \frac{\hbar k}{2m}
+$$ {#eq-4-179}
+
+Usando (@eq-4-178) em (@eq-4-179):
+
+$$
+v_{fase} = \frac{p}{2m}
+$$ {#eq-4-180}
+
+Isso é **metade** da velocidade de uma partícula clássica com momento $p$, que é $p/m$.
+
+**Confira.** Para uma partícula livre, $v_{fase}/v_{clássica} =$ {{< qinput 0.5|1/2|0,5 size=4 >}}
+
+##### A saída: o envelope
+
+A discrepância some quando lembramos que uma partícula física é um pacote, não uma onda plana. Um pacote é uma superposição de ondas planas com amplitudes moduladas por $\bar\psi(k)$. A figura da apostila (Fig. 4.9) mostra o que isso parece: **ondulações rápidas presas dentro de um "envelope"** em forma de sino, desenhado tracejado. Uma seta marca a velocidade das ondulações ($v_f$) e outra a do envelope ($v_g$).
+
+O que corresponde à velocidade da partícula **não é a velocidade das ondulações individuais**, mas a do envelope, chamada **velocidade de grupo**. Veja no gráfico. Ele mostra o pacote gaussiano do exercício acima, agora com um $k_0$ opcional: $\psi(x,0) = Ne^{-ax^2}e^{ik_0x}$, ou seja, $\bar\psi(k)$ centrada em $k_0$ (com $k_0 = 0$ é exatamente o exercício). A curva grossa é $|\psi(x,t)|^2$, a fina é $\operatorname{Re}\psi$.
+
+::: {.widget data-w="m4pacote"}
+:::
+
+Três coisas para observar:
+
+- Com $k_0 = 0$ e $t$ crescendo, o pacote fica no lugar e se alarga: é o item d do exercício.
+- Com $k_0 > 0$, aperte "animar": o envelope anda com velocidade $k_0$ (em unidades com $\hbar = m = 1$), e as cristas de $\operatorname{Re}\psi$ andam mais devagar, escorregando para trás dentro do envelope.
+- Mexa em $a$: um pacote inicial mais estreito (maior $a$) se alarga **mais depressa**.
+
+Vamos mostrar que, para a partícula livre, a velocidade de grupo é **o dobro** da velocidade de fase, e portanto coincide com a velocidade da partícula clássica.
+
+##### A conta da velocidade de grupo
+
+O problema é achar a velocidade do envelope de um pacote da forma
+
+$$
+\psi(x,t) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}\bar\psi(k)\,e^{i[kx - \omega(k)t]}\,\dd k
+$$ {#eq-4-181}
+
+Aqui $\omega(k) = \hbar k^2/2m$, mas o argumento vale para qualquer **relação de dispersão**, a expressão que dá $\omega$ como função de $k$.
+
+Suponha que $\bar\psi(k)$ é uma função **estreita**, centrada em torno de um valor $k_0$. O integrando só é relevante perto de $k_0$, então podemos expandir $\omega(k)$ em Taylor em torno de $k_0$ e ficar até a primeira ordem:
+
+$$
+\omega(k) \cong \omega_0 + \omega_0'(k - k_0)
+$$ {#eq-4-182}
+
+onde $\omega_0 = \omega(k_0)$ e $\omega_0'$ é a derivada de $\omega(k)$ em relação a $k$, avaliada em $k_0$.
+
+::: {.callout-tip}
+## E se $\bar\psi(k)$ for larga?
+O termo seguinte da série de Taylor é $\frac12\omega''_0(k - k_0)^2$, com $\omega'' = \hbar/m$ para a partícula livre. Ele é o que faz o pacote se deformar: as componentes de $k$ diferentes andam com velocidades diferentes, e o pacote se espalha. Se $\bar\psi(k)$ é larga, esse termo pesa, o pacote muda de forma rapidamente e a ideia de um "grupo" com velocidade bem definida perde o sentido. No pacote gaussiano do exercício, para $t$ grande, $\Delta\hat X\approx\dfrac{\hbar\sqrt a}{m}t$, que é $\dfrac{\Delta\hat P}{m}t$: a incerteza na velocidade vezes o tempo.
+
+**Confira.** Um pacote inicialmente mais estreito em $x$ tem $\Delta\hat P$ {{< qselect "maior, e por isso se espalha mais depressa|menor, e por isso se espalha mais depressa|maior, e por isso se espalha mais devagar|igual, e se espalha no mesmo ritmo" >}}.
+:::
+
+Com a aproximação (@eq-4-182), o pacote fica com uma forma que dá para interpretar.
+
+::: {.passo}
+Passo a passo: de (@eq-4-182) até o pacote deslocado
+
+1. Substitua (@eq-4-182) em (@eq-4-181):
+$$\psi(x,t) \cong \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}\bar\psi(k)\,e^{i\{kx - [\omega_0 + \omega_0'(k - k_0)]t\}}\,\dd k$$
+
+2. O fator $e^{-i\omega_0t}$ não depende de $k$ e sai da integral:
+$$\psi(x,t) \cong \frac{1}{\sqrt{2\pi}}e^{-i\omega_0t}\int_{-\infty}^{+\infty}\bar\psi(k)\,e^{i[kx - \omega_0'(k - k_0)t]}\,\dd k$$ {#eq-4-183}
+
+3. Mude a variável para $s \equiv k - k_0$, que mede a distância ao centro $k_0$. Então $k = k_0 + s$ e $\dd k = \dd s$:
+$$\psi(x,t) \cong \frac{1}{\sqrt{2\pi}}e^{-i\omega_0t}\int_{-\infty}^{+\infty}\bar\psi(k_0 + s)\,e^{i[(k_0 + s)x - \omega_0'st]}\,\dd s$$ {#eq-4-184}
+
+4. Para comparar, faça $t = 0$:
+$$\psi(x,0) \cong \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{+\infty}\bar\psi(k_0 + s)\,e^{i(k_0 + s)x}\,\dd s$$ {#eq-4-185}
+
+5. Em (@eq-4-184), o expoente tem $-\omega_0'st$, mas para reconhecer (@eq-4-185) precisamos de $-(k_0 + s)\omega_0't$. Falta $-k_0\omega_0't$. Multiplique o fator de fora por $e^{ik_0\omega_0't}$ e o integrando por $e^{-ik_0\omega_0't}$ (o produto é 1):
+$$\psi(x,t) \cong \frac{1}{\sqrt{2\pi}}e^{-i(\omega_0 - k_0\omega_0')t}\int_{-\infty}^{+\infty}\bar\psi(k_0 + s)\,e^{i[(k_0 + s)x - \omega_0'st - k_0\omega_0't]}\,\dd s$$
+
+6. Agrupe os dois termos em $t$ do expoente: $-\omega_0'st - k_0\omega_0't = -(k_0 + s)\omega_0't$. Ponha $(k_0 + s)$ em evidência:
+$$\begin{aligned}
+\psi(x,t) &\cong \frac{1}{\sqrt{2\pi}}e^{-i(\omega_0 - k_0\omega_0')t}\int_{-\infty}^{+\infty}\bar\psi(k_0 + s)\,e^{i[(k_0 + s)x - (k_0 + s)\omega_0't]}\,\dd s\\
+&= \frac{1}{\sqrt{2\pi}}e^{-i(\omega_0 - k_0\omega_0')t}\int_{-\infty}^{+\infty}\bar\psi(k_0 + s)\,e^{i(k_0 + s)(x - \omega_0't)}\,\dd s
+\end{aligned}$$ {#eq-4-186}
+:::
+
+Compare a integral de (@eq-4-186) com a de (@eq-4-185). Ela é **a mesma**, com $x$ trocado por $x - \omega_0't$. O que sobra na frente é um fator de fase global, que não afeta $|\psi(x,t)|^2$. Então:
+
+$$
+\psi(x,t) \cong e^{-i(\omega_0 - k_0\omega_0')t}\,\psi(x - \omega_0't,\,0)
+$$ {#eq-4-187}
+
+O perfil inicial é transladado de $\omega_0't$ sem mudar de forma: o pacote se move com velocidade $\omega_0'$,
+
+$$
+v_{grupo} = \frac{\dd\omega}{\dd k}
+$$ {#eq-4-188}
+
+avaliada em $k = k_0$.
+
+**Confira.** Se $f(x)$ tem o pico em $x = 0$, então $f(x - 3t)$ tem o pico em $x =$ {{< qselect "3t;; -3t;; t/3;; 0" latex=true >}}
+
+##### De volta à partícula livre
+
+Insira a relação de dispersão da partícula livre,
+
+$$
+\omega(k) = \frac{\hbar k^2}{2m}
+$$ {#eq-4-189}
+
+em (@eq-4-188). A derivada é $\dd\omega/\dd k = \hbar k/m$, e com (@eq-4-178) e (@eq-4-179):
+
+$$
+v_{grupo} = \frac{\hbar k}{m} = \frac{p}{m} = v_{clássica} = 2v_{fase}
+$$ {#eq-4-190}
+
+O paradoxo se resolve: a partícula é o envelope, e o envelope anda com a velocidade clássica. As ondulações andam com a metade dessa velocidade, mas elas não carregam a probabilidade de um lugar para outro. A mesma velocidade $\hbar k/m$ apareceu na corrente de probabilidade da onda plana, e é a que o teorema de Ehrenfest (@sec-m4-ehrenfest) dá para o centro do pacote: $\dd\langle\hat X\rangle/\dd t = \langle\hat P\rangle/m$.
+
+**Confira.**
+
+- A velocidade de grupo é a derivada $\dd\omega/\dd k$, e a de fase é a razão $\omega/k$. Para $\omega\propto k^2$, a razão entre elas é $v_{grupo}/v_{fase} =$ {{< qinput 2 >}}
+- Um elétron ($\hbar/m_e\approx1{,}158\times10^{-4}\ \text{m}^2/\text{s}$) num pacote com $k_0 = 10^{10}\ \text{m}^{-1}$ anda com $v_{grupo}\approx$ {{< qinput 1.16 tol=0.02 size=6 hints="ħk₀/m = (ħ/m)·k₀." >}} $\times10^6$ m/s (2 casas)
+
+::: {.qmulti}
+Se a relação de dispersão fosse $\omega = ck$, com $c$ constante (como a luz no vácuo), o que aconteceria com um pacote?
+
+> Calcule $\omega/k$ e $\dd\omega/\dd k$, e pense no termo $\omega''$.
+
+- Velocidade de fase e de grupo seriam iguais a $c$, e o pacote andaria sem se deformar.
+
+  > Isso. Com $\omega$ linear em $k$, a aproximação (@eq-4-182) é exata e $\omega'' = 0$: todas as componentes andam juntas, e (@eq-4-187) vale para sempre.
+
+- A velocidade de grupo seria $2c$, como na partícula livre.
+
+  > O fator 2 vem de $\omega\propto k^2$. Com $\omega = ck$, a derivada e a razão são iguais.
+
+- O pacote se espalharia como o da partícula livre.
+
+  > O espalhamento vem de $\omega''\neq0$. Para $\omega = ck$, $\omega'' = 0$.
+
+:::
+
+#### Generalização para três dimensões
+
+Tudo se repete em cada eixo. As funções de onda estacionárias em três dimensões são ondas planas com vetor de onda $\mathbf k$:
+
+$$
+\psi(\mathbf r,t) = \left(\frac{1}{2\pi}\right)^{3/2}e^{i[\mathbf k\cdot\mathbf r - \omega(\mathbf k)t]}
+$$ {#eq-4-191}
+
+onde
+
+$$
+\omega(\mathbf k) = \frac{\hbar\mathbf k^2}{2m}
+$$ {#eq-4-192}
+
+::: {.passo}
+Passo a passo: (@eq-4-191) resolve (@eq-4-162) se vale (@eq-4-192)
+
+1. A onda plana é um produto de três ondas de uma dimensão: $e^{i\mathbf k\cdot\mathbf r} = e^{ik_xx}e^{ik_yy}e^{ik_zz}$. Cada fator tem o $1/\sqrt{2\pi}$ de (@eq-4-174), daí o $(1/2\pi)^{3/2}$.
+
+2. O laplaciano deriva duas vezes em cada eixo, e cada derivada segunda dá $-k_i^2$:
+$$\nabla^2e^{i\mathbf k\cdot\mathbf r} = -(k_x^2 + k_y^2 + k_z^2)\,e^{i\mathbf k\cdot\mathbf r} = -\mathbf k^2e^{i\mathbf k\cdot\mathbf r}$$
+
+3. A derivada no tempo dá $-i\omega$. Substitua em (@eq-4-162):
+$$\begin{aligned}
+i\hbar\frac{\partial\psi}{\partial t} &= -\frac{\hbar^2}{2m}\nabla^2\psi \\
+i\hbar(-i\omega)\psi &= -\frac{\hbar^2}{2m}(-\mathbf k^2)\psi \\
+\hbar\omega\,\psi &= \frac{\hbar^2\mathbf k^2}{2m}\psi
+\end{aligned}$$
+Dividindo por $\hbar\psi$, sai (@eq-4-192).
+:::
+
+Com as relações de de Broglie, $E = \hbar\omega$ e $\mathbf p = \hbar\mathbf k$, a relação (@eq-4-192) diz que a energia e o momento de uma partícula livre satisfazem
+
+$$
+E = \frac{\mathbf p^2}{2m}
+$$ {#eq-4-193}
+
+a relação conhecida da mecânica clássica. A solução geral dependente do tempo é a superposição de todas as ondas planas:
+
+$$
+\psi(\mathbf r,t) = \left(\frac{1}{2\pi}\right)^{3/2}\int\bar\psi(\mathbf k)\,e^{i[\mathbf k\cdot\mathbf r - \omega(\mathbf k)t]}\,\dd^3k
+$$ {#eq-4-194}
+
+A equação (@eq-4-194) descreve um **pacote de onda tridimensional**. A velocidade de grupo vira o gradiente $\nabla_{\mathbf k}\,\omega = \hbar\mathbf k_0/m$.
+
+**Confira.** O expoente $3/2$ no fator de normalização vem de {{< qselect "um fator 1/√(2π) para cada um dos três eixos|uma escolha de convenção sem relação com a dimensão|da integral do módulo ao quadrado da onda plana" >}}. Dois vetores de onda com o mesmo módulo $|\mathbf k|$ e direções diferentes têm energias {{< qselect "iguais|diferentes|opostas" >}}.
+
+Com isso, temos os dois tipos de solução: o poço infinito e o oscilador têm autoestados normalizáveis, rotulados por um índice discreto $n$; a partícula livre tem autoestados não normalizáveis, rotulados por uma variável contínua $k$. O potencial delta (@sec-m4-delta) tem os dois tipos ao mesmo tempo.

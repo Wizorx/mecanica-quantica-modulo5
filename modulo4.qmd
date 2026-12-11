@@ -1,0 +1,21 @@
+{{< include _macros.qmd >}}
+
+# A equação de Schrödinger {#sec-m4}
+
+{{< include _m4_p0.qmd >}}
+
+{{< include _m4_p1.qmd >}}
+
+{{< include _m4_p2.qmd >}}
+
+{{< include _m4_p3.qmd >}}
+
+{{< include _m4_p4.qmd >}}
+
+{{< include _m4_p5.qmd >}}
+
+{{< include _m4_p6.qmd >}}
+
+{{< include _m4_p7.qmd >}}
+
+{{< include _m4_p8.qmd >}}

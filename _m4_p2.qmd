@@ -1,0 +1,581 @@
+### Evolução do valor médio de um observável {#sec-m4-valor-medio}
+
+::: {.callout-note appearance="simple" icon=false}
+**A pergunta desta seção.** Como o valor médio de um observável muda com o tempo, e quando ele fica parado?
+
+**A ideia em uma frase.** A taxa de variação de $\langle\hat O\rangle$ é o valor médio do comutador $[\hat O,\hat H]$ dividido por $i\hbar$ (mais a variação explícita de $\hat O$): quem comuta com $\hat H$ tem média constante, e para $\hat{\mathbf R}$ e $\hat{\mathbf P}$ a fórmula dá as leis de Newton "em média".
+:::
+
+Seja $\hat O$ um observável. Se o estado $\ket{\psi(t)}$ está normalizado (e vimos na @sec-m4-propriedades que a norma se conserva para todo $t$), o valor médio de $\hat O$ no instante $t$ é
+
+$$
+\langle\hat O\rangle(t) = \mel{\psi(t)}{\hat O}{\psi(t)}
+$$ {#eq-4-30}
+
+Esse número pode mudar com o tempo por **dois motivos**:
+
+1. **O estado muda.** $\ket{\psi(t)}$ (e o bra $\bra{\psi(t)}$) evolui pela equação de Schrödinger. Exemplo: um pacote de onda que anda; $\langle\hat X\rangle$ muda porque o pacote muda de lugar.
+2. **O próprio operador muda.** $\hat O$ pode depender explicitamente de $t$. Exemplo: a energia potencial de um elétron num campo elétrico que oscila, $\hat O = -q\mathcal E_0\cos(\omega t)\,\hat X$. Mesmo com o estado parado, o valor médio mudaria.
+
+A fórmula geral precisa juntar as duas coisas.
+
+#### Expressão geral da variação de $\langle\hat O\rangle(t)$ no tempo
+
+##### A regra do produto
+
+$\mel{\psi(t)}{\hat O(t)}{\psi(t)}$ é um "produto" de três fatores que dependem de $t$: o bra, o operador e o ket. A derivada é a soma de três termos, em cada um deriva-se um fator só:
+
+$$
+\frac{\dd}{\dd t}\mel{\psi(t)}{\hat O(t)}{\psi(t)} = \left[\frac{\dd}{\dd t}\bra{\psi(t)}\right]\hat O(t)\ket{\psi(t)} + \bra{\psi(t)}\hat O(t)\left[\frac{\dd}{\dd t}\ket{\psi(t)}\right] + \mel{\psi(t)}{\frac{\partial\hat O(t)}{\partial t}}{\psi(t)}
+$$ {#eq-4-31}
+
+Os dois primeiros termos são o motivo 1 (o estado muda). O terceiro é o motivo 2 (o operador muda explicitamente). Se $\hat O$ não depende de $t$, o terceiro termo some.
+
+##### Trocando as derivadas do estado pelo hamiltoniano
+
+As derivadas do ket e do bra já são conhecidas: a equação de Schrödinger (@eq-4-4) e sua conjugada (@eq-4-5) dizem que
+
+$$
+\frac{\dd}{\dd t}\ket{\psi(t)} = \frac{1}{i\hbar}\hat H(t)\ket{\psi(t)}, \qquad \frac{\dd}{\dd t}\bra{\psi(t)} = -\frac{1}{i\hbar}\bra{\psi(t)}\hat H(t)
+$$
+
+::: {.passo}
+Passo a passo: de (@eq-4-31) a (@eq-4-32)
+
+1. Primeiro termo de (@eq-4-31): troque a derivada do bra. O sinal de menos vem de conjugar $\frac{1}{i\hbar}$:
+$$
+\begin{aligned}
+\left[\frac{\dd}{\dd t}\bra{\psi(t)}\right]\hat O\ket{\psi(t)} &= \left[-\frac{1}{i\hbar}\bra{\psi(t)}\hat H\right]\hat O\ket{\psi(t)} \\
+&= -\frac{1}{i\hbar}\mel{\psi(t)}{\hat H\hat O}{\psi(t)}
+\end{aligned}
+$$
+
+2. Segundo termo: troque a derivada do ket. Agora $\hat H$ fica à **direita** de $\hat O$:
+$$
+\begin{aligned}
+\bra{\psi(t)}\hat O\left[\frac{\dd}{\dd t}\ket{\psi(t)}\right] &= \bra{\psi(t)}\hat O\left[\frac{1}{i\hbar}\hat H\ket{\psi(t)}\right] \\
+&= \frac{1}{i\hbar}\mel{\psi(t)}{\hat O\hat H}{\psi(t)}
+\end{aligned}
+$$
+
+3. Some os dois. Eles têm o mesmo fator $\frac{1}{i\hbar}$ e diferem só na ordem de $\hat O$ e $\hat H$. O terceiro termo de (@eq-4-31) fica como está:
+$$
+\frac{\dd}{\dd t}\mel{\psi(t)}{\hat O(t)}{\psi(t)} = \frac{1}{i\hbar}\bra{\psi(t)}\Big[\hat O(t)\hat H(t) - \hat H(t)\hat O(t)\Big]\ket{\psi(t)} + \mel{\psi(t)}{\frac{\partial\hat O(t)}{\partial t}}{\psi(t)}
+$$ {#eq-4-32}
+
+4. O colchete é o comutador $[\hat O,\hat H]$, e cada sanduíche $\mel{\psi}{\cdot}{\psi}$ é um valor médio.
+:::
+
+Ou seja:
+
+::: {.callout-important}
+### A evolução do valor médio
+$$
+\frac{\dd}{\dd t}\langle\hat O\rangle(t) = \frac{1}{i\hbar}\big\langle[\hat O(t),\hat H(t)]\big\rangle + \left\langle\frac{\partial\hat O(t)}{\partial t}\right\rangle
+$$ {#eq-4-33}
+:::
+
+Leia a fórmula assim: **a parte da variação que vem do estado é controlada pelo comutador com $\hat H$.** Se $\hat O$ comuta com $\hat H$, o estado pode mudar à vontade, mas o valor médio de $\hat O$ não percebe.
+
+**Confira.** Para $\hat O = \hat H$ com $\hat H$ independente do tempo, o comutador $[\hat H,\hat H]$ vale {{< qselect "0;; i\hbar;; \hat H^2;; 2\hat H" latex=true >}}, e então $\dfrac{\dd}{\dd t}\langle\hat H\rangle =$ {{< qselect "0;; \frac{1}{i\hbar}\langle\hat H^2\rangle;; \langle\hat H\rangle;; \frac{E}{\hbar}" latex=true >}}: a energia média de um sistema conservativo não muda.
+
+##### Por que a fórmula dá um número real
+
+Um detalhe que parece estranho: em (@eq-4-33) há um $\frac{1}{i\hbar}$, que é imaginário. Mas $\langle\hat O\rangle$ é real (o valor médio de um observável é real), então sua derivada também é. Para tudo fechar, $\langle[\hat O,\hat H]\rangle$ precisa ser **imaginário puro**: aí $\frac{1}{i}$ vezes um imaginário dá um real. E é exatamente isso que acontece, porque o comutador de dois operadores hermitianos é anti-hermitiano. Esse é o conteúdo do exercício abaixo.
+
+:::::: {.exercicio}
+[Lista 6 · Exercício 3]{.lista} Sejam $\hat A$ e $\hat B$ dois operadores hermitianos. Cada item está numa página.
+
+::::: {.pagebypage}
+###### a) O comutador é anti-hermitiano
+
+**a.** Mostre que o comutador é anti-hermitiano: $[\hat A,\hat B]^\dagger = -[\hat A,\hat B]$.
+
+Se $\hat C$ é anti-hermitiano, então $i\hat C$ é {{< qselect "hermitiano|anti-hermitiano|unitário|nulo" >}}.
+
+::: {.qsolution}
+1. **A regra do adjunto de um produto.** $(\hat X\hat Y)^\dagger = \hat Y^\dagger\hat X^\dagger$: a ordem se inverte.
+2. **Aplique a cada termo.** Inverta a ordem e use $\hat A^\dagger = \hat A$, $\hat B^\dagger = \hat B$ (hermitianos):
+   $$
+   \begin{aligned}
+   (\hat A\hat B)^\dagger &= \hat B^\dagger\hat A^\dagger = \hat B\hat A \\
+   (\hat B\hat A)^\dagger &= \hat A^\dagger\hat B^\dagger = \hat A\hat B
+   \end{aligned}
+   $$
+3. **Junte.** O adjunto de uma diferença é a diferença dos adjuntos:
+   $$
+   \begin{aligned}
+   [\hat A,\hat B]^\dagger &= (\hat A\hat B - \hat B\hat A)^\dagger \\
+   &= (\hat A\hat B)^\dagger - (\hat B\hat A)^\dagger \\
+   &= \hat B\hat A - \hat A\hat B \\
+   &= -[\hat A,\hat B] \qquad\blacksquare
+   \end{aligned}
+   $$
+:::
+
+###### b) O valor esperado é imaginário
+
+**b.** Mostre que o valor esperado do comutador é imaginário puro.
+
+Para um operador anti-hermitiano $\hat C$, $\langle\hat C\rangle$ é {{< qselect "imaginário puro|real|sempre zero|um complexo qualquer" >}}.
+
+::: {.qsolution}
+1. **Conjugue o valor esperado.** Chame $\hat C = [\hat A,\hat B]$. Pela definição do adjunto, $\mel{\psi}{\hat C}{\psi}^* = \mel{\psi}{\hat C^\dagger}{\psi}$.
+2. **Use o item a**, $\hat C^\dagger = -\hat C$:
+   $$
+   \begin{aligned}
+   \langle\hat C\rangle^* &= \mel{\psi}{\hat C}{\psi}^* \\
+   &= \mel{\psi}{\hat C^\dagger}{\psi} \\
+   &= \mel{\psi}{(-\hat C)}{\psi} \\
+   &= -\langle\hat C\rangle
+   \end{aligned}
+   $$
+3. **Conclua.** Escreva $\langle\hat C\rangle = a + ib$, com $a$ e $b$ reais, e compare os dois lados:
+   $$
+   \begin{aligned}
+   a - ib &= -(a + ib) = -a - ib \\
+   \Rightarrow\; 2a &= 0 \;\Rightarrow\; a = 0
+   \end{aligned}
+   $$
+   A parte real é zero: $\langle\hat C\rangle = ib$ é imaginário puro. $\blacksquare$
+:::
+:::::
+::::::
+
+Com o item a, você também pode ler (@eq-4-33) de outro jeito: $\frac{1}{i\hbar}[\hat O,\hat H]$ é $-\frac{i}{\hbar}$ vezes um anti-hermitiano, ou seja, um operador **hermitiano**. A derivada de um valor médio é, ela mesma, o valor médio de um observável.
+
+##### Um exemplo que você já viu: a precessão de Larmor
+
+Na @sec-spin, um spin 1/2 num campo magnético ao longo de $z$ tinha $\hat H = \omega_0\Sop_z$, e as médias $\langle\Sop_x\rangle$ e $\langle\Sop_y\rangle$ giravam com velocidade angular $\omega_0$. A fórmula (@eq-4-33) dá esse resultado em uma linha, sem resolver a equação de Schrödinger.
+
+::: {.passo}
+Passo a passo: $\dfrac{\dd}{\dd t}\langle\Sop_x\rangle$ com $\hat H = \omega_0\Sop_z$
+
+1. $\Sop_x$ não depende de $t$, então só sobra o comutador em (@eq-4-33). Tire a constante $\omega_0$ do comutador e use a regra do círculo (@eq-5-9), $[\Sop_x,\Sop_z] = -[\Sop_z,\Sop_x] = -i\hbar\Sop_y$:
+$$
+\begin{aligned}
+\frac{\dd}{\dd t}\langle\Sop_x\rangle &= \frac{1}{i\hbar}\big\langle[\Sop_x,\omega_0\Sop_z]\big\rangle \\
+&= \frac{\omega_0}{i\hbar}\big\langle[\Sop_x,\Sop_z]\big\rangle \\
+&= \frac{\omega_0}{i\hbar}(-i\hbar)\langle\Sop_y\rangle \\
+&= -\omega_0\langle\Sop_y\rangle
+\end{aligned}
+$$
+
+2. Do mesmo jeito, com $[\Sop_y,\Sop_z] = i\hbar\Sop_x$ (ordem cíclica) e $[\Sop_z,\Sop_z] = 0$:
+$$
+\begin{aligned}
+\frac{\dd}{\dd t}\langle\Sop_y\rangle &= \frac{\omega_0}{i\hbar}\big\langle[\Sop_y,\Sop_z]\big\rangle = \frac{\omega_0}{i\hbar}(i\hbar)\langle\Sop_x\rangle = \omega_0\langle\Sop_x\rangle \\
+\frac{\dd}{\dd t}\langle\Sop_z\rangle &= \frac{\omega_0}{i\hbar}\big\langle[\Sop_z,\Sop_z]\big\rangle = 0
+\end{aligned}
+$$
+
+3. São as equações de um vetor girando em torno de $z$ com velocidade angular $\omega_0$. Confira com $\langle\Sop_x\rangle = c\cos(\phi + \omega_0t)$ e $\langle\Sop_y\rangle = c\sin(\phi + \omega_0t)$:
+$$
+\begin{aligned}
+\frac{\dd}{\dd t}\big[c\cos(\phi + \omega_0t)\big] &= -\omega_0\,c\sin(\phi + \omega_0t) = -\omega_0\langle\Sop_y\rangle \\
+\frac{\dd}{\dd t}\big[c\sin(\phi + \omega_0t)\big] &= \omega_0\,c\cos(\phi + \omega_0t) = \omega_0\langle\Sop_x\rangle
+\end{aligned}
+$$
+:::
+
+**Confira.** No mesmo exemplo, a componente do spin cujo valor médio **não** muda é {{< qselect "\Sop_z;; \Sop_x;; \Sop_y;; \text{nenhuma}" latex=true >}}, porque ela {{< qselect "comuta com o hamiltoniano|é a maior das três|não depende do estado|tem autovalores positivos" >}}.
+
+#### Constantes de movimento {#sec-m4-constantes}
+
+O exemplo do spin mostra um caso especial importante: $\Sop_z$ comuta com $\hat H$ e não depende de $t$, então os dois termos de (@eq-4-33) somem e $\langle\Sop_z\rangle$ fica parado. Isso merece um nome.
+
+##### Definição
+
+::: {.callout-important}
+### Definição
+Uma **constante de movimento** é um observável $\hat A$ que não depende explicitamente do tempo e que comuta com o hamiltoniano $\hat H$:
+$$
+\frac{\partial\hat A}{\partial t} = 0, \qquad \big[\hat A,\hat H\big] = 0
+$$ {#eq-4-34}
+:::
+
+Para um sistema conservativo ($\hat H$ não depende de $t$), o próprio $\hat H$ é uma constante de movimento: $\partial\hat H/\partial t = 0$ e $[\hat H,\hat H] = 0$.
+
+Pondo as duas condições em (@eq-4-33), os dois termos somem:
+
+$$
+\frac{\dd}{\dd t}\langle\hat A\rangle = \frac{\dd}{\dd t}\mel{\psi(t)}{\hat A}{\psi(t)} = 0
+$$ {#eq-4-35}
+
+O ponto forte é a generalidade: **qualquer que seja o estado $\ket{\psi(t)}$, o valor médio de uma constante de movimento não evolui no tempo.** O estado pode ser uma superposição complicada, que muda o tempo todo; a média de $\hat A$ não muda.
+
+**Confira.** Para uma partícula livre, $\hat H = \hat P^2/2m$ em uma dimensão. Qual destes é uma constante de movimento? {{< qselect "o momento P|a posição X|o produto XP|nenhum deles" >}}. E para o oscilador harmônico, $\hat H = \hat P^2/2m + \tfrac12m\omega^2\hat X^2$, o momento $\hat P$ {{< qselect "deixa de ser constante de movimento, porque não comuta com o termo em X²|continua sendo constante de movimento|vira constante de movimento junto com X" >}}.
+
+##### Uma base que serve para os dois
+
+Como $\hat A$ e $\hat H$ são dois observáveis que comutam, sempre existe uma base de autovetores **comuns** aos dois, que vamos chamar de $\{\ket{\phi_{n,p,\tau}}\}$:
+
+$$
+\begin{aligned}
+\hat H\ket{\phi_{n,p,\tau}} &= E_n\ket{\phi_{n,p,\tau}} \\
+\hat A\ket{\phi_{n,p,\tau}} &= a_p\ket{\phi_{n,p,\tau}}
+\end{aligned}
+$$ {#eq-4-36}
+
+Por simplicidade, os espectros de $\hat H$ e $\hat A$ são supostos discretos. Os três índices têm papéis diferentes:
+
+| Índice | O que fixa |
+|:--:|:--|
+| $n$ | o autovalor $E_n$ de $\hat H$ |
+| $p$ | o autovalor $a_p$ de $\hat A$ |
+| $\tau$ | os autovalores dos outros observáveis que formam o C.C.O.C. com $\hat H$ e $\hat A$ |
+
+Um exemplo do Módulo 5: no átomo de hidrogênio, $\hat H$, $\Lop^2$ e $\Lop_z$ comutam entre si, e a base comum é $\ket{n,l,m}$ (@sec-potencial-central).
+
+##### Estados estacionários que continuam autoestados de $\hat A$
+
+Os $\ket{\phi_{n,p,\tau}}$ são autoestados de $\hat H$, então são **estacionários** (@sec-m4-estacionarios): se o sistema começa em $\ket{\phi_{n,p,\tau}}$, ele fica nesse estado para sempre, a menos de uma fase global $e^{-iE_nt/\hbar}$. Mas esse estado também é autoestado de $\hat A$, e uma fase global não muda isso. Conclusão:
+
+> Quando $\hat A$ é uma constante de movimento, existem estados estacionários (os $\ket{\phi_{n,p,\tau}}$) que continuam, em todo instante $t$, autoestados de $\hat A$ **com o mesmo autovalor** $a_p$.
+
+Por isso os autovalores de $\hat A$ são chamados de **bons números quânticos**: o rótulo $a_p$ que você põe no estado em $t = 0$ continua valendo depois. No hidrogênio, $l$ e $m$ são bons números quânticos porque $\Lop^2$ e $\Lop_z$ comutam com $\hat H$.
+
+::: {.qmulti}
+Um sistema começa em $\ket{\phi_{n,p,\tau}}$, autoestado comum de $\hat H$ e de uma constante de movimento $\hat A$. No instante $t$, mede-se $\hat A$. O resultado:
+
+> Escreva $\ket{\psi(t)} = e^{-iE_nt/\hbar}\ket{\phi_{n,p,\tau}}$ e aplique $\hat A$.
+
+- é $a_p$ com certeza, em qualquer instante.
+
+  > Isso. $\hat A\ket{\psi(t)} = e^{-iE_nt/\hbar}a_p\ket{\phi_{n,p,\tau}} = a_p\ket{\psi(t)}$: o estado é autoestado de $\hat A$ com $a_p$ em todo instante.
+
+- é $a_p$ em $t = 0$, mas depois pode ser outro autovalor.
+
+  > Só a fase global $e^{-iE_nt/\hbar}$ muda, e ela não altera nenhuma probabilidade de medida.
+
+- é $a_p$ multiplicado por $e^{-iE_nt/\hbar}$.
+
+  > Resultados de medida são autovalores, números reais. A fase multiplica o vetor de estado, não o autovalor.
+
+:::
+
+E se o estado inicial **não** for um autoestado de $\hat A$? Aí o resultado da medida não é certo, mas a **probabilidade** de cada resultado continua parada no tempo. É o exercício abaixo.
+
+:::: {.exercicio}
+[Lista 6 · Exercício 2]{.lista} Seja $\hat A$ uma constante de movimento com espectro discreto. Mostre que, para um estado qualquer $\ket{\psi(t)}$, a probabilidade de encontrar o autovalor $a_p$ ao medir $\hat A$ não depende do tempo.
+
+::: {.qsolution}
+1. **O que é dado.** Constante de movimento: $[\hat A,\hat H] = 0$ e $\hat A$ não depende explicitamente de $t$. Então existe uma base de autovetores comuns $\ket{n,p,\tau}$: $\hat H\ket{n,p,\tau} = E_n\ket{n,p,\tau}$, $\hat A\ket{n,p,\tau} = a_p\ket{n,p,\tau}$.
+2. **Expanda o estado.** $\ket{\psi(t)} = \sum_{n,p,\tau}c_{n,p,\tau}(t)\ket{n,p,\tau}$. Cada $\ket{n,p,\tau}$ é autoestado de $\hat H$, então evolui só com a sua fase:
+   $$
+   \begin{aligned}
+   \ket{\psi(0)} &= \sum_{n,p,\tau}c_{n,p,\tau}(0)\ket{n,p,\tau} \\
+   \ket{\psi(t)} &= \sum_{n,p,\tau}c_{n,p,\tau}(0)\,e^{-iE_nt/\hbar}\ket{n,p,\tau} \\
+   \Rightarrow\; c_{n,p,\tau}(t) &= c_{n,p,\tau}(0)\,e^{-iE_nt/\hbar}
+   \end{aligned}
+   $$
+3. **A probabilidade.** Pelo postulado da medida, some $|c|^2$ sobre todos os estados com o autovalor $a_p$ (todos os $n$ e $\tau$, com $p$ fixo), e use $|e^{-iE_nt/\hbar}| = 1$:
+   $$
+   \begin{aligned}
+   \mathcal P(a_p, t) &= \sum_{n,\tau}|c_{n,p,\tau}(t)|^2 \\
+   &= \sum_{n,\tau}|c_{n,p,\tau}(0)|^2\,\big|e^{-iE_nt/\hbar}\big|^2 \\
+   &= \sum_{n,\tau}|c_{n,p,\tau}(0)|^2 = \mathcal P(a_p, 0) \qquad\blacksquare
+   \end{aligned}
+   $$
+:::
+::::
+
+**Confira.** Um estado começa com probabilidade $0{,}3$ de dar $a_1$ numa medida de uma constante de movimento $\hat A$. Depois de um tempo $t$ qualquer, essa probabilidade vale {{< qinput 0.3|0,3|3/10 size=5 >}}.
+
+#### Teorema de Ehrenfest {#sec-m4-ehrenfest}
+
+Agora o caso mais famoso de (@eq-4-33): $\hat O = \hat{\mathbf R}$ e $\hat O = \hat{\mathbf P}$. A pergunta por trás é antiga: **se a mecânica quântica está certa, por que uma bola de bilhar obedece à lei de Newton?** Uma bola é um pacote de onda muito estreito; se o centro do pacote seguir a lei de Newton, está explicado.
+
+##### As derivadas de $\langle\hat{\mathbf R}\rangle$ e $\langle\hat{\mathbf P}\rangle$
+
+Considere, por simplicidade, uma partícula sem spin num potencial escalar estacionário $V(\mathbf r)$. O hamiltoniano é
+
+$$
+\hat H = \frac{\hat{\mathbf P}^2}{2m} + V(\hat{\mathbf R})
+$$ {#eq-4-37}
+
+::: {.passo}
+Passo a passo: o que sobra de (@eq-4-33) para $\hat{\mathbf R}$ e $\hat{\mathbf P}$
+
+1. $\hat{\mathbf R}$ e $\hat{\mathbf P}$ não dependem explicitamente de $t$: o termo $\langle\partial\hat O/\partial t\rangle$ some nos dois casos.
+
+2. Para $\hat{\mathbf R}$, abra $[\hat{\mathbf R},\hat H] = [\hat{\mathbf R},\hat{\mathbf P}^2/2m] + [\hat{\mathbf R},V(\hat{\mathbf R})]$. O segundo é zero: as componentes da posição comutam entre si, então comutam com qualquer função delas. Sobra só a energia cinética:
+$$
+\frac{\dd}{\dd t}\langle\hat{\mathbf R}\rangle = \frac{1}{i\hbar}\big\langle[\hat{\mathbf R},\hat H]\big\rangle = \frac{1}{i\hbar}\left\langle\left[\hat{\mathbf R},\frac{\hat{\mathbf P}^2}{2m}\right]\right\rangle
+$$ {#eq-4-38}
+
+3. Para $\hat{\mathbf P}$, é o contrário: as componentes do momento comutam entre si, então $[\hat{\mathbf P},\hat{\mathbf P}^2] = 0$. Sobra só o potencial:
+$$
+\frac{\dd}{\dd t}\langle\hat{\mathbf P}\rangle = \frac{1}{i\hbar}\big\langle[\hat{\mathbf P},\hat H]\big\rangle = \frac{1}{i\hbar}\big\langle[\hat{\mathbf P},V(\hat{\mathbf R})]\big\rangle
+$$ {#eq-4-39}
+:::
+
+Repare na divisão de tarefas: **a posição média muda por causa da energia cinética; o momento médio muda por causa do potencial.** É o que acontece na mecânica clássica: a velocidade vem do momento, e a força vem do potencial.
+
+Faltam os dois comutadores.
+
+:::: {.exercicio}
+[Lista 6 · Exercício 1]{.lista} Mostre, a partir das relações canônicas de comutação entre $\hat{\mathbf R}$ e $\hat{\mathbf P}$, que
+$$
+\left[\hat{\mathbf R}, \frac{\hat{\mathbf P}^2}{2m}\right] = \frac{i\hbar}{m}\hat{\mathbf P}, \qquad \big[\hat{\mathbf P}, V(\hat{\mathbf R})\big] = -i\hbar\nabla V(\hat{\mathbf R})
+$$
+
+A conta logo abaixo resolve este exercício, por isso está trancada. Antes de abrir, responda: $[\hat X,\hat P_x^2] =$ {{< qselect "2i\hbar\hat P_x;; i\hbar\hat P_x;; i\hbar;; 0" latex=true gate=g-l6q1 >}} e $[\hat X,\hat P_y^2] =$ {{< qselect "0;; 2i\hbar\hat P_y;; i\hbar\hat P_y;; i\hbar" latex=true gate=g-l6q1 >}}
+
+::: {.qsolution}
+1. **Componente a componente.** Basta a componente $x$. Abra $\hat{\mathbf P}^2$ e use $[\hat X,\hat P_y] = [\hat X,\hat P_z] = 0$:
+   $$
+   \begin{aligned}
+   [\hat X,\hat{\mathbf P}^2] &= [\hat X,\hat P_x^2] + [\hat X,\hat P_y^2] + [\hat X,\hat P_z^2] \\
+   &= [\hat X,\hat P_x^2] + 0 + 0
+   \end{aligned}
+   $$
+2. **Regra do produto.** Com $[A,BC] = B[A,C] + [A,B]C$ e $[\hat X,\hat P_x] = i\hbar$:
+   $$
+   \begin{aligned}
+   [\hat X,\hat P_x^2] &= \hat P_x[\hat X,\hat P_x] + [\hat X,\hat P_x]\hat P_x \\
+   &= \hat P_x(i\hbar) + (i\hbar)\hat P_x \\
+   &= 2i\hbar\hat P_x
+   \end{aligned}
+   $$
+   Dividindo por $2m$: $[\hat X,\hat{\mathbf P}^2/2m] = \frac{i\hbar}{m}\hat P_x$. O mesmo vale para $y$ e $z$.
+3. **Para $V$, use a representação $\{\ket{\mathbf r}\}$.** Aplique a uma função teste $\psi$, com $\hat P_x\to\frac\hbar i\partial_x$, e derive o produto $V\psi$:
+   $$
+   \begin{aligned}
+   [\hat P_x, V]\psi &= \frac\hbar i\partial_x(V\psi) - V\frac\hbar i\partial_x\psi \\
+   &= \frac\hbar i\big[(\partial_xV)\psi + V\partial_x\psi\big] - \frac\hbar iV\partial_x\psi \\
+   &= \frac\hbar i(\partial_xV)\psi
+   \end{aligned}
+   $$
+4. **Junte as componentes.** Como vale para toda $\psi$, e $\frac1i = -i$:
+   $$
+   \begin{aligned}
+   [\hat{\mathbf P}, V(\hat{\mathbf R})] &= \frac\hbar i\big(\partial_xV,\,\partial_yV,\,\partial_zV\big) \\
+   &= \frac\hbar i\nabla V = -i\hbar\nabla V \qquad\blacksquare
+   \end{aligned}
+   $$
+:::
+::::
+
+:::: {.qgate name=g-l6q1}
+As relações canônicas de comutação (do Módulo 2, que não está neste livro) são
+
+$$
+[\hat R_i,\hat R_j] = 0, \qquad [\hat P_i,\hat P_j] = 0, \qquad [\hat R_i,\hat P_j] = i\hbar\,\delta_{ij}
+$$
+
+com $\hat R_1 = \hat X$, $\hat R_2 = \hat Y$, $\hat R_3 = \hat Z$ e o mesmo para $\hat{\mathbf P}$. Com elas, o comutador de (@eq-4-38) sai direto.
+
+::: {.passo}
+Passo a passo: $[\hat{\mathbf R},\hat{\mathbf P}^2/2m]$
+
+1. Faça a componente $x$. Abra $\hat{\mathbf P}^2 = \hat P_x^2 + \hat P_y^2 + \hat P_z^2$. Como $[\hat X,\hat P_y] = [\hat X,\hat P_z] = 0$, $\hat X$ comuta com $\hat P_y^2$ e $\hat P_z^2$:
+$$
+\begin{aligned}
+[\hat X,\hat{\mathbf P}^2] &= [\hat X,\hat P_x^2] + [\hat X,\hat P_y^2] + [\hat X,\hat P_z^2] \\
+&= [\hat X,\hat P_x^2]
+\end{aligned}
+$$
+
+2. Some e subtraia $\hat P_x\hat X\hat P_x$ no meio (a mesma ideia da identidade da @sec-propriedades) e use $[\hat X,\hat P_x] = i\hbar$:
+$$
+\begin{aligned}
+[\hat X,\hat P_x^2] &= \hat X\hat P_x\hat P_x - \hat P_x\hat P_x\hat X \\
+&= \hat X\hat P_x\hat P_x - \hat P_x\hat X\hat P_x + \hat P_x\hat X\hat P_x - \hat P_x\hat P_x\hat X \\
+&= [\hat X,\hat P_x]\hat P_x + \hat P_x[\hat X,\hat P_x] \\
+&= (i\hbar)\hat P_x + \hat P_x(i\hbar) = 2i\hbar\hat P_x
+\end{aligned}
+$$
+
+3. Divida por $2m$ e repita para $y$ e $z$:
+$$
+\left[\hat{\mathbf R},\frac{\hat{\mathbf P}^2}{2m}\right] = \frac{i\hbar}{m}\hat{\mathbf P}
+$$ {#eq-4-40}
+:::
+
+Para o comutador de (@eq-4-39), generalizamos as relações canônicas. O jeito mais curto é trabalhar na representação $\{\ket{\mathbf r}\}$, onde $\hat{\mathbf P}$ age como $\frac\hbar i\nabla$ e $V(\hat{\mathbf R})$ age multiplicando por $V(\mathbf r)$.
+
+::: {.passo}
+Passo a passo: $[\hat{\mathbf P},V(\hat{\mathbf R})]$
+
+1. Aplique a componente $x$ do comutador a uma função de onda qualquer $\psi(\mathbf r)$. Derive o produto $V\psi$ pela regra do produto; o segundo pedaço cancela o último termo:
+$$
+\begin{aligned}
+[\hat P_x,V]\psi &= \frac\hbar i\frac{\partial}{\partial x}(V\psi) - V\frac\hbar i\frac{\partial\psi}{\partial x} \\
+&= \frac\hbar i\left(\frac{\partial V}{\partial x}\psi + V\frac{\partial\psi}{\partial x}\right) - \frac\hbar iV\frac{\partial\psi}{\partial x} \\
+&= \frac\hbar i\frac{\partial V}{\partial x}\,\psi
+\end{aligned}
+$$
+
+2. Como isso vale para toda $\psi$, o comutador **é** o operador "multiplicar por $\frac\hbar i\,\partial V/\partial x$". Junte as três componentes e use $\frac1i = -i$:
+$$
+\big[\hat{\mathbf P},V(\hat{\mathbf R})\big] = -i\hbar\nabla V(\hat{\mathbf R})
+$$ {#eq-4-41}
+:::
+::::
+
+##### O teorema
+
+Ponha (@eq-4-40) em (@eq-4-38) e (@eq-4-41) em (@eq-4-39). Os fatores $i\hbar$ se cancelam com o $\frac{1}{i\hbar}$ da frente:
+
+$$
+\frac{\dd}{\dd t}\langle\hat{\mathbf R}\rangle = \frac1m\langle\hat{\mathbf P}\rangle
+$$ {#eq-4-42}
+
+$$
+\frac{\dd}{\dd t}\langle\hat{\mathbf P}\rangle = -\langle\nabla V(\hat{\mathbf R})\rangle
+$$ {#eq-4-43}
+
+Essas duas equações são o **teorema de Ehrenfest**. Compare com as equações clássicas do movimento de uma partícula:
+
+$$
+\frac{\dd}{\dd t}\mathbf r = \frac1m\mathbf p
+$$ {#eq-4-44}
+
+$$
+\frac{\dd}{\dd t}\mathbf p = -\nabla V(\mathbf r)
+$$ {#eq-4-45}
+
+que, juntas, dão a lei de Newton:
+
+$$
+\frac{\dd}{\dd t}\mathbf p = m\frac{\dd^2\mathbf r}{\dd t^2} = -\nabla V(\mathbf r)
+$$ {#eq-4-46}
+
+A forma é a mesma, com valores médios no lugar das variáveis clássicas. Mas repare **onde** está o valor médio em (@eq-4-43): a média é da força inteira, $\langle\nabla V(\hat{\mathbf R})\rangle$, e não a força calculada na posição média. Essa diferença é o assunto do resto da seção.
+
+**Confira.** Para o oscilador harmônico em uma dimensão, $V(x) = \tfrac12m\omega^2x^2$, o teorema dá $\dfrac{\dd}{\dd t}\langle\hat P\rangle =$ {{< qselect "-m\omega^2\langle\hat X\rangle;; -\frac12m\omega^2\langle\hat X^2\rangle;; -m\omega^2\langle\hat X\rangle^2;; 0" latex=true >}}. Para uma partícula livre, $\langle\hat X\rangle(t)$ é uma função {{< qselect "linear de t|constante|quadrática em t|periódica em t" >}}.
+
+##### O centro do pacote segue a lei de Newton?
+
+Suponha que a função de onda $\psi(\mathbf r,t)$ da partícula é um **pacote de onda**. O valor médio $\langle\hat{\mathbf R}\rangle$ é um conjunto de três números comuns (não operadores), $\{\langle\hat X\rangle,\langle\hat Y\rangle,\langle\hat Z\rangle\}$. O ponto $\langle\hat{\mathbf R}\rangle(t)$ é chamado de **centro do pacote de onda** no instante $t$. (Em geral, o centro e o máximo do pacote são pontos diferentes. Eles só coincidem se o pacote tiver forma simétrica.) A curva descrita por esse ponto, quando $t$ varia, é a **trajetória do centro do pacote**.
+
+Rigorosamente, não se pode falar da trajetória **da partícula**: o estado é o pacote inteiro, que tem uma certa extensão no espaço. Mas se essa extensão for muito menor que as outras distâncias do problema (o tamanho de uma mesa de bilhar, por exemplo), dá para *aproximar* o pacote pelo seu centro. Nesse limite, a descrição clássica e a quântica não diferem de modo apreciável, e a pergunta fica precisa: **o centro do pacote obedece às leis da mecânica clássica?** O teorema de Ehrenfest responde.
+
+**A primeira equação está bem.** Por (@eq-4-42), a velocidade do centro do pacote é o momento médio dividido por $m$, exatamente como na mecânica clássica. Derivando de novo e usando (@eq-4-43), o lado esquerdo de (@eq-4-43) vira $m\dfrac{\dd^2}{\dd t^2}\langle\hat{\mathbf R}\rangle$: massa vezes a aceleração do centro.
+
+**A segunda é o problema.** Para o centro seguir Newton, o lado direito de (@eq-4-43) teria que ser a força clássica **no ponto onde o centro está**:
+
+$$
+\mathbf F_{cl} = \big[-\nabla V(\mathbf r)\big]_{\mathbf r = \langle\hat{\mathbf R}\rangle}
+$$ {#eq-4-47}
+
+Mas o lado direito de (@eq-4-43) é a **média da força sobre o pacote todo**, e em geral
+
+$$
+\langle\nabla V(\hat{\mathbf R})\rangle \neq \big[\nabla V(\mathbf r)\big]_{\mathbf r = \langle\hat{\mathbf R}\rangle}
+$$ {#eq-4-48}
+
+Em outras palavras: **o valor médio de uma função não é igual ao valor da função no valor médio da variável.** Um exemplo do dia a dia: a média de $x^2$ para os números 1 e 3 é $(1 + 9)/2 = 5$, mas o quadrado da média é $2^2 = 4$. Então, rigorosamente, o centro do pacote **não** obedece às leis da física clássica.
+
+Mexa no gráfico: a curva vermelha é a força $F(x)$, a curva verde é a densidade $|\psi|^2$ de um pacote gaussiano, o ponto cheio é a força no centro e o anel é a força média.
+
+::: {.widget data-w="m4ehrenfest"}
+:::
+
+##### Um exemplo inteiro: quando a força média e a força no centro coincidem
+
+O exemplo abaixo mede o tamanho da diferença (@eq-4-48) em três potenciais em uma dimensão, e descobre quando ela é desprezível. Use $F(x) = -V'(x)$ para a força.
+
+::::: {.pagebypage}
+###### O plano
+
+Queremos comparar $\langle F(\hat X)\rangle$ (o que entra em (@eq-4-43)) com $F(\langle\hat X\rangle)$ (o que entra em (@eq-4-47)) para três forças:
+
+1. linear (oscilador harmônico);
+2. quadrática;
+3. cúbica (a do gráfico acima).
+
+Vamos precisar da variância. Pela definição de desvio-padrão, $\langle\hat X^2\rangle = \langle\hat X\rangle^2 +$ {{< qselect "(\Delta\hat X)^2;; \Delta\hat X;; 2\langle\hat X\rangle\Delta\hat X;; 0" latex=true >}}
+
+###### 1. Força linear
+
+Para o oscilador, $V(x) = \tfrac12kx^2$ e $F(x) = -kx$. A média de uma função linear é a função da média:
+$$
+\langle F(\hat X)\rangle = \langle -k\hat X\rangle = -k\langle\hat X\rangle = F(\langle\hat X\rangle)
+$$
+Não há diferença nenhuma, qualquer que seja a forma do pacote. Então (@eq-4-43) vira $m\dfrac{\dd^2}{\dd t^2}\langle\hat X\rangle = -k\langle\hat X\rangle$, e o centro oscila **exatamente** como uma partícula clássica, com $\omega = \sqrt{k/m}$.
+
+O mesmo vale para a partícula livre ($F = 0$) e para um campo uniforme ($F$ constante)? {{< qselect "Sim: F é linear ou constante, e a média passa direto|Não: só vale para o oscilador|Só se o pacote for estreito" >}}
+
+###### 2. Força quadrática
+
+Agora $V(x) = \lambda x^3$, então $F(x) = -3\lambda x^2$. Usando a página do plano:
+$$
+\langle F(\hat X)\rangle = -3\lambda\langle\hat X^2\rangle = -3\lambda\big[\langle\hat X\rangle^2 + (\Delta\hat X)^2\big] = F(\langle\hat X\rangle) - 3\lambda(\Delta\hat X)^2
+$$
+A diferença é proporcional à **variância** do pacote.
+
+Com $\lambda = 1$, $\langle\hat X\rangle = 2$ e $\Delta\hat X = 0{,}5$ (unidades arbitrárias): $F(\langle\hat X\rangle) = -12$ e $\langle F(\hat X)\rangle =$ {{< qinput -12.75|-12,75 size=7 hints="−3(⟨X⟩² + ΔX²) = −3(4 + 0,25)" >}}
+
+###### 3. Força cúbica
+
+No gráfico, $V(x) = x^4/4$ e $F(x) = -x^3$. Para um pacote gaussiano centrado em $x_0 = \langle\hat X\rangle$ com largura $\sigma = \Delta\hat X$, escreva $\hat X = x_0 + u$, onde $u$ é o desvio. A gaussiana é simétrica: $\langle u\rangle = \langle u^3\rangle = 0$ e $\langle u^2\rangle = \sigma^2$. Então
+$$
+\langle\hat X^3\rangle = x_0^3 + 3x_0^2\langle u\rangle + 3x_0\langle u^2\rangle + \langle u^3\rangle = x_0^3 + 3x_0\sigma^2
+$$
+e $\langle F(\hat X)\rangle = F(x_0) - 3x_0\sigma^2$.
+
+Com $x_0 = 1$ e $\sigma = 0{,}5$: $\langle F(\hat X)\rangle =$ {{< qinput -1.75|-1,75|-7/4 size=6 hints="−(x₀³ + 3x₀σ²) = −(1 + 0,75)" >}}. Confira no gráfico acima com os mesmos valores nos controles.
+
+###### 4. A regra geral
+
+Os dois últimos resultados são casos de uma regra só. Expanda $F$ em série de Taylor em torno do centro $x_0$:
+$$
+F(\hat X) = F(x_0) + F'(x_0)\,(\hat X - x_0) + \tfrac12F''(x_0)\,(\hat X - x_0)^2 + \dots
+$$
+Tome a média. O termo linear some, porque $\langle\hat X - x_0\rangle = 0$; o quadrático dá a variância:
+$$
+\langle F(\hat X)\rangle \approx F(\langle\hat X\rangle) + \tfrac12F''(\langle\hat X\rangle)\,(\Delta\hat X)^2
+$$
+Confira com a página 2: $F''(x) = -6\lambda$, e $\tfrac12(-6\lambda)(\Delta\hat X)^2 = -3\lambda(\Delta\hat X)^2$. ✓
+
+A correção é pequena quando $\Delta\hat X$ é pequeno comparado com a distância em que a força muda apreciavelmente. É o caso da bola de bilhar: o pacote é minúsculo perto das distâncias em que a força varia, e o centro do pacote segue a lei de Newton com precisão enorme.
+
+A correção some **exatamente** quando {{< qselect "F é no máximo linear em x, ou seja, V é no máximo quadrático|o pacote é gaussiano|a partícula é pesada|o potencial é par" >}}
+:::::
+
+#### Uma aplicação: a relação de incerteza energia-tempo
+
+A fórmula (@eq-4-33) também dá sentido a uma relação famosa, $\Delta E\,\Delta t\gtrsim\hbar$. O tempo $t$ não é um observável, então essa relação não pode ser do mesmo tipo que $\Delta\hat X\,\Delta\hat P\geq\hbar/2$. A saída é medir o tempo pela evolução de um observável: $\Delta t$ é o tempo que o valor médio de $\hat Q$ leva para mudar de um desvio-padrão.
+
+Vamos precisar do **princípio da incerteza generalizado** (do Módulo 3, que não está neste livro): para dois observáveis quaisquer, $\Delta\hat A\,\Delta\hat B\geq\frac12\big|\langle[\hat A,\hat B]\rangle\big|$.
+
+:::: {.exercicio}
+[Lista 7 · Exercício 2]{.lista} Defina $\Delta t$ pelo tempo que o valor médio de um observável $\hat Q$ (sem dependência explícita no tempo) leva para mudar de um desvio-padrão: $\Delta\hat Q = \left|\dfrac{\dd\langle\hat Q\rangle}{\dd t}\right|\Delta t$. Demonstre que $\Delta E\,\Delta t\geq\hbar/2$.
+
+::: {.qsolution}
+1. **Ehrenfest.** Como $\hat Q$ não depende de $t$, o termo $\langle\partial\hat Q/\partial t\rangle$ de (@eq-4-33) some. Multiplique por $i\hbar$ e tome o módulo ($|i\hbar| = \hbar$):
+   $$
+   \begin{aligned}
+   \frac{\dd\langle\hat Q\rangle}{\dd t} &= \frac{1}{i\hbar}\langle[\hat Q,\hat H]\rangle \\
+   \Rightarrow\;\big|\langle[\hat Q,\hat H]\rangle\big| &= \hbar\left|\frac{\dd\langle\hat Q\rangle}{\dd t}\right|
+   \end{aligned}
+   $$
+2. **Desigualdade de Robertson** (o princípio da incerteza generalizado) com $\hat Q$ e $\hat H$, e $\Delta\hat H = \Delta E$:
+   $$
+   \Delta\hat Q\,\Delta E\geq\frac12\big|\langle[\hat Q,\hat H]\rangle\big|
+   $$
+3. **Junte.** Substitua o módulo do passo 1:
+   $$
+   \begin{aligned}
+   \Delta\hat Q\,\Delta E &\geq \frac12\,\hbar\left|\frac{\dd\langle\hat Q\rangle}{\dd t}\right| \\
+   &= \frac\hbar2\left|\frac{\dd\langle\hat Q\rangle}{\dd t}\right|
+   \end{aligned}
+   $$
+4. **Use a definição de $\Delta t$.** Substitua $\Delta\hat Q = \left|\frac{\dd\langle\hat Q\rangle}{\dd t}\right|\Delta t$ e divida os dois lados pela derivada (positiva):
+   $$
+   \begin{aligned}
+   \left|\frac{\dd\langle\hat Q\rangle}{\dd t}\right|\Delta t\,\Delta E &\geq \frac\hbar2\left|\frac{\dd\langle\hat Q\rangle}{\dd t}\right| \\
+   \Rightarrow\;\Delta E\,\Delta t &\geq \frac\hbar2 \qquad\blacksquare
+   \end{aligned}
+   $$
+:::
+::::
+
+**Confira.**
+
+- Num estado estacionário, $\langle\hat Q\rangle$ não muda, então $\Delta t$ é {{< qselect "infinito|zero|igual a ħ/2|igual a ħ/E" >}}, o que é compatível com $\Delta E =$ {{< qinput 0 >}} nesse estado.
+- Um estado tem incerteza em energia $\Delta E = 1$ meV. Com $\hbar = 6{,}582\times10^{-16}$ eV·s, o menor $\Delta t$ permitido é $\Delta t_{\min} = \hbar/2\Delta E = \kappa\times10^{-13}$ s, com $\kappa \approx$ {{< qinput 3.29 tol=0.02 size=6 hints="6,582 × 10⁻¹⁶ / (2 × 10⁻³) s" >}}
+
+A leitura: **quanto mais bem definida a energia, mais devagar o sistema muda.** No limite de energia exata (estado estacionário), nada muda. Isso prepara a @sec-m4-conservativos, onde os sistemas com $\hat H$ independente do tempo são estudados a fundo.

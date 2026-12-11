@@ -1,0 +1,507 @@
+## Sistemas conservativos {#sec-m4-conservativos}
+
+::: {.callout-note appearance="simple" icon=false}
+**A pergunta desta seção.** O que a equação de Schrödinger diz sobre a evolução no tempo quando o hamiltoniano não depende do tempo?
+
+**A ideia em uma frase.** Se $\hat H$ não depende de $t$, basta achar os autoestados de $\hat H$: na base deles, cada componente do estado só gira de fase, com frequência $E_n/\hbar$, e toda a evolução temporal vem dessas fases.
+:::
+
+Quando o hamiltoniano de um sistema físico **não depende explicitamente do tempo**, o sistema é chamado de **conservativo**. Na mecânica clássica, a consequência mais importante é que a energia se conserva: a energia total é uma **constante de movimento**. Um exemplo é uma bola presa a uma mola, sem atrito: a energia passa de cinética para potencial e volta, mas a soma não muda.
+
+Nesta seção vamos ver o que isso significa na mecânica quântica. A resposta é uma receita que vamos usar em todo o resto do módulo:
+
+1. resolver a equação de autovalores de $\hat H$;
+2. escrever o estado inicial na base de autoestados de $\hat H$;
+3. multiplicar cada componente por uma fase $e^{-iE_n(t-t_0)/\hbar}$.
+
+### Solução da equação de Schrödinger {#sec-m4-solucao}
+
+::: {.callout-note appearance="simple" icon=false}
+**A pergunta desta seção.** Como resolver $i\hbar\frac{\dd}{\dd t}\ket{\psi(t)} = \hat H\ket{\psi(t)}$ para qualquer estado inicial, se $\hat H$ não depende do tempo?
+
+**A ideia em uma frase.** Projetada na base de autovetores de $\hat H$, a equação de Schrödinger vira uma equação separada e simples para cada coeficiente, $i\hbar\,\dot c_n = E_nc_n$, cuja solução é uma exponencial.
+:::
+
+#### Um caso concreto: dois níveis
+
+Antes da conta geral, imagine um sistema com só dois autoestados de $\hat H$, $\ket{\phi_1}$ e $\ket{\phi_2}$, com energias $E_1$ e $E_2$. Em $t_0 = 0$ ele está em
+$$
+\ket{\psi(0)} = \frac{1}{\sqrt2}\ket{\phi_1} + \frac{1}{\sqrt2}\ket{\phi_2}
+$$
+Vamos ver abaixo que, num instante $t$ qualquer,
+$$
+\ket{\psi(t)} = \frac{1}{\sqrt2}e^{-iE_1t/\hbar}\ket{\phi_1} + \frac{1}{\sqrt2}e^{-iE_2t/\hbar}\ket{\phi_2}
+$$
+Os pesos $|c_1|^2 = |c_2|^2 = \tfrac12$ não mudam: só as fases giram, cada uma com sua frequência. É isso que a conta geral mostra para qualquer número de níveis.
+
+#### A conta geral
+
+Comece pela equação de autovalores de $\hat H$:
+
+$$
+\hat H\ket{\phi_n} = E_n\ket{\phi_n}
+$$ {#eq-4-49}
+
+Por simplicidade, vamos supor que o espectro de $\hat H$ é **discreto e não degenerado**: a cada $E_n$ corresponde um único $\ket{\phi_n}$, a menos de um fator. Como $\hat H$ não depende explicitamente do tempo, **nem os autovalores $E_n$ nem os autovetores $\ket{\phi_n}$ dependem do tempo**. Por isso (@eq-4-49) é chamada de **equação de Schrödinger independente do tempo**.
+
+Os $\ket{\phi_n}$ formam uma base, porque $\hat H$ é um observável. Então, em qualquer instante $t$, qualquer estado $\ket{\psi(t)}$ pode ser expandido nessa base:
+
+$$
+\ket{\psi(t)} = \sum_n c_n(t)\ket{\phi_n}
+$$ {#eq-4-50}
+
+com
+
+$$
+c_n(t) = \braket{\phi_n}{\psi(t)}
+$$ {#eq-4-51}
+
+Como os $\ket{\phi_n}$ são fixos, **toda a dependência temporal de $\ket{\psi(t)}$ está nos coeficientes $c_n(t)$**. Para achá-los, projetamos a equação de Schrödinger em cada $\ket{\phi_n}$:
+
+$$
+i\hbar\frac{\dd}{\dd t}\braket{\phi_n}{\psi(t)} = \mel{\phi_n}{\hat H}{\psi(t)}
+$$ {#eq-4-52}
+
+::: {.passo}
+Passo a passo: de onde vem (@eq-4-52)
+
+1. A equação de Schrödinger é $i\hbar\dfrac{\dd}{\dd t}\ket{\psi(t)} = \hat H\ket{\psi(t)}$.
+2. Aplique o bra $\bra{\phi_n}$ dos dois lados. À direita, sai $\mel{\phi_n}{\hat H}{\psi(t)}$.
+3. À esquerda, $\bra{\phi_n}$ não depende de $t$, então ele passa para dentro da derivada: $\bra{\phi_n}\dfrac{\dd}{\dd t}\ket{\psi(t)} = \dfrac{\dd}{\dd t}\braket{\phi_n}{\psi(t)}$.
+:::
+
+Como $\hat H$ é hermitiano, deduz-se de (@eq-4-49) que
+
+$$
+\bra{\phi_n}\hat H = E_n\bra{\phi_n}
+$$ {#eq-4-53}
+
+::: {.passo}
+Passo a passo: o bra também é autovetor
+
+1. Tome o adjunto dos dois lados de (@eq-4-49). O adjunto de $\hat H\ket{\phi_n}$ é $\bra{\phi_n}\hat H^\dagger$, e o de $E_n\ket{\phi_n}$ é $E_n^*\bra{\phi_n}$.
+2. $\hat H$ é hermitiano: $\hat H^\dagger = \hat H$, e seus autovalores são reais, $E_n^* = E_n$.
+3. Sobra $\bra{\phi_n}\hat H = E_n\bra{\phi_n}$.
+:::
+
+Use (@eq-4-53) no lado direito de (@eq-4-52): $\mel{\phi_n}{\hat H}{\psi(t)} = E_n\braket{\phi_n}{\psi(t)} = E_nc_n(t)$. Então (@eq-4-52) fica
+
+$$
+i\hbar\frac{\dd}{\dd t}c_n(t) = E_nc_n(t)
+$$ {#eq-4-54}
+
+Repare no que aconteceu: a equação para $c_n$ **só envolve $c_n$**. Cada coeficiente evolui sozinho, sem se misturar com os outros. Essa equação se integra direto:
+
+$$
+c_n(t) = c_n(t_0)\,e^{-iE_n(t-t_0)/\hbar}
+$$ {#eq-4-55}
+
+::: {.passo}
+Passo a passo: integrando (@eq-4-54)
+
+1. Divida por $i\hbar$ e use $1/i = -i$:
+$$\frac{\dd c_n}{\dd t} = \frac{E_n}{i\hbar}\,c_n = -\frac{iE_n}{\hbar}\,c_n$$
+2. Separe as variáveis (tudo que tem $c_n$ de um lado, tudo que tem $t$ do outro) e integre de $t_0$ a $t$:
+$$
+\begin{aligned}
+\int_{c_n(t_0)}^{c_n(t)}\frac{\dd c_n}{c_n} &= -\frac{iE_n}{\hbar}\int_{t_0}^{t}\dd t' \\
+\ln\frac{c_n(t)}{c_n(t_0)} &= -\frac{iE_n}{\hbar}(t - t_0) \\
+c_n(t) &= c_n(t_0)\,e^{-iE_n(t-t_0)/\hbar}
+\end{aligned}
+$$
+3. Confira derivando o resultado:
+$$
+\begin{aligned}
+i\hbar\frac{\dd}{\dd t}\Big[c_n(t_0)e^{-iE_n(t-t_0)/\hbar}\Big] &= i\hbar\left(-\frac{iE_n}{\hbar}\right)c_n(t_0)e^{-iE_n(t-t_0)/\hbar} \\
+&= E_n\,c_n(t)
+\end{aligned}
+$$
+que é (@eq-4-54).
+:::
+
+onde $c_n(t_0)$ é dado por
+
+$$
+c_n(t_0) = \braket{\phi_n}{\psi(t_0)}
+$$ {#eq-4-56}
+
+**Confira.** O módulo $|c_n(t)|^2$ {{< qselect "não muda com o tempo|cresce com o tempo|oscila com frequência En/ħ|decai exponencialmente" >}}, porque $\big|e^{-iE_n(t-t_0)/\hbar}\big| =$ {{< qinput 1 >}}.
+
+Substituindo (@eq-4-55) em (@eq-4-50), obtemos a **solução geral da equação de Schrödinger para um sistema conservativo**:
+
+$$
+\ket{\psi(t)} = \sum_n c_n(t_0)\,e^{-iE_n(t-t_0)/\hbar}\ket{\phi_n}
+$$ {#eq-4-57}
+
+Generalizando (@eq-4-57) para um espectro contínuo, a soma vira uma integral sobre a energia:
+
+$$
+\ket{\psi(t)} = \int c(E,t_0)\,e^{-iE(t-t_0)/\hbar}\ket{\phi_E}\,\dd E
+$$ {#eq-4-58}
+
+::: {.callout-tip}
+### A receita, em três passos
+1. **Resolva** a equação de autovalores (@eq-4-49): ache os $E_n$ e os $\ket{\phi_n}$.
+2. **Decomponha** o estado inicial: $c_n(t_0) = \braket{\phi_n}{\psi(t_0)}$, por (@eq-4-56).
+3. **Ponha as fases**: cada $c_n(t_0)$ ganha o fator $e^{-iE_n(t-t_0)/\hbar}$, e (@eq-4-57) dá o estado em qualquer instante.
+
+O passo difícil é sempre o primeiro. Os outros dois são mecânicos.
+:::
+
+Volte ao caso de dois níveis do começo. A **fase relativa** entre os dois coeficientes é $e^{-i(E_2-E_1)t/\hbar}$, e ela volta ao valor inicial depois de um tempo $T =$ {{< qselect "\frac{2\pi\hbar}{|E_2-E_1|};; \frac{\hbar}{|E_2-E_1|};; \frac{2\pi\hbar}{E_1+E_2};; \frac{\pi\hbar}{E_2}" latex=true >}}. Esse é o período com que as grandezas físicas do sistema oscilam, como vamos ver na próxima subseção.
+
+::: {.qmulti}
+Num sistema conservativo, o estado no instante $t_0$ é $\ket{\psi(t_0)} = \sum_n c_n(t_0)\ket{\phi_n}$. A probabilidade de encontrar $E_n$ numa medida da energia feita no instante $t > t_0$:
+
+> Escreva $\mathcal P(E_n, t) = |c_n(t)|^2$ e use (@eq-4-55).
+
+- é a mesma que em $t_0$: $|c_n(t_0)|^2$.
+
+  > Isso. A evolução só multiplica $c_n$ por uma fase de módulo 1. A distribuição de probabilidade da energia não muda: é a forma quântica da conservação da energia.
+
+- oscila entre $0$ e $|c_n(t_0)|^2$, com frequência $E_n/\hbar$.
+
+  > A fase $e^{-iE_n(t-t_0)/\hbar}$ gira, mas o módulo ao quadrado de uma fase vale sempre 1. Nada oscila em $|c_n(t)|^2$.
+
+- vai para 1 no estado de menor energia, porque o sistema "relaxa".
+
+  > A equação de Schrödinger não tem dissipação. Sem interação com o exterior, um sistema conservativo não relaxa para o estado fundamental.
+
+:::
+
+### Estados estacionários {#sec-m4-estacionarios}
+
+::: {.callout-note appearance="simple" icon=false}
+**A pergunta desta seção.** Existem estados que não mudam com o tempo? E como achar, na prática, os autoestados de $\hat H$ para uma partícula num potencial?
+
+**A ideia em uma frase.** Um autoestado de $\hat H$ só ganha uma fase global com o tempo, então nenhuma propriedade física dele muda (é um **estado estacionário**). Na representação de posição, procurar soluções da forma $\phi(\mathbf r)\chi(t)$ leva exatamente à equação de autovalores de $\hat H$.
+:::
+
+#### Um autoestado de $\hat H$ não evolui
+
+Um caso especial importante é quando o estado inicial é um autoestado de $\hat H$:
+
+$$
+\ket{\psi(t_0)} = \ket{\phi_n}
+$$ {#eq-4-59}
+
+Então, em (@eq-4-57), só o coeficiente $c_n(t_0) = 1$ é diferente de zero, e o estado em qualquer instante é
+
+$$
+\ket{\psi(t)} = e^{-iE_n(t-t_0)/\hbar}\ket{\psi(t_0)}
+$$ {#eq-4-60}
+
+Logo $\ket{\psi(t)}$ e $\ket{\psi(t_0)}$ só diferem por uma **fase global** $e^{-iE_n(t-t_0)/\hbar}$. Dois vetores que diferem por uma fase global representam o mesmo estado físico. Conclusão: **nenhuma propriedade física de um sistema num autoestado de $\hat H$ muda com o tempo**. Por isso os autoestados de $\hat H$ são chamados de **estados estacionários**.
+
+::: {.passo}
+Passo a passo: por que a fase global não aparece em nada que se mede
+
+1. **Valores médios.** Tome um observável $\hat A$ qualquer, sem dependência explícita em $t$. O bra de (@eq-4-60) é $\bra{\psi(t)} = e^{+iE_n(t-t_0)/\hbar}\bra{\phi_n}$ (o adjunto conjuga a fase). Então
+$$
+\begin{aligned}
+\mel{\psi(t)}{\hat A}{\psi(t)} &= e^{+iE_n(t-t_0)/\hbar}\,\mel{\phi_n}{\hat A}{\phi_n}\,e^{-iE_n(t-t_0)/\hbar} \\
+&= e^{0}\,\mel{\phi_n}{\hat A}{\phi_n} \\
+&= \mel{\phi_n}{\hat A}{\phi_n}
+\end{aligned}
+$$
+A fase do ket e a do bra se cancelam.
+2. **Probabilidades.** A probabilidade de achar o autovalor $a$ de $\hat A$, com autovetor $\ket{u_a}$, é
+$$
+\begin{aligned}
+|\braket{u_a}{\psi(t)}|^2 &= \big|e^{-iE_n(t-t_0)/\hbar}\braket{u_a}{\phi_n}\big|^2 \\
+&= \big|e^{-iE_n(t-t_0)/\hbar}\big|^2\,|\braket{u_a}{\phi_n}|^2 \\
+&= |\braket{u_a}{\phi_n}|^2
+\end{aligned}
+$$
+porque o módulo de uma fase é 1.
+3. **Densidade de probabilidade.** Em particular, $|\psi(\mathbf r,t)|^2 = |\phi_n(\mathbf r)|^2$: a "nuvem" de probabilidade fica parada.
+:::
+
+**Confira.** Num estado estacionário, a densidade de probabilidade $|\psi(\mathbf r,t)|^2$ {{< qselect "não depende de t|oscila com frequência En/ħ|se espalha com o tempo|gira em torno da origem" >}}. Já a própria função de onda $\psi(\mathbf r,t)$ {{< qselect "muda, mas só por uma fase|não muda nada|muda de forma|vai a zero" >}}.
+
+#### A conservação da energia, vista por uma medida
+
+É interessante ver como a conservação da energia aparece na mecânica quântica num sistema conservativo. No instante $t_0$, medimos a energia e encontramos, por exemplo, $E_k$. Logo depois da medida, o sistema está no autoestado $\ket{\phi_k}$ de $\hat H$. Esse é um estado estacionário: o sistema não evolui mais e permanece em $\ket{\phi_k}$. Então **uma segunda medida da energia, feita em qualquer instante posterior $t$, dá de novo $E_k$**, com certeza.
+
+:::: {.exercicio}
+[Exercício proposto da apostila]{.lista} Calcule $\langle\hat H\rangle$, $\langle\hat H^2\rangle$ e $\Delta\hat H$ para um sistema no estado estacionário $\ket{\psi_n(t)} = e^{-iE_n(t-t_0)/\hbar}\ket{\phi_n}$.
+
+**Confira.** $\langle\hat H\rangle =$ {{< qselect "E_n;; E_n\,e^{-iE_n(t-t_0)/\hbar};; 0;; E_n^2" latex=true >}}, $\langle\hat H^2\rangle =$ {{< qselect "E_n^2;; E_n;; 2E_n^2;; 0" latex=true >}} e $\Delta\hat H =$ {{< qinput 0 >}}.
+
+::: {.qsolution}
+1. **A fase some.** Pelo passo a passo acima, em qualquer valor médio a fase do ket cancela a do bra: $\langle\hat A\rangle = \mel{\phi_n}{\hat A}{\phi_n}$.
+2. **$\langle\hat H\rangle$.** Use (@eq-4-49) e a normalização $\braket{\phi_n}{\phi_n} = 1$:
+   $$
+   \begin{aligned}
+   \langle\hat H\rangle &= \mel{\phi_n}{\hat H}{\phi_n} \\
+   &= \bra{\phi_n}\big(E_n\ket{\phi_n}\big) \\
+   &= E_n\braket{\phi_n}{\phi_n} = E_n
+   \end{aligned}
+   $$
+3. **$\langle\hat H^2\rangle$.** Aplique $\hat H$ duas vezes, tirando o número $E_n$ para fora a cada vez:
+   $$
+   \begin{aligned}
+   \hat H^2\ket{\phi_n} &= \hat H\big(\hat H\ket{\phi_n}\big) = \hat H\big(E_n\ket{\phi_n}\big) \\
+   &= E_n\,\hat H\ket{\phi_n} = E_n^2\ket{\phi_n}
+   \end{aligned}
+   $$
+   Então $\langle\hat H^2\rangle = E_n^2\braket{\phi_n}{\phi_n} = E_n^2$.
+4. **$\Delta\hat H$.** Pela definição da incerteza:
+   $$
+   \begin{aligned}
+   (\Delta\hat H)^2 &= \langle\hat H^2\rangle - \langle\hat H\rangle^2 \\
+   &= E_n^2 - E_n^2 = 0
+   \end{aligned}
+   $$
+   Num estado estacionário a energia é **bem definida**: não há incerteza nenhuma, e nada muda com o tempo.
+:::
+::::
+
+#### E uma superposição de estados estacionários?
+
+Agora volte ao exemplo de dois níveis da @sec-m4-solucao, com $\ket{\psi(0)} = c_1\ket{\phi_1} + c_2\ket{\phi_2}$ e $c_1, c_2 \neq 0$. Esse estado **não** é estacionário. A diferença entre as duas fases não é global: ela muda com $t$, e a fase relativa é física.
+
+Veja o que acontece com o valor médio de um observável $\hat A$ qualquer:
+
+::: {.passo}
+Passo a passo: o valor médio numa superposição de dois estados estacionários
+
+1. Por (@eq-4-57), com $t_0 = 0$, o ket e o bra são
+$$
+\begin{aligned}
+\ket{\psi(t)} &= c_1e^{-iE_1t/\hbar}\ket{\phi_1} + c_2e^{-iE_2t/\hbar}\ket{\phi_2} \\
+\bra{\psi(t)} &= c_1^*e^{+iE_1t/\hbar}\bra{\phi_1} + c_2^*e^{+iE_2t/\hbar}\bra{\phi_2}
+\end{aligned}
+$$
+2. Monte $\mel{\psi(t)}{\hat A}{\psi(t)}$ e abra os quatro termos, com $A_{jk} \equiv \mel{\phi_j}{\hat A}{\phi_k}$. Em cada termo, junte as duas exponenciais:
+$$
+\begin{aligned}
+\langle\hat A\rangle(t) &= |c_1|^2A_{11}\,e^{i(E_1-E_1)t/\hbar} + |c_2|^2A_{22}\,e^{i(E_2-E_2)t/\hbar} \\
+&\quad + c_1^*c_2A_{12}\,e^{i(E_1-E_2)t/\hbar} + c_2^*c_1A_{21}\,e^{i(E_2-E_1)t/\hbar} \\
+&= |c_1|^2A_{11} + |c_2|^2A_{22} + c_1^*c_2A_{12}\,e^{-i(E_2-E_1)t/\hbar} + \big(c_1^*c_2A_{12}\,e^{-i(E_2-E_1)t/\hbar}\big)^*
+\end{aligned}
+$$
+Nos termos diagonais as fases se cancelam. Na última linha usamos que $\hat A$ é hermitiano, $A_{21} = A_{12}^*$, então o quarto termo é o complexo conjugado do terceiro.
+3. Some um número com o seu conjugado, $z + z^* = 2\,\text{Re}\,z$:
+$$\langle\hat A\rangle(t) = |c_1|^2A_{11} + |c_2|^2A_{22} + 2\,\text{Re}\Big[c_1^*c_2A_{12}\,e^{-i(E_2-E_1)t/\hbar}\Big]$$
+:::
+
+O valor médio **oscila** com a **frequência de Bohr** $\omega_{21} = (E_2 - E_1)/\hbar$, desde que $A_{12} \neq 0$. A oscilação vem da interferência entre os dois estados estacionários. Vamos ver um exemplo com números para a partícula num poço (@sec-m4-poco), em que $\langle\hat X\rangle$ vai e volta entre as paredes.
+
+Duas coisas **não** oscilam: as probabilidades $|c_1|^2$ e $|c_2|^2$ de achar $E_1$ ou $E_2$. A energia continua conservada, mas agora ela não é bem definida: uma medida pode dar $E_1$ ou $E_2$. O exercício abaixo mede o tamanho dessa incerteza.
+
+:::: {.exercicio}
+[Lista 7 · Exercício 1]{.lista} Um sistema está em $\ket{\psi(t_0)} = c_1\ket{\phi_1} + c_2\ket{\phi_2}$, com $\ket{\phi_{1,2}}$ autoestados de energia $E_{1,2}$. Mostre que a incerteza em energia é da ordem de $\Delta E\simeq|E_1 - E_2|$.
+
+**Confira.** Com $|c_1|^2 = |c_2|^2 = \tfrac12$, $\Delta E/|E_1 - E_2| =$ {{< qinput 0.5|1/2|0,5 size=4 >}}
+
+::: {.qsolution}
+1. **Os momentos de $\hat H$.** Com $\ket\psi$ normalizado, $|c_1|^2 + |c_2|^2 = 1$. Aplique $\hat H$ e $\hat H^2$ aos autoestados e use a ortonormalidade, $\braket{\phi_j}{\phi_k} = \delta_{jk}$:
+   $$
+   \begin{aligned}
+   \langle\hat H\rangle &= \big(c_1^*\bra{\phi_1} + c_2^*\bra{\phi_2}\big)\big(c_1E_1\ket{\phi_1} + c_2E_2\ket{\phi_2}\big) \\
+   &= |c_1|^2E_1 + |c_2|^2E_2 \\
+   \langle\hat H^2\rangle &= \big(c_1^*\bra{\phi_1} + c_2^*\bra{\phi_2}\big)\big(c_1E_1^2\ket{\phi_1} + c_2E_2^2\ket{\phi_2}\big) \\
+   &= |c_1|^2E_1^2 + |c_2|^2E_2^2
+   \end{aligned}
+   $$
+   As fases $e^{-iE_nt/\hbar}$ não aparecem: os coeficientes só entram por $|c_n|^2$, então esses valores não mudam com o tempo.
+2. **A variância.** Abra o quadrado e troque $|c_1|^2 = |c_1|^2(|c_1|^2 + |c_2|^2)$ no primeiro termo (e o mesmo para $|c_2|^2$):
+   $$
+   \begin{aligned}
+   \Delta E^2 &= \langle\hat H^2\rangle - \langle\hat H\rangle^2 \\
+   &= |c_1|^2E_1^2 + |c_2|^2E_2^2 - |c_1|^4E_1^2 - 2|c_1|^2|c_2|^2E_1E_2 - |c_2|^4E_2^2 \\
+   &= |c_1|^2\big(1 - |c_1|^2\big)E_1^2 + |c_2|^2\big(1 - |c_2|^2\big)E_2^2 - 2|c_1|^2|c_2|^2E_1E_2 \\
+   &= |c_1|^2|c_2|^2\big(E_1^2 + E_2^2 - 2E_1E_2\big) \\
+   &= |c_1|^2|c_2|^2(E_1 - E_2)^2
+   \end{aligned}
+   $$
+   Na terceira linha, $1 - |c_1|^2 = |c_2|^2$ e $1 - |c_2|^2 = |c_1|^2$.
+3. **A ordem de grandeza.** Tire a raiz: $\Delta E = |c_1||c_2|\,|E_1 - E_2|$. O produto $|c_1||c_2|$ é no máximo $\tfrac12$, porque
+   $$
+   \begin{aligned}
+   0 \le \big(|c_1| - |c_2|\big)^2 &= |c_1|^2 + |c_2|^2 - 2|c_1||c_2| \\
+   &= 1 - 2|c_1||c_2|
+   \end{aligned}
+   $$
+   Quando os dois pesos são comparáveis, $|c_1||c_2|$ é da ordem de $\tfrac12$ e $\Delta E$ é da ordem de $|E_1 - E_2|$. $\blacksquare$
+:::
+::::
+
+Junte o exercício com o passo a passo anterior: a superposição tem $\Delta E \sim |E_2 - E_1|$ e muda de forma apreciável num tempo da ordem de $1/\omega_{21} = \hbar/|E_2 - E_1|$. O produto das duas escalas é da ordem de $\hbar$. Um estado estacionário é o caso extremo: $\Delta E = 0$ e nada muda nunca.
+
+**Confira.** Se $|c_1|^2 = 0{,}9$ e $|c_2|^2 = 0{,}1$, então $\Delta E/|E_1 - E_2| =$ {{< qinput 0.3|0,3 size=4 hints="ΔE = |c1||c2| |E1 − E2|, com |c1| = √0,9 e |c2| = √0,1." >}}
+
+#### Partícula em um potencial escalar: o método de separação de variáveis
+
+Até aqui tudo foi escrito com kets. Agora vamos para a representação de posição e ver **como se acham na prática** os estados estacionários de uma partícula num potencial $V(\mathbf r)$.
+
+Na base $\{\ket{\mathbf r}\}$, a equação de Schrödinger fica
+
+$$
+i\hbar\frac{\dd}{\dd t}\braket{\mathbf r}{\psi(t)} = \mel{\mathbf r}{\hat H}{\psi(t)}
+$$ {#eq-4-61}
+
+com o hamiltoniano
+
+$$
+\hat H = \frac{\hat{\mathbf P}^2}{2m} + V(\hat{\mathbf R})
+$$ {#eq-4-62}
+
+Substituindo (@eq-4-62) em (@eq-4-61), e escrevendo $\psi(\mathbf r,t) = \braket{\mathbf r}{\psi(t)}$:
+
+$$
+i\hbar\frac{\partial}{\partial t}\psi(\mathbf r,t) = -\frac{\hbar^2}{2m}\nabla^2\psi(\mathbf r,t) + V(\mathbf r)\psi(\mathbf r,t)
+$$ {#eq-4-63}
+
+onde usamos que
+
+$$
+\mel{\mathbf r}{\hat{\mathbf P}^2}{\psi(t)} = -\hbar^2\nabla^2\psi(\mathbf r,t) \equiv -\hbar^2\left(\frac{\partial^2}{\partial x^2} + \frac{\partial^2}{\partial y^2} + \frac{\partial^2}{\partial z^2}\right)\psi(\mathbf r,t)
+$$ {#eq-4-64}
+
+e
+
+$$
+\mel{\mathbf r}{V(\hat{\mathbf R})}{\psi(t)} = V(\mathbf r)\psi(\mathbf r,t)
+$$ {#eq-4-65}
+
+::: {.passo}
+Passo a passo: de onde vêm (@eq-4-64) e (@eq-4-65)
+
+1. Na representação de posição, $\hat P_x$ age como $\dfrac{\hbar}{i}\dfrac{\partial}{\partial x}$. Aplicando duas vezes, e usando $1/i^2 = -1$:
+$$
+\begin{aligned}
+\mel{\mathbf r}{\hat P_x^2}{\psi(t)} &= \frac{\hbar}{i}\frac{\partial}{\partial x}\left(\frac{\hbar}{i}\frac{\partial}{\partial x}\psi(\mathbf r,t)\right) \\
+&= \frac{\hbar^2}{i^2}\frac{\partial^2\psi}{\partial x^2} \\
+&= -\hbar^2\frac{\partial^2\psi}{\partial x^2}
+\end{aligned}
+$$
+2. Some as três componentes, $\hat{\mathbf P}^2 = \hat P_x^2 + \hat P_y^2 + \hat P_z^2$: aparece o laplaciano, e sai (@eq-4-64).
+3. $\ket{\mathbf r}$ é autovetor de $\hat{\mathbf R}$ com autovalor $\mathbf r$, então também é autovetor de $V(\hat{\mathbf R})$, com autovalor $V(\mathbf r)$. Como $V$ é real, $\bra{\mathbf r}V(\hat{\mathbf R}) = V(\mathbf r)\bra{\mathbf r}$, e sai (@eq-4-65).
+4. Divida (@eq-4-64) por $2m$ e some com (@eq-4-65): é o lado direito de (@eq-4-63).
+:::
+
+Vamos mostrar que essa equação tem soluções da forma
+
+$$
+\psi(\mathbf r,t) = \phi(\mathbf r)\chi(t)
+$$ {#eq-4-66}
+
+isto é, um produto de uma função só da posição por uma função só do tempo. Substituindo (@eq-4-66) em (@eq-4-63): a derivada em $t$ só age em $\chi$, e o laplaciano só age em $\phi$. Obtemos
+
+$$
+i\hbar\,\phi(\mathbf r)\frac{\dd\chi(t)}{\dd t} = \chi(t)\left[-\frac{\hbar^2}{2m}\nabla^2\phi(\mathbf r)\right] + \chi(t)V(\mathbf r)\phi(\mathbf r)
+$$ {#eq-4-67}
+
+Dividindo os dois lados pelo produto $\phi(\mathbf r)\chi(t)$:
+
+$$
+\frac{i\hbar}{\chi(t)}\frac{\dd\chi(t)}{\dd t} = \frac{1}{\phi(\mathbf r)}\left[-\frac{\hbar^2}{2m}\nabla^2\phi(\mathbf r)\right] + V(\mathbf r)
+$$ {#eq-4-68}
+
+O lado esquerdo é uma função **só de $t$**. O lado direito é uma função **só de $\mathbf r$**. A igualdade só é possível se os dois forem iguais a uma mesma **constante**, que vamos chamar de $E$ (o nome vai fazer sentido em seguida).
+
+::: {.passo}
+Passo a passo: por que os dois lados são constantes
+
+1. Fixe um ponto $\mathbf r_0$ e deixe $t$ variar. O lado direito de (@eq-4-68) fica parado, com o valor que tem em $\mathbf r_0$. Então o lado esquerdo também não pode variar com $t$: é uma constante.
+2. Fixe agora um instante $t_0$ e deixe $\mathbf r$ variar. Pelo mesmo argumento, o lado direito não pode variar com $\mathbf r$.
+3. Os dois lados são iguais a um mesmo número. Chame-o de $E$.
+:::
+
+Resolvendo o lado esquerdo de (@eq-4-68), $\;i\hbar\,\dot\chi = E\chi$, obtemos
+
+$$
+\chi(t) = \chi(t_0)\,e^{-iE(t-t_0)/\hbar}
+$$ {#eq-4-69}
+
+É a mesma equação (@eq-4-54) da @sec-m4-solucao, com a mesma solução. Do mesmo jeito, $\phi(\mathbf r)$ deve satisfazer
+
+$$
+\left[-\frac{\hbar^2}{2m}\nabla^2 + V(\mathbf r)\right]\phi(\mathbf r) = E\,\phi(\mathbf r)
+$$ {#eq-4-70}
+
+O operador entre colchetes é $\hat H$ na representação de posição. Então (@eq-4-70) é uma **equação de autovalores para $\hat H$**, e a constante de separação $E$ é um **autovalor da energia**. Para distinguir os vários autovalores possíveis, vamos rotulá-los com um índice $n$. Reescrevemos (@eq-4-70) como
+
+$$
+\hat H\phi_n(\mathbf r) = E_n\phi_n(\mathbf r) \qquad \text{(equação de Schrödinger independente do tempo)}
+$$ {#eq-4-71}
+
+**Confira.** A equação (@eq-4-71) é a equação (@eq-4-49) escrita na representação {{< qselect "de posição|de momento|de energia|de Heisenberg" >}}, com $\phi_n(\mathbf r) =$ {{< qselect "\braket{\mathbf r}{\phi_n};; \braket{\phi_n}{\mathbf r};; \mel{\mathbf r}{\hat H}{\phi_n};; \braket{\mathbf p}{\phi_n}" latex=true >}}.
+
+A solução para um dado valor da energia $E_n$ é
+
+$$
+\psi_n(\mathbf r,t) = \phi_n(\mathbf r)\,\chi_n(t_0)\,e^{-iE_n(t-t_0)/\hbar}
+$$ {#eq-4-72}
+
+Como a equação de Schrödinger é linear, qualquer combinação linear de soluções também é solução:
+
+$$
+\psi(\mathbf r,t) = \sum_n c_n\,\phi_n(\mathbf r)\,\chi_n(t_0)\,e^{-iE_n(t-t_0)/\hbar}
+$$ {#eq-4-73}
+
+onde, por simplicidade, supusemos que o espectro de energia é discreto. As constantes $c_n$ e $\chi_n(t_0)$ só aparecem multiplicadas. Juntando as duas numa só:
+
+$$
+c_n(t_0) \equiv c_n\,\chi_n(t_0)
+$$ {#eq-4-74}
+
+vem
+
+$$
+\psi(\mathbf r,t) = \sum_n c_n(t_0)\,\phi_n(\mathbf r)\,e^{-iE_n(t-t_0)/\hbar}
+$$ {#eq-4-75}
+
+Fazendo $t = t_0$ em (@eq-4-75), as exponenciais valem 1:
+
+$$
+\psi(\mathbf r,t_0) = \sum_n c_n(t_0)\,\phi_n(\mathbf r)
+$$ {#eq-4-76}
+
+e, por conseguinte, os coeficientes $c_n(t_0)$ são dados por
+
+$$
+c_n(t_0) = \int\phi_n^*(\mathbf r)\,\psi(\mathbf r,t_0)\,\dd^3r
+$$ {#eq-4-77}
+
+::: {.passo}
+Passo a passo: de (@eq-4-76) para (@eq-4-77)
+
+1. Multiplique (@eq-4-76) por $\phi_m^*(\mathbf r)$, integre em todo o espaço e use que as autofunções de $\hat H$ são ortonormais, $\int\phi_m^*\phi_n\,\dd^3r = \braket{\phi_m}{\phi_n} = \delta_{mn}$:
+$$
+\begin{aligned}
+\int\phi_m^*(\mathbf r)\psi(\mathbf r,t_0)\,\dd^3r &= \sum_n c_n(t_0)\int\phi_m^*(\mathbf r)\phi_n(\mathbf r)\,\dd^3r \\
+&= \sum_n c_n(t_0)\,\delta_{mn} \\
+&= c_m(t_0)
+\end{aligned}
+$$
+2. O $\delta_{mn}$ mata todos os termos da soma, menos o de $n = m$. Troque o nome $m\to n$ e sai (@eq-4-77).
+:::
+
+É instrutivo comparar (@eq-4-75) e (@eq-4-77) com (@eq-4-57) e (@eq-4-56). São as mesmas equações:
+
+- aplique $\bra{\mathbf r}$ a (@eq-4-57): $\braket{\mathbf r}{\psi(t)} = \psi(\mathbf r,t)$ e $\braket{\mathbf r}{\phi_n} = \phi_n(\mathbf r)$, e sai (@eq-4-75);
+- insira a relação de fechamento $\int\ket{\mathbf r}\bra{\mathbf r}\,\dd^3r = 1$ em (@eq-4-56): $\braket{\phi_n}{\psi(t_0)} = \int\braket{\phi_n}{\mathbf r}\braket{\mathbf r}{\psi(t_0)}\,\dd^3r$, que é (@eq-4-77).
+
+A separação de variáveis não trouxe física nova. Ela só mostra que, para uma partícula num potencial, **o passo 1 da receita é resolver a equação diferencial (@eq-4-70)**. É o que vamos fazer na próxima seção para vários potenciais.
+
+::: {.qmulti}
+Uma função $\psi(\mathbf r,t) = \phi(\mathbf r)\chi(t)$, produto de uma parte espacial por uma temporal, é solução de (@eq-4-63). Ela é necessariamente:
+
+> Lembre de (@eq-4-69) e (@eq-4-70): o que o método de separação obriga $\phi$ e $\chi$ a ser?
+
+- um estado estacionário, com $\phi$ autofunção de $\hat H$ e $\chi\propto e^{-iEt/\hbar}$.
+
+  > Isso. A separação força $\phi$ a obedecer (@eq-4-70) e $\chi$ a ser a exponencial (@eq-4-69). As soluções da forma produto são exatamente os estados estacionários.
+
+- uma superposição de vários estados estacionários.
+
+  > Uma superposição como (@eq-4-75), com duas ou mais energias diferentes, **não** pode ser escrita como um produto $\phi(\mathbf r)\chi(t)$: cada termo tem sua própria dependência em $t$.
+
+- qualquer solução da equação de Schrödinger.
+
+  > Nem toda solução é um produto. A solução geral é a soma (@eq-4-75) de produtos, e uma soma de produtos em geral não é um produto.
+
+:::

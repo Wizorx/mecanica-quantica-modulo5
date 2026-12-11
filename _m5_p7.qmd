@@ -129,11 +129,29 @@ $$ {#eq-5-313}
 ::: {.passo}
 Passo a passo: os "cálculos bastante simples" de Bohr
 
-1. De (@eq-5-307), $v = \dfrac{n\hbar}{\mu r}$. Substitua em (@eq-5-306), multiplicada por $r$ ($\mu v^2 = e^2/r$):
-$$\mu\frac{n^2\hbar^2}{\mu^2r^2} = \frac{e^2}{r}\;\Rightarrow\; r = \frac{n^2\hbar^2}{\mu e^2} = n^2a_0$$
-2. Volte em $v$: $v = \dfrac{n\hbar}{\mu n^2a_0} = \dfrac{n\hbar\,\mu e^2}{\mu n^2\hbar^2} = \dfrac{e^2}{n\hbar} = \dfrac{v_0}{n}$.
-3. Energia: por (@eq-5-306), $\frac12\mu v^2 = \frac{e^2}{2r}$, então (@eq-5-305) fica
-$$E = \frac{e^2}{2r} - \frac{e^2}{r} = -\frac{e^2}{2r} = -\frac{e^2}{2n^2a_0} = -\frac{1}{n^2}\frac{\mu e^4}{2\hbar^2}$$
+1. De (@eq-5-307), $v = \dfrac{n\hbar}{\mu r}$. Substitua em (@eq-5-306), multiplicada por $r$ ($\mu v^2 = e^2/r$), e isole $r$ multiplicando os dois lados por $r^2/e^2$:
+$$
+\begin{aligned}
+\mu\frac{n^2\hbar^2}{\mu^2r^2} &= \frac{e^2}{r}\\
+\frac{n^2\hbar^2}{\mu r^2} &= \frac{e^2}{r}\\
+r &= \frac{n^2\hbar^2}{\mu e^2} = n^2a_0
+\end{aligned}
+$$
+2. Volte em $v$, com $a_0 = \hbar^2/\mu e^2$:
+$$
+\begin{aligned}
+v &= \frac{n\hbar}{\mu n^2a_0} = \frac{n\hbar\,\mu e^2}{\mu n^2\hbar^2}\\
+&= \frac{e^2}{n\hbar} = \frac{v_0}{n}
+\end{aligned}
+$$
+3. Energia: por (@eq-5-306), $\frac12\mu v^2 = \frac{e^2}{2r}$, então (@eq-5-305) fica, com $r = n^2a_0$ e $\dfrac{e^2}{a_0} = \dfrac{\mu e^4}{\hbar^2}$:
+$$
+\begin{aligned}
+E &= \frac{e^2}{2r} - \frac{e^2}{r} = -\frac{e^2}{2r}\\
+&= -\frac{e^2}{2n^2a_0}\\
+&= -\frac{1}{n^2}\frac{\mu e^4}{2\hbar^2}
+\end{aligned}
+$$
 :::
 
 Essas energias seguem a lei $1/n^2$ (fórmula de Balmer) observada nas linhas espectrais do hidrogênio. A energia de ionização medida (energia para arrancar o elétron do estado fundamental) coincide com $E_I$:
@@ -216,9 +234,28 @@ $$ {#eq-5-322}
 Passo a passo: de (@eq-5-318) para (@eq-5-322)
 
 1. Com $r = a_0\rho$: $\dfrac{\dd^2}{\dd r^2} = \dfrac{1}{a_0^2}\dfrac{\dd^2}{\dd\rho^2}$ e $\dfrac{1}{r^2} = \dfrac{1}{a_0^2\rho^2}$.
-2. O coeficiente comum dos dois primeiros termos é $\dfrac{\hbar^2}{2\mu a_0^2}$. Com (@eq-5-312), $\dfrac{\hbar^2}{\mu a_0^2} = \dfrac{\hbar^2\mu^2e^4}{\mu\hbar^4} = \dfrac{\mu e^4}{\hbar^2} = 2E_I$. Então $\dfrac{\hbar^2}{2\mu a_0^2} = E_I$.
-3. O termo de Coulomb: $\dfrac{e^2}{r} = \dfrac{e^2}{a_0\rho} = \dfrac{e^2\mu e^2}{\hbar^2\rho} = \dfrac{2E_I}{\rho}$.
-4. A equação fica $E_I\left[-\dfrac{\dd^2}{\dd\rho^2} + \dfrac{l(l+1)}{\rho^2} - \dfrac{2}{\rho}\right]u = E\,u$. Divida por $-E_I$ e use $E/E_I = -\lambda^2$.
+2. O coeficiente comum dos dois primeiros termos é $\dfrac{\hbar^2}{2\mu a_0^2}$. Com (@eq-5-312), $a_0^2 = \dfrac{\hbar^4}{\mu^2e^4}$, e por (@eq-5-311):
+$$
+\begin{aligned}
+\frac{\hbar^2}{\mu a_0^2} &= \frac{\hbar^2}{\mu}\cdot\frac{\mu^2e^4}{\hbar^4}\\
+&= \frac{\mu e^4}{\hbar^2} = 2E_I
+\end{aligned}
+$$
+Então $\dfrac{\hbar^2}{2\mu a_0^2} = E_I$.
+3. O termo de Coulomb, com $\dfrac{1}{a_0} = \dfrac{\mu e^2}{\hbar^2}$:
+$$
+\begin{aligned}
+\frac{e^2}{r} &= \frac{e^2}{a_0\rho} = \frac{e^2\,\mu e^2}{\hbar^2\rho}\\
+&= \frac{\mu e^4}{\hbar^2}\cdot\frac1\rho = \frac{2E_I}{\rho}
+\end{aligned}
+$$
+4. A equação fica $E_I\left[-\dfrac{\dd^2}{\dd\rho^2} + \dfrac{l(l+1)}{\rho^2} - \dfrac{2}{\rho}\right]u = E\,u$. Divida por $-E_I$, use $-E/E_I = \lambda^2$ por (@eq-5-321) e passe tudo para o lado esquerdo:
+$$
+\begin{aligned}
+\left[\frac{\dd^2}{\dd\rho^2} - \frac{l(l+1)}{\rho^2} + \frac{2}{\rho}\right]u &= -\frac{E}{E_I}\,u = \lambda^2u\\
+\left[\frac{\dd^2}{\dd\rho^2} - \frac{l(l+1)}{\rho^2} + \frac{2}{\rho} - \lambda^2\right]u &= 0
+\end{aligned}
+$$
 :::
 
 Vamos resolver por série de potências.
@@ -256,9 +293,13 @@ $$ {#eq-5-325}
 ::: {.passo}
 Passo a passo: de (@eq-5-322) para (@eq-5-325)
 
-Derive $u = e^{-\lambda\rho}y$ duas vezes:
+Derive $u = e^{-\lambda\rho}y$ duas vezes, pela regra do produto:
 $$
-u' = e^{-\lambda\rho}(y' - \lambda y), \qquad u'' = e^{-\lambda\rho}(y'' - 2\lambda y' + \lambda^2y)
+\begin{aligned}
+u' &= -\lambda e^{-\lambda\rho}y + e^{-\lambda\rho}y' = e^{-\lambda\rho}(y' - \lambda y)\\
+u'' &= -\lambda e^{-\lambda\rho}(y' - \lambda y) + e^{-\lambda\rho}(y'' - \lambda y')\\
+&= e^{-\lambda\rho}(y'' - 2\lambda y' + \lambda^2y)
+\end{aligned}
 $$
 Substitua em (@eq-5-322) e divida por $e^{-\lambda\rho}$:
 $$
@@ -349,7 +390,15 @@ Somando e igualando a zero:
 $$
 [(q+s)(q+s-1) - l(l+1)]\,c_q = [2\lambda(q+s-1) - 2]\,c_{q-1}
 $$
-Com $s = l+1$: $(q+l+1)(q+l) - l(l+1) = q^2 + 2lq + q = q(q + 2l + 1)$, e $q + s - 1 = q + l$. Isso é (@eq-5-333).
+Com $s = l+1$, o coeficiente da esquerda é
+$$
+\begin{aligned}
+(q+l+1)(q+l) - l(l+1) &= q^2 + ql + lq + l^2 + q + l - l^2 - l\\
+&= q^2 + 2lq + q\\
+&= q(q + 2l + 1)
+\end{aligned}
+$$
+e, como $q + s - 1 = q + l$, o da direita é $2\lambda(q+l) - 2 = 2\,[(q+l)\lambda - 1]$. Isso é (@eq-5-333).
 :::
 
 Fixado $c_0$, a recorrência dá $c_1$, depois $c_2$, e todos os outros. Como $c_q/c_{q-1}\to0$ para $q\to\infty$, a série converge para todo $\rho$. Então, **para qualquer $\lambda$**, temos uma solução de (@eq-5-325) que satisfaz (@eq-5-326). Falta a condição no infinito.
@@ -434,6 +483,14 @@ Separe os produtos:
 - $\prod_{p=1}^q(k - p) = (k-1)(k-2)\cdots(k-q) = \dfrac{(k-1)!}{(k-q-1)!}$;
 - $\prod_{p=1}^q p = q!$;
 - $\prod_{p=1}^q(p + 2l + 1) = (2l+2)(2l+3)\cdots(2l+1+q) = \dfrac{(q+2l+1)!}{(2l+1)!}$.
+
+Os dois primeiros ficam no numerador e os dois últimos no denominador (dividir por $\frac{(q+2l+1)!}{(2l+1)!}$ é multiplicar por $\frac{(2l+1)!}{(q+2l+1)!}$):
+$$
+\begin{aligned}
+\frac{c_q}{c_0} &= \frac{(-1)^q\left(\frac{2}{k+l}\right)^q\cdot\frac{(k-1)!}{(k-q-1)!}}{q!\cdot\frac{(q+2l+1)!}{(2l+1)!}}\\
+&= (-1)^q\left(\frac{2}{k + l}\right)^q\frac{(k-1)!}{(k-q-1)!}\,\frac{(2l+1)!}{q!\,(q+2l+1)!}
+\end{aligned}
+$$
 :::
 
 $u_{k,l}(\rho)$ é dada por (@eq-5-324), e $c_0$ é fixado (a menos de uma fase) pela normalização (@eq-5-251), depois de voltar para $r$ com (@eq-5-320). Dividindo $u$ por $r$, obtém-se $R_{k,l}(r)$. Três exemplos:
@@ -461,14 +518,39 @@ $$ {#eq-5-343}
 ::: {.passo}
 Passo a passo: construindo $R_{1,0}$ e $R_{2,0}$ do zero
 
-**$k = 1$, $l = 0$.** $\lambda = 1$. A série para logo: $c_1\propto(k - 1) = 0$. Então $y = c_0\rho$ e $u = c_0\,\rho\,e^{-\rho}$. Voltando para $r$: $R = u/r\propto e^{-r/a_0}$. Normalize com (@eq-5-251), usando $\int_0^\infty r^ne^{-\alpha r}\dd r = n!/\alpha^{n+1}$:
+**$k = 1$, $l = 0$.** $\lambda = 1$. A série para logo: $c_1\propto(k - 1) = 0$. Então $y = c_0\rho$ e $u = c_0\,\rho\,e^{-\rho}$. Voltando para $r$: $R = u/r\propto e^{-r/a_0}$. Normalize com (@eq-5-251), usando $\int_0^\infty r^ne^{-\alpha r}\,\dd r = n!/\alpha^{n+1}$ com $n = 2$ e $\alpha = 2/a_0$:
 $$
-N^2\int_0^\infty r^2e^{-2r/a_0}\dd r = N^2\frac{2!}{(2/a_0)^3} = N^2\frac{a_0^3}{4} = 1\;\Rightarrow\; N = 2a_0^{-3/2}
+\begin{aligned}
+N^2\int_0^\infty r^2e^{-2r/a_0}\,\dd r &= N^2\frac{2!}{(2/a_0)^3} = N^2\frac{2a_0^3}{8}\\
+&= N^2\frac{a_0^3}{4} = 1\;\Rightarrow\; N = 2a_0^{-3/2}
+\end{aligned}
 $$
 
-**$k = 2$, $l = 0$.** $\lambda = \tfrac12$. Por (@eq-5-339), $c_1 = -\dfrac{2\cdot1}{1\cdot2\cdot2}c_0 = -\dfrac{c_0}{2}$, e $c_2 = 0$. Então $y = c_0\left(\rho - \tfrac12\rho^2\right)$ e $u = c_0\,\rho\left(1 - \tfrac\rho2\right)e^{-\rho/2}$. Daí $R\propto\left(1 - \dfrac{r}{2a_0}\right)e^{-r/2a_0}$.
+**$k = 2$, $l = 0$.** $\lambda = \tfrac12$. Por (@eq-5-339) com $q = 1$, e com $q = 2$ (fator $k - q = 0$):
+$$
+\begin{aligned}
+c_1 &= -\frac{2(2 - 1)}{1\cdot(1 + 0 + 1)\cdot(2 + 0)}\,c_0 = -\frac{2}{4}\,c_0 = -\frac{c_0}{2}\\
+c_2 &= -\frac{2(2 - 2)}{2\cdot3\cdot2}\,c_1 = 0
+\end{aligned}
+$$
+Então $y = c_0\left(\rho - \tfrac12\rho^2\right)$ e $u = c_0\,\rho\left(1 - \tfrac\rho2\right)e^{-\rho/2}$. Daí $R\propto\left(1 - \dfrac{r}{2a_0}\right)e^{-r/2a_0}$. Para normalizar, abra o quadrado e use a mesma integral com $\alpha = 1/a_0$ ($n = 2, 3, 4$ dão $2a_0^3$, $6a_0^4$ e $24a_0^5$):
+$$
+\begin{aligned}
+N^2\int_0^\infty\left(1 - \frac{r}{2a_0}\right)^2r^2e^{-r/a_0}\,\dd r &= N^2\int_0^\infty\left(r^2 - \frac{r^3}{a_0} + \frac{r^4}{4a_0^2}\right)e^{-r/a_0}\,\dd r\\
+&= N^2\left(2a_0^3 - \frac{6a_0^4}{a_0} + \frac{24a_0^5}{4a_0^2}\right)\\
+&= N^2\,(2 - 6 + 6)\,a_0^3 = 2a_0^3N^2 = 1
+\end{aligned}
+$$
+Logo $N = \dfrac{1}{\sqrt2}\,a_0^{-3/2} = 2\,(2a_0)^{-3/2}$, como em (@eq-5-342).
 
-**$k = 1$, $l = 1$.** $\lambda = \tfrac12$, $y = c_0\rho^2$, $u\propto\rho^2e^{-\rho/2}$, $R\propto\dfrac{r}{a_0}e^{-r/2a_0}$.
+**$k = 1$, $l = 1$.** $\lambda = \tfrac12$, $y = c_0\rho^2$, $u\propto\rho^2e^{-\rho/2}$, $R\propto\dfrac{r}{a_0}e^{-r/2a_0}$. A normalização usa a mesma integral com $n = 4$:
+$$
+\begin{aligned}
+N^2\int_0^\infty\frac{r^2}{a_0^2}\,r^2e^{-r/a_0}\,\dd r &= \frac{N^2}{a_0^2}\cdot24a_0^5\\
+&= 24a_0^3N^2 = 1
+\end{aligned}
+$$
+Logo $N = \dfrac{1}{2\sqrt6}\,a_0^{-3/2} = (2a_0)^{-3/2}\dfrac{1}{\sqrt3}$, como em (@eq-5-343).
 :::
 
 #### Ordem de grandeza dos parâmetros atômicos
@@ -662,11 +744,11 @@ $$
 $$
 (integre por partes $n$ vezes). Para o $1s$, $\beta = 2/a_0$, porque $|\phi_{1,0,0}|^2 = \dfrac{1}{\pi a_0^3}\,e^{-2r/a_0}$.
 
-Com $n = 2$: $\int_0^\infty r^2e^{-2r/a_0}\dd r = \dfrac{2}{(2/a_0)^3} = \dfrac{a_0^3}{c}$, com $c =$ {{< qinput 4 >}}
+Com $n = 2$: $\int_0^\infty r^2e^{-2r/a_0}\,\dd r = \dfrac{2}{(2/a_0)^3} = \dfrac{a_0^3}{c}$, com $c =$ {{< qinput 4 >}}
 
 ###### 1. Normalização
 
-Como $\phi_{1,0,0}$ não depende dos ângulos, $\int\dd\Omega = 4\pi$:
+Como $\phi_{1,0,0}$ não depende dos ângulos, $\int 1\,\dd\Omega = 4\pi$:
 $$
 \int|\phi_{1,0,0}|^2\,\dd^3r = 4\pi\cdot\frac{1}{\pi a_0^3}\int_0^\infty r^2e^{-2r/a_0}\,\dd r = \frac{4}{a_0^3}\cdot\frac{a_0^3}{4} = 1
 $$

@@ -1,0 +1,486 @@
+## Aplicações da equação de Schrödinger {#sec-m4-aplicacoes}
+
+::: {.callout-note appearance="simple" icon=false}
+**A pergunta desta seção.** Como a receita da @sec-m4-conservativos funciona em potenciais concretos?
+
+**A ideia em uma frase.** Para cada potencial, o trabalho é sempre o mesmo: resolver a equação de Schrödinger independente do tempo (@eq-4-71) com as condições que a função de onda precisa cumprir. São essas condições que tornam a energia **quantizada**.
+:::
+
+A @sec-m4-conservativos deixou uma receita em três passos: achar os autoestados de $\hat H$, decompor o estado inicial neles e pôr as fases. Para uma partícula num potencial, o primeiro passo é resolver a equação diferencial (@eq-4-70). Nesta seção fazemos isso para quatro potenciais:
+
+- o **poço quadrado infinito** (esta subseção), o caso mais simples em que a energia fica quantizada;
+- o **oscilador harmônico** (@sec-m4-oscilador);
+- a **partícula livre** (@sec-m4-livre), em que o espectro é contínuo;
+- o **potencial delta** (@sec-m4-delta).
+
+### Partícula no poço quadrado infinito {#sec-m4-poco}
+
+::: {.callout-note appearance="simple" icon=false}
+**A pergunta desta seção.** Quais energias pode ter uma partícula presa entre duas paredes impenetráveis, e como são os estados estacionários?
+
+**A ideia em uma frase.** Dentro do poço a partícula é livre, e a função de onda é uma senoide. Como ela tem que se anular nas duas paredes, só cabe um número inteiro de meias ondas: $k_n = n\pi/a$, e a energia só pode valer $E_n = n^2\pi^2\hbar^2/2ma^2$.
+:::
+
+#### O potencial
+
+Pense numa corda de violão presa nas duas pontas. Ela só vibra nos modos em que as duas pontas ficam paradas: a corda inteira com meia onda, com duas meias ondas, com três... A partícula no poço infinito é a versão quântica disso.
+
+Suponha um potencial escalar, independente do tempo, dado por
+
+$$
+\begin{aligned}
+V(x) &= 0 \qquad \text{para } 0\le x\le a, \\
+V(x) &= \infty \qquad \text{para } x < 0 \text{ e } x > a
+\end{aligned}
+$$ {#eq-4-78}
+
+```{=html}
+<figure class="figure" style="max-width:340px;margin:1.2em auto">
+<svg viewBox="0 0 320 210" role="img" aria-label="Poço quadrado infinito: V igual a zero entre x = 0 e x = a, e infinito fora" style="width:100%;height:auto">
+<defs><marker id="ahm4p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="#0b1f4b"/></marker></defs>
+<rect x="30" y="30" width="80" height="140" fill="#e3e7ef"/>
+<rect x="210" y="30" width="80" height="140" fill="#e3e7ef"/>
+<line x1="20" y1="170" x2="305" y2="170" stroke="#0b1f4b" stroke-width="1.6" marker-end="url(#ahm4p)"/>
+<line x1="110" y1="170" x2="110" y2="22" stroke="#0b1f4b" stroke-width="2.5"/>
+<line x1="210" y1="170" x2="210" y2="22" stroke="#0b1f4b" stroke-width="2.5"/>
+<text x="48" y="105" font-size="15" fill="#0b1f4b">V = ∞</text><text x="228" y="105" font-size="15" fill="#0b1f4b">V = ∞</text>
+<text x="140" y="160" font-size="15" fill="#c2104f">V = 0</text>
+<text x="105" y="190" font-size="15" fill="#1b2233">0</text><text x="205" y="190" font-size="15" fill="#1b2233">a</text><text x="296" y="190" font-size="15" fill="#1b2233">x</text>
+</svg>
+<figcaption style="font-size:0.85rem;color:#5a6378;text-align:center">O poço quadrado infinito: a partícula é livre entre 0 e a, e as paredes são impenetráveis.</figcaption>
+</figure>
+```
+
+Dentro do poço, a partícula é livre. O potencial infinito em $x = 0$ e $x = a$ impede que ela escape. Então, **fora** do poço, $\psi(x,t) = 0$: a probabilidade de encontrar a partícula ali é zero. **Dentro** do poço, a equação de Schrödinger independente do tempo fica
+
+$$
+-\frac{\hbar^2}{2m}\frac{\dd^2\psi(x)}{\dd x^2} = E\psi(x)
+$$ {#eq-4-79}
+
+ou, multiplicando por $-2m/\hbar^2$,
+
+$$
+\frac{\dd^2\psi(x)}{\dd x^2} = -k^2\psi(x), \qquad \text{onde } k\equiv\frac{\sqrt{2mE}}{\hbar}
+$$ {#eq-4-80}
+
+#### Por que $E\ge 0$
+
+Na definição de $k$ aparece $\sqrt{E}$. Vale notar que $E\ge 0$; caso contrário, a função de onda não pode ser normalizada. Para ver por quê, olhe a equação para um potencial escalar qualquer e isole a derivada segunda:
+
+$$
+\begin{aligned}
+-\frac{\hbar^2}{2m}\frac{\dd^2\psi(x)}{\dd x^2} + V(x)\psi(x) &= E\psi(x) \\
+\frac{\dd^2\psi(x)}{\dd x^2} &= \frac{2m}{\hbar^2}\big[V(x) - E\big]\psi(x)
+\end{aligned}
+$$
+
+Se $E < V(x)$, o colchete é positivo, e então **$\psi(x)$ e $\dfrac{\dd^2\psi}{\dd x^2}$ têm o mesmo sinal**. A apostila ilustra isso com duas curvas (Fig. 4.4): onde $\psi > 0$, a curva tem concavidade para cima e se afasta do eixo; onde $\psi < 0$, tem concavidade para baixo e também se afasta do eixo. Uma função assim nunca "volta" para zero: ela cresce sem limite e não pode ser normalizada, nem se anular nas duas paredes.
+
+Dentro do poço, $V(x) = 0$. Então, para que a função de onda seja normalizável, devemos ter $E\ge 0$.
+
+::: {.passo}
+Passo a passo: com $E < 0$ só sobra $\psi = 0$
+
+1. Se $E < 0$, escreva $E = -\hbar^2\kappa^2/2m$, com $\kappa > 0$ real. A equação (@eq-4-79) vira $\psi'' = \kappa^2\psi$, cuja solução geral é
+$$\psi(x) = C\,e^{\kappa x} + D\,e^{-\kappa x}$$
+2. Imponha $\psi(0) = 0$ e $\psi(a) = 0$ (as paredes, como vamos ver logo abaixo):
+$$
+\begin{aligned}
+\psi(0) &= C + D = 0 \quad\Rightarrow\quad D = -C \\
+\psi(a) &= C\big(e^{\kappa a} - e^{-\kappa a}\big) = 2C\sinh(\kappa a) = 0
+\end{aligned}
+$$
+3. Como $\kappa a > 0$, $\sinh(\kappa a) > 0$. Então $C = 0$, $D = 0$ e $\psi\equiv 0$: não há partícula.
+4. O caso $E = 0$ dá o mesmo: $\psi'' = 0$ tem solução $\psi = C + Dx$, e $\psi(0) = \psi(a) = 0$ força $C = D = 0$.
+:::
+
+**Confira.** Dentro do poço, com $E < 0$, a função $\psi(x)$ se curva {{< qselect "para longe do eixo x|na direção do eixo x|alternando os dois sentidos|não se curva" >}}, e por isso não consegue se anular nas duas paredes.
+
+#### As condições de contorno quantizam $k$
+
+A equação (@eq-4-80) é a mesma do **oscilador harmônico simples** clássico, $\ddot x = -\omega^2x$, com $x$ no lugar de $t$ e $k$ no lugar de $\omega$. A solução geral é
+
+$$
+\psi(x) = A\sin(kx) + B\cos(kx)
+$$ {#eq-4-81}
+
+Fora do poço $\psi = 0$. A continuidade de $\psi(x)$ nas paredes exige
+
+$$
+\psi(0) = \psi(a) = 0
+$$ {#eq-4-82}
+
+Avaliando $\psi(x)$ em $x = 0$:
+
+$$
+\psi(0) = A\sin 0 + B\cos 0 = B
+$$ {#eq-4-83}
+
+logo $B = 0$ e, portanto,
+
+$$
+\psi(x) = A\sin(kx)
+$$ {#eq-4-84}
+
+Avaliando $\psi(x)$ em $x = a$:
+
+$$
+\psi(a) = A\sin(ka)
+$$ {#eq-4-85}
+
+Como $\psi(a) = 0$, há duas possibilidades: $A = 0$ (a solução trivial, que não pode ser normalizada) ou $\sin(ka) = 0$. A segunda implica
+
+$$
+ka = 0,\ \pm\pi,\ \pm2\pi,\ \dots
+$$ {#eq-4-86}
+
+Mas $k = 0$ leva de novo à solução trivial [$\psi(x) = A\sin 0 = 0$ para todo $0\le x\le a$]. E os valores negativos de $k$ não dão soluções novas, porque $\sin(-\theta) = -\sin\theta$: a função $A\sin(-kx)$ é a mesma que $A\sin(kx)$ vezes $-1$, uma fase global, e representa o mesmo estado físico. Então as soluções linearmente independentes correspondem a
+
+$$
+k_n = \frac{n\pi}{a}, \qquad n = 1, 2, 3, \dots
+$$ {#eq-4-87}
+
+**Confira.** O comprimento de onda é $\lambda_n = 2\pi/k_n$. Para $n = 3$, $\lambda_3/a =$ {{< qinput 2/3|0.667|0,667 size=5 hints="λ = 2π/k = 2a/n." >}}: cabem exatamente {{< qinput 3 >}} meias ondas no poço, como na corda de violão.
+
+#### A energia é quantizada
+
+Com $k$ fixado, a relação $k = \sqrt{2mE}/\hbar$ de (@eq-4-80) dá $E = \hbar^2k^2/2m$. Os autovalores de energia são
+
+$$
+E_n = \frac{\hbar^2k_n^2}{2m} = \frac{n^2\pi^2\hbar^2}{2ma^2}
+$$ {#eq-4-88}
+
+Em contraste com o caso clássico, uma partícula quântica num poço quadrado infinito **não pode ter qualquer valor de energia**. O espectro é discreto: as energias são **quantizadas**. Repare na origem disso: não foi preciso postular nada. Bastou exigir que a função de onda se anulasse nas paredes.
+
+**Confira.**
+
+- $E_2/E_1 =$ {{< qinput 4 >}} e $E_3/E_1 =$ {{< qinput 9 >}}.
+- A distância entre dois níveis vizinhos, $E_{n+1} - E_n$, em unidades de $E_1$, é {{< qselect "2n+1;; 1;; n^2;; 2n" latex=true >}}: os níveis ficam cada vez mais afastados.
+- Se a largura do poço dobra ($a\to 2a$), todas as energias ficam multiplicadas por {{< qselect "\tfrac14;; \tfrac12;; 2;; 4" latex=true >}}.
+- Um elétron ($m = 9{,}11\times10^{-31}$ kg) num poço de $a = 1$ nm tem $E_1\approx$ {{< qinput 0.376 tol=0.005 hints="E1 = π²ħ²/(2ma²), com ħ = 1,055 × 10⁻³⁴ J·s; divida por 1,602 × 10⁻¹⁹ para passar a eV." >}} eV (3 casas decimais).
+
+::: {.qmulti}
+A menor energia possível de uma partícula no poço infinito é $E_1 = \pi^2\hbar^2/2ma^2 > 0$. Classicamente, a menor energia seria zero (a partícula parada). Por que a partícula quântica não pode ter $E = 0$?
+
+> O que acontece com $\psi$ em (@eq-4-81) quando $k = 0$?
+
+- Com $E = 0$, a única função que se anula nas duas paredes é $\psi\equiv 0$, que não descreve partícula nenhuma.
+
+  > Isso. É o que (@eq-4-86) e o passo a passo acima mostram. Outra forma de ver: presa numa região de largura $a$, a partícula tem $\Delta X\lesssim a$, e então o princípio da incerteza exige $\Delta P\gtrsim\hbar/a$. Momento com dispersão não nula significa energia cinética média não nula.
+
+- Porque o potencial dentro do poço vale $E_1$, e não zero.
+
+  > Dentro do poço o potencial é zero por definição (@eq-4-78). Toda a energia $E_1$ é cinética.
+
+- Porque a mecânica quântica proíbe qualquer partícula de ficar com energia zero.
+
+  > Não é uma regra geral: uma partícula livre pode ter energia tão próxima de zero quanto se queira (@sec-m4-livre). O que impede $E = 0$ aqui é o confinamento entre as paredes.
+
+:::
+
+#### A normalização
+
+Falta a constante $A$, que sai da normalização de $\psi(x)$:
+
+$$
+\int_0^a|A|^2\sin^2(kx)\,\dd x = |A|^2\frac{a}{2} = 1 \quad\Rightarrow\quad |A| = \sqrt{\frac{2}{a}}
+$$ {#eq-4-89}
+
+::: {.passo}
+Passo a passo: a integral de $\sin^2$ em (@eq-4-89)
+
+1. Troque o quadrado do seno pelo cosseno do arco duplo, $\sin^2\theta = \tfrac12(1 - \cos2\theta)$, e integre termo a termo:
+$$
+\begin{aligned}
+\int_0^a\sin^2(k_nx)\,\dd x &= \frac12\int_0^a\dd x - \frac12\int_0^a\cos(2k_nx)\,\dd x \\
+&= \frac a2 - \frac12\left[\frac{\sin(2k_nx)}{2k_n}\right]_0^a \\
+&= \frac a2 - \frac{\sin(2n\pi)}{4k_n} = \frac a2
+\end{aligned}
+$$
+porque $2k_na = 2n\pi$, e $\sin(2n\pi) = 0$.
+2. Então $|A|^2\,a/2 = 1$, e $|A|^2 = 2/a$.
+:::
+
+Sem perda de generalidade, podemos escolher $A$ real (uma fase global não muda o estado físico):
+
+$$
+A = \sqrt{\frac{2}{a}}
+$$ {#eq-4-90}
+
+Logo, dentro do poço, as soluções da equação de Schrödinger independente do tempo (@eq-4-79) são
+
+$$
+\psi_n(x) = \sqrt{\frac{2}{a}}\,\sin\left(\frac{n\pi x}{a}\right)
+$$ {#eq-4-91}
+
+**Confira.** A densidade de probabilidade $|\psi_n(x)|^2$ tem unidade de {{< qselect "1/comprimento|comprimento|adimensional|1/comprimento ao quadrado" >}}, e no centro do poço o estado fundamental tem $|\psi_1(a/2)|^2 = 2/a$. Com $a = 1$ nm, a probabilidade de achar a partícula num intervalo de $0{,}01$ nm em torno do centro é aproximadamente {{< qinput 0.02|0,02 size=5 tol=0.001 hints="Multiplique |ψ₁|² = 2/a pela largura do intervalo." >}}
+
+#### As três primeiras soluções
+
+A apostila mostra (Fig. 4.5) as três primeiras soluções: $\psi_1$ é uma meia onda, um "arco" positivo de $0$ a $a$; $\psi_2$ é uma onda completa, positiva na primeira metade e negativa na segunda; $\psi_3$ tem três meias ondas. Use o gráfico abaixo para ver essas e as seguintes. O botão alterna entre $\psi_n$, $|\psi_n|^2$ e os dois juntos; à direita estão os níveis de energia.
+
+::: {.widget data-w="m4poco"}
+:::
+
+$\psi_1(x)$, que corresponde ao estado de energia mais baixa, é chamado de **estado fundamental**. Os outros, cujas energias crescem com $n^2$, são os **estados excitados**.
+
+**Confira** com o gráfico. O número de nós de $\psi_n$ **entre** as paredes (sem contar $x = 0$ e $x = a$) é {{< qselect "n-1;; n;; n+1;; 2n" latex=true >}}. Para $n = 2$, a probabilidade de achar a partícula exatamente no centro do poço é {{< qinput 0 >}}. E em todo estado $\psi_n$, a densidade $|\psi_n|^2$ é simétrica em torno de $x = a/2$, então $\langle\hat X\rangle =$ {{< qselect "\frac a2;; 0;; a;; \frac{a}{n}" latex=true >}}.
+
+#### Evolução de um estado qualquer
+
+A solução geral da equação de Schrödinger dependente do tempo é a combinação linear das soluções estacionárias, como em (@eq-4-75). Conhecendo o estado inicial $\Psi(x,t_0)$:
+
+$$
+\Psi(x,t) = \sum_n c_n(t_0)\,\psi_n(x)\,e^{-iE_n(t-t_0)/\hbar} = \sum_n c_n(t_0)\sqrt{\frac{2}{a}}\,\sin\left(\frac{n\pi x}{a}\right)e^{-i\frac{n^2\pi^2\hbar}{2ma^2}(t-t_0)}
+$$ {#eq-4-92}
+
+onde, por (@eq-4-77) com $\psi_n$ real e a integral restrita ao poço,
+
+$$
+c_n(t_0) = \int_0^a\psi_n^*(x)\,\Psi(x,t_0)\,\dd x = \int_0^a\sqrt{\frac{2}{a}}\,\sin\left(\frac{n\pi x}{a}\right)\Psi(x,t_0)\,\dd x
+$$ {#eq-4-93}
+
+**Confira.** O expoente em (@eq-4-92) é $-iE_n(t-t_0)/\hbar$. Ele cresce com $n$ como {{< qselect "n^2;; n;; \sqrt n;; 1/n" latex=true >}}: os estados mais excitados giram de fase muito mais depressa.
+
+##### Exemplo da apostila: uma parábola dentro do poço
+
+Uma partícula num poço quadrado infinito está, em $t = 0$, no estado
+$$
+\psi(x,0) = N\,x(a - x), \qquad 0\le x\le a
+$$
+com $N$ uma constante real. O gráfico (Fig. 4.6 da apostila) é uma parábola que vale zero nas duas paredes e tem máximo $Na^2/4$ no centro. Ela se parece muito com $\psi_1$: por isso esperamos que quase todo o peso esteja no estado fundamental. O exemplo está dividido em páginas; quando uma página tem pergunta, a seguinte só abre depois da resposta.
+
+::::: {.pagebypage}
+###### O plano
+
+São quatro itens:
+
+a. determinar a constante de normalização $N$;
+b. determinar o coeficiente $c_n(0)$ da expansão em autoestados, por (@eq-4-93);
+c. escrever $\Psi(x,t)$, por (@eq-4-92);
+d. calcular $\langle\hat X\rangle$, $\langle\hat X^2\rangle$, $\langle\hat P_x\rangle$, $\langle\hat P_x^2\rangle$, $(\Delta\hat X)^2$ e $(\Delta\hat P_x)^2$ num estado estacionário $\psi_n$.
+
+Antes de começar: $\psi(x,0)$ é simétrica em torno de $x = a/2$. Os estados $\psi_n$ com $n$ par são {{< qselect "antissimétricos em torno de a/2|simétricos em torno de a/2|nem uma coisa nem outra" >}}. Guarde isso para o item b.
+
+###### a. Normalização
+
+A condição é $\int_0^a|\psi(x,0)|^2\,\dd x = 1$. Abra o quadrado e integre termo a termo:
+$$
+\begin{aligned}
+\int_0^a N^2x^2(a - x)^2\,\dd x &= N^2\int_0^a\big(a^2x^2 - 2ax^3 + x^4\big)\dd x \\
+&= N^2\left(\frac{a^5}{3} - \frac{2a^5}{4} + \frac{a^5}{5}\right) \\
+&= N^2a^5\,\frac{20 - 30 + 12}{60} = \frac{N^2a^5}{30} = 1
+\end{aligned}
+$$
+Então
+$$
+N = \sqrt{\frac{30}{a^5}}
+$$
+
+Confira: com $a = 1$, $N\approx$ {{< qinput 5.477 tol=0.005 hints="√30" >}} (3 casas decimais).
+
+###### b. Os coeficientes
+
+Por (@eq-4-93), com $t_0 = 0$ e $k = n\pi/a$:
+$$
+c_n(0) = \sqrt{\frac2a}\sqrt{\frac{30}{a^5}}\int_0^a x(a - x)\sin(kx)\,\dd x
+$$
+As duas integrais saem por partes (duas vezes para a de $x^2$), usando $\sin(ka) = 0$ e $\cos(ka) = \cos(n\pi) = (-1)^n$:
+$$
+\begin{aligned}
+\int_0^a x\sin(kx)\,\dd x &= \left[-\frac{x\cos kx}{k}\right]_0^a + \frac1k\int_0^a\cos(kx)\,\dd x = -\frac{a\cos(n\pi)}{k} \\
+\int_0^a x^2\sin(kx)\,\dd x &= \left[-\frac{x^2\cos kx}{k}\right]_0^a + \frac2k\int_0^a x\cos(kx)\,\dd x = -\frac{a^2\cos(n\pi)}{k} + \frac{2}{k^3}\big[\cos(n\pi) - 1\big]
+\end{aligned}
+$$
+Na segunda, $\int_0^a x\cos(kx)\,\dd x = \big[\tfrac{x\sin kx}{k}\big]_0^a + \big[\tfrac{\cos kx}{k^2}\big]_0^a = \tfrac{\cos(n\pi) - 1}{k^2}$. Agora combine $a\times$(primeira) $-$ (segunda):
+$$
+\begin{aligned}
+\int_0^a x(a - x)\sin(kx)\,\dd x &= -\frac{a^2\cos(n\pi)}{k} + \frac{a^2\cos(n\pi)}{k} - \frac{2}{k^3}\big[\cos(n\pi) - 1\big] \\
+&= \frac{2}{k^3}\big[1 - \cos(n\pi)\big] = \frac{2a^3}{(n\pi)^3}\big[1 - \cos(n\pi)\big]
+\end{aligned}
+$$
+O prefator é $\sqrt{60}/a^3 = 2\sqrt{15}/a^3$, e o $a^3$ se cancela:
+$$
+c_n(0) = \frac{4\sqrt{15}}{(n\pi)^3}\big[1 - \cos(n\pi)\big] = \begin{cases}0, & \text{se } n \text{ é par}\\[4pt] \dfrac{8\sqrt{15}}{(n\pi)^3}, & \text{se } n \text{ é ímpar}\end{cases}
+$$
+Os $n$ pares dão zero, como a simetria da primeira página previa.
+
+Confira: $|c_1(0)|^2 = \dfrac{960}{\pi^6}\approx$ {{< qinput 0.9986 tol=0.0005 hints="64 · 15 = 960; π⁶ ≈ 961,39." >}} (4 casas) e $|c_3(0)|^2\approx$ {{< qinput 0.00137 tol=0.00005 hints="É |c₁|² dividido por 3⁶ = 729." >}}
+
+###### c. A função de onda em qualquer instante
+
+Ponha os coeficientes em (@eq-4-92), com $t_0 = 0$, só com $n$ ímpar. O fator constante é
+$$
+\begin{aligned}
+c_n(0)\sqrt{\frac2a} &= \frac{8\sqrt{15}}{\pi^3n^3}\sqrt{\frac2a} = \frac{8\sqrt{30}}{\pi^3}\,\frac{1}{\sqrt a}\,\frac{1}{n^3} \\
+&= \sqrt{\frac{30}{a}}\left(\frac2\pi\right)^3\frac{1}{n^3}
+\end{aligned}
+$$
+e então
+$$
+\Psi(x,t) = \sqrt{\frac{30}{a}}\left(\frac2\pi\right)^3\sum_{n = 1,3,5,\dots}\frac{1}{n^3}\,\sin\left(\frac{n\pi x}{a}\right)e^{-i\frac{n^2\pi^2\hbar}{2ma^2}t}
+$$
+O fator $1/n^3$ faz a série convergir depressa: o termo $n = 3$ já tem amplitude $1/27$ da do termo $n = 1$.
+
+Os termos têm fases diferentes, então $\Psi$ {{< qselect "não é um estado estacionário|é um estado estacionário|é o estado fundamental" >}}. Mas, como $|c_1|^2\approx 0{,}999$, a densidade $|\Psi|^2$ quase não muda com o tempo.
+
+###### d. Valores médios num estado estacionário
+
+Agora tome $\psi_n$ de (@eq-4-91). Use $\sin^2\theta = \tfrac12(1 - \cos2\theta)$ e $K = 2n\pi/a$, de modo que $\sin(Ka) = 0$ e $\cos(Ka) = 1$.
+
+**$\langle\hat X\rangle$.** A integral com o cosseno sai por partes e dá zero:
+$$
+\begin{aligned}
+\langle\hat X\rangle &= \frac2a\int_0^a x\sin^2\left(\frac{n\pi x}{a}\right)\dd x = \frac1a\int_0^a x\,\dd x - \frac1a\int_0^a x\cos(Kx)\,\dd x \\
+&= \frac1a\,\frac{a^2}{2} - \frac1a\left\{\left[\frac{x\sin Kx}{K}\right]_0^a + \left[\frac{\cos Kx}{K^2}\right]_0^a\right\} \\
+&= \frac a2 - 0 = \frac a2
+\end{aligned}
+$$
+
+**$\langle\hat X^2\rangle$.** Por partes duas vezes, $\int_0^a x^2\cos(Kx)\,\dd x = -\tfrac2K\int_0^a x\sin(Kx)\,\dd x = \tfrac{2a}{K^2} = \tfrac{a^3}{2n^2\pi^2}$. Então
+$$
+\begin{aligned}
+\langle\hat X^2\rangle &= \frac1a\int_0^a x^2\,\dd x - \frac1a\int_0^a x^2\cos(Kx)\,\dd x \\
+&= \frac{a^2}{3} - \frac{a^2}{2(n\pi)^2} = \frac16a^2\left(2 - \frac{3}{(n\pi)^2}\right)
+\end{aligned}
+$$
+
+**$\langle\hat P_x\rangle$.** Com $\hat P_x = \frac\hbar i\frac{\dd}{\dd x}$ e $\sin\theta\cos\theta = \tfrac12\sin2\theta$:
+$$
+\begin{aligned}
+\langle\hat P_x\rangle &= \int_0^a\psi_n\,\frac\hbar i\frac{\dd\psi_n}{\dd x}\,\dd x = \frac{2\hbar n\pi}{ia^2}\int_0^a\sin\left(\frac{n\pi x}{a}\right)\cos\left(\frac{n\pi x}{a}\right)\dd x \\
+&= \frac{\hbar n\pi}{ia^2}\int_0^a\sin(Kx)\,\dd x = \frac{\hbar n\pi}{ia^2}\left[-\frac{\cos Kx}{K}\right]_0^a = 0
+\end{aligned}
+$$
+
+**$\langle\hat P_x^2\rangle$.** Derivar $\psi_n$ duas vezes dá $\psi_n'' = -(n\pi/a)^2\psi_n$, e $\psi_n$ é normalizada:
+$$
+\begin{aligned}
+\langle\hat P_x^2\rangle &= \int_0^a\psi_n\left(-\hbar^2\frac{\dd^2}{\dd x^2}\right)\psi_n\,\dd x = \hbar^2\left(\frac{n\pi}{a}\right)^2\int_0^a\psi_n^2\,\dd x \\
+&= \left(\frac{n\pi\hbar}{a}\right)^2 = 2m\langle\hat H\rangle = 2mE_n
+\end{aligned}
+$$
+
+**As incertezas.**
+$$
+\begin{aligned}
+(\Delta\hat X)^2 &= \langle\hat X^2\rangle - \langle\hat X\rangle^2 = \frac{a^2}{3} - \frac{a^2}{2(n\pi)^2} - \frac{a^2}{4} = a^2\left(\frac{1}{12} - \frac{1}{2(n\pi)^2}\right) \\
+(\Delta\hat P_x)^2 &= \langle\hat P_x^2\rangle - \langle\hat P_x\rangle^2 = \left(\frac{n\pi\hbar}{a}\right)^2
+\end{aligned}
+$$
+
+Confira o princípio da incerteza no estado fundamental: $\Delta\hat X\,\Delta\hat P_x/\hbar$ para $n = 1$ vale {{< qinput 0.568 tol=0.003 hints="π √(1/12 − 1/(2π²))" >}} (3 casas), que é maior que $1/2$. ✓
+
+###### Conferindo
+
+Dois testes com os resultados dos itens b e d:
+
+- **Normalização dos coeficientes.** Pelo item b, $\sum_n|c_n(0)|^2 = \dfrac{960}{\pi^6}\sum_{n\ \text{ímpar}}\dfrac{1}{n^6}$. A soma vale $\pi^6/960$ (um resultado conhecido de séries de Fourier), então o total é {{< qinput 1 >}}. ✓
+- **A energia média.** Calculada direto, com $\psi'' = -2N$:
+$$
+\begin{aligned}
+\langle\hat H\rangle &= -\frac{\hbar^2}{2m}\int_0^a\psi\,\psi''\,\dd x = \frac{\hbar^2}{m}N^2\int_0^a x(a - x)\,\dd x \\
+&= \frac{\hbar^2}{m}\,\frac{30}{a^5}\,\frac{a^3}{6} = \frac{5\hbar^2}{ma^2}
+\end{aligned}
+$$
+Em unidades de $E_1 = \pi^2\hbar^2/2ma^2$, isso dá $\langle\hat H\rangle/E_1 = 10/\pi^2\approx$ {{< qinput 1.013 tol=0.002 >}} (3 casas): um pouco acima de $E_1$, porque quase todo o peso está em $\psi_1$ e o pouco que sobra está em níveis mais altos.
+:::::
+
+##### Outro exemplo: uma superposição dos dois primeiros estados
+
+O exemplo anterior é quase estacionário. Para ver uma evolução de verdade, tome pesos iguais nos dois primeiros níveis. É o caso de dois níveis da @sec-m4-solucao e do passo a passo de superposição da @sec-m4-estacionarios, agora com funções de onda concretas.
+
+::::: {.pagebypage}
+###### O estado e as probabilidades
+
+Em $t = 0$, a partícula está em
+$$
+\Psi(x,0) = \frac{1}{\sqrt2}\big[\psi_1(x) + \psi_2(x)\big]
+$$
+com $\psi_{1,2}$ de (@eq-4-91). Os coeficientes são $c_1 = c_2 = 1/\sqrt2$, e $\Psi$ já está normalizado, porque $|c_1|^2 + |c_2|^2 = 1$.
+
+Uma medida da energia pode dar só $E_1$ ou $E_2 = 4E_1$. A probabilidade de achar $E_1$ é {{< qinput 0.5|1/2|0,5 size=4 >}}, em qualquer instante.
+
+A energia média e a incerteza, com $E_2 = 4E_1$ e o resultado da Lista 7 · Exercício 1:
+$$
+\begin{aligned}
+\langle\hat H\rangle &= \tfrac12E_1 + \tfrac12E_2 = \tfrac12E_1 + 2E_1 = \tfrac52E_1 \\
+\Delta E &= |c_1||c_2|\,|E_2 - E_1| = \tfrac12\cdot3E_1 = \tfrac32E_1
+\end{aligned}
+$$
+
+Confira: $\langle\hat H\rangle/E_1 =$ {{< qinput 2.5|5/2|2,5 size=4 >}} e $\Delta E/E_1 =$ {{< qinput 1.5|3/2|1,5 size=4 >}}
+
+###### A densidade de probabilidade oscila
+
+Por (@eq-4-92), com $\omega_{21} = (E_2 - E_1)/\hbar$:
+$$
+\Psi(x,t) = \frac{1}{\sqrt2}\Big[\psi_1(x)\,e^{-iE_1t/\hbar} + \psi_2(x)\,e^{-iE_2t/\hbar}\Big]
+$$
+Os $\psi_n$ são reais. No módulo ao quadrado, os termos cruzados somam um número e seu conjugado:
+$$
+\begin{aligned}
+|\Psi(x,t)|^2 &= \frac12\Big[\psi_1^2 + \psi_2^2 + \psi_1\psi_2\,e^{i(E_2-E_1)t/\hbar} + \psi_1\psi_2\,e^{-i(E_2-E_1)t/\hbar}\Big] \\
+&= \frac12\big[\psi_1^2 + \psi_2^2\big] + \psi_1\psi_2\cos(\omega_{21}t)
+\end{aligned}
+$$
+Em $t = 0$, $\psi_1$ e $\psi_2$ são positivas na metade esquerda e têm sinais opostos na direita: a partícula está concentrada **à esquerda**. Meio período depois, $\cos(\omega_{21}t) = -1$, e ela está à direita.
+
+Com $E_2 - E_1 = 3E_1$, a frequência é $\omega_{21} = \kappa\,E_1/\hbar$ com $\kappa =$ {{< qinput 3 >}}, ou seja, $\omega_{21} = \dfrac{3\pi^2\hbar}{2ma^2}$.
+
+###### O elemento de matriz de X
+
+Pelo passo a passo da @sec-m4-estacionarios, precisamos de $X_{11} = X_{22} = a/2$ (item d do exemplo anterior) e de $X_{12} = \int_0^a\psi_1\,x\,\psi_2\,\dd x$. Use $\sin A\sin B = \tfrac12[\cos(A - B) - \cos(A + B)]$:
+$$
+\begin{aligned}
+X_{12} &= \frac2a\int_0^a x\sin\left(\frac{\pi x}{a}\right)\sin\left(\frac{2\pi x}{a}\right)\dd x \\
+&= \frac1a\int_0^a x\left[\cos\left(\frac{\pi x}{a}\right) - \cos\left(\frac{3\pi x}{a}\right)\right]\dd x
+\end{aligned}
+$$
+Por partes, $\int_0^a x\cos(qx)\,\dd x = \big[\tfrac{x\sin qx}{q}\big]_0^a + \big[\tfrac{\cos qx}{q^2}\big]_0^a = \tfrac{\cos(qa) - 1}{q^2}$. Com $q = \pi/a$ e $q = 3\pi/a$, $\cos(qa) = -1$:
+$$
+\begin{aligned}
+X_{12} &= \frac1a\left[\frac{-2a^2}{\pi^2} - \frac{-2a^2}{9\pi^2}\right] \\
+&= \frac1a\cdot\frac{-18a^2 + 2a^2}{9\pi^2} = -\frac{16a}{9\pi^2}
+\end{aligned}
+$$
+
+Confira: $|X_{12}|/a\approx$ {{< qinput 0.180 tol=0.002 hints="16/(9π²)" >}} (3 casas).
+
+###### O valor médio de X vai e volta
+
+Ponha $c_1 = c_2 = 1/\sqrt2$, $X_{11} = X_{22} = a/2$ e $X_{12}$ real na fórmula da @sec-m4-estacionarios:
+$$
+\begin{aligned}
+\langle\hat X\rangle(t) &= \tfrac12\cdot\tfrac a2 + \tfrac12\cdot\tfrac a2 + 2\,\text{Re}\Big[\tfrac12X_{12}\,e^{-i\omega_{21}t}\Big] \\
+&= \frac a2 + X_{12}\cos(\omega_{21}t) \\
+&= \frac a2 - \frac{16a}{9\pi^2}\cos(\omega_{21}t)
+\end{aligned}
+$$
+O centro do pacote oscila em torno do meio do poço, com amplitude de quase $0{,}18a$ e período $T = 2\pi/\omega_{21} = 4ma^2/3\pi\hbar$.
+
+Confira: $\langle\hat X\rangle(0)/a\approx$ {{< qinput 0.320 tol=0.003 >}} (à esquerda, como a densidade previa) e $\langle\hat X\rangle(T/2)/a\approx$ {{< qinput 0.680 tol=0.003 >}}. Para um elétron num poço de 1 nm, $T\approx$ {{< qinput 3.67 tol=0.03 hints="T = 4ma²/(3πħ), com m = 9,11 × 10⁻³¹ kg e ħ = 1,055 × 10⁻³⁴ J·s; dê a resposta em femtossegundos (10⁻¹⁵ s)." >}} fs.
+
+###### Conferindo com Ehrenfest
+
+O teorema de Ehrenfest (@sec-m4-ehrenfest) diz que $\langle\hat P_x\rangle = m\,\dd\langle\hat X\rangle/\dd t$. Derivando o resultado da página anterior:
+$$
+\begin{aligned}
+m\frac{\dd\langle\hat X\rangle}{\dd t} &= m\,\frac{16a}{9\pi^2}\,\omega_{21}\sin(\omega_{21}t) \\
+&= m\,\frac{16a}{9\pi^2}\,\frac{3\pi^2\hbar}{2ma^2}\sin(\omega_{21}t) = \frac{8\hbar}{3a}\sin(\omega_{21}t)
+\end{aligned}
+$$
+Agora direto. Os termos diagonais dão $\langle\hat P_x\rangle = 0$ (item d do exemplo anterior), e só sobra $P_{12} = \int_0^a\psi_1\frac\hbar i\psi_2'\,\dd x$. Com $\sin A\cos B = \tfrac12[\sin(A + B) + \sin(A - B)]$:
+$$
+\begin{aligned}
+P_{12} &= \frac\hbar i\,\frac2a\,\frac{2\pi}{a}\int_0^a\sin\left(\frac{\pi x}{a}\right)\cos\left(\frac{2\pi x}{a}\right)\dd x \\
+&= \frac\hbar i\,\frac{4\pi}{a^2}\cdot\frac12\int_0^a\left[\sin\left(\frac{3\pi x}{a}\right) - \sin\left(\frac{\pi x}{a}\right)\right]\dd x \\
+&= \frac\hbar i\,\frac{2\pi}{a^2}\left[\frac{2a}{3\pi} - \frac{2a}{\pi}\right] = \frac\hbar i\left(-\frac{8}{3a}\right) = i\,\frac{8\hbar}{3a}
+\end{aligned}
+$$
+Então $\langle\hat P_x\rangle = 2\,\text{Re}\big[\tfrac12\,i\tfrac{8\hbar}{3a}e^{-i\omega_{21}t}\big] = \tfrac{8\hbar}{3a}\,\text{Re}\big[i\cos\omega_{21}t + \sin\omega_{21}t\big] = \tfrac{8\hbar}{3a}\sin(\omega_{21}t)$. ✓
+
+Em $t = 0$, $\langle\hat P_x\rangle =$ {{< qinput 0 >}}: o pacote está parado no ponto mais à esquerda da oscilação, como uma bola no ponto de retorno.
+:::::
+
+**Confira** com o gráfico interativo. Compare $n = 1$ e $n = 2$: onde $\psi_1$ e $\psi_2$ têm o mesmo sinal, a soma $\psi_1 + \psi_2$ se reforça; onde têm sinais opostos, ela se cancela. Em $t = 0$, o cancelamento acontece na metade {{< qselect "direita|esquerda" >}} do poço, e é por isso que $\langle\hat X\rangle(0) < a/2$.

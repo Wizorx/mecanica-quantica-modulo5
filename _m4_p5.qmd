@@ -1,0 +1,842 @@
+### Oscilador harmônico unidimensional {#sec-m4-oscilador}
+
+::: {.callout-note appearance="simple" icon=false}
+**A pergunta desta seção.** Quais energias uma partícula presa num potencial $\tfrac12 m\omega^2x^2$ pode ter, e por que a resposta é tão simples?
+
+**A ideia em uma frase.** Trocando $\hat X$ e $\hat P$ por dois operadores $\hat a$ e $\hat a^\dagger$ que descem e sobem a energia em degraus de $\hbar\omega$, só a relação $[\hat X,\hat P] = i\hbar$ basta para mostrar que as energias são $E_n = \left(n+\tfrac12\right)\hbar\omega$, com $n = 0, 1, 2, \dots$, e que nenhuma delas é degenerada.
+:::
+
+#### Por que o oscilador aparece em toda parte
+
+Pense numa molécula de dois átomos, como HCl. A distância entre os núcleos tem um valor de equilíbrio $x_0$, onde a energia potencial $V(x)$ é mínima. Perto do mínimo, qualquer curva lisa parece uma parábola. Expandindo em Taylor em torno de $x_0$:
+
+$$
+V(x) \approx V(x_0) + \underbrace{V'(x_0)}_{=\,0}\,(x-x_0) + \frac12 V''(x_0)\,(x-x_0)^2
+$$
+
+O termo linear some porque $x_0$ é um mínimo. Mudando a origem da energia e de $x$, sobra $V = \tfrac12 k x^2$ com $k = V''(x_0)$: uma mola. Escrevendo $k = m\omega^2$, temos o potencial do **oscilador harmônico**.
+
+**Confira.** Para uma mola de constante $k$ e massa $m$, a frequência é $\omega =$ {{< qselect "\sqrt{k/m};; k/m;; \sqrt{m/k};; \sqrt{km}" latex=true >}}
+
+É por isso que os resultados desta seção valem para muitos sistemas, sempre no limite de **pequenas oscilações** em torno de um equilíbrio estável:
+
+- as vibrações dos átomos numa molécula (no HCl, $\hbar\omega \approx 0{,}36$ eV);
+- as oscilações de átomos ou íons numa rede cristalina (os **fônons**);
+- a quantização do campo eletromagnético: cada modo do campo é um oscilador.
+
+#### Propriedades gerais do operador hamiltoniano {#sec-m4-oscilador-hamiltoniano}
+
+Na mecânica quântica, $x$ e $p$ viram os observáveis $\hat X$ e $\hat P$. Nesta seção o movimento é só em $x$, então $\hat P$ quer dizer $\hat P_x$. A única informação sobre eles de que vamos precisar é a relação de comutação:
+
+$$
+[\hat X,\hat P] = i\hbar
+$$ {#eq-4-94}
+
+O hamiltoniano é a energia clássica $\tfrac{p^2}{2m} + \tfrac12 m\omega^2x^2$ com as variáveis trocadas pelos operadores:
+
+$$
+\hat H = \frac{\hat P^2}{2m} + \frac12 m\omega^2\hat X^2
+$$ {#eq-4-95}
+
+$\hat H$ não depende do tempo: o sistema é conservativo (@sec-m4-conservativos). Então tudo se reduz a achar os estados estacionários (@sec-m4-estacionarios), isto é, a resolver a equação de autovalores
+
+$$
+\hat H\ket\phi = E\ket\phi
+$$ {#eq-4-96}
+
+Na representação $\{\ket x\}$, $\hat P$ vira $\frac{\hbar}{i}\frac{\dd}{\dd x}$ e $\hat X$ vira a multiplicação por $x$. A equação fica uma equação diferencial:
+
+$$
+\left[-\frac{\hbar^2}{2m}\frac{\dd^2}{\dd x^2} + \frac12 m\omega^2x^2\right]\phi(x) = E\,\phi(x)
+$$ {#eq-4-97}
+
+Poderíamos atacar (@eq-4-97) diretamente, como fizemos com o poço (@sec-m4-poco). Vamos fazer diferente: usar só (@eq-4-94). Antes, três propriedades que dá para ver sem resolver nada.
+
+**(i) Os autovalores $E$ de $\hat H$ são positivos.** A energia clássica é soma de dois quadrados, e o mesmo acontece aqui.
+
+::: {.passo}
+Passo a passo: por que $E > 0$
+
+1. Tome um autoestado normalizado, $\hat H\ket\phi = E\ket\phi$. Então $E = \mel{\phi}{\hat H}{\phi}$.
+2. Substitua (@eq-4-95). Como $\hat P$ é hermitiano, o bra de $\hat P\ket\phi$ é $\bra\phi\hat P$, e $\mel{\phi}{\hat P\hat P}{\phi}$ é uma norma ao quadrado. O mesmo para $\hat X$:
+$$
+\begin{aligned}
+E &= \frac{1}{2m}\mel{\phi}{\hat P^2}{\phi} + \frac12 m\omega^2\mel{\phi}{\hat X^2}{\phi}\\
+&= \frac{1}{2m}\|\hat P\ket\phi\|^2 + \frac12 m\omega^2\|\hat X\ket\phi\|^2\\
+&\geq 0
+\end{aligned}
+$$
+3. Para dar zero, as duas normas teriam que ser zero: $\hat P\ket\phi = 0$ e $\hat X\ket\phi = 0$. Mas aí
+$$
+\begin{aligned}
+i\hbar\ket\phi &= [\hat X,\hat P]\ket\phi\\
+&= \hat X\big(\hat P\ket\phi\big) - \hat P\big(\hat X\ket\phi\big)\\
+&= 0
+\end{aligned}
+$$
+(a primeira igualdade é (@eq-4-94)), o que é impossível, porque $\ket\phi\neq 0$. Logo $E > 0$.
+:::
+
+**(ii) As autofunções $\phi(x)$ têm paridade bem definida.** O potencial é par, $V(-x) = V(x)$, e $\frac{\dd^2}{\dd x^2}$ não muda quando $x\to -x$. Então, se $\phi(x)$ resolve (@eq-4-97), $\phi(-x)$ também resolve, com a mesma energia. Como cada nível é não degenerado (item iii), as duas são proporcionais: $\phi(-x) = c\,\phi(x)$. Aplicando a troca duas vezes, $\phi(x) = c^2\phi(x)$, então $c = \pm1$: a função é par ou ímpar.
+
+**(iii) O espectro de energia é discreto e não degenerado.** O potencial cresce sem limite dos dois lados, então, para qualquer energia, a partícula clássica fica presa entre dois pontos de retorno. Pela discussão qualitativa de @sec-m4-poco, estados presos têm energias discretas. A não degenerescência vamos *provar* no fim desta seção.
+
+::: {.qmulti}
+Num autoestado do oscilador, qual das afirmações é verdadeira?
+
+> Use a paridade de $\phi(x)$ e calcule $\int x\,|\phi(x)|^2\,\dd x$.
+
+- $\langle\hat X\rangle = 0$.
+
+  > Isso. $|\phi(x)|^2$ é par, seja $\phi$ par ou ímpar, e $x|\phi|^2$ é ímpar: a integral de $-\infty$ a $\infty$ dá zero.
+
+- $\langle\hat X\rangle = 0$ só quando $\phi$ é par.
+
+  > Se $\phi$ é ímpar, $|\phi|^2 = \phi^2$ continua par. O resultado vale nos dois casos.
+
+- $\langle\hat X^2\rangle = 0$.
+
+  > $\langle\hat X^2\rangle = \|\hat X\ket\phi\|^2$, e o passo a passo acima mostrou que $\hat X\ket\phi$ e $\hat P\ket\phi$ não podem ser ambos zero. Na verdade nenhum dos dois é: a integral de $x^2|\phi|^2$ é positiva.
+
+- A energia pode ser zero se a partícula estiver parada em $x = 0$.
+
+  > Isso exigiria $\hat X\ket\phi = 0$ e $\hat P\ket\phi = 0$ ao mesmo tempo, o que (@eq-4-94) proíbe.
+
+:::
+
+#### Os operadores $\hat a$, $\hat a^\dagger$ e $\hat N$ {#sec-m4-escada}
+
+O espectro de $\hat H$ vai sair **só** da relação de comutação (@eq-4-94). A estratégia é a mesma do momento angular no Módulo 5 (@sec-teoria-geral): inventar operadores que sobem e descem degraus.
+
+##### A ideia: fatorar como se fossem números
+
+Se $\hat X$ e $\hat P$ fossem números, uma soma de quadrados se fatoraria como $u^2 + v^2 = (u + iv)(u - iv)$. Com $u = \sqrt{\tfrac m2}\,\omega\hat X$ e $v = \tfrac{1}{\sqrt{2m}}\hat P$, teríamos
+
+$$
+\hat H \overset{?}{=} \left(\sqrt{\frac m2}\,\omega\hat X + i\frac{1}{\sqrt{2m}}\hat P\right)\left(\sqrt{\frac m2}\,\omega\hat X - i\frac{1}{\sqrt{2m}}\hat P\right)
+$$
+
+Como $\hat X$ e $\hat P$ não comutam, isso não é verdade: ao abrir o produto, os termos cruzados $-iuv + ivu$ não se cancelam. Eles dão um comutador, $-i[u,v]$, e o comutador $[\hat X,\hat P]$ é um **número**. Então o erro é só uma constante somada a $\hat H$. Vale a pena trabalhar com esses dois fatores.
+
+##### As definições
+
+Tirando um fator comum, para deixar os novos operadores **sem dimensão**, definimos:
+
+$$
+\begin{aligned}
+\hat a &\equiv \sqrt{\frac{m\omega}{2\hbar}}\left(\hat X + i\frac{\hat P}{m\omega}\right)
+\end{aligned}
+$$ {#eq-4-98}
+
+$$
+\begin{aligned}
+\hat a^\dagger &\equiv \sqrt{\frac{m\omega}{2\hbar}}\left(\hat X - i\frac{\hat P}{m\omega}\right)
+\end{aligned}
+$$ {#eq-4-99}
+
+Duas observações:
+
+- $\hat a^\dagger$ é de fato o adjunto de $\hat a$: como $\hat X$ e $\hat P$ são hermitianos, tomar o adjunto só troca $i$ por $-i$. Mas $\hat a$ **não** é hermitiano ($\hat a^\dagger\neq\hat a$), então não é um observável, como $\J_\pm$ no Módulo 5.
+- $\sqrt{\hbar/m\omega}$ tem dimensão de comprimento. É a escala natural de comprimento do oscilador. Dividir $\hat X$ por ela dá um número puro.
+
+**Confira.** $\hbar/(m\omega)$ tem dimensão de {{< qselect "comprimento ao quadrado|comprimento|energia|momento ao quadrado" >}}. E $\hat P/(m\omega)$ tem dimensão de {{< qselect "comprimento|momento|velocidade|tempo" >}}, a mesma de $\hat X$, como deve ser numa soma.
+
+:::: {.exercicio}
+[Lista 5 · Exercício 2]{.lista} Obtenha as expressões para $\hat X$ e $\hat P$ em função de $\hat a$ e $\hat a^\dagger$.
+
+A apostila não faz esta conta aqui, mas ela vai ser usada na próxima seção (@sec-m4-autoestados-oscilador), para calcular as matrizes de $\hat X$ e $\hat P$. **Confira** o resultado:
+
+- $\hat X =$ {{< qselect "\sqrt{\frac{\hbar}{2m\omega}}\,(\hat a^\dagger + \hat a);; \sqrt{\frac{m\omega}{2\hbar}}\,(\hat a^\dagger + \hat a);; \sqrt{\frac{\hbar}{2m\omega}}\,(\hat a^\dagger - \hat a);; \frac12(\hat a^\dagger + \hat a)" latex=true >}}
+- $\hat P =$ {{< qselect "i\sqrt{\frac{m\hbar\omega}{2}}\,(\hat a^\dagger - \hat a);; i\sqrt{\frac{m\hbar\omega}{2}}\,(\hat a - \hat a^\dagger);; \sqrt{\frac{m\hbar\omega}{2}}\,(\hat a^\dagger - \hat a);; i\sqrt{\frac{\hbar}{2m\omega}}\,(\hat a^\dagger - \hat a)" latex=true >}}
+
+::: {.qsolution}
+1. **Some as definições.** Em $\hat a + \hat a^\dagger$, os termos com $\hat P$ têm sinais opostos e se cancelam:
+   $$
+   \begin{aligned}
+   \hat a + \hat a^\dagger &= \sqrt{\frac{m\omega}{2\hbar}}\left(\hat X + i\frac{\hat P}{m\omega} + \hat X - i\frac{\hat P}{m\omega}\right)\\
+   &= 2\sqrt{\frac{m\omega}{2\hbar}}\,\hat X
+   \end{aligned}
+   $$
+2. **Isole $\hat X$.** Divida pelo fator na frente de $\hat X$ e ponha o $\tfrac12$ dentro da raiz (vira $\tfrac14$):
+   $$
+   \begin{aligned}
+   \hat X &= \frac12\sqrt{\frac{2\hbar}{m\omega}}\,(\hat a + \hat a^\dagger)\\
+   &= \sqrt{\frac{2\hbar}{4m\omega}}\,(\hat a + \hat a^\dagger)\\
+   &= \sqrt{\frac{\hbar}{2m\omega}}\,(\hat a^\dagger + \hat a)
+   \end{aligned}
+   $$
+3. **Subtraia.** Em $\hat a - \hat a^\dagger$, agora são os termos com $\hat X$ que se cancelam:
+   $$
+   \begin{aligned}
+   \hat a - \hat a^\dagger &= \sqrt{\frac{m\omega}{2\hbar}}\left(\hat X + i\frac{\hat P}{m\omega} - \hat X + i\frac{\hat P}{m\omega}\right)\\
+   &= 2i\sqrt{\frac{m\omega}{2\hbar}}\,\frac{\hat P}{m\omega}
+   \end{aligned}
+   $$
+4. **Isole $\hat P$.** Multiplique por $\dfrac{m\omega}{2i}\sqrt{\dfrac{2\hbar}{m\omega}}$, use $\tfrac1i = -i$ e junte tudo numa raiz:
+   $$
+   \begin{aligned}
+   \hat P &= \frac{m\omega}{2i}\sqrt{\frac{2\hbar}{m\omega}}\,(\hat a - \hat a^\dagger)\\
+   &= -i\sqrt{\frac{m^2\omega^2}{4}\cdot\frac{2\hbar}{m\omega}}\,(\hat a - \hat a^\dagger)\\
+   &= -i\sqrt{\frac{m\hbar\omega}{2}}\,(\hat a - \hat a^\dagger)\\
+   &= i\sqrt{\frac{m\hbar\omega}{2}}\,(\hat a^\dagger - \hat a)
+   \end{aligned}
+   $$
+5. **Teste rápido.** $\hat X$ e $\hat P$ têm que ser hermitianos. Tomando o adjunto ($i\to -i$, $\hat a\leftrightarrow\hat a^\dagger$):
+   $$
+   \begin{aligned}
+   (\hat a^\dagger + \hat a)^\dagger &= \hat a + \hat a^\dagger \quad\checkmark\\
+   \big(i(\hat a^\dagger - \hat a)\big)^\dagger &= -i(\hat a - \hat a^\dagger)\\
+   &= i(\hat a^\dagger - \hat a) \quad\checkmark
+   \end{aligned}
+   $$
+   $\blacksquare$
+:::
+::::
+
+##### O comutador $[\hat a,\hat a^\dagger]$
+
+:::: {.exercicio}
+[Lista 5 · Exercício 1]{.lista} Mostre, usando a relação de comutação entre $\hat X$ e $\hat P$, que $[\hat a,\hat a^\dagger] = 1$.
+
+A conta logo abaixo resolve este exercício, por isso está trancada. Para abrir: tirando a constante $\tfrac{m\omega}{2\hbar}$, o comutador que sobra é $\left[\hat X + i\tfrac{\hat P}{m\omega},\, \hat X - i\tfrac{\hat P}{m\omega}\right] =$ {{< qselect "\frac{2\hbar}{m\omega};; 0;; \frac{\hbar}{m\omega};; 2i\hbar" latex=true gate=g-l5q1 >}}
+
+::: {.qsolution}
+1. **Tire a constante.** Comutadores são lineares, então as raízes saem: $[\hat a,\hat a^\dagger] = \dfrac{m\omega}{2\hbar}\left[\hat X + i\dfrac{\hat P}{m\omega},\, \hat X - i\dfrac{\hat P}{m\omega}\right]$.
+2. **Abra em quatro termos.** O comutador é linear em cada entrada:
+   $$
+   \begin{aligned}
+   \left[\hat X + i\tfrac{\hat P}{m\omega},\, \hat X - i\tfrac{\hat P}{m\omega}\right] &= [\hat X,\hat X] - \frac{i}{m\omega}[\hat X,\hat P] + \frac{i}{m\omega}[\hat P,\hat X] + \frac{1}{m^2\omega^2}[\hat P,\hat P]\\
+   &= -\frac{i}{m\omega}[\hat X,\hat P] + \frac{i}{m\omega}[\hat P,\hat X]
+   \end{aligned}
+   $$
+   ($[\hat X,\hat X] = [\hat P,\hat P] = 0$. No último termo, $i\cdot(-i) = 1$.)
+3. **Use (@eq-4-94).** Com $[\hat X,\hat P] = i\hbar$ e $[\hat P,\hat X] = -i\hbar$:
+   $$
+   \begin{aligned}
+   -\frac{i}{m\omega}[\hat X,\hat P] + \frac{i}{m\omega}[\hat P,\hat X] &= -\frac{i}{m\omega}(i\hbar) + \frac{i}{m\omega}(-i\hbar)\\
+   &= \frac{\hbar}{m\omega} + \frac{\hbar}{m\omega}\\
+   &= \frac{2\hbar}{m\omega}
+   \end{aligned}
+   $$
+4. **Multiplique pela constante.**
+   $$
+   \begin{aligned}
+   [\hat a,\hat a^\dagger] &= \frac{m\omega}{2\hbar}\cdot\frac{2\hbar}{m\omega}\\
+   &= 1
+   \end{aligned}
+   $$
+   $\blacksquare$
+:::
+::::
+
+:::: {.qgate name=g-l5q1}
+::: {.passo}
+Passo a passo: $[\hat a,\hat a^\dagger] = 1$
+
+Substitua (@eq-4-98) e (@eq-4-99) e tire a constante do comutador (linha 1); abra por linearidade, lembrando que $[\hat X,\hat X] = [\hat P,\hat P] = 0$ (linha 2); use (@eq-4-94), com $[\hat P,\hat X] = -i\hbar$ (linha 3); some (linha 4):
+$$
+\begin{aligned}
+[\hat a,\hat a^\dagger] &= \frac{m\omega}{2\hbar}\left[\hat X + i\frac{\hat P}{m\omega},\; \hat X - i\frac{\hat P}{m\omega}\right]\\
+&= \frac{m\omega}{2\hbar}\left(-\frac{i}{m\omega}[\hat X,\hat P] + \frac{i}{m\omega}[\hat P,\hat X]\right)\\
+&= \frac{m\omega}{2\hbar}\left(-\frac{i}{m\omega}\,i\hbar + \frac{i}{m\omega}(-i\hbar)\right)\\
+&= \frac{m\omega}{2\hbar}\left(\frac{\hbar}{m\omega} + \frac{\hbar}{m\omega}\right) = 1
+\end{aligned}
+$$
+:::
+
+$$
+[\hat a,\hat a^\dagger] = 1
+$$ {#eq-4-100}
+
+Equivalente: $\hat a\hat a^\dagger = \hat a^\dagger\hat a + 1$. A ordem dos dois operadores importa, mas trocar a ordem custa só uma constante.
+::::
+
+##### O operador $\hat N$ e o hamiltoniano
+
+Defina também
+
+$$
+\hat N \equiv \hat a^\dagger\hat a
+$$ {#eq-4-101}
+
+**Confira.** $\hat N^\dagger = (\hat a^\dagger\hat a)^\dagger = \hat a^\dagger(\hat a^\dagger)^\dagger = \hat a^\dagger\hat a$. Então $\hat N$ {{< qselect "é hermitiano|não é hermitiano|é anti-hermitiano|é unitário" >}}. (Lembre: $(AB)^\dagger = B^\dagger A^\dagger$.)
+
+:::: {.exercicio}
+[Lista 5 · Exercício 3]{.lista} Mostre, pela definição dos operadores $\hat a$ e $\hat a^\dagger$ em função de $\hat X$ e $\hat P$, que
+$$\hat H = \hbar\omega\left(\hat N + \frac12\right)$$
+
+A conta logo abaixo resolve este exercício, por isso está trancada. Para abrir: ao multiplicar $\left(\hat X - i\tfrac{\hat P}{m\omega}\right)\left(\hat X + i\tfrac{\hat P}{m\omega}\right) = \hat X^2 + \tfrac{\hat P^2}{m^2\omega^2} + \tfrac{i}{m\omega}[\hat X,\hat P]$, o último termo vale {{< qselect "-\frac{\hbar}{m\omega};; \frac{\hbar}{m\omega};; 0;; \frac{i\hbar}{m\omega}" latex=true gate=g-l5q3 >}}
+
+::: {.qsolution}
+1. **Escreva o produto.** Por (@eq-4-101), (@eq-4-98) e (@eq-4-99), com $\hat a^\dagger$ à esquerda:
+   $$
+   \begin{aligned}
+   \hat N &= \hat a^\dagger\hat a\\
+   &= \frac{m\omega}{2\hbar}\left(\hat X - i\frac{\hat P}{m\omega}\right)\left(\hat X + i\frac{\hat P}{m\omega}\right)
+   \end{aligned}
+   $$
+2. **Distribua sem trocar a ordem.** São quatro produtos; no último, $(-i)(i) = 1$:
+   $$
+   \begin{aligned}
+   \left(\hat X - i\tfrac{\hat P}{m\omega}\right)\left(\hat X + i\tfrac{\hat P}{m\omega}\right) &= \hat X^2 + \frac{i}{m\omega}\hat X\hat P - \frac{i}{m\omega}\hat P\hat X + \frac{\hat P^2}{m^2\omega^2}\\
+   &= \hat X^2 + \frac{\hat P^2}{m^2\omega^2} + \frac{i}{m\omega}[\hat X,\hat P]
+   \end{aligned}
+   $$
+3. **O termo cruzado é um número.** Usando (@eq-4-94):
+   $$
+   \begin{aligned}
+   \frac{i}{m\omega}[\hat X,\hat P] &= \frac{i}{m\omega}(i\hbar)\\
+   &= -\frac{\hbar}{m\omega}
+   \end{aligned}
+   $$
+4. **Multiplique pela constante.** Distribua $\tfrac{m\omega}{2\hbar}$ e ponha $\tfrac{1}{\hbar\omega}$ em evidência:
+   $$
+   \begin{aligned}
+   \hat N &= \frac{m\omega}{2\hbar}\left(\hat X^2 + \frac{\hat P^2}{m^2\omega^2} - \frac{\hbar}{m\omega}\right)\\
+   &= \frac{m\omega}{2\hbar}\hat X^2 + \frac{\hat P^2}{2m\hbar\omega} - \frac12\\
+   &= \frac{1}{\hbar\omega}\left(\frac{\hat P^2}{2m} + \frac12 m\omega^2\hat X^2\right) - \frac12
+   \end{aligned}
+   $$
+5. **Reconheça $\hat H$.** O parêntese é (@eq-4-95):
+   $$
+   \begin{aligned}
+   \hat N &= \frac{\hat H}{\hbar\omega} - \frac12\\
+   \hat H &= \hbar\omega\left(\hat N + \frac12\right)
+   \end{aligned}
+   $$
+   $\blacksquare$
+:::
+::::
+
+:::: {.qgate name=g-l5q3}
+::: {.passo}
+Passo a passo: $\hat H$ em termos de $\hat N$
+
+Linha 1: substitua (@eq-4-98) e (@eq-4-99) em (@eq-4-101), com $\hat a^\dagger$ **à esquerda**. Linha 2: distribua, mantendo a ordem dos operadores. Linha 3: o parêntese é $[\hat X,\hat P] = i\hbar$, e $\frac{i}{m\omega}\,i\hbar = -\frac{\hbar}{m\omega}$. Linhas 4 e 5: distribua a constante e ponha $\frac{1}{\hbar\omega}$ em evidência.
+$$
+\begin{aligned}
+\hat N &= \frac{m\omega}{2\hbar}\left(\hat X - i\frac{\hat P}{m\omega}\right)\left(\hat X + i\frac{\hat P}{m\omega}\right)\\
+&= \frac{m\omega}{2\hbar}\left[\hat X^2 + \frac{\hat P^2}{m^2\omega^2} + \frac{i}{m\omega}\left(\hat X\hat P - \hat P\hat X\right)\right]\\
+&= \frac{m\omega}{2\hbar}\left[\hat X^2 + \frac{\hat P^2}{m^2\omega^2} - \frac{\hbar}{m\omega}\right]\\
+&= \frac{m\omega}{2\hbar}\hat X^2 + \frac{\hat P^2}{2m\hbar\omega} - \frac12\\
+&= \frac{1}{\hbar\omega}\left(\frac{\hat P^2}{2m} + \frac12 m\omega^2\hat X^2\right) - \frac12
+\end{aligned}
+$$
+
+O parêntese é $\hat H$ de (@eq-4-95). Então $\hat N = \hat H/\hbar\omega - \tfrac12$.
+:::
+
+Através de $\hat N$, o hamiltoniano fica
+
+$$
+\hat H = \hbar\omega\left(\hat N + \frac12\right)
+$$ {#eq-4-102}
+
+É a "fatoração" do começo, corrigida: o produto $\hat a^\dagger\hat a$ dá $\hat H/\hbar\omega$ **menos** $\tfrac12$. Esse $\tfrac12$ vem inteiro do comutador $[\hat X,\hat P]$, e vai ser a energia do estado fundamental.
+::::
+
+:::: {.exercicio}
+[Lista 5 · Exercício 4]{.lista} Mostre que, se $\phi_n$ é autovetor de $\hat H$ do oscilador harmônico correspondente ao autovalor $E_n$, $\phi_n$ também é autovetor do operador $\hat N$. Obtenha o autovalor $n$ do operador $\hat N$, correspondente ao autovetor $\phi_n$, em função de $E_n$.
+
+O trecho logo abaixo resolve este exercício, por isso está trancado. Para abrir: se $\hat H\ket{\phi_n} = E_n\ket{\phi_n}$, então $\hat N\ket{\phi_n} =$ {{< qselect "\left(\frac{E_n}{\hbar\omega} - \frac12\right)\ket{\phi_n};; \left(\frac{E_n}{\hbar\omega} + \frac12\right)\ket{\phi_n};; \frac{E_n}{\hbar\omega}\ket{\phi_n};; \hbar\omega\left(E_n - \frac12\right)\ket{\phi_n}" latex=true gate=g-l5q4 >}}
+
+::: {.qsolution}
+1. **Isole $\hat N$.** De (@eq-4-102): $\hat N = \dfrac{\hat H}{\hbar\omega} - \dfrac12\,\hat 1$. Ou seja, $\hat N$ é uma função de $\hat H$.
+2. **Aplique a $\ket{\phi_n}$.** Use $\hat H\ket{\phi_n} = E_n\ket{\phi_n}$ e ponha $\ket{\phi_n}$ em evidência:
+   $$
+   \begin{aligned}
+   \hat N\ket{\phi_n} &= \frac{1}{\hbar\omega}\hat H\ket{\phi_n} - \frac12\ket{\phi_n}\\
+   &= \frac{E_n}{\hbar\omega}\ket{\phi_n} - \frac12\ket{\phi_n}\\
+   &= \left(\frac{E_n}{\hbar\omega} - \frac12\right)\ket{\phi_n}
+   \end{aligned}
+   $$
+3. **Leia o resultado.** O lado direito é um número vezes $\ket{\phi_n}$: $\ket{\phi_n}$ é autovetor de $\hat N$, com autovalor
+   $$n = \frac{E_n}{\hbar\omega} - \frac12$$
+4. **A volta também vale.** Se $\hat N\ket{\phi_n} = n\ket{\phi_n}$, então, por (@eq-4-102),
+   $$
+   \begin{aligned}
+   \hat H\ket{\phi_n} &= \hbar\omega\left(\hat N + \frac12\right)\ket{\phi_n}\\
+   &= \hbar\omega\left(n + \frac12\right)\ket{\phi_n}
+   \end{aligned}
+   $$
+   Os dois operadores têm exatamente os mesmos autovetores. $\blacksquare$
+:::
+::::
+
+:::: {.qgate name=g-l5q4}
+(@eq-4-102) diz que $\hat H$ e $\hat N$ diferem só por uma constante e um fator: **os autovetores de $\hat H$ são autovetores de $\hat N$**, e vice-versa. Basta então estudar $\hat N$. Vamos chamar os autoestados de $\hat N$ de $\ket{\phi_n}$ e os autovalores de $n$ (por enquanto, $n$ é um número real qualquer: ainda não sabemos que é inteiro):
+
+$$
+\hat N\ket{\phi_n} = n\ket{\phi_n}
+$$ {#eq-4-103}
+
+Aplicando (@eq-4-102) a esse estado:
+
+$$
+\hat H\ket{\phi_n} = \hbar\omega\left(n + \frac12\right)\ket{\phi_n}
+$$ {#eq-4-104}
+
+Ao contrário: um autoestado de energia $E_n$ tem $n = E_n/\hbar\omega - \tfrac12$.
+::::
+
+**Confira.** Um autoestado com energia $E = \tfrac72\hbar\omega$ tem $n =$ {{< qinput 3 hints="n = E/ħω − 1/2" >}}. E se $n = 0$, a energia é {{< qselect "\tfrac12\hbar\omega;; 0;; \hbar\omega;; \tfrac32\hbar\omega" latex=true >}}
+
+##### Os comutadores de $\hat N$ com $\hat a$ e $\hat a^\dagger$
+
+Falta uma peça: o que $\hat a$ e $\hat a^\dagger$ fazem com os autovalores de $\hat N$. A resposta está nos comutadores. Vamos precisar de uma identidade para o comutador de um produto.
+
+::: {.passo}
+Passo a passo: a identidade $[AB, C] = A[B,C] + [A,C]B$
+
+Escreva a definição (linha 1), some e subtraia $ACB$ no meio (linha 2) e agrupe os termos dois a dois (linha 3):
+$$
+\begin{aligned}
+[AB,C] &= ABC - CAB\\
+&= ABC - ACB + ACB - CAB\\
+&= A(BC - CB) + (AC - CA)B
+\end{aligned}
+$$
+ou seja, $[AB,C] = A[B,C] + [A,C]B$. É a mesma ideia da identidade para $[A^2,B]$ usada no Módulo 5.
+:::
+
+:::: {.exercicio}
+[Lista 5 · Exercício 5]{.lista} Mostre que
+$$[\hat N,\hat a] = -\hat a, \qquad [\hat N,\hat a^\dagger] = \hat a^\dagger$$
+
+As duas linhas logo abaixo resolvem este exercício, por isso estão trancadas. Para abrir: na identidade com $A = \hat a^\dagger$, $B = \hat a$, $C = \hat a$, aparece o comutador $[\hat a^\dagger,\hat a] =$ {{< qselect "-1;; 1;; 0;; \hat N" latex=true gate=g-l5q5 >}}
+
+::: {.qsolution}
+1. **Use a identidade** com $A = \hat a^\dagger$, $B = \hat a$, $C = \hat a$:
+   $$
+   \begin{aligned}
+   [\hat N,\hat a] &= [\hat a^\dagger\hat a,\hat a]\\
+   &= \hat a^\dagger[\hat a,\hat a] + [\hat a^\dagger,\hat a]\,\hat a
+   \end{aligned}
+   $$
+2. **Avalie os comutadores.** $[\hat a,\hat a] = 0$ (todo operador comuta consigo mesmo) e, trocando a ordem em (@eq-4-100), $[\hat a^\dagger,\hat a] = -[\hat a,\hat a^\dagger] = -1$:
+   $$
+   \begin{aligned}
+   [\hat N,\hat a] &= \hat a^\dagger\cdot 0 + (-1)\,\hat a\\
+   &= -\hat a
+   \end{aligned}
+   $$
+3. **Agora $\hat a^\dagger$**, com $A = \hat a^\dagger$, $B = \hat a$, $C = \hat a^\dagger$, usando $[\hat a,\hat a^\dagger] = 1$ e $[\hat a^\dagger,\hat a^\dagger] = 0$:
+   $$
+   \begin{aligned}
+   [\hat N,\hat a^\dagger] &= [\hat a^\dagger\hat a,\hat a^\dagger]\\
+   &= \hat a^\dagger[\hat a,\hat a^\dagger] + [\hat a^\dagger,\hat a^\dagger]\,\hat a\\
+   &= \hat a^\dagger\cdot 1 + 0\\
+   &= \hat a^\dagger
+   \end{aligned}
+   $$
+4. **Atalho para conferir.** Tome o adjunto de $[\hat N,\hat a] = -\hat a$, lembrando que $\hat N^\dagger = \hat N$ e $(AB)^\dagger = B^\dagger A^\dagger$:
+   $$
+   \begin{aligned}
+   (\hat N\hat a - \hat a\hat N)^\dagger &= \hat a^\dagger\hat N - \hat N\hat a^\dagger\\
+   &= -[\hat N,\hat a^\dagger]
+   \end{aligned}
+   $$
+   O adjunto do lado direito é $-\hat a^\dagger$, então $[\hat N,\hat a^\dagger] = \hat a^\dagger$. ✓ $\blacksquare$
+:::
+::::
+
+:::: {.qgate name=g-l5q5}
+Usando a identidade e (@eq-4-100):
+
+$$
+\begin{aligned}
+\left[\hat N,\hat a\right] &= \left[\hat a^\dagger\hat a,\hat a\right]\\
+&= \hat a^\dagger\left[\hat a,\hat a\right] + \left[\hat a^\dagger,\hat a\right]\hat a\\
+&= -\hat a
+\end{aligned}
+$$ {#eq-4-105}
+
+$$
+\begin{aligned}
+\left[\hat N,\hat a^\dagger\right] &= \left[\hat a^\dagger\hat a,\hat a^\dagger\right]\\
+&= \hat a^\dagger\left[\hat a,\hat a^\dagger\right] + \left[\hat a^\dagger,\hat a^\dagger\right]\hat a\\
+&= \hat a^\dagger
+\end{aligned}
+$$ {#eq-4-106}
+
+Em (@eq-4-105), $[\hat a,\hat a] = 0$ e $[\hat a^\dagger,\hat a] = -1$. Em (@eq-4-106), $[\hat a,\hat a^\dagger] = 1$ e $[\hat a^\dagger,\hat a^\dagger] = 0$.
+::::
+
+::: {.callout-tip}
+#### O que (@eq-4-105) e (@eq-4-106) querem dizer
+Compare com o momento angular, $[\J_z,\J_\pm] = \pm\hbar\J_\pm$ (@eq-5-16), (@eq-5-17). Lá, $\J_+$ subia $m$ em 1. Aqui, o mesmo tipo de relação vai mostrar que **$\hat a$ baixa $n$ em 1 e $\hat a^\dagger$ sobe $n$ em 1**. Como $\hat H = \hbar\omega(\hat N + \tfrac12)$, cada degrau de $n$ é um degrau de energia $\hbar\omega$.
+:::
+
+**Confira.** Pelo mesmo raciocínio, $[\hat H,\hat a] =$ {{< qselect "-\hbar\omega\,\hat a;; \hbar\omega\,\hat a;; -\hat a;; 0" latex=true >}}. (A constante $\tfrac12$ de (@eq-4-102) comuta com tudo.)
+
+#### Os autovalores de $\hat H$ {#sec-m4-autovalores-oscilador}
+
+##### Primeiro, o resultado num gráfico
+
+Antes das provas, veja onde vamos chegar. A curva tracejada é o potencial $\tfrac12 m\omega^2x^2$. As linhas horizontais são os níveis permitidos, $E_n = \left(n + \tfrac12\right)\hbar\omega$, igualmente espaçados. Escolha um $n$ inicial e use $\hat a$ e $\hat a^\dagger$. O painel mostra o que acontece com a norma ao quadrado do vetor a cada passo (as fórmulas de lá são os Lemas abaixo).
+
+Faça o teste principal: comece em $n = 2{,}5$, que **não** está na escada, e desça.
+
+::: {.widget data-w="m4escada"}
+:::
+
+O resto da subseção prova três lemas sobre $\hat N$ e, com eles, que $n$ só pode ser $0, 1, 2, \dots$
+
+##### Lema I: $n$ não é negativo
+
+::: {.callout-important}
+#### Lema I
+Os autovalores $n$ do operador $\hat N$ são não negativos.
+:::
+
+**Ideia.** $\hat N = \hat a^\dagger\hat a$ tem a forma "adjunto vezes operador", e o valor médio de um operador assim é uma norma ao quadrado, que nunca é negativa.
+
+Tome um autovetor não nulo $\ket{\phi_n}$ de $\hat N$. A norma ao quadrado do vetor $\hat a\ket{\phi_n}$ é $\ge 0$. O bra de $\hat a\ket{\phi_n}$ é $\bra{\phi_n}\hat a^\dagger$, então:
+
+$$
+\mel{\phi_n}{\hat a^\dagger\hat a}{\phi_n} \geq 0
+$$ {#eq-4-107}
+
+Por (@eq-4-103), o lado esquerdo é calculável:
+
+$$
+\mel{\phi_n}{\hat a^\dagger\hat a}{\phi_n} = \mel{\phi_n}{\hat N}{\phi_n} = n\braket{\phi_n}{\phi_n}
+$$ {#eq-4-108}
+
+Como $\braket{\phi_n}{\phi_n} > 0$ (o vetor não é nulo), (@eq-4-107) e (@eq-4-108) dão
+
+$$
+n \geq 0
+$$ {#eq-4-109}
+
+Guarde (@eq-4-108) numa forma que vamos usar o tempo todo: $\|\hat a\ket{\phi_n}\|^2 = n\,\|\ket{\phi_n}\|^2$.
+
+##### Lema II: o que $\hat a$ faz
+
+::: {.callout-important}
+#### Lema II
+Seja $\ket{\phi_n}$ um autovetor não nulo de $\hat N$ com autovalor $n$.
+
+(i) Se $n = 0$, o ket $\hat a\ket{\phi_n}$ é nulo. E vice-versa: todo ket com $\hat a\ket\phi = 0$ tem $n = 0$.
+
+(ii) Se $n > 0$, o ket $\hat a\ket{\phi_n}$ é um autovetor **não nulo** de $\hat N$ com autovalor $n - 1$.
+:::
+
+**(i), ida.** Por (@eq-4-108), a norma ao quadrado de $\hat a\ket{\phi_n}$ é $n\braket{\phi_n}{\phi_n}$, que é zero quando $n = 0$. Só o vetor nulo tem norma zero, então
+
+$$
+\hat a\ket{\phi_0} = 0
+$$ {#eq-4-110}
+
+**(i), volta.** (@eq-4-110) é a marca registrada desse tipo de vetor. Considere um ket $\ket\phi$ qualquer que satisfaz
+
+$$
+\hat a\ket\phi = 0
+$$ {#eq-4-111}
+
+Multiplique os dois lados, pela esquerda, por $\hat a^\dagger$:
+
+$$
+\hat a^\dagger\hat a\ket\phi = \hat N\ket\phi = 0 \;\Rightarrow\; \hat N\ket\phi = 0\,\ket\phi
+$$ {#eq-4-112}
+
+Todo vetor que satisfaz (@eq-4-111) é autovetor de $\hat N$ com autovalor $n = 0$.
+
+**(ii).** Se $n > 0$, a norma ao quadrado $n\braket{\phi_n}{\phi_n}$ é positiva, então $\hat a\ket{\phi_n}\neq 0$. Falta ver de quem ele é autovetor.
+
+::: {.passo}
+Passo a passo: $\hat a\ket{\phi_n}$ é autovetor de $\hat N$
+
+Aplique (@eq-4-105) ao vetor $\ket{\phi_n}$, abra o comutador, passe o termo $\hat a\hat N$ para o outro lado e use (@eq-4-103):
+$$
+\begin{aligned}
+\left[\hat N,\hat a\right]\ket{\phi_n} &= -\hat a\ket{\phi_n}\\
+(\hat N\hat a - \hat a\hat N)\ket{\phi_n} &= -\hat a\ket{\phi_n}\\
+\hat N\hat a\ket{\phi_n} &= \hat a\hat N\ket{\phi_n} - \hat a\ket{\phi_n}\\
+\hat N\hat a\ket{\phi_n} &= \hat a\,n\ket{\phi_n} - \hat a\ket{\phi_n}
+\end{aligned}
+$$ {#eq-4-113}
+
+O número $n$ passa para a frente de $\hat a$. Pondo $\hat a\ket{\phi_n}$ em evidência:
+$$
+\hat N\left[\hat a\ket{\phi_n}\right] = (n-1)\left[\hat a\ket{\phi_n}\right]
+$$ {#eq-4-114}
+:::
+
+**$\hat a\ket{\phi_n}$ é autovetor de $\hat N$ com autovalor $n - 1$: $\hat a$ desce um degrau.**
+
+**Sua vez.** Se $\ket{\phi_n}$ é normalizado e $n = 3$: $\|\hat a\ket{\phi_n}\|^2 =$ {{< qinput 3 hints="Use (4.108)." >}}, e $\hat a\ket{\phi_n}$ tem autovalor de $\hat N$ igual a {{< qinput 2 >}}.
+
+##### Lema III: o que $\hat a^\dagger$ faz
+
+É o espelho do Lema II, com uma diferença importante: **$\hat a^\dagger$ nunca dá zero.**
+
+::: {.callout-important}
+#### Lema III
+Seja $\ket{\phi_n}$ um autovetor não nulo de $\hat N$ com autovalor $n$.
+
+(i) $\hat a^\dagger\ket{\phi_n}$ é sempre não nulo.
+
+(ii) $\hat a^\dagger\ket{\phi_n}$ é autovetor de $\hat N$ com autovalor $n + 1$.
+:::
+
+**(i).** A norma ao quadrado de $\hat a^\dagger\ket{\phi_n}$ é $\mel{\phi_n}{\hat a\hat a^\dagger}{\phi_n}$ (o bra de $\hat a^\dagger\ket{\phi_n}$ é $\bra{\phi_n}\hat a$). Agora a ordem é $\hat a\hat a^\dagger$, e (@eq-4-100) com (@eq-4-101) diz que $\hat a\hat a^\dagger = \hat a^\dagger\hat a + 1 = \hat N + 1$:
+
+$$
+\mel{\phi_n}{\hat a\hat a^\dagger}{\phi_n} = \mel{\phi_n}{\hat N + 1}{\phi_n} = (n+1)\braket{\phi_n}{\phi_n}
+$$ {#eq-4-115}
+
+Pelo Lema I, $n\geq 0$, então $n + 1\geq 1$: a norma nunca é zero, e $\hat a^\dagger\ket{\phi_n}$ nunca é nulo.
+
+**(ii).** A mesma conta de (@eq-4-113), agora com (@eq-4-106):
+
+$$
+\begin{aligned}
+\left[\hat N,\hat a^\dagger\right]\ket{\phi_n} &= \hat a^\dagger\ket{\phi_n}\\
+(\hat N\hat a^\dagger - \hat a^\dagger\hat N)\ket{\phi_n} &= \hat a^\dagger\ket{\phi_n}\\
+\hat N\hat a^\dagger\ket{\phi_n} &= \hat a^\dagger\hat N\ket{\phi_n} + \hat a^\dagger\ket{\phi_n} = (n+1)\,\hat a^\dagger\ket{\phi_n}
+\end{aligned}
+$$ {#eq-4-116}
+
+**$\hat a^\dagger$ sobe um degrau.**
+
+::: {.qmulti}
+A escada de $\hat N$ tem um último degrau embaixo. E em cima?
+
+> Compare (@eq-4-108) com (@eq-4-115): qual das duas normas pode dar zero?
+
+- Não tem: $\hat a^\dagger$ nunca dá zero, então a escada sobe sem fim.
+
+  > Isso. A norma de $\hat a^\dagger\ket{\phi_n}$ é $(n+1)$ vezes a de $\ket{\phi_n}$, sempre positiva. Diferente do momento angular, onde $\J_+$ dava zero no topo $m = j$.
+
+- Tem, em $n = j$, como no momento angular.
+
+  > No momento angular a norma de $\J_+\ket{j,m}$ era $(j-m)(j+m+1)\hbar^2$, que zera em $m = j$. Aqui a norma de $\hat a^\dagger\ket{\phi_n}$ é $(n+1)\braket{\phi_n}{\phi_n}$, que nunca zera.
+
+- Tem, porque a energia de uma partícula presa não pode crescer sem limite.
+
+  > O potencial $\tfrac12 m\omega^2x^2$ cresce sem limite, então não há energia máxima para um estado preso.
+
+:::
+
+##### Os autovalores de $\hat N$ são os inteiros $0, 1, 2, \dots$
+
+Agora o argumento central. Ele é o mesmo do momento angular (@sec-teoria-geral), só que com uma escada que tem chão mas não tem teto.
+
+**A ideia.** Desça com $\hat a$ a partir de um degrau $n$. Cada aplicação baixa $n$ em 1 (Lema II). O Lema I diz que não dá para chegar abaixo de zero. **A única forma de a descida parar é cair exatamente em $n = 0$**, onde $\hat a$ dá zero. Então $n$ tem que estar a um número inteiro de degraus do zero.
+
+Agora, com cuidado. Tome um autovalor $n$ de $\hat N$ e um autovetor $\ket{\phi_n}$ não nulo. Pelo Lema I, $n\geq 0$. Suponha, para chegar a uma contradição, que $n$ **não** seja inteiro. Então existe um inteiro $m\geq 0$ com
+
+$$
+m < n < m + 1
+$$ {#eq-4-117}
+
+($m$ é a parte inteira de $n$: para $n = 2{,}5$, $m = 2$.) Considere a série de vetores
+
+$$
+\ket{\phi_n},\; \hat a\ket{\phi_n},\; \dots,\; \hat a^m\ket{\phi_n}
+$$ {#eq-4-118}
+
+Pelo Lema II, cada vetor $\hat a^p\ket{\phi_n}$ dessa série ($0\leq p\leq m$) é não nulo e é autovetor de $\hat N$ com autovalor $n - p$. A prova é por iteração:
+
+- $\ket{\phi_n}$ é não nulo por hipótese;
+- $\hat a\ket{\phi_n}$ é não nulo (porque $n > 0$) e tem autovalor $n - 1$;
+- em geral, $\hat a^p\ket{\phi_n}$ é $\hat a$ agindo em $\hat a^{p-1}\ket{\phi_n}$, um autovetor de autovalor $n - p + 1$. Esse autovalor é **estritamente positivo**, porque $p\leq m$ e $n > m$. Então o Lema II (ii) garante que o passo funciona.
+
+Agora aplique $\hat a$ mais uma vez, ao último vetor $\hat a^m\ket{\phi_n}$. Ele tem autovalor $n - m > 0$ por (@eq-4-117), então pelo Lema II o resultado $\hat a^{m+1}\ket{\phi_n}$ é **não nulo**, com autovalor
+
+$$
+n - m - 1 < 0
+$$
+
+(estritamente negativo, de novo por (@eq-4-117)). Construímos um autovetor de $\hat N$ com autovalor negativo. Isso contradiz o Lema I. **Logo $n$ é inteiro.**
+
+E se $n$ é inteiro, $n = m$, a série (@eq-4-118) não tem problema: $\hat a^m\ket{\phi_n}$ é não nulo com autovalor $0$, e pelo Lema II (i)
+
+$$
+\hat a^{m+1}\ket{\phi_n} = 0
+$$ {#eq-4-119}
+
+A série de vetores obtida aplicando $\hat a$ repetidamente **para** quando $n$ é inteiro. Não dá para chegar a um autovetor não nulo com autovalor negativo, e não há contradição.
+
+**Conclusão: $n$ tem que ser um inteiro não negativo.**
+
+Falta ver que **todos** os inteiros aparecem. O Lema III resolve: descendo a partir de qualquer $\ket{\phi_n}$, construímos um autovetor de autovalor zero, $\hat a^n\ket{\phi_n}$. Aplicando $(\hat a^\dagger)^k$ a ele, obtemos um autovetor não nulo de autovalor $k$, para qualquer inteiro $k\geq 0$.
+
+##### Um exemplo inteiro: por que $n = 2{,}5$ é proibido
+
+O argumento acima fica mais claro com números. O exemplo está dividido em páginas; quando uma página tem pergunta, a seguinte só abre depois da resposta.
+
+::::: {.pagebypage}
+###### O plano
+
+Suponha, por absurdo, que exista um $\ket\phi$ normalizado com
+$$
+\hat N\ket\phi = 2{,}5\,\ket\phi
+$$
+Vamos descer a escada com $\hat a$ e acompanhar duas coisas a cada passo: o **autovalor** de $\hat N$ (Lema II: cai 1) e a **norma ao quadrado** (por (@eq-4-108): $\|\hat a\ket\psi\|^2 = n'\,\|\ket\psi\|^2$, onde $n'$ é o autovalor do vetor $\ket\psi$ em que $\hat a$ age).
+
+Na notação de (@eq-4-117), o inteiro $m$ com $m < 2{,}5 < m+1$ é $m =$ {{< qinput 2 >}}
+
+###### 1. O primeiro degrau
+
+O vetor $\hat a\ket\phi$ tem autovalor $2{,}5 - 1 = 1{,}5$. A norma ao quadrado é o autovalor do vetor de partida vezes a norma dele:
+$$
+\|\hat a\ket\phi\|^2 = 2{,}5\times 1 = 2{,}5
+$$
+Positiva: o vetor não é nulo, e o Lema II se aplica.
+
+###### 2. O segundo degrau
+
+Agora $\hat a$ age em $\hat a\ket\phi$, que tem autovalor $1{,}5$.
+
+O autovalor de $\hat a^2\ket\phi$ é {{< qinput 0.5|0,5 >}} e $\|\hat a^2\ket\phi\|^2 =$ {{< qinput 3.75 tol=0.01 hints="1,5 vezes a norma ao quadrado do vetor anterior (2,5)." >}}
+
+###### 3. O terceiro degrau: a contradição
+
+Agora $\hat a$ age em $\hat a^2\ket\phi$, com autovalor $0{,}5 > 0$. Pelo Lema II (ii), o resultado é **não nulo**:
+$$
+\|\hat a^3\ket\phi\|^2 = 0{,}5\times 3{,}75 = 1{,}875 > 0
+$$
+e tem autovalor $0{,}5 - 1 = -0{,}5$. Um autovetor não nulo de $\hat N$ com autovalor negativo: o Lema I proíbe. É o vetor $\hat a^{m+1}\ket\phi$ do argumento geral, com $m = 2$.
+
+Se você insistir e descer mais uma vez, a conta fica absurda de outro jeito: $\|\hat a^4\ket\phi\|^2 = (-0{,}5)\times 1{,}875 =$ {{< qinput -0.9375 tol=0.001 >}}, uma norma ao quadrado negativa.
+
+###### 4. O mesmo com n = 2
+
+Repita com $\hat N\ket\phi = 2\ket\phi$. Os autovalores ao descer são $2, 1, 0$ e as normas ao quadrado são
+$$
+\|\hat a\ket\phi\|^2 = 2, \qquad \|\hat a^2\ket\phi\|^2 = 1\times 2 = 2
+$$
+O próximo passo usa o autovalor do vetor $\hat a^2\ket\phi$, que é zero: $\|\hat a^3\ket\phi\|^2 =$ {{< qinput 0 >}}. O vetor é nulo e a descida para em $n = 0$, sem contradição. É a equação (@eq-4-119) com $m = 2$.
+
+###### 5. A lição
+
+A diferença entre os dois casos está no **último degrau positivo**. Com $n$ inteiro, a descida passa exatamente por $0$, onde o fator da norma zera e $\hat a$ "desliga". Com $n$ não inteiro, a descida pula o zero (de $0{,}5$ para $-0{,}5$), o fator nunca zera, e aparece um autovalor negativo.
+
+Volte ao gráfico do começo da subseção e faça as duas descidas: com $n$ inicial $2{,}5$ e com $2$.
+:::::
+
+##### O espectro de energia
+
+Juntando o resultado com (@eq-4-104), os autovalores de $\hat H$ são
+
+$$
+E_n = \hbar\omega\left(n + \frac12\right), \qquad n = 0, 1, 2, \dots
+$$ {#eq-4-120}
+
+::: {.callout-important}
+#### Resultado
+Na mecânica quântica, **a energia do oscilador harmônico é quantizada**: não pode ter um valor arbitrário. Os níveis são igualmente espaçados, separados por $\hbar\omega$, e o menor valor (o **estado fundamental**, $n = 0$) é $\hbar\omega/2$, não zero.
+:::
+
+Partindo de $\ket{\phi_n}$, com energia $E_n = \hbar\omega\left(n + \tfrac12\right)$:
+
+- $\hat a$ leva a um autovetor de energia $E_{n-1} = \hbar\omega\left(n + \tfrac12\right) - \hbar\omega$;
+- $\hat a^\dagger$ leva a um autovetor de energia $E_{n+1} = \hbar\omega\left(n + \tfrac12\right) + \hbar\omega$.
+
+Por isso $\hat a$ se chama **operador de aniquilação** e $\hat a^\dagger$ **operador de criação**: eles tiram ou põem um **quantum** de energia $\hbar\omega$. E $\hat N$ "conta" quantos quanta há no estado: é o **operador número**.
+
+**Confira.** Para o HCl, com $\hbar\omega\approx 0{,}36$ eV, a energia do estado fundamental é {{< qinput 0.18|0,18 tol=0.005 >}} eV e a diferença entre dois níveis vizinhos quaisquer é {{< qinput 0.36|0,36 tol=0.005 >}} eV.
+
+::: {.qmulti}
+Por que a energia mínima é $\hbar\omega/2$ e não zero, como no oscilador clássico parado no fundo do poço?
+
+> Lembre do passo a passo da propriedade (i): o que seria preciso para ter $E = 0$?
+
+- Porque $\hat X$ e $\hat P$ não comutam: não existe estado com posição e momento ambos exatamente zero.
+
+  > Isso. $E = 0$ exigiria $\hat X\ket\phi = 0$ e $\hat P\ket\phi = 0$. Na conta, o $\tfrac12$ de (@eq-4-102) vem inteiro do comutador $[\hat X,\hat P] = i\hbar$. É a **energia de ponto zero**.
+
+- Porque escolhemos o zero da energia no fundo do poço de um jeito arbitrário.
+
+  > O zero da energia está em $V(0) = 0$, e a energia clássica mínima, com esse mesmo zero, é $0$. A diferença $\hbar\omega/2$ é física, não de convenção.
+
+- Porque $n$ começa em 1.
+
+  > $n$ começa em $0$. O $\tfrac12$ está em $E_n = \hbar\omega(n + \tfrac12)$ mesmo para $n = 0$.
+
+:::
+
+##### Os níveis não são degenerados
+
+Vamos provar a propriedade (iii): para cada $n$, existe (a menos de um fator) um único $\ket{\phi_n}$. A prova é por indução: primeiro $n = 0$, depois "se $n$ é não degenerado, $n+1$ também é".
+
+**O estado fundamental.** Se o nível $E_0$ ($n = 0$) fosse degenerado, todos os seus autoestados satisfariam, pelo Lema II,
+
+$$
+\hat a\ket{\phi_0^i} = 0
+$$ {#eq-4-121}
+
+onde $i$ seria o índice de degenerescência. Com (@eq-4-98), isso é
+
+$$
+\sqrt{\frac{m\omega}{2\hbar}}\left(\hat X + i\frac{\hat P}{m\omega}\right)\ket{\phi_0^i} = 0
+$$ {#eq-4-122}
+
+Na representação $\{\ket x\}$, $\hat P$ vira $\frac{\hbar}{i}\frac{\dd}{\dd x}$ e $\hat X$ vira $x$. Então $i\frac{\hat P}{m\omega}$ vira $i\cdot\frac{\hbar}{i}\frac{1}{m\omega}\frac{\dd}{\dd x} = \frac{\hbar}{m\omega}\frac{\dd}{\dd x}$. Multiplicando tudo por $\frac{m\omega}{\hbar}\sqrt{\frac{2\hbar}{m\omega}}$, (@eq-4-122) fica
+
+$$
+\left(\frac{m\omega}{\hbar}x + \frac{\dd}{\dd x}\right)\phi_0^i(x) = 0
+$$ {#eq-4-123}
+
+Uma equação de **primeira ordem**: ela tem uma só solução independente.
+
+::: {.passo}
+Passo a passo: resolvendo (@eq-4-123)
+
+Passe o termo em $x$ para o outro lado (linha 1), separe as variáveis (linha 2), integre os dois lados (linha 3) e exponencie (linha 4). A constante de integração vira um fator multiplicativo $c^i = e^{\text{const}}$:
+$$
+\begin{aligned}
+\frac{\dd\phi}{\dd x} &= -\frac{m\omega}{\hbar}x\,\phi\\
+\frac{\dd\phi}{\phi} &= -\frac{m\omega}{\hbar}x\,\dd x\\
+\ln\phi &= -\frac{m\omega}{\hbar}\int x\,\dd x = -\frac12\frac{m\omega}{\hbar}x^2 + \text{const}\\
+\phi &= e^{\text{const}}\,e^{-\frac12\frac{m\omega}{\hbar}x^2}
+\end{aligned}
+$$
+:::
+
+$$
+\phi_0^i(x) = c^i\,e^{-\frac12\frac{m\omega}{\hbar}x^2}
+$$ {#eq-4-124}
+
+onde $c^i$ é uma constante. Todas as soluções são proporcionais entre si: a menos de um fator, existe um único ket $\ket{\phi_0}$ que satisfaz (@eq-4-121). **O estado fundamental, de energia $E_0 = \hbar\omega/2$, é não degenerado.** (Repare que ele é uma gaussiana, par, como a propriedade (ii) exigia. A normalização fica para @sec-m4-autoestados-oscilador.)
+
+**Confira.** Derive (@eq-4-124): $\dfrac{\dd}{\dd x}e^{-\frac12\frac{m\omega}{\hbar}x^2} =$ {{< qselect "-\frac{m\omega}{\hbar}x\,e^{-\frac12\frac{m\omega}{\hbar}x^2};; \frac{m\omega}{\hbar}x\,e^{-\frac12\frac{m\omega}{\hbar}x^2};; -\frac12\frac{m\omega}{\hbar}x\,e^{-\frac12\frac{m\omega}{\hbar}x^2};; -\frac{m\omega}{\hbar}\,e^{-\frac12\frac{m\omega}{\hbar}x^2}" latex=true >}}, e somando $\frac{m\omega}{\hbar}x$ vezes a função, (@eq-4-123) dá zero.
+
+**O passo de indução.** Suponha que o nível $E_n = \left(n + \tfrac12\right)\hbar\omega$ seja não degenerado: a menos de um fator, existe um único vetor $\ket{\phi_n}$ com
+
+$$
+\hat N\ket{\phi_n} = n\ket{\phi_n}
+$$ {#eq-4-125}
+
+Queremos mostrar que $E_{n+1} = \left(n + 1 + \tfrac12\right)\hbar\omega$ também é não degenerado. Considere um autovetor qualquer $\ket{\phi_{n+1}^i}$, onde $i$ é o índice de degenerescência, com autovalor $n + 1$:
+
+$$
+\hat N\ket{\phi_{n+1}^i} = (n+1)\ket{\phi_{n+1}^i}
+$$ {#eq-4-126}
+
+::: {.passo}
+Passo a passo: todo $\ket{\phi_{n+1}^i}$ é proporcional a $\hat a^\dagger\ket{\phi_n}$
+
+1. **Desça um degrau.** Pelo Lema II, $\hat a\ket{\phi_{n+1}^i}$ é não nulo (porque $n + 1 > 0$) e é autovetor de $\hat N$ com autovalor $n$. Pela hipótese de indução, esse autovetor é único a menos de um fator. Então existe um número $c^i$ com
+$$
+\hat a\ket{\phi_{n+1}^i} = c^i\ket{\phi_n}
+$$ {#eq-4-127}
+
+2. **Suba de volta.** Aplique $\hat a^\dagger$ aos dois lados:
+$$
+\hat a^\dagger\hat a\ket{\phi_{n+1}^i} = c^i\,\hat a^\dagger\ket{\phi_n}
+$$ {#eq-4-128}
+
+3. **Reconheça $\hat N$.** Por (@eq-4-101), o lado esquerdo é $\hat N\ket{\phi_{n+1}^i}$, e por (@eq-4-126) isso é $(n+1)\ket{\phi_{n+1}^i}$. Dividindo por $n + 1$ (que não é zero):
+$$
+\ket{\phi_{n+1}^i} = \frac{c^i}{n+1}\,\hat a^\dagger\ket{\phi_n}
+$$ {#eq-4-129}
+:::
+
+Todos os kets $\ket{\phi_{n+1}^i}$ do nível $n+1$ são proporcionais ao **mesmo** vetor $\hat a^\dagger\ket{\phi_n}$ (que, pelo Lema III, é autovetor com autovalor $n + 1$). Então o autovalor $n + 1$ não é degenerado.
+
+**Fechando a indução.** O autovalor $n = 0$ é não degenerado; logo $n = 1$ também é; logo $n = 2$ também é; e assim por diante. **Todos os autovalores de $\hat N$, e portanto todos os de $\hat H$, são não degenerados.**
+
+**Confira.** Pela demonstração, o estado com $n = 3$ é proporcional a {{< qselect "(\hat a^\dagger)^3\ket{\phi_0};; \hat a^3\ket{\phi_0};; 3\,\hat a^\dagger\ket{\phi_0};; \hat N^3\ket{\phi_0}" latex=true >}}. A constante de proporcionalidade e as funções de onda de cada nível são o assunto de @sec-m4-autoestados-oscilador.

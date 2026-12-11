@@ -112,9 +112,43 @@ O resto desta subseção resolve o exercício, por isso está trancado. A chave:
 ::: {.qsolution}
 1. **Regra da cadeia.** Para qualquer das variáveis esféricas $q\in\{r,\theta,\phi\}$: $\dfrac{\partial}{\partial q} = \dfrac{\partial x}{\partial q}\partial_x + \dfrac{\partial y}{\partial q}\partial_y + \dfrac{\partial z}{\partial q}\partial_z$. Derive (@eq-5-94) em relação a $\theta$ e a $\phi$.
 2. **$\Lop_z$.** Com $\partial x/\partial\phi = -y$, $\partial y/\partial\phi = x$ e $\partial z/\partial\phi = 0$, você obtém $\partial_\phi = x\partial_y - y\partial_x$, que é o parêntese de (@eq-5-93). Logo $\Lop_z = \frac{\hbar}{i}\partial_\phi$.
-3. **$\Lop_x$ e $\Lop_y$.** Em vez de inverter a transformação, verifique: escreva $\partial_\theta = r\cos\theta\cos\phi\,\partial_x + r\cos\theta\sin\phi\,\partial_y - r\sin\theta\,\partial_z$, monte $\sin\phi\,\partial_\theta + \cot\theta\cos\phi\,\partial_\phi$ e simplifique até chegar a $z\partial_y - y\partial_z$.
-4. **$\Lop_\pm$.** Some $\Lop_x \pm i\Lop_y$ e reconheça $\cos\phi \pm i\sin\phi = e^{\pm i\phi}$ nos coeficientes de $\partial_\theta$ e de $\partial_\phi$.
-5. **$\Lop^2$.** Use $\Lop^2 = \Lop_-\Lop_+ + \Lop_z^2 + \hbar\Lop_z$ e aplique a uma função teste $f(\theta,\phi)$. Cuidado: em $\Lop_-(\Lop_+ f)$, a derivada em $\phi$ também age no fator $e^{i\phi}$ de $\Lop_+$, e $\frac{\dd}{\dd\theta}\cot\theta = -\frac{1}{\sin^2\theta}$. $\blacksquare$
+3. **$\Lop_x$ e $\Lop_y$.** Em vez de inverter a transformação, verifique. Escreva $\partial_\theta = r\cos\theta\cos\phi\,\partial_x + r\cos\theta\sin\phi\,\partial_y - r\sin\theta\,\partial_z$ e monte o parêntese de $\Lop_x$; os termos em $\partial_x$ se cancelam e $\sin^2\phi + \cos^2\phi = 1$:
+   $$
+   \begin{aligned}
+   \sin\phi\,\partial_\theta + \cot\theta\cos\phi\,\partial_\phi &= r\cos\theta\sin\phi\cos\phi\,\partial_x + r\cos\theta\sin^2\phi\,\partial_y - r\sin\theta\sin\phi\,\partial_z\\
+   &\quad + r\cos\theta\cos\phi\,(-\sin\phi\,\partial_x + \cos\phi\,\partial_y)\\
+   &= r\cos\theta\,(\sin^2\phi + \cos^2\phi)\,\partial_y - r\sin\theta\sin\phi\,\partial_z\\
+   &= z\,\partial_y - y\,\partial_z
+   \end{aligned}
+   $$
+   Vezes $i\hbar$: $i\hbar(z\partial_y - y\partial_z) = \frac{\hbar}{i}(y\partial_z - z\partial_y)$, que é (@eq-5-91). Para $\Lop_y$, a mesma conta com $-\cos\phi\,\partial_\theta + \cot\theta\sin\phi\,\partial_\phi$ dá $x\partial_z - z\partial_x$.
+4. **$\Lop_\pm$.** Some $\Lop_x \pm i\Lop_y$, agrupe os coeficientes de cada derivada e use $i\cdot i = -1$:
+   $$
+   \begin{aligned}
+   \Lop_\pm &= i\hbar\big(\sin\phi\,\partial_\theta + \cot\theta\cos\phi\,\partial_\phi\big) \pm i\cdot i\hbar\big(-\cos\phi\,\partial_\theta + \cot\theta\sin\phi\,\partial_\phi\big)\\
+   &= \hbar\big[(\pm\cos\phi + i\sin\phi)\,\partial_\theta + (i\cos\phi \mp \sin\phi)\cot\theta\,\partial_\phi\big]\\
+   &= \hbar\,e^{\pm i\phi}\big(\pm\partial_\theta + i\cot\theta\,\partial_\phi\big)
+   \end{aligned}
+   $$
+   Na última linha: $\pm\cos\phi + i\sin\phi = \pm(\cos\phi \pm i\sin\phi) = \pm e^{\pm i\phi}$ e $i\cos\phi \mp \sin\phi = i(\cos\phi \pm i\sin\phi) = ie^{\pm i\phi}$.
+5. **$\Lop_-\Lop_+$.** Use $\Lop^2 = \Lop_-\Lop_+ + \Lop_z^2 + \hbar\Lop_z$ e aplique a uma função teste $f(\theta,\phi)$. Com $\Lop_+f = \hbar e^{i\phi}g$, $g = f_\theta + i\cot\theta\,f_\phi$, a derivada em $\phi$ de $\Lop_-$ também age no fator $e^{i\phi}$, e $\frac{\dd}{\dd\theta}\cot\theta = -\frac{1}{\sin^2\theta}$:
+   $$
+   \begin{aligned}
+   \Lop_-\Lop_+f &= \hbar^2\big[-g_\theta - \cot\theta\,g + i\cot\theta\,g_\phi\big]\\
+   &= \hbar^2\Big[-f_{\theta\theta} + \tfrac{i}{\sin^2\theta}f_\phi - i\cot\theta\,f_{\theta\phi} - \cot\theta\,f_\theta - i\cot^2\theta\,f_\phi + i\cot\theta\,f_{\theta\phi} - \cot^2\theta\,f_{\phi\phi}\Big]\\
+   &= \hbar^2\big[-f_{\theta\theta} - \cot\theta\,f_\theta - \cot^2\theta\,f_{\phi\phi} + if_\phi\big]
+   \end{aligned}
+   $$
+   (na última linha, $\tfrac{1}{\sin^2\theta} - \cot^2\theta = 1$).
+6. **$\Lop^2$.** Some $\Lop_z^2f = -\hbar^2f_{\phi\phi}$ e $\hbar\Lop_zf = -i\hbar^2f_\phi$, e use $\cot^2\theta + 1 = \tfrac{1}{\sin^2\theta}$:
+   $$
+   \begin{aligned}
+   \Lop^2f &= \hbar^2\big[-f_{\theta\theta} - \cot\theta\,f_\theta - \cot^2\theta\,f_{\phi\phi} + if_\phi\big] - \hbar^2f_{\phi\phi} - i\hbar^2f_\phi\\
+   &= -\hbar^2\big[f_{\theta\theta} + \cot\theta\,f_\theta + (\cot^2\theta + 1)\,f_{\phi\phi}\big]\\
+   &= -\hbar^2\Big[f_{\theta\theta} + \cot\theta\,f_\theta + \frac{1}{\sin^2\theta}f_{\phi\phi}\Big]
+   \end{aligned}
+   $$
+   $\blacksquare$
 :::
 ::::
 
@@ -175,7 +209,19 @@ $$
 \end{aligned}
 $$
 
-Multiplicando por $i\hbar$: $i\hbar(z\partial_y - y\partial_z) = \frac{\hbar}{i}(y\partial_z - z\partial_y)$, que é (@eq-5-91). A conta de $\Lop_y$ é idêntica, com $\sin\phi\to-\cos\phi$ e $\cos\phi\to\sin\phi$, e dá $x\partial_z - z\partial_x$.
+Multiplicando por $i\hbar$: $i\hbar(z\partial_y - y\partial_z) = \frac{\hbar}{i}(y\partial_z - z\partial_y)$, que é (@eq-5-91).
+
+A conta de $\Lop_y$ é idêntica, com $\sin\phi\to-\cos\phi$ e $\cos\phi\to\sin\phi$. Agora são os termos em $\partial_y$ que se cancelam:
+$$
+\begin{aligned}
+-\cos\phi\frac{\partial}{\partial\theta} + \frac{\sin\phi\cos\theta}{\sin\theta}\frac{\partial}{\partial\phi}
+&= -r\cos\theta\cos^2\phi\,\partial_x - r\cos\theta\sin\phi\cos\phi\,\partial_y + r\sin\theta\cos\phi\,\partial_z\\
+&\quad + \frac{\sin\phi\cos\theta}{\sin\theta}\left(-r\sin\theta\sin\phi\,\partial_x + r\sin\theta\cos\phi\,\partial_y\right)\\
+&= -r\cos\theta\underbrace{(\cos^2\phi + \sin^2\phi)}_{1}\,\partial_x + \underbrace{(-r\cos\theta\sin\phi\cos\phi + r\cos\theta\sin\phi\cos\phi)}_{0}\,\partial_y + r\sin\theta\cos\phi\,\partial_z\\
+&= x\,\partial_z - z\,\partial_x
+\end{aligned}
+$$
+Vezes $i\hbar$: $i\hbar(x\partial_z - z\partial_x) = \frac{\hbar}{i}(z\partial_x - x\partial_z)$, que é (@eq-5-92).
 :::
 
 Com esses três, obtemos $\Lop^2$ e $\Lop_\pm$:
@@ -201,13 +247,23 @@ $$ {#eq-5-102}
 ::: {.passo}
 Passo a passo: $\Lop_\pm$ a partir de $\Lop_x$ e $\Lop_y$
 
-$\Lop_+ = \Lop_x + i\Lop_y$. Some (@eq-5-97) com $i$ vezes (@eq-5-98) e agrupe os coeficientes de cada derivada:
+$\Lop_+ = \Lop_x + i\Lop_y$. Some (@eq-5-97) com $i$ vezes (@eq-5-98), use $i\cdot i = -1$ e agrupe os coeficientes de cada derivada:
 $$
-\Lop_+ = \hbar\Big[(i\sin\phi + \cos\phi)\,\partial_\theta + (i\cos\phi - \sin\phi)\cot\theta\,\partial_\phi\Big]
+\begin{aligned}
+\Lop_+ &= i\hbar\big(\sin\phi\,\partial_\theta + \cot\theta\cos\phi\,\partial_\phi\big) + i\cdot i\hbar\big(-\cos\phi\,\partial_\theta + \cot\theta\sin\phi\,\partial_\phi\big)\\
+&= \hbar\Big[(i\sin\phi + \cos\phi)\,\partial_\theta + (i\cos\phi - \sin\phi)\cot\theta\,\partial_\phi\Big]
+\end{aligned}
 $$
 Agora reconheça as exponenciais: $\cos\phi + i\sin\phi = e^{i\phi}$ e $i\cos\phi - \sin\phi = i(\cos\phi + i\sin\phi) = ie^{i\phi}$. Isso dá (@eq-5-101).
 
-Para $\Lop_- = \Lop_x - i\Lop_y$: os coeficientes são $i\sin\phi - \cos\phi = -e^{-i\phi}$ e $i\cos\phi + \sin\phi = ie^{-i\phi}$, que dá (@eq-5-102).
+Para $\Lop_- = \Lop_x - i\Lop_y$, o segundo parêntese entra com $-i\cdot i\hbar = +\hbar$:
+$$
+\begin{aligned}
+\Lop_- &= i\hbar\big(\sin\phi\,\partial_\theta + \cot\theta\cos\phi\,\partial_\phi\big) + \hbar\big(-\cos\phi\,\partial_\theta + \cot\theta\sin\phi\,\partial_\phi\big)\\
+&= \hbar\Big[(i\sin\phi - \cos\phi)\,\partial_\theta + (i\cos\phi + \sin\phi)\cot\theta\,\partial_\phi\Big]
+\end{aligned}
+$$
+Os coeficientes são $i\sin\phi - \cos\phi = -(\cos\phi - i\sin\phi) = -e^{-i\phi}$ e $i\cos\phi + \sin\phi = i(\cos\phi - i\sin\phi) = ie^{-i\phi}$, que dá (@eq-5-102).
 :::
 
 ::: {.passo}
@@ -231,14 +287,21 @@ i\cot\theta\,g_\phi &= i\cot\theta\,f_{\theta\phi} - \cot^2\theta\,f_{\phi\phi}
 \end{aligned}
 $$
 
-4. Some. Os termos em $f_{\theta\phi}$ se cancelam, e $\frac{1}{\sin^2\theta} - \cot^2\theta = 1$:
+4. Some as três linhas. Os termos em $f_{\theta\phi}$ se cancelam, e os dois termos em $f_\phi$ se juntam com $\frac{1}{\sin^2\theta} - \cot^2\theta = \frac{1 - \cos^2\theta}{\sin^2\theta} = 1$:
 $$
-\Lop_-\Lop_+ f = \hbar^2\Big[-f_{\theta\theta} - \cot\theta\,f_\theta - \cot^2\theta\,f_{\phi\phi} + i f_\phi\Big]
+\begin{aligned}
+\Lop_-\Lop_+ f &= \hbar^2\Big[-f_{\theta\theta} - \cot\theta\,f_\theta - \cot^2\theta\,f_{\phi\phi} + i\Big(\frac{1}{\sin^2\theta} - \cot^2\theta\Big)f_\phi + (i\cot\theta - i\cot\theta)\,f_{\theta\phi}\Big]\\
+&= \hbar^2\Big[-f_{\theta\theta} - \cot\theta\,f_\theta - \cot^2\theta\,f_{\phi\phi} + i f_\phi\Big]
+\end{aligned}
 $$
 
-5. Some $\Lop_z^2 f = -\hbar^2 f_{\phi\phi}$ e $\hbar\Lop_z f = -i\hbar^2 f_\phi$. O $if_\phi$ cancela, e $\cot^2\theta + 1 = \frac{1}{\sin^2\theta}$:
+5. Some $\Lop_z^2 f = \big(\tfrac{\hbar}{i}\big)^2 f_{\phi\phi} = -\hbar^2 f_{\phi\phi}$ e $\hbar\Lop_z f = \tfrac{\hbar^2}{i} f_\phi = -i\hbar^2 f_\phi$. O $if_\phi$ cancela, e $\cot^2\theta + 1 = \frac{\cos^2\theta + \sin^2\theta}{\sin^2\theta} = \frac{1}{\sin^2\theta}$:
 $$
-\Lop^2 f = -\hbar^2\Big[f_{\theta\theta} + \cot\theta\,f_\theta + \frac{1}{\sin^2\theta}f_{\phi\phi}\Big]
+\begin{aligned}
+\Lop^2 f &= \hbar^2\Big[-f_{\theta\theta} - \cot\theta\,f_\theta - \cot^2\theta\,f_{\phi\phi} + i f_\phi\Big] - \hbar^2 f_{\phi\phi} - i\hbar^2 f_\phi\\
+&= -\hbar^2\Big[f_{\theta\theta} + \cot\theta\,f_\theta + (\cot^2\theta + 1)\,f_{\phi\phi}\Big]\\
+&= -\hbar^2\Big[f_{\theta\theta} + \cot\theta\,f_\theta + \frac{1}{\sin^2\theta}f_{\phi\phi}\Big]
+\end{aligned}
 $$
 que é (@eq-5-100), já que $\frac{1}{\tan\theta} = \cot\theta$.
 :::
@@ -290,16 +353,16 @@ $$ {#eq-5-107}
 
 com $f(r)$ arbitrária. Ela faz o papel de "constante de integração" de (@eq-5-103) e (@eq-5-104), já que nenhuma das duas mexe em $r$. Essa liberdade mostra que $\Lop^2$ e $\Lop_z$ sozinhos **não** formam um C.C.O.C. no espaço das funções de $r,\theta,\phi$. ($f$ precisa ser tal que $\psi$ seja de quadrado integrável.)
 
-(ii) É conveniente normalizar as duas partes separadamente. Com (@eq-5-95) e (@eq-5-96), $\int|\psi|^2\dd^3r = \int r^2|f|^2\dd r\int|Y|^2\dd\Omega$, e pedimos que cada fator seja 1:
+(ii) É conveniente normalizar as duas partes separadamente. Com (@eq-5-95) e (@eq-5-96), $\int|\psi|^2\,\dd^3r = \int r^2|f|^2\,\dd r\int|Y|^2\,\dd\Omega$, e pedimos que cada fator seja 1:
 
 $$
-\int_0^{2\pi}\dd\phi\int_0^{\pi}\dd\theta\,\sin\theta\,|Y_l^m(\theta,\phi)|^2 = 1
+\int_0^{2\pi}\!\!\int_0^{\pi}|Y_l^m(\theta,\phi)|^2\,\sin\theta\,\dd\theta\,\dd\phi = 1
 $$ {#eq-5-108}
 
 [na versão explicada: (5.103)]{.aposref}
 
 $$
-\int_0^\infty \dd r\,r^2|f(r)|^2 = 1
+\int_0^\infty r^2|f(r)|^2\,\dd r = 1
 $$ {#eq-5-109}
 
 [na versão explicada: (5.104)]{.aposref}
@@ -383,11 +446,13 @@ $$ {#eq-5-116}
 ::: {.passo}
 Passo a passo: resolvendo (@eq-5-115)
 
-Separe as variáveis e use (@eq-5-116):
+Separe as variáveis e use (@eq-5-116); depois integre os dois lados ($\int\frac{1}{w}\,\dd w = \ln w$) e tome a exponencial, com $c_l = e^{\text{const.}}$:
 $$
-\frac{\dd F}{F} = l\cot\theta\,\dd\theta = l\,\frac{\dd(\sin\theta)}{\sin\theta}
-\;\Rightarrow\; \ln F = l\ln\sin\theta + \text{const.}
-\;\Rightarrow\; F = c_l\,(\sin\theta)^l
+\begin{aligned}
+\frac{\dd F}{F} &= l\cot\theta\,\dd\theta = l\,\frac{\dd(\sin\theta)}{\sin\theta}\\
+\ln F &= l\ln\sin\theta + \text{const.} = \ln\big[(\sin\theta)^l\big] + \text{const.}\\
+F &= c_l\,(\sin\theta)^l
+\end{aligned}
 $$
 :::
 
@@ -449,7 +514,7 @@ O expoente de $\sin\theta$ em $Y_l^l$ é sempre igual a {{< qselect "l|m|l + 1|2
 
 Por (@eq-5-108), com $|e^{i\phi}| = 1$:
 $$
-|c_1|^2\int_0^{2\pi}\dd\phi\int_0^\pi\sin^2\theta\,\sin\theta\,\dd\theta = |c_1|^2\cdot 2\pi\cdot\frac43 = 1
+|c_1|^2\int_0^{2\pi}\!\!\int_0^\pi\sin^2\theta\,\sin\theta\,\dd\theta\,\dd\phi = |c_1|^2\cdot 2\pi\cdot\frac43 = 1
 \;\Rightarrow\; |c_1| = \sqrt{\frac{3}{8\pi}}
 $$
 A integral em $\theta$ sai com $u = \cos\theta$, $\dd u = -\sin\theta\,\dd\theta$: $\int_0^\pi\sin^3\theta\,\dd\theta = \int_{-1}^{1}(1 - u^2)\,\dd u$.
@@ -503,9 +568,33 @@ Volte ao gráfico interativo com $l = 1$, $m = 0$: o "8" deitado em torno de $z$
 
 ::: {.qsolution}
 1. **O topo.** Por (@eq-5-118), $Y_2^2 = c_2\sin^2\theta\,e^{2i\phi}$.
-2. **Normalize.** $|c_2|^2\cdot2\pi\int_0^\pi\sin^5\theta\,\dd\theta = 1$. Com $u = \cos\theta$, $\int_{-1}^1(1-u^2)^2\dd u = 2 - \tfrac43 + \tfrac25 = \tfrac{16}{15}$. Então $|c_2|^2 = \tfrac{15}{32\pi}$, e $c_2 = +\sqrt{15/32\pi}$ (fase $(-1)^2 = +1$).
-3. **Aplique $\Lop_-$** (@eq-5-102) a $\sin^2\theta\,e^{2i\phi}$. O termo em $\partial_\theta$ dá $-2\sin\theta\cos\theta$ e o termo em $\partial_\phi$ dá $i\cot\theta\cdot2i\sin^2\theta = -2\sin\theta\cos\theta$: $\;\Lop_-(\sin^2\theta\,e^{2i\phi}) = -4\hbar\sin\theta\cos\theta\,e^{i\phi}$.
-4. **Divida pelo coeficiente** $\hbar\sqrt{l(l+1) - m(m-1)} = \hbar\sqrt{6-2} = 2\hbar$: $\;Y_2^1 = \sqrt{\tfrac{15}{32\pi}}\cdot\tfrac{-4}{2}\sin\theta\cos\theta\,e^{i\phi} = -\sqrt{\tfrac{15}{8\pi}}\sin\theta\cos\theta\,e^{i\phi}$.
+2. **Normalize.** Como $|e^{2i\phi}| = 1$, a integral em $\phi$ dá $2\pi$: $|c_2|^2\cdot2\pi\int_0^\pi\sin^5\theta\,\dd\theta = 1$. Na integral em $\theta$, escreva $\sin^4\theta = (1 - \cos^2\theta)^2$ e substitua $u = \cos\theta$, $\dd u = -\sin\theta\,\dd\theta$ (os limites $0\to\pi$ viram $1\to-1$, e o sinal de menos os inverte):
+   $$
+   \begin{aligned}
+   \int_0^\pi\sin^5\theta\,\dd\theta &= \int_0^\pi(1 - \cos^2\theta)^2\sin\theta\,\dd\theta\\
+   &= \int_{-1}^{1}(1 - u^2)^2\,\dd u\\
+   &= \int_{-1}^{1}(1 - 2u^2 + u^4)\,\dd u\\
+   &= 2 - \tfrac43 + \tfrac25 = \tfrac{30 - 20 + 6}{15} = \tfrac{16}{15}
+   \end{aligned}
+   $$
+   Então $|c_2|^2 = \dfrac{1}{2\pi\cdot\frac{16}{15}} = \tfrac{15}{32\pi}$, e $c_2 = +\sqrt{15/32\pi}$ (fase $(-1)^2 = +1$).
+3. **Aplique $\Lop_-$** (@eq-5-102) a $\sin^2\theta\,e^{2i\phi}$. O termo em $\partial_\theta$ dá $-2\sin\theta\cos\theta$ e o termo em $\partial_\phi$ dá $i\cot\theta\cdot2i\sin^2\theta = -2\sin\theta\cos\theta$:
+   $$
+   \begin{aligned}
+   \Lop_-(\sin^2\theta\,e^{2i\phi}) &= \hbar e^{-i\phi}\Big(-\frac{\partial}{\partial\theta} + i\cot\theta\frac{\partial}{\partial\phi}\Big)\sin^2\theta\,e^{2i\phi}\\
+   &= \hbar e^{-i\phi}\Big(-2\sin\theta\cos\theta + i\,\frac{\cos\theta}{\sin\theta}\cdot2i\sin^2\theta\Big)e^{2i\phi}\\
+   &= \hbar\,(-2\sin\theta\cos\theta - 2\sin\theta\cos\theta)\,e^{i\phi}\\
+   &= -4\hbar\sin\theta\cos\theta\,e^{i\phi}
+   \end{aligned}
+   $$
+4. **Divida pelo coeficiente** $\hbar\sqrt{l(l+1) - m(m-1)} = \hbar\sqrt{6-2} = 2\hbar$, e use $2\sqrt{\tfrac{15}{32\pi}} = \sqrt{\tfrac{4\cdot15}{32\pi}} = \sqrt{\tfrac{15}{8\pi}}$:
+   $$
+   \begin{aligned}
+   Y_2^1 &= \frac{1}{2\hbar}\,\Lop_-Y_2^2 = \frac{1}{2\hbar}\sqrt{\tfrac{15}{32\pi}}\,(-4\hbar\sin\theta\cos\theta\,e^{i\phi})\\
+   &= -2\sqrt{\tfrac{15}{32\pi}}\,\sin\theta\cos\theta\,e^{i\phi}\\
+   &= -\sqrt{\tfrac{15}{8\pi}}\,\sin\theta\cos\theta\,e^{i\phi}
+   \end{aligned}
+   $$
 :::
 ::::
 
@@ -546,7 +635,7 @@ $$ {#eq-5-121}
 As equações (@eq-5-103) e (@eq-5-104) fixam os harmônicos esféricos a menos de um fator constante, e escolhemos esse fator para que eles fiquem ortonormais:
 
 $$
-\int_0^{2\pi}\dd\phi\int_0^\pi\dd\theta\,\sin\theta\;Y_{l'}^{m'}{}^*(\theta,\phi)\,Y_l^m(\theta,\phi) = \delta_{l'l}\,\delta_{m'm}
+\int_0^{2\pi}\!\!\int_0^\pi Y_{l'}^{m'}{}^*(\theta,\phi)\,Y_l^m(\theta,\phi)\,\sin\theta\,\dd\theta\,\dd\phi = \delta_{l'l}\,\delta_{m'm}
 $$ {#eq-5-122}
 
 [na versão explicada: (5.117)]{.aposref}
@@ -564,7 +653,7 @@ $$ {#eq-5-123}
 com coeficientes obtidos projetando (multiplique por $Y_l^{m*}$, integre e use (@eq-5-122)):
 
 $$
-c_{l,m} = \int_0^{2\pi}\dd\phi\int_0^\pi\dd\theta\,\sin\theta\;Y_l^{m*}(\theta,\phi)\,f(\theta,\phi)
+c_{l,m} = \int_0^{2\pi}\!\!\int_0^\pi Y_l^{m*}(\theta,\phi)\,f(\theta,\phi)\,\sin\theta\,\dd\theta\,\dd\phi
 $$ {#eq-5-124}
 
 [na versão explicada: (5.119)]{.aposref}
@@ -623,9 +712,24 @@ O resto desta subseção resolve o exercício, por isso está trancado. A chave:
 
 ::: {.qsolution}
 1. **Por que $Y_l^{-m}$.** Conjugar troca $e^{im\phi}$ por $e^{-im\phi}$, então $Y_l^{m*}$ é autofunção de $\Lop_z$ com $-m$ (e de $\Lop^2$ com o mesmo $l$, porque $\Lop^2$ é real em (@eq-5-100)). Logo $Y_l^{m*}\propto Y_l^{-m}$. Falta achar o fator.
-2. **Conjugue $\Lop_+$.** Em (@eq-5-101): $(\Lop_+f)^* = \hbar e^{-i\phi}(\partial_\theta - i\cot\theta\,\partial_\phi)f^* = -\Lop_-(f^*)$. Conjugar troca $\Lop_+$ por $-\Lop_-$.
+2. **Conjugue $\Lop_+$.** Em (@eq-5-101), o conjugado troca $e^{i\phi}$ por $e^{-i\phi}$ e $i$ por $-i$ (as derivadas e $\cot\theta$ são reais). Ponha um sinal de menos em evidência e compare com (@eq-5-102):
+   $$
+   \begin{aligned}
+   (\Lop_+f)^* &= \hbar e^{-i\phi}\big(\partial_\theta - i\cot\theta\,\partial_\phi\big)f^*\\
+   &= -\hbar e^{-i\phi}\big(-\partial_\theta + i\cot\theta\,\partial_\phi\big)f^*\\
+   &= -\Lop_-(f^*)
+   \end{aligned}
+   $$
+   Conjugar troca $\Lop_+$ por $-\Lop_-$.
 3. **Conjugue a recorrência.** De $\Lop_+Y_l^m = \hbar\sqrt{l(l+1) - m(m+1)}\,Y_l^{m+1}$ sai $-\Lop_-(Y_l^{m*}) = \hbar\sqrt{l(l+1) - m(m+1)}\,Y_l^{m+1*}$.
-4. **Passo de indução.** Suponha $Y_l^{m*} = (-1)^mY_l^{-m}$. Como $\Lop_-Y_l^{-m} = \hbar\sqrt{l(l+1) - m(m+1)}\,Y_l^{-m-1}$ (o mesmo coeficiente), o passo 3 dá $Y_l^{m+1*} = -(-1)^mY_l^{-(m+1)} = (-1)^{m+1}Y_l^{-(m+1)}$.
+4. **Passo de indução.** Suponha $Y_l^{m*} = (-1)^mY_l^{-m}$. Por (@eq-5-119) com $-m$ no lugar de $m$, $\Lop_-Y_l^{-m} = \hbar\sqrt{l(l+1) - (-m)(-m-1)}\,Y_l^{-m-1} = \hbar\sqrt{l(l+1) - m(m+1)}\,Y_l^{-m-1}$: o mesmo coeficiente. Substitua no passo 3 e divida pelo coeficiente (não nulo para $m < l$):
+   $$
+   \begin{aligned}
+   \hbar\sqrt{l(l+1) - m(m+1)}\,Y_l^{m+1*} &= -\Lop_-\big((-1)^mY_l^{-m}\big)\\
+   &= -(-1)^m\,\hbar\sqrt{l(l+1) - m(m+1)}\,Y_l^{-m-1}\\
+   Y_l^{m+1*} &= (-1)^{m+1}\,Y_l^{-(m+1)}
+   \end{aligned}
+   $$
 5. **A base da indução** (a relação entre $Y_l^{-l}$ e $Y_l^{l}$) é a convenção de fase dos harmônicos esféricos, fixada no Complemento A$_{\text{VI}}$ do Cohen. Confira o caso $l = 1$ com o exemplo em páginas acima: $Y_1^{1*} = -Y_1^{-1}$. $\blacksquare$
 :::
 :::::
@@ -720,7 +824,7 @@ $$ {#eq-5-135}
 A ortonormalidade separa em parte radial vezes parte angular:
 
 $$
-\int\dd^3r\;\psi_{k,l,m}^*(\mathbf r)\,\psi_{k',l',m'}(\mathbf r) = \int_0^\infty\dd r\,r^2R_{k,l}^*(r)R_{k',l'}(r)\times\int_0^{2\pi}\dd\phi\int_0^\pi\dd\theta\,\sin\theta\;Y_l^{m*}Y_{l'}^{m'} = \delta_{kk'}\delta_{ll'}\delta_{mm'}
+\int\psi_{k,l,m}^*(\mathbf r)\,\psi_{k',l',m'}(\mathbf r)\,\dd^3r = \int_0^\infty r^2R_{k,l}^*(r)R_{k',l'}(r)\,\dd r\times\int_0^{2\pi}\!\!\int_0^\pi Y_l^{m*}Y_{l'}^{m'}\,\sin\theta\,\dd\theta\,\dd\phi = \delta_{kk'}\delta_{ll'}\delta_{mm'}
 $$ {#eq-5-136}
 
 [na versão explicada: (5.131)]{.aposref}
@@ -728,7 +832,7 @@ $$ {#eq-5-136}
 A integral angular já dá $\delta_{ll'}\delta_{mm'}$ por (@eq-5-122). Sobra, para o mesmo $l$:
 
 $$
-\int_0^\infty\dd r\,r^2R_{k,l}^*(r)\,R_{k',l}(r) = \delta_{kk'}
+\int_0^\infty r^2R_{k,l}^*(r)\,R_{k',l}(r)\,\dd r = \delta_{kk'}
 $$ {#eq-5-137}
 
 [na versão explicada: (5.132)]{.aposref}
@@ -766,7 +870,7 @@ $$ {#eq-5-140}
 com coeficientes dados pelo produto escalar usual:
 
 $$
-c_{k,l,m} = \int\dd^3r\;\psi_{k,l,m}^*(\mathbf r)\,\psi(\mathbf r) = \int_0^\infty\dd r\,r^2R_{k,l}^*(r)\int_0^{2\pi}\dd\phi\int_0^\pi\dd\theta\,\sin\theta\;Y_l^{m*}(\theta,\phi)\,\psi(r,\theta,\phi)
+c_{k,l,m} = \int\psi_{k,l,m}^*(\mathbf r)\,\psi(\mathbf r)\,\dd^3r = \int_0^\infty r^2R_{k,l}^*(r)\left[\int_0^{2\pi}\!\!\int_0^\pi Y_l^{m*}(\theta,\phi)\,\psi(r,\theta,\phi)\,\sin\theta\,\dd\theta\,\dd\phi\right]\,\dd r
 $$ {#eq-5-141}
 
 [na versão explicada: (5.136)]{.aposref}
@@ -806,7 +910,7 @@ $$ {#eq-5-145}
 [na versão explicada: (5.140)]{.aposref}
 
 $$
-a_{l,m}(r) = \int_0^{2\pi}\dd\phi\int_0^\pi\dd\theta\,\sin\theta\;Y_l^{m*}(\theta,\phi)\,\psi(r,\theta,\phi)
+a_{l,m}(r) = \int_0^{2\pi}\!\!\int_0^\pi Y_l^{m*}(\theta,\phi)\,\psi(r,\theta,\phi)\,\sin\theta\,\dd\theta\,\dd\phi
 $$ {#eq-5-146}
 
 [na versão explicada: (5.141)]{.aposref}
@@ -820,7 +924,7 @@ $$ {#eq-5-147}
 [na versão explicada: (5.142)]{.aposref}
 
 $$
-c_{k,l,m} = \int_0^\infty\dd r\,r^2R_{k,l}^*(r)\,a_{l,m}(r)
+c_{k,l,m} = \int_0^\infty r^2R_{k,l}^*(r)\,a_{l,m}(r)\,\dd r
 $$ {#eq-5-148}
 
 [na versão explicada: (5.143)]{.aposref}
@@ -828,17 +932,17 @@ $$ {#eq-5-148}
 Como os $R_{k,l}$ são ortonormais (@eq-5-137), vale o "Pitágoras" da expansão (@eq-5-147):
 
 $$
-\int_0^\infty\dd r\,r^2|a_{l,m}(r)|^2 = \sum_k|c_{k,l,m}|^2
+\int_0^\infty r^2|a_{l,m}(r)|^2\,\dd r = \sum_k|c_{k,l,m}|^2
 $$ {#eq-5-149}
 
 [na versão explicada: (5.144)]{.aposref}
 
 :::: {.exercicio}
-[Lista 9 · Exercício 3]{.lista} Considerando $\int_0^\infty\dd r\,r^2R_{k,l}^*(r)\,R_{k',l}(r) = \delta_{kk'}$ e $a_{l,m}(r) = \sum_k c_{k,l,m}R_{k,l}(r)$, mostre a relação (@eq-5-149): $\int_0^\infty\dd r\,r^2|a_{l,m}(r)|^2 = \sum_k|c_{k,l,m}|^2$.
+[Lista 9 · Exercício 3]{.lista} Considerando $\int_0^\infty r^2R_{k,l}^*(r)\,R_{k',l}(r)\,\dd r = \delta_{kk'}$ e $a_{l,m}(r) = \sum_k c_{k,l,m}R_{k,l}(r)$, mostre a relação (@eq-5-149): $\int_0^\infty r^2|a_{l,m}(r)|^2\,\dd r = \sum_k|c_{k,l,m}|^2$.
 
 ::: {.qsolution}
 1. **Escreva o módulo ao quadrado como produto.** $|a_{l,m}|^2 = a_{l,m}^*\,a_{l,m}$, e use **índices diferentes** nas duas somas: $\;|a_{l,m}(r)|^2 = \sum_k\sum_{k'}c_{k,l,m}^*\,c_{k',l,m}\,R_{k,l}^*(r)\,R_{k',l}(r)$.
-2. **Integre termo a termo.** Os coeficientes não dependem de $r$ e saem da integral: $\;\int_0^\infty\dd r\,r^2|a_{l,m}|^2 = \sum_k\sum_{k'}c_{k,l,m}^*\,c_{k',l,m}\int_0^\infty\dd r\,r^2R_{k,l}^*R_{k',l}$.
+2. **Integre termo a termo.** Os coeficientes não dependem de $r$ e saem da integral: $\;\int_0^\infty r^2|a_{l,m}|^2\,\dd r = \sum_k\sum_{k'}c_{k,l,m}^*\,c_{k',l,m}\int_0^\infty r^2R_{k,l}^*R_{k',l}\,\dd r$.
 3. **Use a ortonormalidade.** A integral vale $\delta_{kk'}$, que mata a soma em $k'$: sobra $\sum_k c_{k,l,m}^*\,c_{k,l,m} = \sum_k|c_{k,l,m}|^2$. $\blacksquare$
 4. **Leitura física.** É o teorema de Pitágoras numa base ortonormal: a norma ao quadrado de um vetor é a soma dos quadrados das componentes. Por isso a probabilidade (@eq-5-150) não precisa das funções radiais.
 :::
@@ -847,7 +951,7 @@ $$ {#eq-5-149}
 e então (@eq-5-142) fica
 
 $$
-\mathcal P_{\Lop^2,\Lop_z}(l,m) = \int_0^\infty\dd r\,r^2|a_{l,m}(r)|^2
+\mathcal P_{\Lop^2,\Lop_z}(l,m) = \int_0^\infty r^2|a_{l,m}(r)|^2\,\dd r
 $$ {#eq-5-150}
 
 [na versão explicada: (5.145)]{.aposref}
@@ -855,13 +959,13 @@ $$ {#eq-5-150}
 e, como em (@eq-5-143) e (@eq-5-144),
 
 $$
-\mathcal P_{\Lop^2}(l) = \sum_{m=-l}^{l}\int_0^\infty\dd r\,r^2|a_{l,m}(r)|^2
+\mathcal P_{\Lop^2}(l) = \sum_{m=-l}^{l}\int_0^\infty r^2|a_{l,m}(r)|^2\,\dd r
 $$ {#eq-5-151}
 
 [na versão explicada: (5.146)]{.aposref}
 
 $$
-\mathcal P_{\Lop_z}(m) = \sum_{l\geq|m|}\int_0^\infty\dd r\,r^2|a_{l,m}(r)|^2
+\mathcal P_{\Lop_z}(m) = \sum_{l\geq|m|}\int_0^\infty r^2|a_{l,m}(r)|^2\,\dd r
 $$ {#eq-5-152}
 
 [na versão explicada: (5.147)]{.aposref}
@@ -879,7 +983,7 @@ $$ {#eq-5-153}
 [na versão explicada: (5.148)]{.aposref}
 
 $$
-\int_0^{2\pi}\dd\phi\;\frac{e^{-im\phi}}{\sqrt{2\pi}}\,\frac{e^{im'\phi}}{\sqrt{2\pi}} = \delta_{mm'}
+\int_0^{2\pi}\frac{e^{-im\phi}}{\sqrt{2\pi}}\,\frac{e^{im'\phi}}{\sqrt{2\pi}}\,\dd\phi = \delta_{mm'}
 $$ {#eq-5-154}
 
 [na versão explicada: (5.149)]{.aposref}
@@ -887,7 +991,7 @@ $$ {#eq-5-154}
 Substituindo em (@eq-5-122) com $m = m'$, a integral em $\phi$ dá 1 e sobra
 
 $$
-\int_0^\pi\dd\theta\,\sin\theta\;Z_l^{m*}(\theta)\,Z_{l'}^{m}(\theta) = \delta_{ll'}
+\int_0^\pi Z_l^{m*}(\theta)\,Z_{l'}^{m}(\theta)\,\sin\theta\,\dd\theta = \delta_{ll'}
 $$ {#eq-5-155}
 
 [na versão explicada: (5.150)]{.aposref}
@@ -901,7 +1005,7 @@ $$ {#eq-5-156}
 [na versão explicada: (5.151)]{.aposref}
 
 $$
-b_m(r,\theta) = \frac{1}{\sqrt{2\pi}}\int_0^{2\pi}\dd\phi\;e^{-im\phi}\,\psi(r,\theta,\phi)
+b_m(r,\theta) = \frac{1}{\sqrt{2\pi}}\int_0^{2\pi}e^{-im\phi}\,\psi(r,\theta,\phi)\,\dd\phi
 $$ {#eq-5-157}
 
 [na versão explicada: (5.152)]{.aposref}
@@ -915,7 +1019,7 @@ $$ {#eq-5-158}
 [na versão explicada: (5.153)]{.aposref}
 
 $$
-a_{l,m}(r) = \int_0^\pi\dd\theta\,\sin\theta\;Z_l^{m*}(\theta)\,b_m(r,\theta)
+a_{l,m}(r) = \int_0^\pi Z_l^{m*}(\theta)\,b_m(r,\theta)\,\sin\theta\,\dd\theta
 $$ {#eq-5-159}
 
 [na versão explicada: (5.154)]{.aposref}
@@ -923,7 +1027,7 @@ $$ {#eq-5-159}
 Pela ortonormalidade (@eq-5-155), de novo o "Pitágoras":
 
 $$
-\int_0^\pi\dd\theta\,\sin\theta\,|b_m(r,\theta)|^2 = \sum_l|a_{l,m}(r)|^2
+\int_0^\pi|b_m(r,\theta)|^2\,\sin\theta\,\dd\theta = \sum_l|a_{l,m}(r)|^2
 $$ {#eq-5-160}
 
 [na versão explicada: (5.155)]{.aposref}
@@ -931,7 +1035,7 @@ $$ {#eq-5-160}
 Substituindo em (@eq-5-152):
 
 $$
-\mathcal P_{\Lop_z}(m) = \int_0^\infty\dd r\,r^2\int_0^\pi\dd\theta\,\sin\theta\,|b_m(r,\theta)|^2
+\mathcal P_{\Lop_z}(m) = \int_0^\infty\!\!\int_0^\pi|b_m(r,\theta)|^2\,r^2\sin\theta\,\dd\theta\,\dd r
 $$ {#eq-5-161}
 
 [na versão explicada: (5.156)]{.aposref}
@@ -957,11 +1061,37 @@ Cada item está numa página.
 A condição sobre $a$ é {{< qselect "a > 0|a < 0|a = 1|qualquer a real" >}} e $b =$ {{< qinput "\pi" latex=true tol=0.002 size=8 hints="A integral de ψ ao quadrado sai π/b." >}}
 
 ::: {.qsolution}
-1. **O módulo ao quadrado.** $|\psi|^2 = \dfrac{1}{32a^5b}\,r^2e^{-r/a}\sin^2\theta\sin^2\phi$ (o $i$ some no módulo).
-2. **O elemento de volume separa as variáveis.** Com $\dd^3r = r^2\sin\theta\,\dd r\,\dd\theta\,\dd\phi$: $\int|\psi|^2\dd^3r = \dfrac{1}{32a^5b}\int_0^\infty r^4e^{-r/a}\dd r\int_0^\pi\sin^3\theta\,\dd\theta\int_0^{2\pi}\sin^2\phi\,\dd\phi$.
-3. **A integral radial.** $\int_0^\infty r^4e^{-r/a}\dd r = 4!\,a^5 = 24a^5$. Ela só converge se $a > 0$.
-4. **As integrais angulares.** $\int_0^\pi\sin^3\theta\,\dd\theta = \tfrac43$ e $\int_0^{2\pi}\sin^2\phi\,\dd\phi = \pi$.
-5. **Junte.** $\dfrac{24a^5\cdot\frac43\cdot\pi}{32a^5b} = \dfrac{\pi}{b} = 1$.
+1. **O módulo ao quadrado.** O $i$ some no módulo ($|i|^2 = 1$), e o quadrado da constante é $\big(4a^{5/2}\sqrt{2b}\big)^2 = 16a^5\cdot2b = 32a^5b$; o quadrado de $e^{-r/2a}$ é $e^{-r/a}$:
+   $$
+   |\psi|^2 = \frac{1}{32a^5b}\,r^2e^{-r/a}\sin^2\theta\sin^2\phi
+   $$
+2. **O elemento de volume separa as variáveis.** Com $\dd^3r = r^2\sin\theta\,\dd r\,\dd\theta\,\dd\phi$, o $r^2$ junta-se ao $r^2$ de $|\psi|^2$ e o $\sin\theta$ ao $\sin^2\theta$:
+   $$
+   \int|\psi|^2\,\dd^3r = \frac{1}{32a^5b}\int_0^\infty r^4e^{-r/a}\,\dd r\int_0^\pi\sin^3\theta\,\dd\theta\int_0^{2\pi}\sin^2\phi\,\dd\phi
+   $$
+3. **A integral radial.** Ela só converge se $a > 0$. Substituindo $x = r/a$ ($\dd r = a\,\dd x$) e integrando por partes quatro vezes, com $\int_0^\infty x^ne^{-x}\,\dd x = n\int_0^\infty x^{n-1}e^{-x}\,\dd x$ (o termo de fronteira $-x^ne^{-x}\big|_0^\infty$ é zero):
+   $$
+   \begin{aligned}
+   \int_0^\infty r^4e^{-r/a}\,\dd r &= a^5\int_0^\infty x^4e^{-x}\,\dd x\\
+   &= a^5\cdot4\cdot3\cdot2\cdot1\int_0^\infty e^{-x}\,\dd x\\
+   &= 4!\,a^5 = 24a^5
+   \end{aligned}
+   $$
+4. **As integrais angulares.** Na primeira, $\sin^3\theta = (1 - \cos^2\theta)\sin\theta$ e $u = \cos\theta$; na segunda, $\sin^2\phi = \tfrac12(1 - \cos2\phi)$, e o cosseno integra a zero num período:
+   $$
+   \begin{aligned}
+   \int_0^\pi\sin^3\theta\,\dd\theta &= \int_{-1}^{1}(1 - u^2)\,\dd u = 2 - \tfrac23 = \tfrac43\\
+   \int_0^{2\pi}\sin^2\phi\,\dd\phi &= \int_0^{2\pi}\tfrac12(1 - \cos2\phi)\,\dd\phi = \tfrac12\cdot2\pi = \pi
+   \end{aligned}
+   $$
+5. **Junte.**
+   $$
+   \begin{aligned}
+   \int|\psi|^2\,\dd^3r &= \frac{24a^5\cdot\frac43\cdot\pi}{32a^5b}\\
+   &= \frac{32\pi a^5}{32a^5b} = \frac{\pi}{b}
+   \end{aligned}
+   $$
+   Normalizar é pedir $\pi/b = 1$, ou seja, $b = \pi$.
 :::
 
 ###### b) Expansão em Lz
@@ -972,8 +1102,18 @@ Só aparecem $m =$ {{< qselect "+1 e −1|0|+1|0, +1 e −1" >}}, com $b_{-1} =$
 
 ::: {.qsolution}
 1. **Escreva o seno com exponenciais.** $\sin\phi = \dfrac{e^{i\phi} - e^{-i\phi}}{2i}$. Só aparecem $m = +1$ e $m = -1$.
-2. **Simplifique a constante.** Com $b = \pi$, o $i$ da frente cancela o $2i$: $\psi = \dfrac{r\,e^{-r/2a}\sin\theta}{8a^{5/2}\sqrt{2\pi}}\,(e^{i\phi} - e^{-i\phi})$.
-3. **Compare com (@eq-5-156).** Agrupe o $\sqrt{2\pi}$ com cada exponencial: $b_1(r,\theta) = \dfrac{r\,e^{-r/2a}\sin\theta}{8a^{5/2}}$ e $b_{-1} = -b_1$.
+2. **Simplifique a constante.** Com $b = \pi$, o $i$ da frente cancela o $i$ de $2i$, e o 2 vai para o denominador:
+   $$
+   \begin{aligned}
+   \psi &= \frac{i}{4a^{5/2}\sqrt{2\pi}}\;r\,e^{-r/2a}\sin\theta\;\frac{e^{i\phi} - e^{-i\phi}}{2i}\\
+   &= \frac{r\,e^{-r/2a}\sin\theta}{8a^{5/2}\sqrt{2\pi}}\,(e^{i\phi} - e^{-i\phi})
+   \end{aligned}
+   $$
+3. **Compare com (@eq-5-156).** Agrupe o $\sqrt{2\pi}$ com cada exponencial:
+   $$
+   \psi = \frac{r\,e^{-r/2a}\sin\theta}{8a^{5/2}}\,\frac{e^{i\phi}}{\sqrt{2\pi}} - \frac{r\,e^{-r/2a}\sin\theta}{8a^{5/2}}\,\frac{e^{-i\phi}}{\sqrt{2\pi}}
+   $$
+   Então $b_1(r,\theta) = \dfrac{r\,e^{-r/2a}\sin\theta}{8a^{5/2}}$ e $b_{-1} = -b_1$.
 :::
 
 ###### c) Probabilidades de Lz
@@ -983,9 +1123,16 @@ Só aparecem $m =$ {{< qselect "+1 e −1|0|+1|0, +1 e −1" >}}, com $b_{-1} =$
 $\mathcal P_{\Lop_z}(+1) =$ {{< qinput 1/2|0.5|0,5 size=4 >}}
 
 ::: {.qsolution}
-1. **A fórmula.** Por (@eq-5-161), $\mathcal P_{\Lop_z}(m) = \int_0^\infty\dd r\,r^2\int_0^\pi\dd\theta\,\sin\theta\,|b_m(r,\theta)|^2$.
+1. **A fórmula.** Por (@eq-5-161), $\mathcal P_{\Lop_z}(m) = \int_0^\infty\!\!\int_0^\pi|b_m(r,\theta)|^2\,r^2\sin\theta\,\dd\theta\,\dd r$.
 2. **Atalho.** $|b_1| = |b_{-1}|$, então as duas probabilidades são iguais. Como só existem esses dois valores de $m$ e o estado é normalizado, cada uma vale $\tfrac12$.
-3. **Ou faça a conta.** $\dfrac{1}{64a^5}\int_0^\infty r^4e^{-r/a}\dd r\int_0^\pi\sin^3\theta\,\dd\theta = \dfrac{24a^5\cdot\frac43}{64a^5}$.
+3. **Ou faça a conta.** Com $|b_1|^2 = \dfrac{r^2e^{-r/a}\sin^2\theta}{64a^5}$ e as integrais do item a:
+   $$
+   \begin{aligned}
+   \mathcal P_{\Lop_z}(+1) &= \frac{1}{64a^5}\int_0^\infty r^4e^{-r/a}\,\dd r\int_0^\pi\sin^3\theta\,\dd\theta\\
+   &= \frac{24a^5\cdot\frac43}{64a^5}\\
+   &= \frac{32}{64} = \frac12
+   \end{aligned}
+   $$
 :::
 
 ###### d) Expansão em harmônicos esféricos
@@ -996,8 +1143,22 @@ Só aparece $l =$ {{< qinput 1 >}}, e $a_{1,1} = a_{1,-1} =$ {{< qselect "-\frac
 
 ::: {.qsolution}
 1. **Lembre os harmônicos com $l = 1$.** Do exemplo em páginas: $Y_1^{\pm1} = \mp\sqrt{\tfrac{3}{8\pi}}\sin\theta\,e^{\pm i\phi}$, ou seja, $\sin\theta\,e^{\pm i\phi} = \mp\sqrt{\tfrac{8\pi}{3}}\,Y_1^{\pm1}$.
-2. **Substitua na forma do item b.** $\sin\theta\,(e^{i\phi} - e^{-i\phi}) = -\sqrt{\tfrac{8\pi}{3}}\,\big(Y_1^1 + Y_1^{-1}\big)$. Só aparece $l = 1$.
-3. **Leia os coeficientes.** $a_{1,\pm1} = -\sqrt{\tfrac{8\pi}{3}}\cdot\dfrac{r\,e^{-r/2a}}{8a^{5/2}\sqrt{2\pi}}$. Simplifique $\sqrt{8\pi/3}/\sqrt{2\pi} = 2/\sqrt3$.
+2. **Substitua na forma do item b.** Só aparece $l = 1$:
+   $$
+   \begin{aligned}
+   \sin\theta\,(e^{i\phi} - e^{-i\phi}) &= \sin\theta\,e^{i\phi} - \sin\theta\,e^{-i\phi}\\
+   &= -\sqrt{\tfrac{8\pi}{3}}\,Y_1^1 - \sqrt{\tfrac{8\pi}{3}}\,Y_1^{-1}\\
+   &= -\sqrt{\tfrac{8\pi}{3}}\,\big(Y_1^1 + Y_1^{-1}\big)
+   \end{aligned}
+   $$
+3. **Leia os coeficientes.** Multiplique pela constante do item b e simplifique $\sqrt{8\pi/3}/\sqrt{2\pi} = \sqrt{4/3} = 2/\sqrt3$:
+   $$
+   \begin{aligned}
+   a_{1,\pm1} &= -\sqrt{\tfrac{8\pi}{3}}\cdot\frac{r\,e^{-r/2a}}{8a^{5/2}\sqrt{2\pi}}\\
+   &= -\frac{2}{\sqrt3}\cdot\frac{r\,e^{-r/2a}}{8a^{5/2}}\\
+   &= -\frac{r\,e^{-r/2a}}{4a^{5/2}\sqrt3}
+   \end{aligned}
+   $$
 :::
 
 ###### e) Probabilidades de L² e Lz
@@ -1007,8 +1168,15 @@ Só aparece $l =$ {{< qinput 1 >}}, e $a_{1,1} = a_{1,-1} =$ {{< qselect "-\frac
 $\mathcal P_{\Lop^2,\Lop_z}(1,-1) =$ {{< qinput 1/2|0.5|0,5 size=4 >}}
 
 ::: {.qsolution}
-1. **A fórmula.** Por (@eq-5-150), $\mathcal P_{\Lop^2,\Lop_z}(l,m) = \int_0^\infty\dd r\,r^2|a_{l,m}(r)|^2$.
-2. **Calcule para $(1,\pm1)$.** $r^2|a_{1,\pm1}|^2 = \dfrac{r^4e^{-r/a}}{48a^5}$, e a integral dá $\dfrac{24a^5}{48a^5}$.
+1. **A fórmula.** Por (@eq-5-150), $\mathcal P_{\Lop^2,\Lop_z}(l,m) = \int_0^\infty r^2|a_{l,m}(r)|^2\,\dd r$.
+2. **Calcule para $(1,\pm1)$.** Com $|a_{1,\pm1}|^2 = \dfrac{r^2e^{-r/a}}{16a^5\cdot3}$ e a integral radial do item a:
+   $$
+   \begin{aligned}
+   \mathcal P_{\Lop^2,\Lop_z}(1,\pm1) &= \int_0^\infty r^2\,\frac{r^2e^{-r/a}}{48a^5}\,\dd r\\
+   &= \frac{1}{48a^5}\int_0^\infty r^4e^{-r/a}\,\dd r\\
+   &= \frac{24a^5}{48a^5} = \frac12
+   \end{aligned}
+   $$
 3. **Os outros pares** têm $a_{l,m} = 0$, então probabilidade zero.
 :::
 
@@ -1017,7 +1185,14 @@ $\mathcal P_{\Lop^2,\Lop_z}(1,-1) =$ {{< qinput 1/2|0.5|0,5 size=4 >}}
 **f.** Qual o valor médio do operador $\Lop_z$? $\;\langle\Lop_z\rangle/\hbar =$ {{< qinput 0 >}}
 
 ::: {.qsolution}
-1. **Use as probabilidades do item c.** $\langle\Lop_z\rangle = \sum_m m\hbar\,\mathcal P_{\Lop_z}(m) = \hbar\cdot\tfrac12 + (-\hbar)\cdot\tfrac12$.
+1. **Use as probabilidades do item c.**
+   $$
+   \begin{aligned}
+   \langle\Lop_z\rangle &= \sum_m m\hbar\,\mathcal P_{\Lop_z}(m)\\
+   &= \hbar\cdot\tfrac12 + (-\hbar)\cdot\tfrac12\\
+   &= 0
+   \end{aligned}
+   $$
 :::
 
 ###### g) Valor médio de L²
@@ -1026,7 +1201,7 @@ $\mathcal P_{\Lop^2,\Lop_z}(1,-1) =$ {{< qinput 1/2|0.5|0,5 size=4 >}}
 
 ::: {.qsolution}
 1. **Use o item e.** Todo o estado tem $l = 1$, com probabilidade total 1.
-2. **Então** $\langle\Lop^2\rangle = l(l+1)\hbar^2 = 1\cdot2\cdot\hbar^2$, sem precisar de mais contas.
+2. **Então** $\langle\Lop^2\rangle = \sum_{l,m}l(l+1)\hbar^2\,\mathcal P(l,m) = 1\cdot2\cdot\hbar^2\cdot\big(\tfrac12 + \tfrac12\big) = 2\hbar^2$, sem precisar de mais contas.
 :::
 :::::
 ::::::
