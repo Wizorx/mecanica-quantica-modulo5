@@ -46,7 +46,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-17888a1159294d3eb470f19f6f52f5a5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-951b1b1054bb985a993724d9076341a0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-481a198e18d6ae6cac96fbb8ee8a3abc.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/sq-components-1.2.0/plain-draggable.min.js"></script>
 <script src="site_libs/quarto-contrib/sq-components-1.2.0/latex-math.js"></script>
 <script src="site_libs/quarto-contrib/sq-components-1.2.0/sq-components.js"></script>
@@ -392,24 +392,24 @@ window.Quarto = {
 <p>Leia <span class="math inline">x\,y\,z\,x\,y\,z\dots</span> em círculo. Se os dois primeiros índices estão na ordem do círculo, o resultado é <span class="math inline">+i\hbar</span> vezes a componente que falta. Na ordem contrária, troca o sinal: <span class="math inline">[\Lop_y,\Lop_x] = -i\hbar\Lop_z</span>.</p>
 </div>
 </div>
-<p><strong>Confira.</strong> Pela regra do círculo, <span class="math inline">[\Lop_z,\Lop_y] =</span>     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="0">
+<p><strong>Confira.</strong> Pela regra do círculo, <span class="math inline">[\Lop_z,\Lop_y] =</span>     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="2">
     <span class="qinput__container qselectm__container" x-show="questionVisibility" x-transition="">
       <span class="qselectm__wrap" x-on:click.outside="open = false" x-on:keydown.escape="open = false">
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">-i\hbar\Lop_x</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">i\hbar\Lop_z</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">0</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">i\hbar\Lop_x</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">i\hbar\Lop_z</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">i\hbar\Lop_x</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">-i\hbar\Lop_x</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">0</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
     <span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-cloak="" x-transition.delay.200ms=""><span class="math inline">-i\hbar\Lop_x</span></span>
-    </span> e <span class="math inline">[\Lop_x,\Lop_x] =</span>     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="0">
+    </span> e <span class="math inline">[\Lop_x,\Lop_x] =</span>     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="3">
     <span class="qinput__container qselectm__container" x-show="questionVisibility" x-transition="">
       <span class="qselectm__wrap" x-on:click.outside="open = false" x-on:keydown.escape="open = false">
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">0</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">i\hbar</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">-i\hbar\Lop_x</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">i\hbar\Lop_x</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">i\hbar\Lop_x</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">-i\hbar\Lop_x</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">i\hbar</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">0</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -426,7 +426,7 @@ window.Quarto = {
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">i\hbar</span> vezes o <span class="math inline">\J_z</span> total</button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">i\hbar</span> vezes o <span class="math inline">\J_z</span> da partícula <span class="math inline">i</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">0</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">-i\hbar</span> vezes o <span class="math inline">\J_z</span> da partícula <span class="math inline">j</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">-i\hbar</span> vezes o <span class="math inline">\J_z</span> da partícula <span class="math inline">j</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">i\hbar</span> vezes o <span class="math inline">\J_z</span> da partícula <span class="math inline">i</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">0</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">i\hbar</span> vezes o <span class="math inline">\J_z</span> total</button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -561,13 +561,13 @@ window.Quarto = {
 </div>
 <div class="exercicio">
 <p><span class="lista">Lista 8 · Exercício 4, 1ª parte</span> Mostre que <span class="math inline">[\J^2,\J] = 0</span>, isto é, que <span class="math inline">\J^2</span> comuta com <span class="math inline">\J_x</span>, <span class="math inline">\J_y</span> e <span class="math inline">\J_z</span>.</p>
-<p>A conta logo abaixo resolve esta parte, por isso está trancada. Use a identidade do passo anterior com <span class="math inline">A = \J_y</span>, <span class="math inline">B = \J_x</span> e responda: <span class="math inline">[\J_y^2,\J_x] =</span>     <span class="qselectm" x-data="qselectmath" data-gate="g-l8q4a" data-correct="2">
+<p>A conta logo abaixo resolve esta parte, por isso está trancada. Use a identidade do passo anterior com <span class="math inline">A = \J_y</span>, <span class="math inline">B = \J_x</span> e responda: <span class="math inline">[\J_y^2,\J_x] =</span>     <span class="qselectm" x-data="qselectmath" data-gate="g-l8q4a" data-correct="0">
     <span class="qinput__container qselectm__container" x-show="questionVisibility" x-transition="">
       <span class="qselectm__wrap" x-on:click.outside="open = false" x-on:keydown.escape="open = false">
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">i\hbar(\J_y\J_z+\J_z\J_y)</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">0</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">-i\hbar(\J_y\J_z+\J_z\J_y)</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">-2i\hbar\J_y\J_z</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">-i\hbar(\J_y\J_z+\J_z\J_y)</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">0</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">-2i\hbar\J_y\J_z</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">i\hbar(\J_y\J_z+\J_z\J_y)</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -728,33 +728,33 @@ window.Quarto = {
 </div>
 <div>
 <div>
-<div class="qmulti__stem" :class="answer === '1' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
-        <label for="txuewxpdwm">
-<div>
-<p>dá zero com certeza, porque o momento angular “aponta” ao longo de <span class="math inline">z</span>.</p>
-</div>
-</label>
-    <input type="radio" class="form-check-input" id="txuewxpdwm" value="1" x-model="answer" :disabled="isAnswerCorrect" name="ermlaxkbbt" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
-    </div>
-</div>
-<div>
-<div class="qmulti__stem" :class="answer === '2' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
-        <label for="hccciazrro">
-<div>
-<p>dá <span class="math inline">\hbar</span> com certeza, porque <span class="math inline">\J^2</span> tem valor bem definido.</p>
-</div>
-</label>
-    <input type="radio" class="form-check-input" id="hccciazrro" value="2" x-model="answer" :disabled="isAnswerCorrect" name="ermlaxkbbt" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
-    </div>
-</div>
-<div>
 <div class="qmulti__stem" :class="isAnswerCorrect &amp;&amp; 'qmulti__correct'">
-        <label for="qovilrlfcu">
+        <label for="mtcsukkasu">
 <div>
 <p>não tem resultado certo: mais de um valor é possível.</p>
 </div>
 </label>
-    <input type="radio" class="form-check-input" id="qovilrlfcu" value="0" x-model="answer" :disabled="isAnswerCorrect" name="ermlaxkbbt" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';isAnswerCorrect=true">
+    <input type="radio" class="form-check-input" id="mtcsukkasu" value="0" x-model="answer" :disabled="isAnswerCorrect" name="ntnblghbuf" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';isAnswerCorrect=true">
+    </div>
+</div>
+<div>
+<div class="qmulti__stem" :class="answer === '1' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
+        <label for="idhftthpqr">
+<div>
+<p>dá zero com certeza, porque o momento angular “aponta” ao longo de <span class="math inline">z</span>.</p>
+</div>
+</label>
+    <input type="radio" class="form-check-input" id="idhftthpqr" value="1" x-model="answer" :disabled="isAnswerCorrect" name="ntnblghbuf" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
+    </div>
+</div>
+<div>
+<div class="qmulti__stem" :class="answer === '2' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
+        <label for="hxqctsttpg">
+<div>
+<p>dá <span class="math inline">\hbar</span> com certeza, porque <span class="math inline">\J^2</span> tem valor bem definido.</p>
+</div>
+</label>
+    <input type="radio" class="form-check-input" id="hxqctsttpg" value="2" x-model="answer" :disabled="isAnswerCorrect" name="ntnblghbuf" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
     </div>
 </div>
 </div>
@@ -816,24 +816,24 @@ window.Quarto = {
 \tag{5.15}</span></span></p>
 <p><span class="aposref">na versão explicada: (5.15)</span></p>
 <p>Eles não são hermitianos: são <strong>adjuntos um do outro</strong>, <span class="math inline">(\J_+)^\dagger = \J_-</span>, como <span class="math inline">\hat a</span> e <span class="math inline">\hat a^\dagger</span>.</p>
-<p><strong>Confira.</strong> Invertendo (<a href="#eq-5-15" class="quarto-xref">Eq.&nbsp;<span>5.15</span></a>): <span class="math inline">\J_x =</span>     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="0">
+<p><strong>Confira.</strong> Invertendo (<a href="#eq-5-15" class="quarto-xref">Eq.&nbsp;<span>5.15</span></a>): <span class="math inline">\J_x =</span>     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="1">
     <span class="qinput__container qselectm__container" x-show="questionVisibility" x-transition="">
       <span class="qselectm__wrap" x-on:click.outside="open = false" x-on:keydown.escape="open = false">
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\frac{\J_++\J_-}{2}</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\frac{\J_++\J_-}{2i}</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">\frac{\J_+-\J_-}{2}</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\J_++\J_-</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\frac{\J_+-\J_-}{2}</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\frac{\J_++\J_-}{2}</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">\J_++\J_-</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\frac{\J_++\J_-}{2i}</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
     <span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-cloak="" x-transition.delay.200ms=""><span class="math inline">\frac{\J_++\J_-}{2}</span></span>
-    </span> e <span class="math inline">\J_y =</span>     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="1">
+    </span> e <span class="math inline">\J_y =</span>     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="2">
     <span class="qinput__container qselectm__container" x-show="questionVisibility" x-transition="">
       <span class="qselectm__wrap" x-on:click.outside="open = false" x-on:keydown.escape="open = false">
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\frac{\J_++\J_-}{2i}</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\frac{\J_+-\J_-}{2i}</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">\frac{\J_+-\J_-}{2}</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\frac{i}{2}(\J_+-\J_-)</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\frac{i}{2}(\J_+-\J_-)</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\frac{\J_++\J_-}{2i}</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">\frac{\J_+-\J_-}{2i}</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\frac{\J_+-\J_-}{2}</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -859,13 +859,13 @@ window.Quarto = {
 <p><span class="aposref">na versão explicada: (5.19)</span></p>
 <div class="exercicio">
 <p><span class="lista">Lista 8 · Exercício 4, 2ª parte</span> Mostre as relações (<a href="#eq-5-16" class="quarto-xref">Eq.&nbsp;<span>5.16</span></a>) a (<a href="#eq-5-19" class="quarto-xref">Eq.&nbsp;<span>5.19</span></a>): <span class="math inline">[\J_z,\J_\pm] = \pm\hbar\J_\pm</span>, <span class="math inline">[\J_+,\J_-] = 2\hbar\J_z</span> e <span class="math inline">[\J^2,\J_\pm] = [\J^2,\J_z] = 0</span>.</p>
-<p>A dedução logo abaixo resolve o exercício, por isso está trancada. Para abrir: ao calcular <span class="math inline">[\J_z,\J_+] = [\J_z,\J_x] + i[\J_z,\J_y]</span>, você precisa de <span class="math inline">[\J_z,\J_y] =</span>     <span class="qselectm" x-data="qselectmath" data-gate="g-l8q4b" data-correct="2">
+<p>A dedução logo abaixo resolve o exercício, por isso está trancada. Para abrir: ao calcular <span class="math inline">[\J_z,\J_+] = [\J_z,\J_x] + i[\J_z,\J_y]</span>, você precisa de <span class="math inline">[\J_z,\J_y] =</span>     <span class="qselectm" x-data="qselectmath" data-gate="g-l8q4b" data-correct="0">
     <span class="qinput__container qselectm__container" x-show="questionVisibility" x-transition="">
       <span class="qselectm__wrap" x-on:click.outside="open = false" x-on:keydown.escape="open = false">
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">i\hbar\J_z</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">-i\hbar\J_z</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">-i\hbar\J_x</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">i\hbar\J_x</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">-i\hbar\J_x</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">i\hbar\J_z</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">-i\hbar\J_z</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">i\hbar\J_x</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -1188,12 +1188,12 @@ j = \frac{-1 + \sqrt{1+4\lambda}}{2} \geq 0
 <p><strong>Sua vez.</strong> Com <span class="math inline">j = 2</span> e <span class="math inline">m = 1</span>, use (<a href="#eq-5-37" class="quarto-xref">Eq.&nbsp;<span>5.37</span></a>) e (<a href="#eq-5-38" class="quarto-xref">Eq.&nbsp;<span>5.38</span></a>): <span class="math inline">\|\J_+\ket{k,j,m}\|^2 =</span>     <span x-data="qinput('4', null , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="2" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="fmgfvlqu" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="foxfmdut" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#fmgfvlqu', {
+          tippy('#foxfmdut', {
               content: "(j − m)(j + m + 1)",
               theme: "qhint",
               maxWidth: 250,
@@ -1203,12 +1203,12 @@ j = \frac{-1 + \sqrt{1+4\lambda}}{2} \geq 0
           </span><span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-text="correctAnswer[0]" x-cloak="" x-transition.delay.200ms=""></span></span> <span class="math inline">\hbar^2</span> e <span class="math inline">\|\J_-\ket{k,j,m}\|^2 =</span>     <span x-data="qinput('6', null , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="2" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="tvwupzdg" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="uvfnjmfn" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#tvwupzdg', {
+          tippy('#uvfnjmfn', {
               content: "(j − m + 1)(j + m)",
               theme: "qhint",
               maxWidth: 250,
@@ -1453,43 +1453,43 @@ m = -j,\; -j+1,\; \dots,\; j-1,\; j
 </div>
 <div>
 <div>
-<div class="qmulti__stem" :class="answer === '3' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
-        <label for="mrdrwoyodj">
-<div>
-<p><span class="math inline">j = \tfrac52</span>, <span class="math inline">m = \tfrac12</span></p>
-</div>
-</label>
-    <input type="radio" class="form-check-input" id="mrdrwoyodj" value="3" x-model="answer" :disabled="isAnswerCorrect" name="qkjyhygmzl" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
-    </div>
-</div>
-<div>
-<div class="qmulti__stem" :class="answer === '1' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
-        <label for="udnynijaop">
-<div>
-<p><span class="math inline">j = \tfrac32</span>, <span class="math inline">m = -\tfrac32</span></p>
-</div>
-</label>
-    <input type="radio" class="form-check-input" id="udnynijaop" value="1" x-model="answer" :disabled="isAnswerCorrect" name="qkjyhygmzl" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
-    </div>
-</div>
-<div>
-<div class="qmulti__stem" :class="answer === '2' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
-        <label for="knievdiolc">
-<div>
-<p><span class="math inline">j = 0</span>, <span class="math inline">m = 0</span></p>
-</div>
-</label>
-    <input type="radio" class="form-check-input" id="knievdiolc" value="2" x-model="answer" :disabled="isAnswerCorrect" name="qkjyhygmzl" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
-    </div>
-</div>
-<div>
 <div class="qmulti__stem" :class="isAnswerCorrect &amp;&amp; 'qmulti__correct'">
-        <label for="hmkbzeczvd">
+        <label for="phltxvgctx">
 <div>
 <p><span class="math inline">j = 1</span>, <span class="math inline">m = \tfrac12</span></p>
 </div>
 </label>
-    <input type="radio" class="form-check-input" id="hmkbzeczvd" value="0" x-model="answer" :disabled="isAnswerCorrect" name="qkjyhygmzl" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';isAnswerCorrect=true">
+    <input type="radio" class="form-check-input" id="phltxvgctx" value="0" x-model="answer" :disabled="isAnswerCorrect" name="mfghjzdewn" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';isAnswerCorrect=true">
+    </div>
+</div>
+<div>
+<div class="qmulti__stem" :class="answer === '1' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
+        <label for="rtimyqeppy">
+<div>
+<p><span class="math inline">j = \tfrac32</span>, <span class="math inline">m = -\tfrac32</span></p>
+</div>
+</label>
+    <input type="radio" class="form-check-input" id="rtimyqeppy" value="1" x-model="answer" :disabled="isAnswerCorrect" name="mfghjzdewn" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
+    </div>
+</div>
+<div>
+<div class="qmulti__stem" :class="answer === '3' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
+        <label for="bubyysnhyd">
+<div>
+<p><span class="math inline">j = \tfrac52</span>, <span class="math inline">m = \tfrac12</span></p>
+</div>
+</label>
+    <input type="radio" class="form-check-input" id="bubyysnhyd" value="3" x-model="answer" :disabled="isAnswerCorrect" name="mfghjzdewn" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
+    </div>
+</div>
+<div>
+<div class="qmulti__stem" :class="answer === '2' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
+        <label for="zvdpbflrfo">
+<div>
+<p><span class="math inline">j = 0</span>, <span class="math inline">m = 0</span></p>
+</div>
+</label>
+    <input type="radio" class="form-check-input" id="zvdpbflrfo" value="2" x-model="answer" :disabled="isAnswerCorrect" name="mfghjzdewn" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
     </div>
 </div>
 </div>
@@ -1629,12 +1629,12 @@ g(j,m+1) = g(j,m-1) = g(j,m) = g(j)
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span></span><span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-text="correctAnswer[0]" x-cloak="" x-transition.delay.200ms=""></span></span> colunas, e o subespaço desse <span class="math inline">j</span> tem dimensão     <span x-data="qinput('8', null , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="2" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="oqeyomqr" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="zkvtaiey" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#oqeyomqr', {
+          tippy('#zkvtaiey', {
               content: "linhas vezes colunas",
               theme: "qhint",
               maxWidth: 250,
@@ -1745,7 +1745,7 @@ g(j,m+1) = g(j,m-1) = g(j,m) = g(j)
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\hbar\left(\ket{1,1}+\ket{1,-1}\right)</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\frac{\hbar}{\sqrt2}\left(\ket{1,1}+\ket{1,-1}\right)</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">0</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\frac{\hbar}{\sqrt2}\left(\ket{1,1}-\ket{1,-1}\right)</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\frac{\hbar}{\sqrt2}\left(\ket{1,1}-\ket{1,-1}\right)</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\frac{\hbar}{\sqrt2}\left(\ket{1,1}+\ket{1,-1}\right)</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">0</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\hbar\left(\ket{1,1}+\ket{1,-1}\right)</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -1775,11 +1775,11 @@ g(j,m+1) = g(j,m-1) = g(j,m) = g(j)
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span></span><span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-text="correctAnswer[0]" x-cloak="" x-transition.delay.200ms=""></span></span>, <span class="math inline">\;\langle\J_y\rangle/\hbar =</span>     <span class="qlatex" x-data="qlatex" data-gate="" data-answers="[&quot;-\\frac{1+\\sqrt3}{3}&quot;]" data-vars="[]" data-check="auto" data-tol="0.01" data-show="-\frac{1+\sqrt3}{3}" data-msg-syntax="Não consegui ler a expressão. Confira os parênteses e os comandos." data-msg-var="Este símbolo não era esperado na resposta:">
     <span class="qinput__container qlatex__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="18" x-model="draft" x-on:change="submit()" placeholder="???" title="Digite a resposta em LaTeX ou em notação comum e aperte Enter" spellcheck="false" autocomplete="off" autocapitalize="off">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="jtgslwsg" class="qinput__tooltip">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="haaztzrn" class="qinput__tooltip">
             <span class="pulse">?</span>
           </span>
           <script>
-          tippy('#jtgslwsg', {
+          tippy('#haaztzrn', {
               content: "Escreva em LaTeX (\\frac, \\sqrt) ou como decimal.",
               theme: "qhint",
               maxWidth: 250,
@@ -1883,11 +1883,11 @@ g(j,m+1) = g(j,m-1) = g(j,m) = g(j)
 <p><span class="math inline">\langle\J_x^2\rangle/\hbar^2 =</span>     <span class="qlatex" x-data="qlatex" data-gate="" data-answers="[&quot;\\frac{4-\\sqrt3}{6}&quot;]" data-vars="[]" data-check="auto" data-tol="0.01" data-show="\frac{4-\sqrt3}{6}" data-msg-syntax="Não consegui ler a expressão. Confira os parênteses e os comandos." data-msg-var="Este símbolo não era esperado na resposta:">
     <span class="qinput__container qlatex__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="18" x-model="draft" x-on:change="submit()" placeholder="???" title="Digite a resposta em LaTeX ou em notação comum e aperte Enter" spellcheck="false" autocomplete="off" autocapitalize="off">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="hikuwnyf" class="qinput__tooltip">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="nnvowduv" class="qinput__tooltip">
             <span class="pulse">?</span>
           </span>
           <script>
-          tippy('#hikuwnyf', {
+          tippy('#nnvowduv', {
               content: "Escreva em LaTeX (\\frac, \\sqrt) ou como decimal.",
               theme: "qhint",
               maxWidth: 250,
@@ -2088,7 +2088,7 @@ j\hbar,\; (j-1)\hbar,\; \dots,\; (-j+1)\hbar,\; -j\hbar
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\tfrac12\left(\ket{1,1}-\sqrt2\ket{1,0}+\ket{1,-1}\right)</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\tfrac12\left(\ket{1,1}+\sqrt2\ket{1,0}+\ket{1,-1}\right)</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">\tfrac{1}{\sqrt2}\left(\ket{1,1}+\ket{1,-1}\right)</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\tfrac{1}{\sqrt3}\left(\ket{1,1}+\ket{1,0}+\ket{1,-1}\right)</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\tfrac{1}{\sqrt3}\left(\ket{1,1}+\ket{1,0}+\ket{1,-1}\right)</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\tfrac12\left(\ket{1,1}+\sqrt2\ket{1,0}+\ket{1,-1}\right)</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">\tfrac12\left(\ket{1,1}-\sqrt2\ket{1,0}+\ket{1,-1}\right)</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\tfrac{1}{\sqrt2}\left(\ket{1,1}+\ket{1,-1}\right)</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -2099,7 +2099,7 @@ j\hbar,\; (j-1)\hbar,\; \dots,\; (-j+1)\hbar,\; -j\hbar
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\text{zero: não existe}</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\ket{0,0}_z</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">\tfrac{1}{\sqrt2}\left(\ket{0,0}_z+\ket{1,0}_z\right)</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\tfrac{1}{\sqrt2}\left(\ket{0,0}_z+\ket{1,0}_z\right)</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\ket{0,0}_z</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">\text{zero: não existe}</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -2169,12 +2169,12 @@ j\hbar,\; (j-1)\hbar,\; \dots,\; (-j+1)\hbar,\; -j\hbar
 <p><strong>b(ii).</strong> Qual a probabilidade de encontrar <span class="math inline">2\hbar^2</span> se só <span class="math inline">\J^2</span> for medido?     <span x-data="qinput('5/8|0.625|0,625', null , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="5" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="qthxxnba" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="jzznxkvi" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#qthxxnba', {
+          tippy('#jzznxkvi', {
               content: "Some as probabilidades dos três estados com j = 1.",
               theme: "qhint",
               maxWidth: 250,
@@ -2245,12 +2245,12 @@ j\hbar,\; (j-1)\hbar,\; \dots,\; (-j+1)\hbar,\; -j\hbar
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span></span><span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-text="correctAnswer[0]" x-cloak="" x-transition.delay.200ms=""></span></span>, <span class="math inline">\;\mathcal P(0) =</span>     <span x-data="qinput('5/8|0.625|0,625', null , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="5" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="ipyhfost" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="rjnwrngr" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#ipyhfost', {
+          tippy('#rjnwrngr', {
               content: "m = 0 aparece em |1,0⟩ e em |0,0⟩.",
               theme: "qhint",
               maxWidth: 250,
@@ -2558,7 +2558,7 @@ j\hbar,\; (j-1)\hbar,\; \dots,\; (-j+1)\hbar,\; -j\hbar
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">x\frac{\partial}{\partial y}-y\frac{\partial}{\partial x}</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">r\sin\theta\frac{\partial}{\partial x}</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">x\frac{\partial}{\partial x}+y\frac{\partial}{\partial y}</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">y\frac{\partial}{\partial x}-x\frac{\partial}{\partial y}</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">x\frac{\partial}{\partial y}-y\frac{\partial}{\partial x}</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">x\frac{\partial}{\partial x}+y\frac{\partial}{\partial y}</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">y\frac{\partial}{\partial x}-x\frac{\partial}{\partial y}</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">r\sin\theta\frac{\partial}{\partial x}</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -2942,12 +2942,12 @@ Y_l^l(\theta,\phi) = c_l\,(\sin\theta)^l\,e^{il\phi}
 <p>Antes de começar: quantos harmônicos esféricos existem com <span class="math inline">l = 1</span>?     <span x-data="qinput('3', null , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="2" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="aihkocyc" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="gvlqehyy" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#aihkocyc', {
+          tippy('#gvlqehyy', {
               content: "m vai de −l a l.",
               theme: "qhint",
               maxWidth: 250,
@@ -2964,7 +2964,7 @@ Y_1^1 = c_1\sin\theta\,e^{i\phi}
 <p>O expoente de <span class="math inline">\sin\theta</span> em <span class="math inline">Y_l^l</span> é sempre igual a     <span x-data="qselect('l', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>l + 1</option><option>2l</option><option>l</option><option>m</option>      </select>
+        <option disabled="">???</option><option>m</option><option>l + 1</option><option>2l</option><option>l</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -2980,12 +2980,12 @@ Y_1^1 = c_1\sin\theta\,e^{i\phi}
 <p>Confira essa integral (decimal com 2 casas):     <span x-data="qinput('1.3333', 0.01 , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="2" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="zfygyaks" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="dcdktods" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#zfygyaks', {
+          tippy('#dcdktods', {
               content: "2 − 2/3",
               theme: "qhint",
               maxWidth: 250,
@@ -3060,11 +3060,11 @@ Y_1^{-1} = \frac{1}{\sqrt2\hbar}\sqrt{\frac{3}{4\pi}}\;\hbar\sin\theta\,e^{-i\ph
 <li>A integral <span class="math inline">\int_0^\pi\sin^5\theta\,\dd\theta</span> vale     <span class="qlatex" x-data="qlatex" data-gate="" data-answers="[&quot;\\frac{16}{15}&quot;]" data-vars="[]" data-check="auto" data-tol="0.005" data-show="\frac{16}{15}" data-msg-syntax="Não consegui ler a expressão. Confira os parênteses e os comandos." data-msg-var="Este símbolo não era esperado na resposta:">
     <span class="qinput__container qlatex__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="18" x-model="draft" x-on:change="submit()" placeholder="???" title="Digite a resposta em LaTeX ou em notação comum e aperte Enter" spellcheck="false" autocomplete="off" autocapitalize="off">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="tkwkjazv" class="qinput__tooltip">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="nwzdnche" class="qinput__tooltip">
             <span class="pulse">?</span>
           </span>
           <script>
-          tippy('#tkwkjazv', {
+          tippy('#nwzdnche', {
               content: "Com u = cos θ: integre (1 − u²)² de −1 a 1.",
               theme: "qhint",
               maxWidth: 250,
@@ -3081,11 +3081,11 @@ Y_1^{-1} = \frac{1}{\sqrt2\hbar}\sqrt{\frac{3}{4\pi}}\;\hbar\sin\theta\,e^{-i\ph
 <li><span class="math inline">Y_2^2 = C\,\sin^2\theta\,e^{2i\phi}</span> com <span class="math inline">C =</span>     <span class="qlatex" x-data="qlatex" data-gate="" data-answers="[&quot;\\sqrt{\\frac{15}{32\\pi}}&quot;]" data-vars="[]" data-check="auto" data-tol="0.003" data-show="\sqrt{\frac{15}{32\pi}}" data-msg-syntax="Não consegui ler a expressão. Confira os parênteses e os comandos." data-msg-var="Este símbolo não era esperado na resposta:">
     <span class="qinput__container qlatex__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="18" x-model="draft" x-on:change="submit()" placeholder="???" title="Digite a resposta em LaTeX ou em notação comum e aperte Enter" spellcheck="false" autocomplete="off" autocapitalize="off">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="ucmizpms" class="qinput__tooltip">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="kzrksjix" class="qinput__tooltip">
             <span class="pulse">?</span>
           </span>
           <script>
-          tippy('#ucmizpms', {
+          tippy('#kzrksjix', {
               content: "C² vezes 2π vezes a integral acima tem que dar 1.",
               theme: "qhint",
               maxWidth: 250,
@@ -3106,11 +3106,11 @@ Y_1^{-1} = \frac{1}{\sqrt2\hbar}\sqrt{\frac{3}{4\pi}}\;\hbar\sin\theta\,e^{-i\ph
 <li><span class="math inline">Y_2^1 = D\,\sin\theta\cos\theta\,e^{i\phi}</span> com <span class="math inline">D =</span>     <span class="qlatex" x-data="qlatex" data-gate="" data-answers="[&quot;-\\sqrt{\\frac{15}{8\\pi}}&quot;]" data-vars="[]" data-check="auto" data-tol="0.003" data-show="-\sqrt{\frac{15}{8\pi}}" data-msg-syntax="Não consegui ler a expressão. Confira os parênteses e os comandos." data-msg-var="Este símbolo não era esperado na resposta:">
     <span class="qinput__container qlatex__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="18" x-model="draft" x-on:change="submit()" placeholder="???" title="Digite a resposta em LaTeX ou em notação comum e aperte Enter" spellcheck="false" autocomplete="off" autocapitalize="off">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="hnlyaktb" class="qinput__tooltip">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="xzmsjdws" class="qinput__tooltip">
             <span class="pulse">?</span>
           </span>
           <script>
-          tippy('#hnlyaktb', {
+          tippy('#xzmsjdws', {
               content: "Aplique L₋ a Y₂² e compare.",
               theme: "qhint",
               maxWidth: 250,
@@ -3252,24 +3252,24 @@ Y_l^m(\pi - \theta,\pi + \phi) = (-1)^l\,Y_l^m(\theta,\phi)
 <p>Os harmônicos esféricos têm <strong>paridade bem definida, que não depende de <span class="math inline">m</span></strong>: pares se <span class="math inline">l</span> é par, ímpares se <span class="math inline">l</span> é ímpar.</p>
 <div class="exercicio">
 <p><span class="lista">Lista 9 · Exercício 1</span> Mostre as duas propriedades dos harmônicos esféricos abaixo, uma por página. (Sugestão da lista: Complemento A do Capítulo 6 do Cohen.)</p>
-<p>O resto desta subseção resolve o exercício, por isso está trancado. A chave: sob a troca (<a href="#eq-5-126" class="quarto-xref">Eq.&nbsp;<span>5.126</span></a>), o fator <span class="math inline">e^{i\phi}</span> vira     <span class="qselectm" x-data="qselectmath" data-gate="g-l9q1" data-correct="3">
+<p>O resto desta subseção resolve o exercício, por isso está trancado. A chave: sob a troca (<a href="#eq-5-126" class="quarto-xref">Eq.&nbsp;<span>5.126</span></a>), o fator <span class="math inline">e^{i\phi}</span> vira     <span class="qselectm" x-data="qselectmath" data-gate="g-l9q1" data-correct="1">
     <span class="qinput__container qselectm__container" x-show="questionVisibility" x-transition="">
       <span class="qselectm__wrap" x-on:click.outside="open = false" x-on:keydown.escape="open = false">
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">e^{i\phi}</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">e^{-i\phi}</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">ie^{i\phi}</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">-e^{i\phi}</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">e^{i\phi}</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">-e^{i\phi}</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">ie^{i\phi}</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">e^{-i\phi}</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
     <span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-cloak="" x-transition.delay.200ms=""><span class="math inline">-e^{i\phi}</span></span>
-    </span> e <span class="math inline">\cot\theta</span> vira     <span class="qselectm" x-data="qselectmath" data-gate="g-l9q1" data-correct="2">
+    </span> e <span class="math inline">\cot\theta</span> vira     <span class="qselectm" x-data="qselectmath" data-gate="g-l9q1" data-correct="0">
     <span class="qinput__container qselectm__container" x-show="questionVisibility" x-transition="">
       <span class="qselectm__wrap" x-on:click.outside="open = false" x-on:keydown.escape="open = false">
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">-\tan\theta</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\cot\theta</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">-\cot\theta</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\tan\theta</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">-\cot\theta</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\tan\theta</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">-\tan\theta</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\cot\theta</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -3476,7 +3476,7 @@ Y_l^{m+1*} &amp;= (-1)^{m+1}\,Y_l^{-(m+1)}
 <p><strong>Confira.</strong> <span class="math inline">Y_2^1</span> é uma função     <span x-data="qselect('par', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>par</option><option>sem paridade definida</option><option>ímpar</option>      </select>
+        <option disabled="">???</option><option>ímpar</option><option>par</option><option>sem paridade definida</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -3484,7 +3484,7 @@ Y_l^{m+1*} &amp;= (-1)^{m+1}\,Y_l^{-(m+1)}
       <span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-transition.delay.200ms="">par</span></span> e <span class="math inline">Y_3^{-2}</span> é     <span x-data="qselect('ímpar', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>sem paridade definida</option><option>par</option><option>ímpar</option>      </select>
+        <option disabled="">???</option><option>par</option><option>sem paridade definida</option><option>ímpar</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -3551,12 +3551,12 @@ R_{k,l,m\pm1}(r) = R_{k,l,m}(r)
 <p>Uma medida de <span class="math inline">\Lop^2</span> só pode dar <span class="math inline">0, 2\hbar^2, 6\hbar^2, \dots, l(l+1)\hbar^2, \dots</span>; uma de <span class="math inline">\Lop_z</span>, só <span class="math inline">0, \pm\hbar, \pm2\hbar, \dots</span> (O valor seguinte a <span class="math inline">6\hbar^2</span> na lista de <span class="math inline">\Lop^2</span> é     <span x-data="qinput('12', null , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="2" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="zjqszhdm" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="dazbamlz" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#zjqszhdm', {
+          tippy('#dazbamlz', {
               content: "l(l+1) com l = 3",
               theme: "qhint",
               maxWidth: 250,
@@ -3734,12 +3734,12 @@ a_{l,m}(r) = \int_0^\pi Z_l^{m*}(\theta)\,b_m(r,\theta)\,\sin\theta\,\dd\theta
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span></span><span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-text="correctAnswer[0]" x-cloak="" x-transition.delay.200ms=""></span></span>, e uma de <span class="math inline">\Lop^2</span> dá     <span x-data="qinput('2', null , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="2" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="rijwuogp" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="odgrwghp" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#rijwuogp', {
+          tippy('#odgrwghp', {
               content: "cos θ é proporcional a qual harmônico esférico?",
               theme: "qhint",
               maxWidth: 250,
@@ -3768,7 +3768,7 @@ a_{l,m}(r) = \int_0^\pi Z_l^{m*}(\theta)\,b_m(r,\theta)\,\sin\theta\,\dd\theta
 <p>A condição sobre <span class="math inline">a</span> é     <span x-data="qselect('a > 0', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>a = 1</option><option>qualquer a real</option><option>a &gt; 0</option><option>a &lt; 0</option>      </select>
+        <option disabled="">???</option><option>qualquer a real</option><option>a &lt; 0</option><option>a &gt; 0</option><option>a = 1</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -3776,11 +3776,11 @@ a_{l,m}(r) = \int_0^\pi Z_l^{m*}(\theta)\,b_m(r,\theta)\,\sin\theta\,\dd\theta
       <span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-transition.delay.200ms="">a &gt; 0</span></span> e <span class="math inline">b =</span>     <span class="qlatex" x-data="qlatex" data-gate="" data-answers="[&quot;\\pi&quot;]" data-vars="[]" data-check="auto" data-tol="0.002" data-show="\pi" data-msg-syntax="Não consegui ler a expressão. Confira os parênteses e os comandos." data-msg-var="Este símbolo não era esperado na resposta:">
     <span class="qinput__container qlatex__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="8" x-model="draft" x-on:change="submit()" placeholder="???" title="Digite a resposta em LaTeX ou em notação comum e aperte Enter" spellcheck="false" autocomplete="off" autocapitalize="off">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="oywmdeiw" class="qinput__tooltip">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="qnihrtxd" class="qinput__tooltip">
             <span class="pulse">?</span>
           </span>
           <script>
-          tippy('#oywmdeiw', {
+          tippy('#qnihrtxd', {
               content: "A integral de ψ ao quadrado sai π/b.",
               theme: "qhint",
               maxWidth: 250,
@@ -3870,7 +3870,7 @@ a_{l,m}(r) = \int_0^\pi Z_l^{m*}(\theta)\,b_m(r,\theta)\,\sin\theta\,\dd\theta
 <p>Só aparecem <span class="math inline">m =</span>     <span x-data="qselect('+1 e −1', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>0</option><option>+1</option><option>0, +1 e −1</option><option>+1 e −1</option>      </select>
+        <option disabled="">???</option><option>+1</option><option>+1 e −1</option><option>0, +1 e −1</option><option>0</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -3878,7 +3878,7 @@ a_{l,m}(r) = \int_0^\pi Z_l^{m*}(\theta)\,b_m(r,\theta)\,\sin\theta\,\dd\theta
       <span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-transition.delay.200ms="">+1 e −1</span></span>, com <span class="math inline">b_{-1} =</span>     <span x-data="qselect('−b₁', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>0</option><option>b₁</option><option>−b₁</option><option>i b₁</option>      </select>
+        <option disabled="">???</option><option>b₁</option><option>−b₁</option><option>0</option><option>i b₁</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -3988,7 +3988,7 @@ a_{l,m}(r) = \int_0^\pi Z_l^{m*}(\theta)\,b_m(r,\theta)\,\sin\theta\,\dd\theta
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\frac{r\,e^{-r/2a}}{4a^{5/2}\sqrt3}</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">-\frac{r\,e^{-r/2a}}{8a^{5/2}}</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">-\frac{r\,e^{-r/2a}}{4a^{5/2}\sqrt3}</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\frac{i\,r\,e^{-r/2a}}{4a^{5/2}\sqrt3}</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\frac{r\,e^{-r/2a}}{4a^{5/2}\sqrt3}</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\frac{i\,r\,e^{-r/2a}}{4a^{5/2}\sqrt3}</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">-\frac{r\,e^{-r/2a}}{4a^{5/2}\sqrt3}</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">-\frac{r\,e^{-r/2a}}{8a^{5/2}}</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -4255,12 +4255,12 @@ m = -s,\; -s+1,\; \dots,\; s-1,\; s
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span></span><span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-text="correctAnswer[0]" x-cloak="" x-transition.delay.200ms=""></span></span> estados de spin, e <span class="math inline">\Sop^2</span> vale     <span x-data="qinput('3.75|15/4|3,75', null , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="4" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="whmuirmy" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="rnibezri" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#whmuirmy', {
+          tippy('#rnibezri', {
               content: "s(s + 1)",
               theme: "qhint",
               maxWidth: 250,
@@ -4434,13 +4434,13 @@ W = -\mathcal M\cdot\mathbf B
 <p><span class="aposref">na versão explicada: (5.187)</span></p>
 <div class="exercicio">
 <p><span class="lista">Lista 9 · Exercício 5</span> A matriz (<a href="#eq-5-188" class="quarto-xref">Eq.&nbsp;<span>5.188</span></a>) representa <span class="math inline">\Sop_u</span> na base de autovetores de <span class="math inline">\Sop_z</span>, para spin 1/2. Cada item está numa página.</p>
-<p>O passo a passo logo abaixo do exercício resolve o item a, por isso está trancado. A chave: os autovalores de <span class="math inline">\Sop_u</span> são     <span class="qselectm" x-data="qselectmath" data-gate="g-l9q5" data-correct="0">
+<p>O passo a passo logo abaixo do exercício resolve o item a, por isso está trancado. A chave: os autovalores de <span class="math inline">\Sop_u</span> são     <span class="qselectm" x-data="qselectmath" data-gate="g-l9q5" data-correct="2">
     <span class="qinput__container qselectm__container" x-show="questionVisibility" x-transition="">
       <span class="qselectm__wrap" x-on:click.outside="open = false" x-on:keydown.escape="open = false">
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\pm\frac{\hbar}{2}</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\pm\frac{\hbar}{2}\cos\theta</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">\pm\hbar</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">0 \text{ e } \hbar</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\pm\frac{\hbar}{2}\cos\theta</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">0 \text{ e } \hbar</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">\pm\frac{\hbar}{2}</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\pm\hbar</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -4536,13 +4536,13 @@ b &amp;= a\,e^{i\phi}\,\frac{2\sin^2(\theta/2)}{2\sin(\theta/2)\cos(\theta/2)}\\
 <section id="b-autovetores-de-sx-sy-e-sz" class="level6 step" :class="{ active: current === 1, prev: current > 1 }">
 <h6 class="anchored" data-anchor-id="b-autovetores-de-sx-sy-e-sz">b) Autovetores de Sx, Sy e Sz</h6>
 <p><strong>b.</strong> A partir do item a, determine os autovetores de <span class="math inline">\Sop_x</span>, <span class="math inline">\Sop_y</span> e <span class="math inline">\Sop_z</span>.</p>
-<p><span class="math inline">\ket{+}_y</span> corresponde a <span class="math inline">\theta = \pi/2</span> e <span class="math inline">\phi =</span>     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="2">
+<p><span class="math inline">\ket{+}_y</span> corresponde a <span class="math inline">\theta = \pi/2</span> e <span class="math inline">\phi =</span>     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="3">
     <span class="qinput__container qselectm__container" x-show="questionVisibility" x-transition="">
       <span class="qselectm__wrap" x-on:click.outside="open = false" x-on:keydown.escape="open = false">
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\pi</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">0</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">\frac{\pi}{2}</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\frac{3\pi}{2}</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\frac{3\pi}{2}</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">0</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">\pi</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\frac{\pi}{2}</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -4607,7 +4607,7 @@ b &amp;= a\,e^{i\phi}\,\frac{2\sin^2(\theta/2)}{2\sin(\theta/2)\cos(\theta/2)}\\
 <p><span class="math inline">\ket{-}_x</span> fica na esfera de Bloch no ponto     <span x-data="qselect('do semieixo −x', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>do semieixo −x</option><option>do semieixo −y</option><option>do semieixo +x</option><option>do polo sul</option>      </select>
+        <option disabled="">???</option><option>do semieixo +x</option><option>do semieixo −x</option><option>do semieixo −y</option><option>do polo sul</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -4615,7 +4615,7 @@ b &amp;= a\,e^{i\phi}\,\frac{2\sin^2(\theta/2)}{2\sin(\theta/2)\cos(\theta/2)}\\
       <span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-transition.delay.200ms="">do semieixo −x</span></span>. O ângulo, na esfera de Bloch, entre <span class="math inline">\ket{+}_z</span> e <span class="math inline">\ket{+}_x</span> é     <span x-data="qselect('90°', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>45°</option><option>90°</option><option>0°</option><option>180°</option>      </select>
+        <option disabled="">???</option><option>45°</option><option>0°</option><option>180°</option><option>90°</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -4767,42 +4767,42 @@ b = a\,e^{i\phi}\,\frac{1 - \cos\theta}{\sin\theta} = a\,e^{i\phi}\,\frac{2\sin^
 <div>
 <div>
 <div class="qmulti__stem" :class="answer === '3' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
-        <label for="oqsenhhfgo">
+        <label for="hwospuwylt">
 <div>
 <p>o polo sul</p>
 </div>
 </label>
-    <input type="radio" class="form-check-input" id="oqsenhhfgo" value="3" x-model="answer" :disabled="isAnswerCorrect" name="fginwkdnbt" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
-    </div>
-</div>
-<div>
-<div class="qmulti__stem" :class="answer === '2' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
-        <label for="hkzizjohzv">
-<div>
-<p>o semieixo <span class="math inline">-x</span></p>
-</div>
-</label>
-    <input type="radio" class="form-check-input" id="hkzizjohzv" value="2" x-model="answer" :disabled="isAnswerCorrect" name="fginwkdnbt" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
+    <input type="radio" class="form-check-input" id="hwospuwylt" value="3" x-model="answer" :disabled="isAnswerCorrect" name="xbfuawxequ" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
     </div>
 </div>
 <div>
 <div class="qmulti__stem" :class="answer === '1' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
-        <label for="snpsjazrtr">
+        <label for="reurnlozmw">
 <div>
 <p>o semieixo <span class="math inline">+y</span></p>
 </div>
 </label>
-    <input type="radio" class="form-check-input" id="snpsjazrtr" value="1" x-model="answer" :disabled="isAnswerCorrect" name="fginwkdnbt" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
+    <input type="radio" class="form-check-input" id="reurnlozmw" value="1" x-model="answer" :disabled="isAnswerCorrect" name="xbfuawxequ" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
     </div>
 </div>
 <div>
 <div class="qmulti__stem" :class="isAnswerCorrect &amp;&amp; 'qmulti__correct'">
-        <label for="rwgdnupwfc">
+        <label for="orpaguselr">
 <div>
 <p>o semieixo <span class="math inline">-y</span></p>
 </div>
 </label>
-    <input type="radio" class="form-check-input" id="rwgdnupwfc" value="0" x-model="answer" :disabled="isAnswerCorrect" name="fginwkdnbt" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';isAnswerCorrect=true">
+    <input type="radio" class="form-check-input" id="orpaguselr" value="0" x-model="answer" :disabled="isAnswerCorrect" name="xbfuawxequ" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';isAnswerCorrect=true">
+    </div>
+</div>
+<div>
+<div class="qmulti__stem" :class="answer === '2' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
+        <label for="ksjccxynim">
+<div>
+<p>o semieixo <span class="math inline">-x</span></p>
+</div>
+</label>
+    <input type="radio" class="form-check-input" id="ksjccxynim" value="2" x-model="answer" :disabled="isAnswerCorrect" name="xbfuawxequ" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
     </div>
 </div>
 </div>
@@ -4929,7 +4929,7 @@ W = -\mathcal M\cdot\mathbf B_0 = -\mathcal M_zB_0 = -\gamma B_0J_z
 <p>O passo a passo logo abaixo faz essa conta (com <span class="math inline">\phi + \omega_0t</span> no lugar de <span class="math inline">\phi</span>; para o exercício, tome <span class="math inline">t = 0</span>), por isso está trancado. A chave: com o spinor <span class="math inline">(a, b)</span>, <span class="math inline">\langle\Sop_x\rangle = \frac\hbar2\,(a^*b + b^*a)</span>, e <span class="math inline">a^*b + b^*a =</span>     <span x-data="qselect('2 Re(a* b)', 'g-l9q6')" data-gate="g-l9q6">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>2 Re(a* b)</option><option>0</option><option>2 Im(a* b)</option><option>a* b</option>      </select>
+        <option disabled="">???</option><option>0</option><option>2 Re(a* b)</option><option>a* b</option><option>2 Im(a* b)</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -5132,7 +5132,7 @@ W = -\mathcal M\cdot\mathbf B_0 = -\mathcal M_zB_0 = -\gamma B_0J_z
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\cos\frac{\omega_0t}{2}\ket{+}+e^{i\omega_0t}\sin\frac{\omega_0t}{2}\ket{-}</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\cos(\omega_0t)\ket{+}+\sin(\omega_0t)\ket{-}</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">e^{-i\omega_0t/2}\ket{+}</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\cos\frac{\omega_0t}{2}\ket{+}+\sin\frac{\omega_0t}{2}\ket{-}</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\cos(\omega_0t)\ket{+}+\sin(\omega_0t)\ket{-}</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">e^{-i\omega_0t/2}\ket{+}</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">\cos\frac{\omega_0t}{2}\ket{+}+e^{i\omega_0t}\sin\frac{\omega_0t}{2}\ket{-}</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\cos\frac{\omega_0t}{2}\ket{+}+\sin\frac{\omega_0t}{2}\ket{-}</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -5201,12 +5201,12 @@ W = -\mathcal M\cdot\mathbf B_0 = -\mathcal M_zB_0 = -\gamma B_0J_z
 <p><span class="math inline">\mathcal P_{\Sop_z}(+\hbar/2) =</span>     <span x-data="qinput('0.75|3/4|0,75', null , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="5" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="mlpguvio" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="ijnuognp" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#mlpguvio', {
+          tippy('#ijnuognp', {
               content: "cos²(ω₀t/2)",
               theme: "qhint",
               maxWidth: 250,
@@ -5216,11 +5216,11 @@ W = -\mathcal M\cdot\mathbf B_0 = -\mathcal M_zB_0 = -\gamma B_0J_z
           </span><span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-text="correctAnswer[0]" x-cloak="" x-transition.delay.200ms=""></span></span>, <span class="math inline">\;\mathcal P_{\Sop_x}(+\hbar/2) =</span>     <span class="qlatex" x-data="qlatex" data-gate="" data-answers="[&quot;\\frac{2+\\sqrt3}{4}&quot;]" data-vars="[]" data-check="auto" data-tol="0.005" data-show="\frac{2+\sqrt3}{4}" data-msg-syntax="Não consegui ler a expressão. Confira os parênteses e os comandos." data-msg-var="Este símbolo não era esperado na resposta:">
     <span class="qinput__container qlatex__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="18" x-model="draft" x-on:change="submit()" placeholder="???" title="Digite a resposta em LaTeX ou em notação comum e aperte Enter" spellcheck="false" autocomplete="off" autocapitalize="off">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="ugssugwy" class="qinput__tooltip">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="yadaeenq" class="qinput__tooltip">
             <span class="pulse">?</span>
           </span>
           <script>
-          tippy('#ugssugwy', {
+          tippy('#yadaeenq', {
               content: "[1 + sin(ω₀t)]/2",
               theme: "qhint",
               maxWidth: 250,
@@ -5289,13 +5289,13 @@ W = -\mathcal M\cdot\mathbf B_0 = -\mathcal M_zB_0 = -\gamma B_0J_z
 <section id="d-quando-sx-é-previsto-com-certeza" class="level6 step" :class="{ active: current === 3, prev: current > 3 }">
 <h6 class="anchored" data-anchor-id="d-quando-sx-é-previsto-com-certeza">d) Quando Sx é previsto com certeza</h6>
 <p><strong>d.</strong> No caso da medida de <span class="math inline">\Sop_x</span>, qual relação deve existir entre <span class="math inline">B_0</span> e <span class="math inline">t</span> para que o resultado seja previsto com exatidão?</p>
-<p><span class="math inline">|\omega_0|t =</span>     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="1">
+<p><span class="math inline">|\omega_0|t =</span>     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="0">
     <span class="qinput__container qselectm__container" x-show="questionVisibility" x-transition="">
       <span class="qselectm__wrap" x-on:click.outside="open = false" x-on:keydown.escape="open = false">
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">(2n+1)\pi</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\frac{(2n+1)\pi}{2}</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">n\pi</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">2n\pi</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\frac{(2n+1)\pi}{2}</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">(2n+1)\pi</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">2n\pi</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">n\pi</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -5395,33 +5395,33 @@ W = -\mathcal M\cdot\mathbf B_0 = -\mathcal M_zB_0 = -\gamma B_0J_z
 <hr class="hr-text" data-content="?">
 <div>
 <div>
-<div class="qmulti__stem" :class="answer === '1' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
-        <label for="dlpydzalno">
-<div>
-<p>Porque o estado inicial <span class="math inline">\ket+</span> é autoestado de <span class="math inline">\Sop_y</span>.</p>
-</div>
-</label>
-    <input type="radio" class="form-check-input" id="dlpydzalno" value="1" x-model="answer" :disabled="isAnswerCorrect" name="okkwcvmxfz" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
-    </div>
-</div>
-<div>
-<div class="qmulti__stem" :class="answer === '2' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
-        <label for="bozgayjvkf">
-<div>
-<p>Porque o spin não se move: ele está alinhado com o campo.</p>
-</div>
-</label>
-    <input type="radio" class="form-check-input" id="bozgayjvkf" value="2" x-model="answer" :disabled="isAnswerCorrect" name="okkwcvmxfz" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
-    </div>
-</div>
-<div>
 <div class="qmulti__stem" :class="isAnswerCorrect &amp;&amp; 'qmulti__correct'">
-        <label for="ktkctwxikg">
+        <label for="lvnroovodf">
 <div>
 <p>Porque <span class="math inline">\Sop_y</span> comuta com o hamiltoniano <span class="math inline">\hat H = \omega_0\Sop_y</span>: é uma constante de movimento.</p>
 </div>
 </label>
-    <input type="radio" class="form-check-input" id="ktkctwxikg" value="0" x-model="answer" :disabled="isAnswerCorrect" name="okkwcvmxfz" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';isAnswerCorrect=true">
+    <input type="radio" class="form-check-input" id="lvnroovodf" value="0" x-model="answer" :disabled="isAnswerCorrect" name="dmcfrtizgp" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';isAnswerCorrect=true">
+    </div>
+</div>
+<div>
+<div class="qmulti__stem" :class="answer === '1' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
+        <label for="kffmubijof">
+<div>
+<p>Porque o estado inicial <span class="math inline">\ket+</span> é autoestado de <span class="math inline">\Sop_y</span>.</p>
+</div>
+</label>
+    <input type="radio" class="form-check-input" id="kffmubijof" value="1" x-model="answer" :disabled="isAnswerCorrect" name="dmcfrtizgp" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
+    </div>
+</div>
+<div>
+<div class="qmulti__stem" :class="answer === '2' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
+        <label for="mjvvtfwkjm">
+<div>
+<p>Porque o spin não se move: ele está alinhado com o campo.</p>
+</div>
+</label>
+    <input type="radio" class="form-check-input" id="mjvvtfwkjm" value="2" x-model="answer" :disabled="isAnswerCorrect" name="dmcfrtizgp" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
     </div>
 </div>
 </div>
@@ -5650,24 +5650,24 @@ V_{\text{ef}}(r) = V(r) + \frac{L^2}{2\mu r^2}
 [\Lop_i,\hat R_j] = i\hbar\,\epsilon_{ijk}\hat R_k, \qquad [\Lop_i,\hat P_j] = i\hbar\,\epsilon_{ijk}\hat P_k, \qquad [\Lop_i,\hat{\mathbf R}^2] = [\Lop_i,\hat{\mathbf P}^2] = [\Lop_i,\hat{\mathbf R}\cdot\hat{\mathbf P}] = 0
 </span> onde <span class="math inline">\epsilon_{ijk}</span> vale <span class="math inline">0</span> se dois índices são iguais, <span class="math inline">+1</span> para permutação par de <span class="math inline">(x,y,z)</span> e <span class="math inline">-1</span> para permutação ímpar (soma implícita em <span class="math inline">k</span>).</p>
 <p>Este exercício justifica, em linguagem de operadores, a frase acima: <span class="math inline">\Lop</span> comuta com <span class="math inline">\hat{\mathbf P}^2</span> (a energia cinética) e com qualquer função de <span class="math inline">\hat{\mathbf R}^2 = r^2</span> (como <span class="math inline">V(r)</span>), então comuta com <span class="math inline">\hat H</span>.</p>
-<p><strong>Confira.</strong> <span class="math inline">[\Lop_z,\hat X] =</span>     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="0">
+<p><strong>Confira.</strong> <span class="math inline">[\Lop_z,\hat X] =</span>     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="3">
     <span class="qinput__container qselectm__container" x-show="questionVisibility" x-transition="">
       <span class="qselectm__wrap" x-on:click.outside="open = false" x-on:keydown.escape="open = false">
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">i\hbar\hat Y</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">0</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">-i\hbar\hat Y</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">i\hbar\hat Z</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">-i\hbar\hat Y</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">i\hbar\hat Z</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">0</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">i\hbar\hat Y</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
     <span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-cloak="" x-transition.delay.200ms=""><span class="math inline">i\hbar\hat Y</span></span>
-    </span> e <span class="math inline">[\Lop_z,\hat P_z] =</span>     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="0">
+    </span> e <span class="math inline">[\Lop_z,\hat P_z] =</span>     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="3">
     <span class="qinput__container qselectm__container" x-show="questionVisibility" x-transition="">
       <span class="qselectm__wrap" x-on:click.outside="open = false" x-on:keydown.escape="open = false">
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">0</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">i\hbar\hat P_z</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">-i\hbar\hat P_y</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">i\hbar\hat P_x</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">-i\hbar\hat P_y</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">i\hbar\hat P_x</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">i\hbar\hat P_z</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">0</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -5926,12 +5926,12 @@ u_{k,l}(0) = 0
 <p><strong>Confira.</strong> Num potencial central qualquer, um nível com <span class="math inline">l = 3</span> é pelo menos     <span x-data="qinput('7', null , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="2" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="rleyhepc" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="uetwauyy" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#rleyhepc', {
+          tippy('#uetwauyy', {
               content: "2l + 1",
               theme: "qhint",
               maxWidth: 250,
@@ -6025,12 +6025,12 @@ M = m_1 + m_2
 <p><strong>Confira.</strong> No hidrogênio, <span class="math inline">m_p\approx1836\,m_e</span>. Então <span class="math inline">\mu/m_e\approx</span>     <span x-data="qinput('0.99946', 0.0003 , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="7" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="ilnxomno" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="vslpgsju" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#ilnxomno', {
+          tippy('#vslpgsju', {
               content: "1836/1837",
               theme: "qhint",
               maxWidth: 250,
@@ -6040,7 +6040,7 @@ M = m_1 + m_2
           </span><span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-text="correctAnswer[0]" x-cloak="" x-transition.delay.200ms=""></span></span> (4 casas decimais), e a massa reduzida é     <span x-data="qselect('um pouco menor que a do elétron', '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <select class="qselect__select" x-model="answer">
-        <option disabled="">???</option><option>um pouco menor que a do elétron</option><option>a do próton</option><option>um pouco maior que a do elétron</option><option>a média das duas massas</option>      </select>
+        <option disabled="">???</option><option>a do próton</option><option>um pouco maior que a do elétron</option><option>um pouco menor que a do elétron</option><option>a média das duas massas</option>      </select>
       <span class="qinput__warning" x-show="wrong" x-transition="" x-cloak="">
         <span :class="{ 'shake-head': isShakeHead }">x</span>
       </span>
@@ -6783,12 +6783,12 @@ g_n = \sum_{l=0}^{n-1}(2l + 1) = 2\frac{(n-1)n}{2} + n = n^2
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span></span><span :class="attempt === 1 ? 'q__answer_first_try' : 'q__answer'" x-show="answerVisibility" x-text="correctAnswer[0]" x-cloak="" x-transition.delay.200ms=""></span></span> subcamadas. Com <span class="math inline">E_I\simeq13{,}6</span> eV, a energia do nível <span class="math inline">n = 2</span> é     <span x-data="qinput('-3.4', 0.05 , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="5" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="nlobzcfc" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="vozcdxqg" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#nlobzcfc', {
+          tippy('#vozcdxqg', {
               content: "−13,6/4; use o sinal de menos do teclado",
               theme: "qhint",
               maxWidth: 250,
@@ -6830,33 +6830,33 @@ g_n = \sum_{l=0}^{n-1}(2l + 1) = 2\frac{(n-1)n}{2} + n = n^2
 </div>
 <div>
 <div>
-<div class="qmulti__stem" :class="answer === '2' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
-        <label for="fefeijbpvm">
-<div>
-<p>não é degenerescência: os estados têm energias ligeiramente diferentes por causa do spin.</p>
-</div>
-</label>
-    <input type="radio" class="form-check-input" id="fefeijbpvm" value="2" x-model="answer" :disabled="isAnswerCorrect" name="nzwlmcltul" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
-    </div>
-</div>
-<div>
-<div class="qmulti__stem" :class="answer === '1' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
-        <label for="zvmflrhzic">
-<div>
-<p>essencial: vem da invariância por rotação, e vale para qualquer potencial central.</p>
-</div>
-</label>
-    <input type="radio" class="form-check-input" id="zvmflrhzic" value="1" x-model="answer" :disabled="isAnswerCorrect" name="nzwlmcltul" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
-    </div>
-</div>
-<div>
 <div class="qmulti__stem" :class="isAnswerCorrect &amp;&amp; 'qmulti__correct'">
-        <label for="hanrnlcrwf">
+        <label for="drwbumtllg">
 <div>
 <p>acidental: são equações radiais diferentes (<span class="math inline">l = 0</span> e <span class="math inline">l = 1</span>) com o mesmo autovalor, uma propriedade do potencial <span class="math inline">1/r</span>.</p>
 </div>
 </label>
-    <input type="radio" class="form-check-input" id="hanrnlcrwf" value="0" x-model="answer" :disabled="isAnswerCorrect" name="nzwlmcltul" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';isAnswerCorrect=true">
+    <input type="radio" class="form-check-input" id="drwbumtllg" value="0" x-model="answer" :disabled="isAnswerCorrect" name="dchycdacnc" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';isAnswerCorrect=true">
+    </div>
+</div>
+<div>
+<div class="qmulti__stem" :class="answer === '2' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
+        <label for="ikwgleevbl">
+<div>
+<p>não é degenerescência: os estados têm energias ligeiramente diferentes por causa do spin.</p>
+</div>
+</label>
+    <input type="radio" class="form-check-input" id="ikwgleevbl" value="2" x-model="answer" :disabled="isAnswerCorrect" name="dchycdacnc" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
+    </div>
+</div>
+<div>
+<div class="qmulti__stem" :class="answer === '1' &amp;&amp; isAnswered &amp;&amp; 'qmulti__wrong'">
+        <label for="xpicpammxu">
+<div>
+<p>essencial: vem da invariância por rotação, e vale para qualquer potencial central.</p>
+</div>
+</label>
+    <input type="radio" class="form-check-input" id="xpicpammxu" value="1" x-model="answer" :disabled="isAnswerCorrect" name="dchycdacnc" x-on:click="attempt++; isAnswered = true; isAnswerCorrect = answer === '0';">
     </div>
 </div>
 </div>
@@ -6977,13 +6977,13 @@ l = 4 &amp; \leftrightarrow &amp; g\\
 <h6 class="anchored" data-anchor-id="onde-o-elétron-mais-provavelmente-está">2. Onde o elétron mais provavelmente está</h6>
 <p>A densidade de probabilidade <strong>radial</strong> é <span class="math inline">P(r) = 4\pi r^2|\phi_{1,0,0}|^2 = \dfrac{4}{a_0^3}\,r^2e^{-2r/a_0}</span>. O fator <span class="math inline">r^2</span> vem do volume da casca esférica: ele zera <span class="math inline">P</span> na origem, embora <span class="math inline">|\phi|^2</span> seja máximo lá.</p>
 <p>Derive e iguale a zero: <span class="math inline">\dfrac{\dd}{\dd r}\big(r^2e^{-2r/a_0}\big) = \left(2r - \dfrac{2r^2}{a_0}\right)e^{-2r/a_0} = 0</span>.</p>
-<p>O máximo fica em <span class="math inline">r =</span>     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="1">
+<p>O máximo fica em <span class="math inline">r =</span>     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="2">
     <span class="qinput__container qselectm__container" x-show="questionVisibility" x-transition="">
       <span class="qselectm__wrap" x-on:click.outside="open = false" x-on:keydown.escape="open = false">
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">2a_0</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">a_0</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">0</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\frac{a_0}{2}</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">0</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\frac{a_0}{2}</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">a_0</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">2a_0</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -6998,12 +6998,12 @@ l = 4 &amp; \leftrightarrow &amp; g\\
 <p>Faça a conta: <span class="math inline">\langle r\rangle = \kappa\,a_0</span> com <span class="math inline">\kappa =</span>     <span x-data="qinput('1.5|3/2|1,5', null , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="4" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="fuwzcaor" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="vluqciws" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#fuwzcaor', {
+          tippy('#vluqciws', {
               content: "4 × 6 / 16",
               theme: "qhint",
               maxWidth: 250,
@@ -7103,6 +7103,87 @@ r = r_n = n^2a_0
     el.classList.remove("math");
     el.classList.add("math-rendered");
   }
+})();
+
+// Equation numbers. KaTeX pins \tag at the right edge of the equation's box,
+// so when the formula and its number don't both fit (a long formula, a narrow
+// phone screen) the number lands on top of the formula. Those equations get
+// the class "katex-wide", and theme.scss puts their number right after the
+// formula; the box then scrolls sideways if needed. A ResizeObserver redoes
+// the check when the screen width changes and when a hidden equation appears
+// (gates, step-by-step pages).
+(function () {
+  if (!window.ResizeObserver) return;
+  var GAP = 16;
+  function fit(d) {
+    var html = d.querySelector(":scope > .katex > .katex-html");
+    if (!html) return;
+    var tag = html.querySelector(":scope > .katex-tag, :scope > .tag");
+    var W = d.clientWidth;
+    if (!tag || !W) return;
+    var w = 0;
+    for (var i = 0; i < html.children.length; i++) {
+      if (html.children[i] !== tag) w += html.children[i].getBoundingClientRect().width;
+    }
+    var t = tag.getBoundingClientRect().width;
+    // centered formula of width w; number of width t at the right edge
+    d.classList.toggle("katex-wide", w + 2 * (t + GAP) > W);
+  }
+  var ro = new ResizeObserver(function (entries) {
+    entries.forEach(function (e) { fit(e.target); });
+  });
+  document.querySelectorAll(".katex-display").forEach(function (d) {
+    if (d.querySelector(".katex-tag, .tag")) ro.observe(d);
+  });
+})();
+</script>
+<script>
+// Keeps wide content inside the text column (mostly an issue on phones), so the
+// page itself never scrolls sideways. Display equations are handled by CSS in
+// theme.scss (.katex-display scrolls); this file covers the other two cases.
+(function () {
+  // 1. Tables: each one goes in a box that scrolls sideways when it is too wide.
+  document.querySelectorAll("main table").forEach(function (t) {
+    if (t.parentElement.classList.contains("table-scroll")) return;
+    var box = document.createElement("div");
+    box.className = "table-scroll";
+    t.parentElement.insertBefore(box, t);
+    box.appendChild(t);
+  });
+
+  // 2. Inline formulas: KaTeX can break a formula only at top-level relations
+  //    and operators, so a long \left[ ... \right] can be wider than its line.
+  //    Only those formulas get .katex-inline-wide (they scroll inside their
+  //    own space); doing it to every formula would move them off the baseline.
+  //    The check runs again when widths change or a hidden formula appears.
+  if (!window.ResizeObserver) return;
+  function blockOf(k) { return k.closest("p, li, td, th, dd, figcaption, div"); }
+  function fit(k) {
+    var block = blockOf(k);
+    var html = k.querySelector(".katex-html");
+    if (!block || !html || !block.clientWidth) return;
+    // The formula can wrap between its pieces, so only a single piece wider
+    // than the line is a problem. (Pieces keep their natural size even when
+    // the formula is narrowed; scrollWidth is 0 for inline elements.)
+    var w = 0;
+    for (var i = 0; i < html.children.length; i++) w = Math.max(w, html.children[i].getBoundingClientRect().width);
+    k.classList.toggle("katex-inline-wide", w > block.clientWidth);
+  }
+  var ro = new ResizeObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.target.classList.contains("katex")) fit(e.target);
+      else e.target.__qFormulas.forEach(fit);
+    });
+  });
+  document.querySelectorAll("main .katex").forEach(function (k) {
+    if (k.closest(".katex-display")) return;
+    ro.observe(k);
+    var block = blockOf(k);
+    if (block) {
+      if (!block.__qFormulas) { block.__qFormulas = []; ro.observe(block); }
+      block.__qFormulas.push(k);
+    }
+  });
 })();
 </script>
 <script>
