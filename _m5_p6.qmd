@@ -477,3 +477,63 @@ $$
 \end{aligned}
 $$
 :::
+
+:::::: {.exercicio}
+[Lista 10 · Exercício 1]{.lista} Duas partículas de massa $m$ estão ligadas às extremidades de uma haste rígida sem massa de comprimento $a$. O sistema é livre para rodar em torno do centro (porém o centro é fixo). Cada item está numa página.
+
+::::: {.pagebypage}
+###### a) As energias do rotor rígido
+
+**a.** Demonstre que as energias permitidas desse **rotor rígido** são
+$$
+E_l = \frac{\hbar^2\,l(l+1)}{ma^2}, \qquad l = 0, 1, 2, \dots
+$$
+(Sugestão da lista: expresse a energia em termos do momento angular.)
+
+O momento de inércia é $I = \kappa\,ma^2$ com $\kappa =$ {{< qinput 1/2|0.5|0,5 size=4 >}}. O primeiro nível excitado tem $E_1 = \kappa'\,\dfrac{\hbar^2}{ma^2}$ com $\kappa' =$ {{< qinput 2 >}}
+
+::: {.qsolution}
+1. **O clássico.** Cada partícula está a $a/2$ do centro. Girando com velocidade angular $\omega$, cada uma tem velocidade $v = \omega a/2$. Não há energia potencial (a haste é rígida e o centro, fixo), então a energia é só cinética:
+   $$
+   E = 2\cdot\frac12m\Big(\frac{\omega a}{2}\Big)^2 = \frac12\Big(\frac{ma^2}{2}\Big)\omega^2 = \frac12I\omega^2, \qquad I = 2m\Big(\frac a2\Big)^2 = \frac{ma^2}{2}
+   $$
+2. **Em termos do momento angular.** Com $L = I\omega$:
+   $$
+   E = \frac{L^2}{2I} = \frac{\mathbf L^2}{ma^2}
+   $$
+   Visto com as ferramentas desta seção: a partícula relativa tem massa reduzida $\mu = \frac{m\cdot m}{2m} = \frac m2$ e fica sempre a $|\mathbf r| = a$ do centro. O movimento radial está congelado e sobra só o termo centrífugo, $\frac{\mathbf L^2}{2\mu a^2} = \frac{\mathbf L^2}{ma^2}$: o mesmo resultado.
+3. **O quântico.** O hamiltoniano é $\hat H = \dfrac{\Lop^2}{ma^2}$. O estado do rotor é dado só pela direção $(\theta,\phi)$ da haste, e $\Lop^2$ age nas funções de $(\theta,\phi)$ com autovalores $l(l+1)\hbar^2$, $l = 0, 1, 2, \dots$ (inteiros, porque é um momento angular orbital: @sec-orbital). Então
+   $$
+   E_l = \frac{l(l+1)\hbar^2}{ma^2}
+   $$
+   Com $l = 1$, $E_1 = 2\hbar^2/ma^2$.
+:::
+
+###### b) As autofunções
+
+**b.** Quais são as autofunções normalizadas para esse sistema?
+
+$\psi_{l,m}(\theta,\phi) =$ {{< qselect "Y_l^m(\theta,\phi);; R_{k,l}(r)\,Y_l^m(\theta,\phi);; \frac{1}{\sqrt{2\pi}}e^{im\phi};; P_l(\cos\theta)" latex=true >}}
+
+::: {.qsolution}
+1. **As variáveis.** Com o centro fixo e a haste rígida, a única coisa que muda é a direção da haste: a função de onda é uma função de $(\theta,\phi)$, sem parte radial.
+2. **Autofunções de $\Lop^2$.** Como $\hat H\propto\Lop^2$, as autofunções de $\hat H$ são as de $\Lop^2$. Escolhendo também autofunções de $\Lop_z$, elas são os harmônicos esféricos:
+   $$
+   \psi_{l,m}(\theta,\phi) = Y_l^m(\theta,\phi), \qquad m = -l, \dots, l
+   $$
+3. **Normalização.** Já vem pronta: $\int|Y_l^m|^2\sin\theta\,\dd\theta\,\dd\phi = 1$, por (@eq-5-122).
+:::
+
+###### c) A degenerescência
+
+**c.** Qual é a degenerescência do $n$-ésimo nível de energia?
+
+O nível $E_l$ tem degenerescência {{< qselect "2l+1;; l+1;; l^2;; (l+1)^2" latex=true >}}. Com $l = 3$, isso dá {{< qinput 7 >}} estados.
+
+::: {.qsolution}
+1. **$E$ não depende de $m$.** $\hat H$ só contém $\Lop^2$, então os $2l + 1$ estados $Y_l^m$ com $m = -l,\dots,l$ têm a mesma energia $E_l$. Níveis com $l$ diferentes têm energias diferentes, porque $l(l+1)$ cresce com $l$.
+2. **A degenerescência** do nível $E_l$ é $g_l = 2l + 1$. É a degenerescência essencial da @sec-potencial-central, sem nenhuma acidental.
+3. **Contando do primeiro nível.** Se o $n$-ésimo nível é contado a partir de $n = 1$ (o fundamental, $l = 0$), então $l = n - 1$ e $g = 2n - 1$.
+:::
+:::::
+::::::

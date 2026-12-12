@@ -6,7 +6,7 @@ Este capítulo reescreve o **Módulo 5** da apostila: as seções vão de 5.1 a 
 
 As duas numerações coincidem até a (5.27). A versão explicada incorporou ao texto as equações (5.28)–(5.32) (a fórmula de Bhaskara para $j$), então a partir da (5.33) o número dela é 5 a menos que o da apostila.
 
-**Exercícios deste capítulo.** As Listas 8 e 9 estão espalhadas pelo texto, cada exercício no lugar onde ele se encaixa (os exercícios opcionais 1 e 2 da Lista 8, sobre partículas em campos eletromagnéticos, ficam no capítulo 4).
+**Exercícios deste capítulo.** As Listas 8, 9 e 10 estão espalhadas pelo texto, cada exercício no lugar onde ele se encaixa (os exercícios opcionais 1 e 2 da Lista 8, sobre partículas em campos eletromagnéticos, ficam no capítulo 4).
 
 **O mapa do módulo.**
 

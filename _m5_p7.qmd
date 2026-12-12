@@ -206,6 +206,29 @@ $$ {#eq-5-319}
 
 **Que tipo de espectro esperar.** Olhe o potencial efetivo de novo (o gráfico interativo na @sec-potencial-central, com qualquer $l$). Para $E > 0$, o movimento clássico não é limitado: o espectro é **contínuo** e as autofunções não são normalizáveis. Para $E < 0$, o movimento clássico fica preso entre dois pontos de retorno: o espectro é **discreto** e as autofunções são normalizáveis. Daqui em diante, estados ligados ($E < 0$).
 
+:::: {.exercicio}
+[Lista 10 · Exercício 2]{.lista} A partir da equação radial (@eq-5-318) e das definições $E_I = \dfrac{\mu e^4}{2\hbar^2}$, $a_0 = \dfrac{\hbar^2}{\mu e^2}$, $\rho\equiv\dfrac{r}{a_0}$ e $\lambda_{k,l}\equiv\sqrt{-E_{k,l}/E_I}$:
+
+a. obtenha a equação radial na variável $\rho$, (@eq-5-322);
+b. com $u_{k,l}(\rho) = e^{-\rho\lambda_{k,l}}\,y_{k,l}(\rho)$, obtenha a equação (@eq-5-325) para $y_{k,l}(\rho)$;
+c. expandindo $y_{k,l}(\rho) = \rho^s\sum_{q=0}^\infty c_q\rho^q$, com $c_0\neq0$, e substituindo na equação para $y_{k,l}$, obtenha
+
+$$
+\begin{aligned}
+&[s(s-1) - l(l+1)]\,c_0\,\rho^{s-2}\\
+&\quad+ \sum_{q=1}^\infty\Big\{[(q+s)(q+s-1) - l(l+1)]\,c_q + [-2\lambda_{k,l}(q+s-1) + 2]\,c_{q-1}\Big\}\rho^{q+s-2} = 0
+\end{aligned}
+$$
+
+O exercício é a conta das três subseções seguintes. Cada item é resolvido por um "Passo a passo" do texto, trancado até você responder a pergunta do item:
+
+- **a.** O coeficiente $\dfrac{\hbar^2}{2\mu a_0^2}$ que aparece ao trocar $r$ por $\rho$ vale {{< qselect "E_I;; 2E_I;; \frac{E_I}{2};; \frac{e^2}{a_0}" latex=true gate=g-l10q2a >}}
+- **b.** Se $u = e^{-\lambda\rho}y$, então $u'' =$ {{< qselect "e^{-\lambda\rho}(y'' - 2\lambda y' + \lambda^2y);; e^{-\lambda\rho}(y'' - \lambda y');; e^{-\lambda\rho}(y'' + 2\lambda y' + \lambda^2y);; e^{-\lambda\rho}(y'' - \lambda^2y)" latex=true gate=g-l10q2b >}}
+- **c.** O termo $-2\lambda y'$ contribui para a potência $\rho^{q+s-2}$ com {{< qselect "-2\lambda(q+s-1)\,c_{q-1};; -2\lambda(q+s)\,c_q;; -2\lambda(q+s-1)\,c_q;; -2\lambda(q+s-2)\,c_{q-1}" latex=true gate=g-l10q2c >}}
+
+A potência mais baixa, $\rho^{s-2}$, só vem de $y''$ e de $-l(l+1)y/\rho^2$ (os outros dois termos começam em $\rho^{s-1}$): é o primeiro termo da equação acima, e o resultado está em (@eq-5-331).
+::::
+
 ##### Adimensionalizando
 
 Usamos $a_0$ e $E_I$ como unidades de comprimento e energia:
@@ -230,6 +253,7 @@ $$ {#eq-5-322}
 
 [na versão explicada: (5.317)]{.aposref}
 
+:::: {.qgate name=g-l10q2a}
 ::: {.passo}
 Passo a passo: de (@eq-5-318) para (@eq-5-322)
 
@@ -257,6 +281,7 @@ $$
 \end{aligned}
 $$
 :::
+::::
 
 Vamos resolver por série de potências.
 
@@ -290,6 +315,7 @@ $$ {#eq-5-325}
 
 [na versão explicada: (5.320)]{.aposref}
 
+:::: {.qgate name=g-l10q2b}
 ::: {.passo}
 Passo a passo: de (@eq-5-322) para (@eq-5-325)
 
@@ -307,6 +333,7 @@ y'' - 2\lambda y' + \lambda^2y - \frac{l(l+1)}{\rho^2}y + \frac2\rho y - \lambda
 $$
 Os $\lambda^2y$ se cancelam, e sobra (@eq-5-325).
 :::
+::::
 
 A condição (@eq-5-319) passa para $y$:
 
@@ -376,6 +403,7 @@ $$ {#eq-5-333}
 
 [na versão explicada: (5.328)]{.aposref}
 
+:::: {.qgate name=g-l10q2c}
 ::: {.passo}
 Passo a passo: coletando a potência $\rho^{q+s-2}$
 
@@ -400,6 +428,7 @@ $$
 $$
 e, como $q + s - 1 = q + l$, o da direita é $2\lambda(q+l) - 2 = 2\,[(q+l)\lambda - 1]$. Isso é (@eq-5-333).
 :::
+::::
 
 Fixado $c_0$, a recorrência dá $c_1$, depois $c_2$, e todos os outros. Como $c_q/c_{q-1}\to0$ para $q\to\infty$, a série converge para todo $\rho$. Então, **para qualquer $\lambda$**, temos uma solução de (@eq-5-325) que satisfaz (@eq-5-326). Falta a condição no infinito.
 
@@ -470,6 +499,15 @@ $$ {#eq-5-340}
 
 [na versão explicada: (5.335)]{.aposref}
 
+:::: {.exercicio}
+[Lista 10 · Exercício 3]{.lista} Mostre, a partir da relação de recorrência (@eq-5-339), que a expressão de $c_q$ em função de $c_0$ é (@eq-5-340).
+
+O passo a passo logo abaixo resolve o exercício, por isso está trancado. Para abrir: o produto $\prod_{p=1}^{q}(p + 2l + 1)$ vale {{< qselect "\frac{(q+2l+1)!}{(2l+1)!};; (q+2l+1)!;; \frac{(q+2l)!}{(2l)!};; \frac{(2l+1)!}{(q+2l+1)!}" latex=true gate=g-l10q3 >}}
+
+**Confira** com $k = 3$, $l = 0$: pela recorrência, $c_1/c_0 =$ {{< qinput "-\frac{2}{3}" latex=true tol=0.005 hints="q = 1: −2(3 − 1) / [1 · 2 · 3]" >}}; pela fórmula fechada, $c_2/c_0 =$ {{< qinput "\frac{2}{27}" latex=true tol=0.002 hints="(2/3)² · 2!/0! · 1!/(2! · 3!)" >}} (o mesmo que aplicar a recorrência duas vezes).
+::::
+
+:::: {.qgate name=g-l10q3}
 ::: {.passo}
 Passo a passo: de (@eq-5-339) para (@eq-5-340)
 
@@ -492,6 +530,7 @@ $$
 \end{aligned}
 $$
 :::
+::::
 
 $u_{k,l}(\rho)$ é dada por (@eq-5-324), e $c_0$ é fixado (a menos de uma fase) pela normalização (@eq-5-251), depois de voltar para $r$ com (@eq-5-320). Dividindo $u$ por $r$, obtém-se $R_{k,l}(r)$. Três exemplos:
 
@@ -515,6 +554,15 @@ $$ {#eq-5-343}
 
 (Os índices aqui são $(k, l)$. Na notação $(n, l)$ que vem a seguir, com $n = k + l$, estes são os estados $1s$, $2s$ e $2p$.)
 
+:::: {.exercicio}
+[Lista 10 · Exercício 4]{.lista} Determine explicitamente as funções radiais normalizadas **a.** $R_{2,0}(r)$ e **b.** $R_{1,1}(r)$.
+
+As respostas são (@eq-5-342) e (@eq-5-343). A conta é o passo a passo logo abaixo, trancado. Para abrir: para $k = 2$, $l = 0$, $\lambda_{k,l} =$ {{< qselect "\frac12;; 1;; \frac14;; 2" latex=true gate=g-l10q4 >}}
+
+**Confira.** Para $k = 2$, $l = 0$, a recorrência dá $c_1/c_0 =$ {{< qinput "-\frac12" latex=true tol=0.005 >}}. Na normalização, $\int_0^\infty\left(1 - \frac{r}{2a_0}\right)^2r^2e^{-r/a_0}\,\dd r = \kappa\,a_0^3$ com $\kappa =$ {{< qinput 2 hints="Use ∫ rⁿ e^(−r/a₀) dr = n! a₀ⁿ⁺¹ para n = 2, 3, 4." >}}, e para $R_{1,1}$, $\int_0^\infty\frac{r^2}{a_0^2}\,r^2e^{-r/a_0}\,\dd r = \kappa'\,a_0^3$ com $\kappa' =$ {{< qinput 24 >}}
+::::
+
+:::: {.qgate name=g-l10q4}
 ::: {.passo}
 Passo a passo: construindo $R_{1,0}$ e $R_{2,0}$ do zero
 
@@ -552,6 +600,7 @@ N^2\int_0^\infty\frac{r^2}{a_0^2}\,r^2e^{-r/a_0}\,\dd r &= \frac{N^2}{a_0^2}\cdo
 $$
 Logo $N = \dfrac{1}{2\sqrt6}\,a_0^{-3/2} = (2a_0)^{-3/2}\dfrac{1}{\sqrt3}$, como em (@eq-5-343).
 :::
+::::
 
 #### Ordem de grandeza dos parâmetros atômicos
 
@@ -813,3 +862,159 @@ $$ {#eq-5-358}
 (Com $\rho = r/a_0$: $\frac{\dd}{\dd\rho}\ln f_n = \frac{2n}{\rho} - \frac2n = 0$ dá $\rho = n^2$.) **É o raio da órbita de Bohr** (@eq-5-309) para a energia $E_n$. Confira no gráfico acima com $l = n - 1$: o máximo da curva magenta cai em $\rho = n^2$.
 
 **Confira.** Pelo resultado acima, o máximo da densidade radial do estado $3d$ ($n = 3$, $l = 2$) fica em $r =$ {{< qinput 9 >}} $a_0$.
+
+#### Exercícios: superposições e valores médios
+
+:::::: {.exercicio}
+[Lista 10 · Exercício 5]{.lista} Um átomo de hidrogênio tem, em $t = 0$, a função de onda dada pela superposição de autoestados normalizados de energia $\phi_{n,l,m}(r,\theta,\phi)$
+
+$$
+\psi(r,\theta,\phi,t = 0) = \frac{1}{\sqrt{14}}\big[2\phi_{1,0,0}(r,\theta,\phi) - 3\phi_{2,0,0}(r,\theta,\phi) + \phi_{3,2,2}(r,\theta,\phi)\big]
+$$
+
+Cada item está numa página.
+
+::::: {.pagebypage}
+###### a) Probabilidades de cada nível
+
+**a.** Qual a probabilidade de encontrar o sistema no estado fundamental? E no primeiro excitado? E no segundo excitado? E em outro estado?
+
+$\mathcal P(n = 1) =$ {{< qinput "\frac{2}{7}" latex=true tol=0.002 >}}, $\;\mathcal P(n = 2) =$ {{< qinput "\frac{9}{14}" latex=true tol=0.002 >}}, $\;\mathcal P(n = 3) =$ {{< qinput "\frac{1}{14}" latex=true tol=0.002 >}}, $\;\mathcal P(\text{outro}) =$ {{< qinput 0 >}}
+
+::: {.qsolution}
+1. **Confira a normalização.** Os $\phi_{n,l,m}$ são ortonormais, então $\braket\psi\psi$ é a soma dos módulos ao quadrado dos coeficientes: $\frac{4 + 9 + 1}{14} = 1$. ✓
+2. **Agrupe por energia.** A energia só depende de $n$ (@eq-5-352). Cada nível aparece em um único termo da superposição: $n = 1$ em $\phi_{1,0,0}$, $n = 2$ em $\phi_{2,0,0}$ e $n = 3$ em $\phi_{3,2,2}$.
+3. **Eleve ao quadrado:**
+   $$
+   \mathcal P(n = 1) = \frac{2^2}{14} = \frac27, \qquad \mathcal P(n = 2) = \frac{(-3)^2}{14} = \frac{9}{14}, \qquad \mathcal P(n = 3) = \frac{1}{14}
+   $$
+4. **O resto.** As três já somam 1, então qualquer outro nível tem probabilidade zero.
+:::
+
+###### b) Valores esperados de H, L² e Lz
+
+**b.** Qual o valor esperado de $\hat H$, $\Lop^2$ e $\Lop_z$?
+
+$\langle\hat H\rangle = \kappa\,E_I$ com $\kappa =$ {{< qinput "-\frac{229}{504}" latex=true tol=0.001 hints="Some 𝒫(n) · (−1/n²)." >}}, $\;\langle\Lop^2\rangle = \kappa'\hbar^2$ com $\kappa' =$ {{< qinput "\frac{3}{7}" latex=true tol=0.002 >}}, $\;\langle\Lop_z\rangle = \kappa''\hbar$ com $\kappa'' =$ {{< qinput "\frac{1}{7}" latex=true tol=0.002 >}}
+
+::: {.qsolution}
+1. **A regra.** Cada $\phi_{n,l,m}$ é autoestado comum de $\hat H$, $\Lop^2$ e $\Lop_z$, com autovalores $-E_I/n^2$, $l(l+1)\hbar^2$ e $m\hbar$. O valor esperado é a média dos autovalores, pesada pelas probabilidades $\frac{4}{14}$, $\frac{9}{14}$ e $\frac{1}{14}$.
+2. **Energia.** Com o denominador comum $504 = 14\cdot36$:
+   $$
+   \begin{aligned}
+   \langle\hat H\rangle &= -E_I\left(\frac{4}{14}\cdot1 + \frac{9}{14}\cdot\frac14 + \frac{1}{14}\cdot\frac19\right)\\
+   &= -E_I\,\frac{144 + 81 + 4}{504} = -\frac{229}{504}\,E_I
+   \end{aligned}
+   $$
+3. **$\Lop^2$.** Só $\phi_{3,2,2}$ tem $l\neq0$, com $l(l+1) = 6$: $\langle\Lop^2\rangle = \frac{1}{14}\cdot6\hbar^2 = \frac37\hbar^2$.
+4. **$\Lop_z$.** Só $\phi_{3,2,2}$ tem $m\neq0$, com $m = 2$: $\langle\Lop_z\rangle = \frac{1}{14}\cdot2\hbar = \frac17\hbar$.
+:::
+
+###### c) Onde a probabilidade se anula
+
+**c.** Suponha que uma medida de energia colapse o estado em $\phi_{2,0,0}(r,\theta,\phi)$. Indique todas as posições $(r,\theta,\phi)$ em torno das quais a probabilidade de encontrar o elétron é nula.
+
+A função de onda se anula na esfera $r = \kappa\,a_0$, com $\kappa =$ {{< qinput 2 >}} (para todo $\theta$ e todo $\phi$).
+
+::: {.qsolution}
+1. **A função.** Pela tabela acima, $\phi_{2,0,0} = \dfrac{1}{\sqrt{8\pi a_0^3}}\left(1 - \dfrac{r}{2a_0}\right)e^{-r/2a_0}$. Ela não depende de $\theta$ nem de $\phi$.
+2. **O nó radial.** A exponencial nunca zera, então $\phi_{2,0,0} = 0$ só quando $1 - \dfrac{r}{2a_0} = 0$, isto é, em $r = 2a_0$. Como não há dependência angular, é a **esfera** inteira: $\mathbf r = (2a_0,\theta,\phi)$ com $0\le\theta\le\pi$ e $0\le\phi<2\pi$.
+3. **A origem.** O gabarito da lista também inclui $r = 0$. Lá, a densidade por volume $|\phi_{2,0,0}|^2 = \frac{1}{8\pi a_0^3}$ **não** é zero (é um estado $s$). Mas a probabilidade de achar o elétron numa casca entre $r$ e $r + \dd r$ é $4\pi r^2|\phi_{2,0,0}|^2\,\dd r$, e o fator $r^2$ a anula em $r = 0$. É a mesma distinção do exemplo do estado $1s$ acima. Então, para a densidade radial, os zeros são $r = 0$ e $r = 2a_0$.
+:::
+
+###### d) O segundo estado excitado
+
+**d.** Especifique todos os autoestados de energia $\phi_{n,l,m}$ possíveis para o átomo de hidrogênio com energia igual à do segundo estado excitado. Qual a degenerescência deste nível?
+
+São {{< qinput 9 >}} estados, dos quais {{< qinput 5 >}} têm $l = 2$.
+
+::: {.qsolution}
+1. **Qual nível.** O segundo estado excitado é $n = 3$, com $E_3 = -E_I/9$.
+2. **Os $l$.** Por (@eq-5-353), $l = 0, 1, 2$.
+3. **Os $m$.** Para cada $l$, $m = -l,\dots,l$:
+   $$
+   \begin{aligned}
+   l = 0&:\ \phi_{3,0,0}\\
+   l = 1&:\ \phi_{3,1,1},\ \phi_{3,1,0},\ \phi_{3,1,-1}\\
+   l = 2&:\ \phi_{3,2,2},\ \phi_{3,2,1},\ \phi_{3,2,0},\ \phi_{3,2,-1},\ \phi_{3,2,-2}
+   \end{aligned}
+   $$
+4. **A degenerescência** é $1 + 3 + 5 = 9 = 3^2$, como em (@eq-5-354): $g_3 = 9$ (sem contar o spin).
+:::
+
+###### e) A evolução no tempo
+
+**e.** Determine $\psi(r,\theta,\phi,t)$.
+
+$\psi(t) = \dfrac{1}{\sqrt{14}}\big[\dots\big]$ com {{< qselect "2\phi_{1,0,0}e^{iE_It/\hbar} - 3\phi_{2,0,0}e^{iE_It/4\hbar} + \phi_{3,2,2}e^{iE_It/9\hbar};; 2\phi_{1,0,0}e^{-iE_It/\hbar} - 3\phi_{2,0,0}e^{-iE_It/4\hbar} + \phi_{3,2,2}e^{-iE_It/9\hbar};; 2\phi_{1,0,0}e^{iE_It/\hbar} - 3\phi_{2,0,0}e^{4iE_It/\hbar} + \phi_{3,2,2}e^{9iE_It/\hbar};; \left(2\phi_{1,0,0} - 3\phi_{2,0,0} + \phi_{3,2,2}\right)e^{iE_It/\hbar}" latex=true >}}
+
+::: {.qsolution}
+1. **A regra.** Cada autoestado de energia evolui só com uma fase: $\phi_{n,l,m}\to\phi_{n,l,m}\,e^{-iE_nt/\hbar}$. A superposição evolui termo a termo, porque a equação de Schrödinger é linear.
+2. **O sinal.** Com $E_n = -E_I/n^2$, a fase é $e^{-iE_nt/\hbar} = e^{+iE_It/n^2\hbar}$:
+   $$
+   \psi(r,\theta,\phi,t) = \frac{1}{\sqrt{14}}\Big[2\phi_{1,0,0}\,e^{iE_It/\hbar} - 3\phi_{2,0,0}\,e^{iE_It/4\hbar} + \phi_{3,2,2}\,e^{iE_It/9\hbar}\Big]
+   $$
+3. **Sobre o gabarito.** O gabarito da lista escreve as três fases com $-i$ no expoente, como se as energias fossem $+E_I/n^2$. Como as energias dos estados ligados são negativas, o sinal correto é $+i$. As probabilidades dos itens a e b não mudam, porque nelas só entra o módulo de cada coeficiente.
+:::
+:::::
+::::::
+
+:::::: {.exercicio}
+[Lista 10 · Exercício 6]{.lista} Considere um elétron no estado fundamental do átomo de hidrogênio. Cada item está numa página. (A lista escreve $a$ para o raio de Bohr $a_0$.)
+
+::::: {.pagebypage}
+###### a) ⟨r⟩ e ⟨r²⟩
+
+**a.** Determine $\langle r\rangle$ e $\langle r^2\rangle$.
+
+$\langle r\rangle = \kappa\,a_0$ com $\kappa =$ {{< qinput 1.5|3/2|1,5 size=4 >}}, $\;\langle r^2\rangle = \kappa'\,a_0^2$ com $\kappa' =$ {{< qinput 3 hints="(4/a₀³) · 4! / (2/a₀)⁵" >}}
+
+::: {.qsolution}
+1. **A densidade radial** do $1s$ é $P(r) = \dfrac{4}{a_0^3}\,r^2e^{-2r/a_0}$, e a integral que resolve tudo é $\int_0^\infty r^ne^{-\beta r}\,\dd r = n!/\beta^{n+1}$, com $\beta = 2/a_0$ (veja o exemplo do estado $1s$ acima).
+2. **$\langle r\rangle$** já foi calculado no exemplo: $\dfrac{4}{a_0^3}\cdot\dfrac{3!}{(2/a_0)^4} = \dfrac{24}{16}\,a_0 = \dfrac32\,a_0$.
+3. **$\langle r^2\rangle$**, com $n = 4$:
+   $$
+   \langle r^2\rangle = \frac{4}{a_0^3}\int_0^\infty r^4e^{-2r/a_0}\,\dd r = \frac{4}{a_0^3}\cdot\frac{4!}{(2/a_0)^5} = \frac{4\cdot24}{32}\,a_0^2 = 3a_0^2
+   $$
+:::
+
+###### b) ⟨x⟩ e ⟨x²⟩
+
+**b.** Determine $\langle x\rangle$ e $\langle x^2\rangle$. (Sugestão da lista: note que $r^2 = x^2 + y^2 + z^2$ e explore a simetria do estado fundamental.)
+
+$\langle x\rangle =$ {{< qinput 0 >}} $a_0$, $\;\langle x^2\rangle = \kappa\,a_0^2$ com $\kappa =$ {{< qinput 1 >}}
+
+::: {.qsolution}
+1. **$\langle x\rangle$.** $|\phi_{1,0,0}|^2$ só depende de $r$, então é par sob $x\to-x$. O integrando $x\,|\phi_{1,0,0}|^2$ é ímpar, e a integral sobre todo o espaço dá zero.
+2. **$\langle x^2\rangle$, sem integrar.** O estado é esfericamente simétrico, então nenhuma direção é privilegiada: $\langle x^2\rangle = \langle y^2\rangle = \langle z^2\rangle$. Somando as três:
+   $$
+   3\langle x^2\rangle = \langle x^2 + y^2 + z^2\rangle = \langle r^2\rangle = 3a_0^2 \quad\Rightarrow\quad \langle x^2\rangle = a_0^2
+   $$
+   (O gabarito da lista escreve "$\langle r^2\rangle = a^2$" neste item; é $\langle x^2\rangle$.)
+:::
+
+###### c) ⟨x²⟩ num estado sem simetria esférica
+
+**c.** Calcule $\langle x^2\rangle$ para o estado com $n = 2$, $l = 1$ e $m = 1$. Observe que este estado não é simétrico. Utilize $x = r\sin\theta\cos\phi$.
+
+As três integrais: $\int_0^\infty r^6e^{-r/a_0}\,\dd r = \kappa\,a_0^7$ com $\kappa =$ {{< qinput 720 hints="6!" >}}, $\;\int_0^\pi\sin^5\theta\,\dd\theta =$ {{< qinput "\frac{16}{15}" latex=true tol=0.005 >}}, $\;\int_0^{2\pi}\cos^2\phi\,\dd\phi =$ {{< qinput "\pi" latex=true tol=0.005 >}}. Resultado: $\langle x^2\rangle = \kappa'\,a_0^2$ com $\kappa' =$ {{< qinput 12 >}}
+
+::: {.qsolution}
+1. **A função.** Pela tabela, $\phi_{2,1,1} = -\dfrac{1}{8\sqrt{\pi a_0^3}}\,\dfrac{r}{a_0}\,e^{-r/2a_0}\sin\theta\,e^{i\phi}$, então
+   $$
+   |\phi_{2,1,1}|^2 = \frac{1}{64\pi a_0^5}\,r^2e^{-r/a_0}\sin^2\theta
+   $$
+   (o $|e^{i\phi}|^2 = 1$ some).
+2. **Monte a integral** com $x^2 = r^2\sin^2\theta\cos^2\phi$ e $\dd^3r = r^2\sin\theta\,\dd r\,\dd\theta\,\dd\phi$. Ela separa em três:
+   $$
+   \langle x^2\rangle = \frac{1}{64\pi a_0^5}\int_0^\infty r^6e^{-r/a_0}\,\dd r\int_0^\pi\sin^5\theta\,\dd\theta\int_0^{2\pi}\cos^2\phi\,\dd\phi
+   $$
+3. **Cada fator.** $\int_0^\infty r^6e^{-r/a_0}\,\dd r = 6!\,a_0^7 = 720\,a_0^7$; $\int_0^\pi\sin^5\theta\,\dd\theta = \frac{16}{15}$ (a conta está na Lista 9 · Exercício 2, na @sec-orbital); $\int_0^{2\pi}\cos^2\phi\,\dd\phi = \pi$.
+4. **Junte:**
+   $$
+   \langle x^2\rangle = \frac{720\,a_0^7\cdot\frac{16}{15}\cdot\pi}{64\pi a_0^5} = \frac{768}{64}\,a_0^2 = 12\,a_0^2
+   $$
+5. **Por que não é simétrico.** A mesma conta com $r^2$ no lugar de $x^2$ (troque $\sin^5\theta\cos^2\phi$ por $\sin^3\theta$) dá $\langle r^2\rangle = 30\,a_0^2$. Então $\langle x^2\rangle = \langle y^2\rangle = 12\,a_0^2$ e $\langle z^2\rangle = 6\,a_0^2$: com $|Y_1^1|^2\propto\sin^2\theta$, o elétron se espalha mais no plano $xy$ do que ao longo de $z$.
+:::
+:::::
+::::::
