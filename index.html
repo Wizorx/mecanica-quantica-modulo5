@@ -257,13 +257,13 @@ window.Quarto = {
 <p><strong>Versão explicada.</strong> No Módulo 4, a numeração da versão explicada da apostila é a mesma. No Módulo 5 elas diferem a partir da (5.28), e cada equação numerada tem uma etiqueta discreta com o número dela na versão explicada (o <a href="modulo5.html" class="quarto-xref"><span>2&nbsp; Sistemas Quânticos em Três Dimensões</span></a> explica).</p>
 <p><strong>Exercícios e perguntas para conferir.</strong> Os exercícios das Listas 5 a 9 estão espalhados pelo texto, cada um no lugar onde ele se encaixa: as Listas 5, 6 e 7 e os exercícios opcionais da Lista 8 no capítulo 4, o resto das Listas 8 e 9 no capítulo 5. Você vai encontrar cinco tipos de elemento interativo:</p>
 <ul>
-<li><strong>Perguntas no meio do texto</strong>, com menu ou campo para digitar. Por exemplo: o operador que <em>sobe</em> um degrau de energia do oscilador harmônico é     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="3">
+<li><strong>Perguntas no meio do texto</strong>, com menu ou campo para digitar. Por exemplo: o operador que <em>sobe</em> um degrau de energia do oscilador harmônico é     <span class="qselectm" x-data="qselectmath" data-gate="" data-correct="2">
     <span class="qinput__container qselectm__container" x-show="questionVisibility" x-transition="">
       <span class="qselectm__wrap" x-on:click.outside="open = false" x-on:keydown.escape="open = false">
         <button type="button" class="qselectm__button" x-on:click="open = !open" aria-haspopup="listbox" :aria-expanded="open">
           <span class="qselectm__label" x-ref="label">???</span><span class="qselectm__caret" aria-hidden="true">▾</span>
         </button>
-        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\hat H</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\hat a</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">\hat N</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\hat a^\dagger</span></button></span>
+        <span class="qselectm__list" role="listbox" x-show="open" x-cloak="" x-transition.origin.top=""><button type="button" role="option" class="qselectm__option" data-i="0" x-on:click="pick(0)"><span class="math inline">\hat N</span></button><button type="button" role="option" class="qselectm__option" data-i="1" x-on:click="pick(1)"><span class="math inline">\hat H</span></button><button type="button" role="option" class="qselectm__option" data-i="2" x-on:click="pick(2)"><span class="math inline">\hat a^\dagger</span></button><button type="button" role="option" class="qselectm__option" data-i="3" x-on:click="pick(3)"><span class="math inline">\hat a</span></button></span>
       </span>
       <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span>
     </span>
@@ -280,12 +280,12 @@ window.Quarto = {
 <p>Quantos valores de <span class="math inline">m</span> existem para <span class="math inline">j = 2</span>?     <span x-data="qinput('5', null , '')" data-gate="">
     <span class="qinput__container" x-show="questionVisibility" x-transition="">
       <input type="text" size="2" x-model.lazy="answer" placeholder="???" x-on:change="attempt++">
-      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="krnltqxn" class="qinput__tooltip" x-clock="">
+      <span class="qinput__warning" x-show="wrong" x-cloak="" x-transition=""> <span :class="{ 'shake-head': isShakeHead }">x</span> </span><span x-show="hints" x-transition="" x-cloak="" id="vzxhgicx" class="qinput__tooltip" x-clock="">
             <span class="pulse">?</span>
           </span>
 
           <script>
-          tippy('#krnltqxn', {
+          tippy('#vzxhgicx', {
               content: "São 2j + 1 valores.",
               theme: "qhint",
               maxWidth: 250,
